@@ -22,6 +22,7 @@ ADR where there is one, and keep founder-only material out (ADR 0024).
 
 ### Changed
 
+- **Home**: Assay Platform now sits right under the opening, as one isometric picture beside its pitch (2026-12-29). The picture shows every track on one deck, wired to your projects, with the tracks that have a released Stack tagged. The layout is the opening's the other way round, picture left and text right. It replaces the 3D model of one lab result and the Platform band lower on the page; the 3D model stays in its story.
 - Every page loads a third less script: 572 KB compressed in place of 871 KB. The stories' full text was in the script
   of every page and now stays in each story's own page, and the account, checkout and email pages load their code only
   when opened. `check:site` fails when a page's scripts pass 620 KB.

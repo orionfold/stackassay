@@ -6,21 +6,24 @@
 
 import { TRACKS } from '@stackassay/tracks'
 
-/** What Platform changes for its owner, as changes in the reader, and Ask, its flagship (founder, 2026-11-25; messaging frame). Counts come from the lab's data. */
+/** What Platform changes for its owner, as changes in the reader, and Ask, its flagship (founder, 2026-11-25; messaging frame). Counts come from the lab's data. `short` is the same value in one line, for Home's band beside the picture. */
 export function platformValues() {
   const experiments = TRACKS.reduce((n, t) => n + t.experiments.length, 0)
   const findings = TRACKS.reduce((n, t) => n + t.findings.length, 0)
   return [
     {
       title: 'Know by morning what got worse',
+      short: 'Each Stack\u2019s assay runs on your projects and names what got worse.',
       text: 'Each Stack\u2019s assay runs on your own projects and tasks on a schedule, on your hardware with your own keys, and names what got worse the morning after. Our experiments re-run on your stack, with your result beside ours.',
     },
     {
       title: 'Start from the stack that won, not a blank page',
+      short: 'Every Stack in one install, updated when the lab measures better.',
       text: 'Every Stack in one install, including the ones we ship later. They are the stacks that won in the lab, as code you own, each updated when the lab measures something better, so you pull an update instead of starting over.',
     },
     {
       title: 'Ask the lab, and get a checked answer',
+      short: 'The whole lab one question away, with every number checked.',
       text: `${TRACKS.length} tracks, ${experiments} experiments, ${findings} findings, the Stacks and the stories, with your own runs, one question away on every page. Your model answers from those sources only, and every number is checked against them before you see it.`,
     },
   ]
