@@ -101,7 +101,10 @@ function glyph(base: Base, tone: readonly string[]): { g: THREE.Group; h: number
  * screens, the step panel under it) should fill; the canvas takes what is left, measured before the first paint.
  * `bleed`: the canvas runs edge to edge with no frame, and the help line and step panel sit under it at every width.
  */
-export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { scene: Scene; height?: number; fit?: number; bleed?: boolean }) {
+/** `start` is the step shown first (0 by default): a page that leads with one step's result opens on it. `compact`
+ *  is for a small box beside other content: no list of steps or how-to line, and the camera stands back far enough
+ *  that a narrow canvas still holds the whole floor. */
+export function Scene3D({ scene, height: fixed = 560, fit, bleed = false, start = 0, compact = false }: { scene: Scene; height?: number; fit?: number; bleed?: boolean; start?: number; compact?: boolean }) {
   const host = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(fit ? null : fixed)
@@ -117,7 +120,7 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
     addEventListener('resize', measure)
     return () => removeEventListener('resize', measure)
   }, [fit, fixed])
-  const [step, setStep] = useState(0)
+  const [step, setStep] = useState(start)
   const [spinning, setSpinning] = useState(false)
   const api = useRef<Api | null>(null)
   const needle = useRef<SVGGElement>(null)
@@ -147,12 +150,13 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
     const camera = new THREE.PerspectiveCamera(36, W() / height, 0.1, 300)
     const span = Math.max(cols, rows) * SPACING
     const home = new THREE.Vector3(span * 0.55, span * 0.34, span * 0.72)
+    if (compact) home.multiplyScalar(Math.min(1.4, Math.max(1, 2.1 / (W() / height))))
     camera.position.copy(home)
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enableDamping = true
     controls.maxPolarAngle = Math.PI * 0.48
     controls.minDistance = span * 0.45
-    controls.maxDistance = span * 2.6
+    controls.maxDistance = span * (compact ? 4 : 2.6)
     controls.target.set(0, 0.4, 0)
     controls.autoRotate = !reduce
     controls.autoRotateSpeed = 0.9
@@ -362,7 +366,7 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
   useEffect(() => {
     api.current?.setStep(step)
   }, [step])
-  useEffect(() => setStep(0), [scene])
+  useEffect(() => setStep(start), [scene, start])
 
   const st = scene.steps[Math.min(step, scene.steps.length - 1)]
   const turn = Math.PI / 8
@@ -381,7 +385,7 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
           <NavDial api={api} needle={needle} turn={turn} />
           {spinning && <p className="pointer-events-none absolute top-2 left-2 rounded bg-surface/90 px-2 py-1 text-[13px] text-ink-2">Turning slowly. Drag or use the dial to take over.</p>}
         </div>
-        <p className={`mt-1.5 text-[13px] text-ink-3 ${bleed ? 'px-3.5' : ''}`}>Drag the scene or the dial’s ring to turn it; click the scene, then scroll or pinch to zoom; press the centre to reset. This step’s flows run as moving dashed tubes.</p>
+        {!compact && <p className={`mt-1.5 text-[13px] text-ink-3 ${bleed ? 'px-3.5' : ''}`}>Drag the scene or the dial’s ring to turn it; click the scene, then scroll or pinch to zoom; press the centre to reset. This step’s flows run as moving dashed tubes.</p>}
         <div className="sr-only">
           <p>{scene.title}: 3D diagram with {scene.entities.map((e) => `${e.label} (${e.kind})`).join(', ')}.</p>
           <p>Flows this step: {st.flows.map((f) => `${f.kind} ${f.path.join(' to ')}`).join('; ') || 'none'}.</p>
@@ -389,8 +393,9 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
       </div>
       {/* Bleed: the step controls and the list of steps sit between the scene and the step text, as in the 2D views. */}
       {bleed && (
-        <div className="px-3.5">
+        <div className={compact ? 'px-3.5 pt-1' : 'px-3.5'}>
           {controls}
+          {!compact && (
           <ol aria-label="All steps" className="mt-2 flex flex-wrap gap-1.5 text-[13px]">
             {scene.steps.map((x, k) => (
               <li key={k}>
@@ -405,6 +410,7 @@ export function Scene3D({ scene, height: fixed = 560, fit, bleed = false }: { sc
               </li>
             ))}
           </ol>
+          )}
         </div>
       )}
       <div className={`self-start bg-surface-2 p-4 text-sm ${bleed ? '' : 'rounded-md'}`}>

@@ -3,7 +3,7 @@ import { AppShell, BookForm, loadRead, markStory, registerReaderAccount, track a
 import { labCounts } from './lab-counts'
 import './site-menu-art'
 import { RoleBody, RoleOpening, RolesIndexBody, roleNav, KeepButton, SelectionBar, StoryNumbers, storyMap, storyPartNote, storyUnits, type StoryPart, type StoryUnit, BRIDGE_CRUMB, BRIDGE_NAV, BRIDGE_TITLE, BridgeLede, CompareAcrossTracks, HeroMap, HomeIdeas, IdeasNeeding, IdeaBriefBody, IdeasIndexBody, FINDINGS_NAV, FindingsBody, SIGNAL_TITLE, SignalBody, SignalIndexBody, signalNav, HomeFlywheel, hubUrl, STACK_PAGE_NAV, StackBody, GetIt, StacksBody, StacksIntroActions, StoryBody, StoryRail, storyOutline, TrackBody, TrackList, trackNav } from '@stackassay/pages'
-import { fieldName, ideaBySlug, OPEN_SOURCE, roleBySlug, roleDoc, signalById, stackInstall, stackOnSale, STACKS, TRACKS } from '@stackassay/tracks'
+import { EXPLAINERS, fieldName, ideaBySlug, OPEN_SOURCE, roleBySlug, roleDoc, signalById, stackInstall, stackOnSale, STACKS, TRACKS } from '@stackassay/tracks'
 import { stationCopy } from '@stackassay/station/copy'
 import { RECORDED_STATIONS } from '@stackassay/station/recordings'
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -260,11 +260,56 @@ const IDEA_NAV = [
  * the lab's own counts; then what it found, the Stacks, Assay Platform, Inform and the stories (the flywheel). The
  * ideas follow for a reader who starts from a business: the browser slice, who the briefs are for and the map.
  */
+// three.js loads only when the home hero mounts its 3D view, after the first paint.
+const Scene3D = lazy(() => import('@stackassay/scenes/3d').then((m) => ({ default: m.Scene3D })))
+const HERO_SCENE = EXPLAINERS['model-migration']?.scene
+/** The step the hero opens on: the flat pass rate with eight calls lost under it. */
+const HERO_STEP = 1
+
+/**
+ * The home hero's picture: the model migration explainer as a 3D model that turns, opened on its second step, with
+ * the steps to walk through under it. The prerendered page and a browser without WebGL show the same step as the
+ * isometric figure from the story, so the first paint has a picture and nothing depends on the 3D view loading.
+ */
+function HeroScene() {
+  const [live, setLive] = useState(false)
+  useEffect(() => {
+    try {
+      const c = document.createElement('canvas')
+      if (HERO_SCENE && (c.getContext('webgl2') || c.getContext('webgl'))) setLive(true)
+    } catch {
+      // No WebGL: the figure stays.
+    }
+  }, [])
+  const figure = (
+    <img src={hubUrl('stories/figures/model-migration-iso-2.png')} alt="A model switch in the lab. The named successor answers the same 100 calls as the model being retired: 8 calls are lost and 7 are fixed, so the typed checks report the same average to the go or no-go report." width={900} height={562} decoding="async" className="block h-auto w-full" />
+  )
+  return (
+    <figure>
+      <div className="overflow-hidden rounded-md border border-line bg-white">
+        {live && HERO_SCENE ? (
+          <Suspense fallback={figure}>
+            <Scene3D scene={HERO_SCENE} height={330} bleed compact start={HERO_STEP} />
+          </Suspense>
+        ) : (
+          figure
+        )}
+      </div>
+      <figcaption className="mt-3 text-[15.5px] leading-relaxed text-ink-2">
+        One result from the model migration lab, as a model you can turn and step through.{' '}
+        <a href={hubUrl('stories/model-migration-to-stack/#figure-3')} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink-3" onClick={() => fire('select_content', { content_type: 'cta', item_id: 'home-hero-figure' })}>
+          Read the story
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 function HomePage() {
   return (
     <AppShell brand="Stack Assay" current={null} crumbs={[{ label: 'Home' }]}>
-      <section aria-labelledby="hero-title" className="lk-blueprint-band grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)]">
-        <div>
+      <section aria-labelledby="hero-title" className="lk-blueprint-band grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="lg:pt-8">
           <h1 id="hero-title" className="font-display text-[2.3rem] leading-[1.1] font-medium text-ink sm:text-[2.75rem]">
             {HOME_TITLE}
           </h1>
@@ -282,16 +327,7 @@ function HomePage() {
             So far: {LAB.tracks} tracks studied end to end, {LAB.experiments} experiments built and run, {LAB.claims} claims checked against a run and {LAB.sources} sources cited.
           </p>
         </div>
-        {/* One real result as the picture: the model migration lab's flat pass rate with eight calls lost under it
-            (the explainer's step 2, also Figure 3 of the story). Its numbers are cited where it links. */}
-        <figure>
-          <a href={hubUrl('stories/model-migration-to-stack/#figure-3')} className="block rounded-md border border-line bg-white p-3 hover:border-ink-3" onClick={() => fire('select_content', { content_type: 'cta', item_id: 'home-hero-figure' })}>
-            <img src={hubUrl('stories/figures/model-migration-flat-2.png')} alt="A model switch in the lab. The named successor answers the same 100 calls as the model being retired: 8 calls are lost and 7 are fixed, so the typed checks report the same average to the go or no-go report." width={900} height={402} decoding="async" className="block h-auto w-full" />
-          </a>
-          <figcaption className="mt-3 text-[15.5px] leading-relaxed text-ink-2">
-            From the model migration lab: a newer model kept the same pass rate while 8 calls that had always passed failed on every trial.
-          </figcaption>
-        </figure>
+        <HeroScene />
       </section>
       <HomeFlywheel content={homeContent()} commerce={SITE_COMMERCE} afterStacks={<PlatformBand />} />
       <HomeIdeas
