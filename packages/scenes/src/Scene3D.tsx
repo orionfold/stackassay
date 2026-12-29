@@ -542,7 +542,7 @@ function NavDial({ api, needle, turn }: { api: React.RefObject<Api | null>; need
           type="button"
           aria-label="Reset view"
           title="Reset view"
-          className="absolute top-1/2 left-1/2 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-accent"
+          className="absolute top-1/2 left-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-accent"
           onClick={() => api.current?.reset()}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
