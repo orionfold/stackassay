@@ -472,7 +472,8 @@ function NavDial({ api, needle, turn }: { api: React.RefObject<Api | null>; need
   }
   const orbit = (az: number, pol: number) => api.current?.orbit(az, pol)
   const zoom = (f: number) => api.current?.zoom(f)
-  const chev = 'absolute grid size-6 place-items-center rounded-full text-ink-2 hover:bg-highlight hover:text-ink focus-visible:outline-2 focus-visible:outline-accent'
+  // Sizes in px, not rem: each button stays a 24px target clear of its neighbours whatever the root size (WCAG 2.5.8).
+  const chev = 'absolute grid size-[24px] place-items-center rounded-full text-ink-2 hover:bg-highlight hover:text-ink focus-visible:outline-2 focus-visible:outline-accent'
   const icon = (d: string) => (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
       <path d={d} />
@@ -485,7 +486,7 @@ function NavDial({ api, needle, turn }: { api: React.RefObject<Api | null>; need
         role="group"
         aria-label="Turn the view: arrow keys rotate and tilt, plus and minus zoom, drag around the ring to spin"
         tabIndex={0}
-        className="relative size-20 touch-none rounded-full border border-line bg-surface/95 shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
+        className="relative size-[84px] touch-none rounded-full border border-line bg-surface/95 shadow-sm focus-visible:outline-2 focus-visible:outline-accent"
         onKeyDown={(e) => {
           const k: Record<string, () => void> = {
             ArrowLeft: () => orbit(-turn, 0),
@@ -526,23 +527,23 @@ function NavDial({ api, needle, turn }: { api: React.RefObject<Api | null>; need
             <path d="M40 6 L44 13 L36 13 Z" fill="var(--accent)" />
           </g>
         </svg>
-        <button type="button" aria-label="Tilt up" className={`${chev} top-1 left-1/2 -translate-x-1/2`} {...press(() => orbit(0, -0.18), () => orbit(0, -0.03))}>
+        <button type="button" aria-label="Tilt up" className={`${chev} top-[3px] left-1/2 -translate-x-1/2`} {...press(() => orbit(0, -0.18), () => orbit(0, -0.03))}>
           {icon('M3.5 8.5L7 5l3.5 3.5')}
         </button>
-        <button type="button" aria-label="Tilt down" className={`${chev} bottom-1 left-1/2 -translate-x-1/2`} {...press(() => orbit(0, 0.18), () => orbit(0, 0.03))}>
+        <button type="button" aria-label="Tilt down" className={`${chev} bottom-[3px] left-1/2 -translate-x-1/2`} {...press(() => orbit(0, 0.18), () => orbit(0, 0.03))}>
           {icon('M3.5 5.5L7 9l3.5-3.5')}
         </button>
-        <button type="button" aria-label="Rotate left" className={`${chev} top-1/2 left-1 -translate-y-1/2`} {...press(() => orbit(-turn, 0), () => orbit(-turn / 10, 0))}>
+        <button type="button" aria-label="Rotate left" className={`${chev} top-1/2 left-[3px] -translate-y-1/2`} {...press(() => orbit(-turn, 0), () => orbit(-turn / 10, 0))}>
           {icon('M8.5 3.5L5 7l3.5 3.5')}
         </button>
-        <button type="button" aria-label="Rotate right" className={`${chev} top-1/2 right-1 -translate-y-1/2`} {...press(() => orbit(turn, 0), () => orbit(turn / 10, 0))}>
+        <button type="button" aria-label="Rotate right" className={`${chev} top-1/2 right-[3px] -translate-y-1/2`} {...press(() => orbit(turn, 0), () => orbit(turn / 10, 0))}>
           {icon('M5.5 3.5L9 7l-3.5 3.5')}
         </button>
         <button
           type="button"
           aria-label="Reset view"
           title="Reset view"
-          className="absolute top-1/2 left-1/2 grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-accent"
+          className="absolute top-1/2 left-1/2 grid size-[26px] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-ink text-white hover:opacity-85 focus-visible:outline-2 focus-visible:outline-accent"
           onClick={() => api.current?.reset()}
         >
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
