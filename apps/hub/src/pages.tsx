@@ -277,19 +277,21 @@ function HomePage() {
               See the Stacks
             </a>
           </div>
-        </div>
-        {/* A sentence, not a row of big numbers (DESIGN.md, T13). */}
-        <div className="border-t border-line pt-5">
-          <p className="text-[16px] font-medium text-ink-3">The lab so far</p>
-          <p className="mt-3 max-w-md text-[19px] leading-relaxed text-ink">
-            {LAB.tracks} tracks studied end to end, {LAB.experiments} experiments built and run, {LAB.claims} claims checked against a run and {LAB.sources} sources cited. Every result links to the run behind it.
-          </p>
-          <p className="mt-3 text-[16px]">
-            <a href={hubUrl('tracks/')} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink-3">
-              See the tracks
-            </a>
+          {/* A sentence, not a row of big numbers (DESIGN.md, T13). */}
+          <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-3">
+            So far: {LAB.tracks} tracks studied end to end, {LAB.experiments} experiments built and run, {LAB.claims} claims checked against a run and {LAB.sources} sources cited.
           </p>
         </div>
+        {/* One real result as the picture: the model migration lab's flat pass rate with eight calls lost under it
+            (the explainer's step 2, also Figure 3 of the story). Its numbers are cited where it links. */}
+        <figure>
+          <a href={hubUrl('stories/model-migration-to-stack/#figure-3')} className="block rounded-md border border-line bg-white p-3 hover:border-ink-3" onClick={() => fire('select_content', { content_type: 'cta', item_id: 'home-hero-figure' })}>
+            <img src={hubUrl('stories/figures/model-migration-flat-2.png')} alt="A model switch in the lab. The named successor answers the same 100 calls as the model being retired: 8 calls are lost and 7 are fixed, so the typed checks report the same average to the go or no-go report." width={900} height={402} decoding="async" className="block h-auto w-full" />
+          </a>
+          <figcaption className="mt-3 text-[15.5px] leading-relaxed text-ink-2">
+            From the model migration lab: a newer model kept the same pass rate while 8 calls that had always passed failed on every trial.
+          </figcaption>
+        </figure>
       </section>
       <HomeFlywheel content={homeContent()} commerce={SITE_COMMERCE} afterStacks={<PlatformBand />} />
       <HomeIdeas
