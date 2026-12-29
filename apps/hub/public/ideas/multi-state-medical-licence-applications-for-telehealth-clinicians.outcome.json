@@ -1,0 +1,81 @@
+{
+ "outcome": "A complete licence application filed in each target state, with verifications chased to issue; checked by the licence number on the state board's lookup.",
+ "check": "the licence number on the state board's lookup",
+ "from": {
+  "id": "multi-state-medical-licence-applications-for-telehealth-clinicians",
+  "name": "Multi-state medical licence applications for telehealth clinicians"
+ },
+ "card": {
+  "rank": 6,
+  "buyer": "Telehealth companies, locum physicians, nurse practitioners and therapists",
+  "why": "A clinician cannot see patients in a state without the licence",
+  "risk": "State boards are slow and each has its own forms and quirks",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal",
+   "said": "I chase licence verifications for clinicians. A file sits for weeks because one school has not answered."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$400-700 per state licence plus renewals"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Get Licensed Faster, Across All 50 States (clinician licensing services) (DirectShifts)",
+      "where": "https://www.directshifts.com/clinician-licensing-services"
+     },
+     {
+      "title": "Get Licensed Faster, Across All 50 States (competitor comparison table) (DirectShifts)",
+      "where": "https://www.directshifts.com/clinician-licensing-services"
+     },
+     {
+      "title": "Services (Medical License Direct)",
+      "where": "https://medicallicensedirect.com/services.html"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

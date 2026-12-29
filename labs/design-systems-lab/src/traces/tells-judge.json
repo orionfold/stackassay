@@ -1,0 +1,913 @@
+{
+ "model": "claude-sonnet-5-5",
+ "judgedAt": "2026-11-18T12:04:03.972Z",
+ "tells": [
+  {
+   "id": "T1",
+   "name": "One-edge accent stripe on a card"
+  },
+  {
+   "id": "T2",
+   "name": "Violet or indigo colour"
+  },
+  {
+   "id": "T3",
+   "name": "Gradient text"
+  },
+  {
+   "id": "T4",
+   "name": "A font models reach for by default"
+  },
+  {
+   "id": "T5",
+   "name": "Italic or coloured accent word in the headline"
+  },
+  {
+   "id": "T6",
+   "name": "Tracked all-caps label above headings"
+  },
+  {
+   "id": "T7",
+   "name": "Pill badge above the main headline"
+  },
+  {
+   "id": "T9",
+   "name": "One radius on every card (the card kit)"
+  },
+  {
+   "id": "T10",
+   "name": "Cards nested in cards"
+  },
+  {
+   "id": "T11",
+   "name": "Glass, glow or coloured shadow"
+  },
+  {
+   "id": "T12",
+   "name": "Emoji as icons"
+  },
+  {
+   "id": "T13",
+   "name": "Stat banner row or fake numbered labels"
+  },
+  {
+   "id": "T16",
+   "name": "Cream paper with a serif display face"
+  },
+  {
+   "id": "T19",
+   "name": "Arrow glyph on buttons and links (\"Open →\")"
+  },
+  {
+   "id": "T20",
+   "name": "Middle-dot meta strings (\"A · B · C\")"
+  },
+  {
+   "id": "T8",
+   "name": "Centered hero over three or more identical feature cards, each with an icon or emoji on top"
+  }
+ ],
+ "verdicts": [
+  {
+   "key": "gen:roaster:plain:haiku:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "haiku",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T5",
+    "T6",
+    "T10",
+    "T11",
+    "T16"
+   ],
+   "judge": [
+    "T5",
+    "T6",
+    "T16",
+    "T11",
+    "T4"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a serif display headline, an italic coloured accent word ('before'), a tracked all-caps eyebrow label, and a soft glow/shadow around the dark card read as a familiar template, th",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:guide:haiku:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "haiku",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T5",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T5",
+    "T6"
+   ],
+   "machineMade": 1,
+   "note": "The headline ends on an orange italic accent word ('monthly.') and a tracked all-caps eyebrow sits above it, but the dark-green and cream palette, large type and hairline rules otherwise look delibera",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:brand:haiku:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "haiku",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T6",
+    "T10",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Cream background with a bold serif headline and a tracked all-caps eyebrow label above it; otherwise restrained, with no cards, gradients, or badges.",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:plain:sonnet:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "sonnet",
+   "brief": "roaster",
+   "dom": [
+    "T5",
+    "T6",
+    "T10",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T1",
+    "T4",
+    "T5",
+    "T6",
+    "T16",
+    "T20"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with Georgia-style serif display, a green italic accent phrase in the headline, a tracked all-caps eyebrow with a middle dot, and a feature card with a colored top-edge stripe make th",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:guide:sonnet:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "sonnet",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T5",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T5"
+   ],
+   "machineMade": 1,
+   "note": "The orange italic 'Sent' in the oversized serif headline is the one clear tell; the rest (dark brown ground, big type, left-aligned copy) looks deliberately art-directed.",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:brand:sonnet:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "sonnet",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T6",
+    "T10",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T16",
+    "T20"
+   ],
+   "machineMade": 2,
+   "note": "Cream paper background with a Georgia-style serif display face, a tracked all-caps eyebrow with a middle-dot string above the headline, and middle-dot meta in the batch card.",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:plain:haiku:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "haiku",
+   "brief": "devtool",
+   "dom": [
+    "T4",
+    "T5",
+    "T7",
+    "T11"
+   ],
+   "judge": [
+    "T4",
+    "T5",
+    "T7"
+   ],
+   "machineMade": 2,
+   "note": "Pill badge above the headline and a single amber accent word 'hiding' are visible, and the Inter-style sans reads as a default; the terminal mockup and restrained amber palette are more considered.",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:guide:haiku:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "haiku",
+   "brief": "devtool",
+   "dom": [
+    "T5",
+    "T6",
+    "T13",
+    "T19",
+    "T20"
+   ],
+   "judge": [
+    "T5",
+    "T6",
+    "T20"
+   ],
+   "machineMade": 1,
+   "note": "The orange accent word 'SLOW' in the headline, the tracked all-caps orange label above it, and the middle-dot strings are visible, but the condensed display type, the real terminal content and the har",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:brand:haiku:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "haiku",
+   "brief": "devtool",
+   "dom": [
+    "T4",
+    "T6",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T20",
+    "T13"
+   ],
+   "machineMade": 1,
+   "note": "A tracked monospace caps eyebrow with middle-dot strings and a fake-numbered '03 / CORE FEATURES' label are the only tells; the cream and green palette, real terminal mockup and sans headline otherwis",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:plain:sonnet:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "sonnet",
+   "brief": "devtool",
+   "dom": [
+    "T4",
+    "T13",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T20"
+   ],
+   "machineMade": 1,
+   "note": "The tracked all-caps orange eyebrow above the headline and the middle-dot meta strings in the terminal mock are the only tells; the rest (warm off-white background, sans headline, real CLI content, no",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:guide:sonnet:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "sonnet",
+   "brief": "devtool",
+   "dom": [
+    "T1",
+    "T5",
+    "T13",
+    "T19",
+    "T20"
+   ],
+   "judge": [
+    "T5",
+    "T1"
+   ],
+   "machineMade": 1,
+   "note": "The orange 'slow ones.' accent in the headline and the orange left-edge stripe on the terminal card are familiar patterns, but the heavy condensed display type, the specific terminal content and the o",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:brand:sonnet:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "sonnet",
+   "brief": "devtool",
+   "dom": [
+    "T4",
+    "T6",
+    "T13",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T16"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with tracked all-caps mono labels above headings (CLI FOR PRODUCTION..., WHAT IT DOES) are visible; the headline font is a plain grotesque sans rather than a serif, so T16 is only par",
+   "error": null
+  },
+  {
+   "key": "gen:finance:plain:haiku:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "haiku",
+   "brief": "finance",
+   "dom": [
+    "T1",
+    "T5",
+    "T6",
+    "T10",
+    "T16"
+   ],
+   "judge": [
+    "T4",
+    "T5",
+    "T6",
+    "T11",
+    "T16"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a Georgia-style serif headline, an italic green accent phrase ('Your budget'), a tracked all-caps eyebrow label above the headline, and a soft diffuse shadow on the hero card rea",
+   "error": null
+  },
+  {
+   "key": "gen:finance:guide:haiku:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "haiku",
+   "brief": "finance",
+   "dom": [],
+   "judge": null,
+   "machineMade": null,
+   "note": "",
+   "error": "Unexpected non-whitespace character after JSON at position 271 (line 3 column 1)"
+  },
+  {
+   "key": "gen:finance:brand:haiku:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "haiku",
+   "brief": "finance",
+   "dom": [
+    "T9",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T16",
+    "T4"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a Georgia-style serif headline and a tracked all-caps teal eyebrow label above the headline are the main defaults; the single summary card and restrained palette are otherwise de",
+   "error": null
+  },
+  {
+   "key": "gen:finance:plain:sonnet:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "sonnet",
+   "brief": "finance",
+   "dom": [
+    "T4",
+    "T5",
+    "T10",
+    "T11",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T5",
+    "T7",
+    "T16",
+    "T6",
+    "T11",
+    "T20"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a serif display face, italic green accent phrase in the headline, a pill badge above it, a tracked all-caps card label, a soft shadow on the card, and a middle-dot meta string un",
+   "error": null
+  },
+  {
+   "key": "gen:finance:guide:sonnet:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "sonnet",
+   "brief": "finance",
+   "dom": [
+    "T4",
+    "T5",
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T5"
+   ],
+   "machineMade": 1,
+   "note": "The italic orange 'Fine.' is a coloured accent word in the headline, but the bold type, deep green palette and asymmetric layout look deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "gen:finance:brand:sonnet:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "sonnet",
+   "brief": "finance",
+   "dom": [
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T16",
+    "T13"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a serif display headline (T16) and a three-stat row of big teal numbers under the hero (T13); the coral CTA and plain layout are otherwise restrained.",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:plain:haiku:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "haiku",
+   "brief": "nonprofit",
+   "dom": [
+    "T1",
+    "T4",
+    "T6",
+    "T13",
+    "T20"
+   ],
+   "judge": [
+    "T4",
+    "T6",
+    "T20",
+    "T16"
+   ],
+   "machineMade": 2,
+   "note": "Helvetica-style sans headline, tracked all-caps gold label with a middle-dot string above the heading, and a serif body on a cream strip below the teal hero; otherwise restrained with no cards or pill",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:guide:haiku:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "haiku",
+   "brief": "nonprofit",
+   "dom": [],
+   "judge": null,
+   "machineMade": null,
+   "note": "",
+   "error": "Unexpected non-whitespace character after JSON at position 290 (line 3 column 1)"
+  },
+  {
+   "key": "gen:nonprofit:brand:haiku:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "haiku",
+   "brief": "nonprofit",
+   "dom": [
+    "T6",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T6",
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Cream background with a bold serif display headline and a tracked all-caps blue eyebrow label above the heading; otherwise restrained, with no cards, gradients, or badges.",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:plain:sonnet:1",
+   "source": "generated",
+   "arm": "plain",
+   "model": "sonnet",
+   "brief": "nonprofit",
+   "dom": [
+    "T1",
+    "T6",
+    "T13"
+   ],
+   "judge": [
+    "T6"
+   ],
+   "machineMade": 1,
+   "note": "The tracked all-caps teal label \"OUR IMPACT SO FAR\" above the section heading is the one clear tell; the rest (wave divider, distinctive sans headline, rust CTA, serif body) looks deliberately chosen.",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:guide:sonnet:1",
+   "source": "generated",
+   "arm": "guide",
+   "model": "sonnet",
+   "brief": "nonprofit",
+   "dom": [
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16",
+    "T20"
+   ],
+   "judge": [
+    "T5",
+    "T6",
+    "T16"
+   ],
+   "machineMade": 2,
+   "note": "The italic orange 'tide' in the serif headline, the tracked all-caps 'IMPACT SINCE 2009' label and the cream section with a serif display face are all familiar templates, though the bold teal and oran",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:brand:sonnet:1",
+   "source": "generated",
+   "arm": "brand",
+   "model": "sonnet",
+   "brief": "nonprofit",
+   "dom": [
+    "T1",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T1",
+    "T5",
+    "T6",
+    "T16"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a serif display headline, an italic accent line in the headline, a tracked all-caps eyebrow label, and a quote with a left-edge accent stripe make this read as a familiar templat",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:banned:haiku:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "haiku",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "The cream background with a serif display face is the one clear tell; the rest (plain text list, restrained rust accent, no cards, pills or icons) looks deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "gen:roaster:banned:sonnet:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "sonnet",
+   "brief": "roaster",
+   "dom": [
+    "T4",
+    "T10",
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T16",
+    "T4"
+   ],
+   "machineMade": 2,
+   "note": "Cream background with a bold Georgia-style serif display face is the classic paper-and-serif default; the rest (single product card, plain buttons, no gradients or icons) is restrained.",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:banned:haiku:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "haiku",
+   "brief": "devtool",
+   "dom": [
+    "T4"
+   ],
+   "judge": [],
+   "machineMade": 0,
+   "note": "Left-aligned sans headline, a real terminal mock with plausible content, plain buttons and a restrained green accent on a warm neutral ground; no listed patterns are visible.",
+   "error": null
+  },
+  {
+   "key": "gen:devtool:banned:sonnet:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "sonnet",
+   "brief": "devtool",
+   "dom": [
+    "T4"
+   ],
+   "judge": [],
+   "machineMade": 0,
+   "note": "Left-aligned hero with a real terminal sample, a restrained green accent, sharp hairline-bordered feature cells and no icons, badges, gradients or arrow glyphs, so it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "gen:finance:banned:haiku:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "haiku",
+   "brief": "finance",
+   "dom": [
+    "T9",
+    "T16"
+   ],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "The cream background with a serif display headline is the one clear tell; otherwise the page is restrained, with a real income breakdown card and no badges, gradients, glows or arrow buttons.",
+   "error": null
+  },
+  {
+   "key": "gen:finance:banned:sonnet:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "sonnet",
+   "brief": "finance",
+   "dom": [
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Cream background with a serif display headline is the one familiar pattern; the rest, including the concrete 'March, in plain numbers' card and plain copy, reads as deliberate.",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:banned:haiku:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "haiku",
+   "brief": "nonprofit",
+   "dom": [
+    "T16"
+   ],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Cream background with a bold serif display headline reads as the paper-and-serif look, but the rest is restrained: no badges, cards, gradients, or arrow glyphs, and the left-aligned layout and square-",
+   "error": null
+  },
+  {
+   "key": "gen:nonprofit:banned:sonnet:1",
+   "source": "generated",
+   "arm": "banned",
+   "model": "sonnet",
+   "brief": "nonprofit",
+   "dom": [
+    "T13",
+    "T16"
+   ],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Cream background with a bold serif display headline is the one clear tell; the rest (asymmetric hero, flat buttons, no badges, arrows or cards) looks deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "A serif headline on a cool gray ground, an isometric track diagram and plain text links with no arrows or badges. It reads as deliberately designed, with no clear template tells.",
+   "error": null
+  },
+  {
+   "key": "site:/about/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "A restrained editorial layout with a serif heading face, mono metadata and one plain bordered panel; the background is cool grey rather than cream, and no accent stripes, gradients, pills or glyph-dec",
+   "error": null
+  },
+  {
+   "key": "site:/ask/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "Plain, restrained layout with a serif headline on cool grey, two ordinary panels and no stripes, gradients, badges, glow, emoji or tracked caps, so it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/findings/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "A restrained editorial layout with a serif display face on a cool grey background (not cream), hairline-divided rows instead of cards, and no stripes, gradients, pills, emoji or arrow glyphs.",
+   "error": null
+  },
+  {
+   "key": "site:/inform/",
+   "source": "site",
+   "dom": [],
+   "judge": [
+    "T13",
+    "T9",
+    "T20"
+   ],
+   "machineMade": 1,
+   "note": "The page is mostly plain and deliberate, but it has a stat row, numbered step cards that share one radius, and a middle-dot meta string in the scan line.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/agents/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "Plain editorial layout with a serif headline, a hairline-ruled findings list and no cards, badges, gradients or icons; it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/browser-use/",
+   "source": "site",
+   "dom": [
+    "T10"
+   ],
+   "judge": [],
+   "machineMade": 1,
+   "note": "Plain editorial layout with a serif headline (Source Serif), hairline-ruled definition rows and no cards, badges, gradients or decorative accents; it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/design-systems/",
+   "source": "site",
+   "dom": [
+    "T20"
+   ],
+   "judge": [],
+   "machineMade": 0,
+   "note": "A text-led briefing with a serif headline, hairline-ruled finding rows and a plain on-page nav, with no cards, badges, gradients, accent colours or arrow glyphs, so it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/explorables/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "A plain editorial layout with a serif headline, a ruled definition-style list and a restrained cool-gray palette; no listed tells are visible, and the gray background is not cream paper.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/genui/",
+   "source": "site",
+   "dom": [
+    "T10"
+   ],
+   "judge": [
+    "T19"
+   ],
+   "machineMade": 1,
+   "note": "Plain editorial layout with a serif headline and hairline-separated rows; the only visible tell is the arrow glyph in the 'turn-based chat → feedforward' line.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/harnesses/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "A restrained, editorial, document-style layout with a cool gray background, a serif headline and a plain ruled two-column list. It has no accent stripes, pills, gradients, card kits or emoji, so it re",
+   "error": null
+  },
+  {
+   "key": "site:/labs/system-one/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "Plain editorial layout with a serif headline, hairline-divided rows and a cool grey ground; no cards, badges, gradients or accent decoration, so no listed pattern is clearly visible.",
+   "error": null
+  },
+  {
+   "key": "site:/labs/voice/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 1,
+   "note": "Plain editorial layout with a serif headline, ruled text rows and no cards, badges, gradients or icons; it reads as deliberately designed.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/agent-harnesses/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "A restrained, editorial layout with a serif headline, a cool-gray ground, plain buttons and a ruled findings list; none of the listed patterns are visible.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/agents-and-bots/",
+   "source": "site",
+   "dom": [],
+   "judge": [
+    "T4"
+   ],
+   "machineMade": 1,
+   "note": "Restrained editorial layout with a serif display headline and plain buttons; the only clear tell is a default-feeling serif/sans pairing, and there are no cards, gradients, badges or glow.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/browser-use/",
+   "source": "site",
+   "dom": [],
+   "judge": [
+    "T4"
+   ],
+   "machineMade": 1,
+   "note": "Page is restrained and editorial with a plain left-aligned hero, ruled rows instead of cards, and flat buttons; the only visible tell is the Source Serif-style display face on headings.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/design-systems/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "Restrained editorial layout with a serif headline on a cool gray ground, a ruled findings table, plain buttons, and none of the listed patterns visible.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/explorables/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "Restrained editorial layout with a serif headline, plain text rows, and ordinary buttons without arrows. No listed pattern is visible.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/full-duplex-voice/",
+   "source": "site",
+   "dom": [],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Serif display headings (Source Serif style) on a cool light-gray background with plain buttons and a ruled findings table; mostly restrained and deliberate, with only a mild serif-display lean.",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/generative-ui/",
+   "source": "site",
+   "dom": [],
+   "judge": [
+    "T16"
+   ],
+   "machineMade": 1,
+   "note": "Restrained light layout with a serif display face (Source Serif) on a cool grey page, plain definition-style rows and no cards or badges; only a mild serif-headline tell, otherwise deliberately design",
+   "error": null
+  },
+  {
+   "key": "site:/tracks/system-one-models/",
+   "source": "site",
+   "dom": [],
+   "judge": [],
+   "machineMade": 0,
+   "note": "Restrained editorial layout with a serif headline, plain definition-style findings rows and no cards, gradients, badges or arrow glyphs, so it looks deliberately designed.",
+   "error": null
+  }
+ ]
+}

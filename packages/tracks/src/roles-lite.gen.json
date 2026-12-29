@@ -1,0 +1,3188 @@
+{
+ "roles": [
+  {
+   "role": "product-manager-ai",
+   "title": "Product manager for AI products",
+   "summary": "The product manager still decides what to build, answers for the result and leads people who do not report to them. Since 2023 the sources add three jobs that were not there before. They are writing evals, choosing models against cost and speed, and handling a product that is not always right. The work of running delivery is fading, and the written specification is giving way to a prototype the product manager builds.",
+   "reviewed": "2026-12-17",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Decide what to build and answer for the result",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Show the team what to build",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Set the plan",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Run delivery",
+     "change": "faded"
+    },
+    {
+     "id": "j5",
+     "name": "Lead without authority",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Know the customer and read the evidence",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Define what good looks like and write evals",
+     "change": "new"
+    },
+    {
+     "id": "j8",
+     "name": "Choose models and trade quality against cost and speed",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Handle a product that is not always right",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 42,
+   "span": "1996 to 2026",
+   "briefs": [
+    {
+     "slug": "home-care-licence-application-and-policy-manuals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j6",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "safety-data-sheets-for-small-chemical-formulators",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j6",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j7",
+      "j8",
+      "j9"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j7",
+      "j8",
+      "j9"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j6",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "harassment-prevention-training-with-completion-records",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j7"
+     ]
+    },
+    {
+     "slug": "water-and-wastewater-operator-exam-preparation-by-state",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j7"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "forward-deployed-engineer",
+   "title": "Forward deployed engineer",
+   "summary": "A forward deployed engineer is a software engineer who works with one customer at a time and answers for whether the thing built solves that customer's problem. Palantir shaped the job in the 2010s around its data platforms. Since about 2024 model labs and AI application companies hire under the same title, and their postings add agents, evaluation and feedback on how models behave to a core that has not changed.",
+   "reviewed": "2026-12-17",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Find the problem that matters",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Learn the customer's work and language",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Work beside the customer",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Reach the data and connect the systems",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Build something that works, fast",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Build agents on language models",
+     "change": "new"
+    },
+    {
+     "id": "j7",
+     "name": "Set the bar and measure against it",
+     "change": "new"
+    },
+    {
+     "id": "j8",
+     "name": "Own the outcome and get it used",
+     "change": "persisted"
+    },
+    {
+     "id": "j9",
+     "name": "Carry the lesson back to the product",
+     "change": "changed"
+    }
+   ],
+   "sources": 12,
+   "lines": 42,
+   "span": "2012 to 2026",
+   "briefs": [
+    {
+     "slug": "multi-state-medical-licence-applications-for-telehealth-clinicians",
+     "met": 8,
+     "of": 8,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "state-payroll-tax-account-registration-for-remote-hires",
+     "met": 8,
+     "of": 8,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "amazon-vendor-shortage-and-chargeback-disputes",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "deduction-recovery-for-food-brands-selling-through-distributors",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "distributor-deduction-recovery-for-emerging-food-brands",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "multi-state-charitable-solicitation-registration",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "nonresident-pharmacy-licences-across-states",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "provider-credentialing-and-payer-enrolment-for-small-groups",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "short-term-rental-permit-applications-and-renewals",
+     "met": 7,
+     "of": 8,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "surprise-billing-dispute-packets-for-out-of-network-providers",
+     "met": 7,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "continuing-education-course-approval-applications-by-board",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "google-business-profile-reinstatement-and-upkeep-for-local-trades",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-reinstatement",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "lobbying-disclosure-filings-for-small-lobbying-firms",
+     "met": 6,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "lodging-tax-filings-for-short-term-rental-hosts",
+     "met": 6,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "marketplace-seller-reinstatement-appeals",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "new-entrant-safety-audit-preparation-for-new-carriers",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "pci-dss-self-assessment-completion-for-small-merchants",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "pirated-course-takedowns-for-course-creators",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "retailer-item-setup-for-small-suppliers",
+     "met": 6,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "security-questionnaire-completion-for-software-vendors",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "short-term-rental-permits-obtained-and-renewed-for-hosts",
+     "met": 6,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "state-nursing-licence-packets-for-foreign-trained-nurses",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+     "met": 6,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "app-store-deadline-updates-for-apps-whose-developer-left",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "brief-cite-checking-and-court-rule-formatting-for-small-firms",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "children-s-product-certificates-and-test-plans-for-importers",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "counterfeit-and-infringement-takedowns-on-marketplaces",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "county-specific-eviction-filing-packets-for-property-managers",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "course-material-accessibility-remediation-for-public-colleges",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "epub-accessibility-remediation-for-the-european-accessibility-act",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "foreign-registration-and-annual-reports-for-remote-tiny-companies",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "hacked-wordpress-site-cleanup-and-hardening",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "iep-review-and-meeting-preparation-report-for-parents",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "insurance-eligibility-checked-before-every-dental-appointment",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "multi-state-charitable-solicitation-registration-for-small-nonprofits",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "multi-state-contractor-licence-applications-and-renewals",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 5,
+     "of": 5,
+     "jobs": [
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "sign-permit-packets-for-sign-companies",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "speed-to-lead-phone-and-text-responder-for-home-services",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "10dlc-and-toll-free-messaging-registration-approvals",
+     "met": 4,
+     "of": 4,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "10dlc-brand-and-campaign-registration-approved-first-time",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "coach-background-and-safety-training-checks-for-youth-leagues",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "dissertation-formatting-to-the-university-template",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "epub-accessibility-remediation-for-publisher-backlists",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "harassment-prevention-training-with-completion-records",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "home-care-licence-application-and-policy-manuals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "lien-sale-and-abandoned-vehicle-notices-for-towing-companies",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "safety-data-sheets-for-small-chemical-formulators",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+     "met": 4,
+     "of": 4,
+     "jobs": [
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "visa-application-checks-and-packets-for-travellers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j6",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "visa-sponsoring-employer-job-feed-for-international-graduates",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "written-information-security-plans-for-tax-preparers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "water-and-wastewater-operator-exam-preparation-by-state",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j7",
+      "j8"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "account-executive",
+   "title": "Account executive",
+   "summary": "The account executive still carries a quota, closes deals and works with technical specialists to do it. What changed first was who finds the buyers. From about 2011 the sources split prospecting off to a separate team and hand most existing customers to customer success. Since 2025 the sources describe agents that rank leads and write the first emails. Live postings ask the account executive to use AI tools every day in research and follow-up. The middle of the deal is still described as a person's work, from discovery with a doubtful buyer to the decision to discount.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Close deals against a quota",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Find new buyers",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Research the account before contact",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Write outreach and follow-up",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Keep the pipeline and the forecast",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Grow and renew existing customers",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Sell with technical specialists",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Meet buyers",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Work with AI tools and agents",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 46,
+   "span": "2000 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "accountant",
+   "title": "Accountant",
+   "summary": "The staff or senior accountant still closes the books, reconciles accounts, handles tax and payroll entries and supports the audit. Since 2023 software classifies transactions and drafts much of the routine work, and the sources say entry by hand is going. In its place the accountant checks what the AI prepared and helps build the automation. Explaining the numbers to people outside accounting has grown in the postings.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Close the books and report the numbers",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Reconcile accounts and resolve differences",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Enter and classify transactions by hand",
+     "change": "faded"
+    },
+    {
+     "id": "j4",
+     "name": "Handle tax filings and payroll entries",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Support the audit",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Explain the numbers to the business",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Keep controls and documentation",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Check what the AI prepared",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Improve the systems and build automation",
+     "change": "changed"
+    }
+   ],
+   "sources": 12,
+   "lines": 45,
+   "span": "1998 to 2026",
+   "briefs": [
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j8",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "ai-engineer",
+   "title": "AI engineer",
+   "summary": "An AI engineer builds products on language models that someone else trained. The job grew out of machine learning engineering and software engineering, and the title spread from 2023. Shipping software that holds up in production and finding out why it fails carry over from those roles. Training models has become an option rather than the core of the work, and engineering features from company data has faded. The new work is prompts, the context the model sees, evals, and the cost and speed of each answer.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Ship software that works in production",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Build the system around the model",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Train models",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Engineer features from the company's data",
+     "change": "faded"
+    },
+    {
+     "id": "j5",
+     "name": "Give the model the right context",
+     "change": "new"
+    },
+    {
+     "id": "j6",
+     "name": "Write and manage prompts",
+     "change": "new"
+    },
+    {
+     "id": "j7",
+     "name": "Measure quality",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Find and fix failures in a running system",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Weigh quality against cost and speed",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 45,
+   "span": "2015 to 2026",
+   "briefs": [
+    {
+     "slug": "amazon-vendor-shortage-and-chargeback-disputes",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "deduction-recovery-for-food-brands-selling-through-distributors",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "distributor-deduction-recovery-for-emerging-food-brands",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "coach-background-and-safety-training-checks-for-youth-leagues",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "course-material-accessibility-remediation-for-public-colleges",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "epub-accessibility-remediation-for-publisher-backlists",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "marketplace-seller-reinstatement-appeals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "security-questionnaire-completion-for-software-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "speed-to-lead-phone-and-text-responder-for-home-services",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "state-nursing-licence-packets-for-foreign-trained-nurses",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "app-store-deadline-updates-for-apps-whose-developer-left",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j2",
+      "j7"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dissertation-formatting-to-the-university-template",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j7"
+     ]
+    },
+    {
+     "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "hacked-wordpress-site-cleanup-and-hardening",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j2",
+      "j7"
+     ]
+    },
+    {
+     "slug": "insurance-eligibility-checked-before-every-dental-appointment",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j2",
+      "j7"
+     ]
+    },
+    {
+     "slug": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+     "met": 3,
+     "of": 4,
+     "jobs": [
+      "j1",
+      "j2",
+      "j7"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "compliance-officer",
+   "title": "Compliance officer",
+   "summary": "The compliance officer still writes the rules a company lives by, watches whether people follow them and reports to the board and to regulators. The job has held steady since federal rules in 2003 and 2004 set it down. What changed is how the watching is done. Machine tools now sift trades and messages, and since 2024 the sources ask the officer to check those tools as well. Two jobs are new. The officer now governs how the whole company uses AI, and decides which parts of compliance work AI may do and where a person must still review it.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Write and keep the policies",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Assess where the company could break the rules",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Watch for breaches and look into them",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Report to the board and to regulators",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Train people and shape the culture",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Hold the authority to make others comply",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Keep up with changing rules",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Govern how the company uses AI",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Decide what AI does in compliance work",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 45,
+   "span": "1991 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "content-marketer",
+   "title": "Content marketer",
+   "summary": "The content marketer still plans what a company publishes, writes to help the reader and judges the quality of what goes out. Since 2023 nearly every content marketer drafts with AI, and the sources show output getting faster while fewer report strong results. Fewer people click through from search when an AI summary answers first, so a new job has appeared, which is getting the company named and cited in AI answers. Writing long how-to posts to win search traffic is fading, and first-hand knowledge and original research count for more.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Plan what to publish and write to help the reader",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Research keywords and write for search",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Get the company named and cited in AI answers",
+     "change": "new"
+    },
+    {
+     "id": "j4",
+     "name": "Draft with AI and direct its output",
+     "change": "new"
+    },
+    {
+     "id": "j5",
+     "name": "Edit and hold the quality bar",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Publish first-hand knowledge and original research",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Distribute each piece across channels",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Measure what content does for the business",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Write long how-to posts to win search traffic",
+     "change": "faded"
+    }
+   ],
+   "sources": 12,
+   "lines": 50,
+   "span": "2007 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "customer-success-manager",
+   "title": "Customer success manager",
+   "summary": "The customer success manager still takes a software customer from the signed contract to real use and keeps them renewing. Over the years the sources move the measure from renewal toward usage and value shown in numbers. Since 2025 they hand the routine work of each account to AI agents. At some AI vendors the success team now builds and tunes the agents itself. In November 2026 Bain proposed replacing the generalist CSM with one account owner backed by specialists and agents.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Get the customer to value after the sale",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Keep the customer renewing",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Grow the account",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Watch account health and flag risk",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Earn the customer's trust",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Show the customer the value in numbers",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Work across the company for the customer",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Handle support issues and routine account work",
+     "change": "faded"
+    },
+    {
+     "id": "j9",
+     "name": "Build and tune AI agents",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 51,
+   "span": "2005 to 2026",
+   "briefs": [
+    {
+     "slug": "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j2",
+      "j4",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j9"
+     ]
+    },
+    {
+     "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j9"
+     ]
+    },
+    {
+     "slug": "hacked-wordpress-site-cleanup-and-hardening",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j2",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "customer-support-lead",
+   "title": "Customer support lead",
+   "summary": "The support lead still coaches and hires the team, takes the hardest cases and carries what customers say back to product and engineering. Since 2023 the sources show an AI agent answering the first line of tickets, and the lead's checks of quality and knowledge now point at that agent as well as at people. Two jobs are new. The lead owns how well the AI agent performs and reshapes the team and its headcount around it. Answering routine tickets is the part of the job that is fading.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Run the queue and plan its staffing",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Coach, hire and grow the team",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Check the quality of answers",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Take the hardest cases",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Carry what customers say back to the company",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Keep the knowledge answers come from",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Own how well the AI agent performs",
+     "change": "new"
+    },
+    {
+     "id": "j8",
+     "name": "Reshape the team around the AI agent",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Answer routine tickets",
+     "change": "faded"
+    }
+   ],
+   "sources": 12,
+   "lines": 43,
+   "span": "2007 to 2026",
+   "briefs": [
+    {
+     "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "marketplace-seller-reinstatement-appeals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "security-questionnaire-completion-for-software-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j7"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "data-analyst",
+   "title": "Data analyst",
+   "summary": "The data analyst still answers a business's questions from its data and turns the answer into a recommendation. Reports, dashboards and SQL have been the core of the job since the earliest sources, and they still fill the 2026 postings. From 2023 the sources describe tools that write the query and build the dashboard from a question in plain language. Two jobs appear in that period. Analysts prepare data so that AI tools can answer from it, and they check what those tools say. Taking ad hoc requests from the business is the work the sources say is being automated.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Turn data into a recommendation",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Build and keep reports and dashboards",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Write the queries and the code",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Take ad hoc requests from the business",
+     "change": "faded"
+    },
+    {
+     "id": "j5",
+     "name": "Help others answer their own questions",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Define the metrics",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Frame the question",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Prepare data for AI tools to answer from",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Check what the AI says",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 47,
+   "span": "2008 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "engineering-manager",
+   "title": "Engineering manager",
+   "summary": "The engineering manager still hires and coaches people, and still answers for what the team ships. In 2026 the sources say much of the status work is done by AI tools, and the manager is expected to read and write code again. Two jobs are new. The manager leads the team into working with coding agents and builds the checks that agents work inside. Teams are getting smaller, and one manager quoted in 2026 doubts the role lasts on a team of a handful of engineers.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Hire and grow engineers",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Hold one-on-ones and give feedback",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Track status and route work",
+     "change": "faded"
+    },
+    {
+     "id": "j4",
+     "name": "Stay close to the code",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Size and shape the team",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Own what the team ships",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Translate strategy and align teams",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Lead the team into working with coding agents",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Set up the process that agents work inside",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 42,
+   "span": "2010 to 2026",
+   "briefs": [
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j8",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "financial-analyst",
+   "title": "Financial analyst",
+   "summary": "The financial analyst in a company still builds the budget, forecasts what comes next and explains the results against the plan. From about 2015 the sources describe the job less as keeping score and more as a partner to the leaders who decide. Since 2023 the sources add one job that was not there before, checking what AI tools produce before anyone relies on it. The hours spent gathering and cleaning data are the part the sources say AI is taking over.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Build the budget and decide where money goes",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Forecast what comes next",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Explain results against the plan",
+     "change": "persisted"
+    },
+    {
+     "id": "j4",
+     "name": "Prepare the reports for leaders",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Gather and clean the data",
+     "change": "faded"
+    },
+    {
+     "id": "j6",
+     "name": "Partner with business leaders on decisions",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Explain the numbers to people outside finance",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Automate the team's own work",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Check what AI produces",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 43,
+   "span": "2000 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "healthcare-administrator",
+   "title": "Healthcare administrator",
+   "summary": "The healthcare administrator still runs the business side of a clinic or agency. That means the money, the rules and the people who do the office work. Since 2015 the sources show payer rules, and prior authorization most of all, taking more staff each year. In 2026 they show AI tools taking the first pass at routine office work, with staff handling what the tools flag. One job is new. The administrator now decides which AI tools staff may use and with what data.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Run the money side of the practice",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Keep the practice within the rules",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Get the practice paid",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Clear prior authorizations",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Credential and license the clinicians",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Hire, train and lead the staff",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Build the schedule",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Keep records and systems secure",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Govern the AI tools staff use",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 41,
+   "span": "2008 to 2026",
+   "briefs": [
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j7",
+      "j8",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j5",
+      "j7",
+      "j8"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "management-consultant",
+   "title": "Management consultant",
+   "summary": "The management consultant still defines the client's problem, recommends what to do and wins the next piece of work. Since 2023 the sources say AI does much of the first pass on research and slides, and the consultant checks it. Two jobs are new in the AI era. One is checking what the AI produced, and the other is designing the AI agents and workflows a client will run. Firms are hiring fewer graduates to do the junior legwork, though not every firm says so.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Define the client's problem",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Gather the facts",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Analyze the data and build models",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Present the recommendation",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Check what the AI produced",
+     "change": "new"
+    },
+    {
+     "id": "j6",
+     "name": "Design AI agents and workflows for the client",
+     "change": "new"
+    },
+    {
+     "id": "j7",
+     "name": "Help put the change in place",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Win and keep clients",
+     "change": "persisted"
+    },
+    {
+     "id": "j9",
+     "name": "Learn the trade doing the junior legwork",
+     "change": "faded"
+    }
+   ],
+   "sources": 12,
+   "lines": 48,
+   "span": "1982 to 2026",
+   "briefs": [
+    {
+     "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    },
+    {
+     "slug": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "marketing-operations-lead",
+   "title": "Marketing operations lead",
+   "summary": "The marketing operations lead still runs the systems marketers work in and keeps the customer data usable. The lead still sends leads to sales and measures what marketing earns. Since 2023 the postings add a new job, building AI agents and the workflows they run in. Automation now reaches work an agent does, and some postings ask for hands-on campaign building only when needed. Measurement is harder because buyers research through AI assistants that marketers cannot see.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Choose and run the marketing systems",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Measure what marketing earns",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Keep the customer data clean and permitted",
+     "change": "persisted"
+    },
+    {
+     "id": "j4",
+     "name": "Build and launch campaigns",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Send leads to sales",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Set the processes and automate the repeated work",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Build and govern AI agents",
+     "change": "new"
+    },
+    {
+     "id": "j8",
+     "name": "Plan the budget and advise the head of marketing",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Train marketers and lead the change",
+     "change": "persisted"
+    }
+   ],
+   "sources": 12,
+   "lines": 44,
+   "span": "2005 to 2026",
+   "briefs": []
+  },
+  {
+   "role": "paralegal",
+   "title": "Paralegal",
+   "summary": "The paralegal still works under a lawyer and does research and drafting. Paralegals also keep the case file and meet each filing deadline. In the 2010s the job took on electronic discovery, and paralegals became the people in a firm who learned and chose the review software. Since 2023 the sources add two new jobs. Paralegals build AI workflows and agents for their legal team, and they check what the tools produce before anyone relies on it. The trips to the law library and the courthouse clerk have given way to databases and electronic filing.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Find the facts and the law",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Draft documents for the lawyer",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Keep the case file and the records",
+     "change": "persisted"
+    },
+    {
+     "id": "j4",
+     "name": "Review documents for discovery",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "File with the court and keep the deadlines",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Help lawyers through hearings and trials",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Keep the company in good standing",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Learn, choose and build the legal team's tools",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Check what the AI produces",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 41,
+   "span": "2000 to 2026",
+   "briefs": [
+    {
+     "slug": "foreign-registration-and-annual-reports-for-remote-tiny-companies",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "lobbying-disclosure-filings-for-small-lobbying-firms",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "multi-state-charitable-solicitation-registration-for-small-nonprofits",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "short-term-rental-permit-applications-and-renewals",
+     "met": 5,
+     "of": 8,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "short-term-rental-permits-obtained-and-renewed-for-hosts",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "sign-permit-packets-for-sign-companies",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "children-s-product-certificates-and-test-plans-for-importers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "iep-review-and-meeting-preparation-report-for-parents",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "lien-sale-and-abandoned-vehicle-notices-for-towing-companies",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "multi-state-contractor-licence-applications-and-renewals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7"
+     ]
+    },
+    {
+     "slug": "pci-dss-self-assessment-completion-for-small-merchants",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "security-questionnaire-completion-for-software-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "10dlc-brand-and-campaign-registration-approved-first-time",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j5",
+      "j7"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "product-designer",
+   "title": "Product designer",
+   "summary": "The product designer still learns what users need, works out the screens in detail and works with engineers and product managers who do not report to them. Prototyping has moved from paper and static HTML to working code made with AI tools, and the designer is now asked to build it personally. Handing a finished set of specs to engineering is fading. Since 2023 the sources add two jobs that were not there before. One is designing how an AI product behaves when its answers vary, and the other is judging what AI tools and models make.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Learn what users need and test with them",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Decide what is worth building",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Prototype the idea",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Craft the interface in detail",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Build and keep a design system",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Hand off specs to engineering",
+     "change": "faded"
+    },
+    {
+     "id": "j7",
+     "name": "Work across disciplines without authority",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Design how an AI product behaves",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Judge what AI makes",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 41,
+   "span": "2000 to 2026",
+   "briefs": [
+    {
+     "slug": "harassment-prevention-training-with-completion-records",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j8",
+      "j9"
+     ]
+    },
+    {
+     "slug": "water-and-wastewater-operator-exam-preparation-by-state",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j8",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "recruiter",
+   "title": "Recruiter",
+   "summary": "The recruiter still finds people, wins over those who are not looking, and closes the offer. Searching for candidates moved from job fairs and Boolean strings in resume databases to tools that search and shortlist for the recruiter. Two jobs are new in the sources since 2023. Recruiters are asked to use AI tools and check what they produce, and to make sure a candidate is a real person. The transactional work of matching resumes to orders is the part the sources expect AI to take.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Find candidates",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Win over people who are not looking",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Screen applicants",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Advise hiring managers",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Close the offer",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Hire fairly and within the law",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Use AI tools and check their work",
+     "change": "new"
+    },
+    {
+     "id": "j8",
+     "name": "Make sure the candidate is real",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Match resumes to orders",
+     "change": "faded"
+    }
+   ],
+   "sources": 12,
+   "lines": 51,
+   "span": "1997 to 2026",
+   "briefs": [
+    {
+     "slug": "county-specific-eviction-filing-packets-for-property-managers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j6",
+      "j7"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "software-engineer",
+   "title": "Software engineer",
+   "summary": "A software engineer works out what users need, designs the system and makes sure the code that ships is sound. Before 2022 the engineer wrote most of that code by hand. Since then AI tools have written more of it, and by 2025 engineers describe giving work to coding agents and spending much of their day reviewing what comes back. Testing, review and keeping services running matter as much as before. Some engineers say that junior colleagues come to them with questions less often.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Work out what users need and design for it",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Write the code",
+     "change": "changed"
+    },
+    {
+     "id": "j3",
+     "name": "Direct coding agents",
+     "change": "new"
+    },
+    {
+     "id": "j4",
+     "name": "Review code before it ships",
+     "change": "changed"
+    },
+    {
+     "id": "j5",
+     "name": "Test and debug",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Keep the build and the service running",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Write specs, plans and documentation",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Work across the stack",
+     "change": "changed"
+    },
+    {
+     "id": "j9",
+     "name": "Learn from colleagues and teach them",
+     "change": "changed"
+    }
+   ],
+   "sources": 12,
+   "lines": 47,
+   "span": "2000 to 2026",
+   "briefs": [
+    {
+     "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j8"
+     ]
+    },
+    {
+     "slug": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5",
+      "j8"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j4",
+      "j5"
+     ]
+    },
+    {
+     "slug": "app-store-deadline-updates-for-apps-whose-developer-left",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j5"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j5",
+      "j8"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j4",
+      "j5",
+      "j8"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j5",
+      "j8"
+     ]
+    },
+    {
+     "slug": "hacked-wordpress-site-cleanup-and-hardening",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j5"
+     ]
+    },
+    {
+     "slug": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+     "met": 3,
+     "of": 4,
+     "jobs": [
+      "j3",
+      "j5"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "solo-founder",
+   "title": "Solo founder",
+   "summary": "The solo founder still finds users and sells to them, and carries the company alone. The sources from 2006 to 2014 call a single founder a mistake, and since 2023 they count solo founders at a record share of new companies. The founder now builds the product with AI tools, and some hand the work of whole roles to AI agents and pay for it as a running bill. Hiring waits longer, and fewer solo founders raise money early.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Build and launch the product",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Find users and learn from them",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Sell and get the word out",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Carry the company without a partner",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Fund the company",
+     "change": "changed"
+    },
+    {
+     "id": "j6",
+     "name": "Hire the first people",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Automate the running of the business",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Direct AI agents to do the work of other roles",
+     "change": "new"
+    },
+    {
+     "id": "j9",
+     "name": "Pay for AI and weigh it against staff",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 50,
+   "span": "2006 to 2026",
+   "briefs": [
+    {
+     "slug": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j7",
+      "j8",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "hacked-wordpress-site-cleanup-and-hardening",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j3",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "app-store-deadline-updates-for-apps-whose-developer-left",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j3",
+      "j8"
+     ]
+    },
+    {
+     "slug": "coach-background-and-safety-training-checks-for-youth-leagues",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j7",
+      "j9"
+     ]
+    },
+    {
+     "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j7",
+      "j8"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j1",
+      "j3",
+      "j8"
+     ]
+    },
+    {
+     "slug": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+     "met": 3,
+     "of": 4,
+     "jobs": [
+      "j1",
+      "j3",
+      "j8"
+     ]
+    },
+    {
+     "slug": "visa-sponsoring-employer-job-feed-for-international-graduates",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j3",
+      "j7",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "solutions-engineer",
+   "title": "Solutions engineer",
+   "summary": "A solutions engineer is the technical person on a sales team who shows a buyer that the product fits their problem before they buy. Most of the work is as it was in 2011. The engineer learns what the buyer needs, shows the product working, runs a trial and tells the product team what buyers ask for. Postings live in December 2026 add building on language models and measuring how well a model does the buyer's work. Writers in the field say a plain repeated demo is now handed to software, and buyers ask early why they should not build the thing themselves.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Find out what the buyer needs",
+     "change": "persisted"
+    },
+    {
+     "id": "j2",
+     "name": "Work as the salesperson's technical partner",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Show the product working",
+     "change": "changed"
+    },
+    {
+     "id": "j4",
+     "name": "Run the proof of concept",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Design how it fits the buyer's systems",
+     "change": "persisted"
+    },
+    {
+     "id": "j6",
+     "name": "Answer objections on security and competitors",
+     "change": "changed"
+    },
+    {
+     "id": "j7",
+     "name": "Write the business case and the proposal",
+     "change": "changed"
+    },
+    {
+     "id": "j8",
+     "name": "Bring what buyers say back to the product team",
+     "change": "persisted"
+    },
+    {
+     "id": "j9",
+     "name": "Build on AI and measure how well it works",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 46,
+   "span": "2011 to 2026",
+   "briefs": [
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "supply-chain-manager",
+   "title": "Supply chain manager",
+   "summary": "The supply chain manager still plans supply against demand and keeps goods and stock moving. Choosing and checking suppliers is still part of the job. The O*NET entries of 2009 and 2026 list most of the same tasks in nearly the same words. Since 2023 the sources add two jobs. Suppliers' environmental and social claims are now sent, checked and scored by the supply team, and the manager is asked to build and check the AI tools the team works with. Pulling data and building scenarios by hand is giving way to those tools in the firms that use them, while other firms still hire for the older planner.",
+   "reviewed": "2026-12-18",
+   "jobs": [
+    {
+     "id": "j1",
+     "name": "Plan supply against demand",
+     "change": "changed"
+    },
+    {
+     "id": "j2",
+     "name": "Find, qualify and choose suppliers",
+     "change": "persisted"
+    },
+    {
+     "id": "j3",
+     "name": "Negotiate cost and terms",
+     "change": "persisted"
+    },
+    {
+     "id": "j4",
+     "name": "Hold suppliers to quality and delivery",
+     "change": "persisted"
+    },
+    {
+     "id": "j5",
+     "name": "Send, check and score supplier questionnaires",
+     "change": "new"
+    },
+    {
+     "id": "j6",
+     "name": "Exchange orders and data with suppliers",
+     "change": "persisted"
+    },
+    {
+     "id": "j7",
+     "name": "Keep goods moving and stock in balance",
+     "change": "persisted"
+    },
+    {
+     "id": "j8",
+     "name": "Pull data and build reports by hand",
+     "change": "faded"
+    },
+    {
+     "id": "j9",
+     "name": "Build and check the team's AI tools",
+     "change": "new"
+    }
+   ],
+   "sources": 12,
+   "lines": 46,
+   "span": "1997 to 2026",
+   "briefs": [
+    {
+     "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+     "met": 5,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "surprise-billing-dispute-packets-for-out-of-network-providers",
+     "met": 5,
+     "of": 7,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "brief-cite-checking-and-court-rule-formatting-for-small-firms",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+     "met": 4,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "county-specific-eviction-filing-packets-for-property-managers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "course-material-accessibility-remediation-for-public-colleges",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "epub-accessibility-remediation-for-publisher-backlists",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "epub-accessibility-remediation-for-the-european-accessibility-act",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-reinstatement",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "marketplace-seller-reinstatement-appeals",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "material-compliance-declarations-for-component-makers",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "security-questionnaire-completion-for-software-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+     "met": 4,
+     "of": 6,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "coach-background-and-safety-training-checks-for-youth-leagues",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dissertation-formatting-to-the-university-template",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "dmarc-enforcement-without-breaking-mail",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    },
+    {
+     "slug": "insurance-eligibility-checked-before-every-dental-appointment",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j6",
+      "j9"
+     ]
+    },
+    {
+     "slug": "production-readiness-audit-for-ai-built-apps",
+     "met": 3,
+     "of": 5,
+     "jobs": [
+      "j5",
+      "j9"
+     ]
+    }
+   ]
+  }
+ ]
+}

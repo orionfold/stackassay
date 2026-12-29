@@ -1,0 +1,80 @@
+{
+ "outcome": "A solo builder receives corrected row-level security and storage rules, checked by a scripted probe that fails to read or write any other user's data.",
+ "check": "a scripted probe that fails to read or write any other user's data",
+ "from": {
+  "id": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+  "name": "Supabase and Firebase access-rule audit with fixes shipped"
+ },
+ "card": {
+  "rank": 65,
+  "buyer": "Solo founders who built on Supabase or Firebase through app builders such as Lovable or Bolt",
+  "why": "Public reports of exposed tables in agent-built apps, or a launch date",
+  "risk": "the app builders ship the same check for free. The app builders now check access rules themselves and fix them free",
+  "fields": [
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   },
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "Someone from software"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$199 for an audit, up to $950 with fixes and a retest"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Vibe code audit: Supabase security audit (Valletta Software)",
+      "where": "https://vallettasoftware.com/vibe-coding-cleanup/supabase-security-audit"
+     },
+     {
+      "title": "Firestore security rules audit: you get the attack log (Contra)",
+      "where": "https://contra.com/s/Qre2QqRX-firestore-security-rules-audit-you-get-the-attack-log"
+     },
+     {
+      "title": "Bolt and Supabase security scanner (Vibe App Scanner)",
+      "where": "https://vibeappscanner.com/bolt-supabase-security"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

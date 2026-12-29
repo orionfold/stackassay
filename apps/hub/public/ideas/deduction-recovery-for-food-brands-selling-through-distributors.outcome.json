@@ -1,0 +1,80 @@
+{
+ "outcome": "Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached; the brand sees recovered dollars per claim.",
+ "from": {
+  "id": "deduction-recovery-for-food-brands-selling-through-distributors",
+  "name": "Deduction recovery for food brands selling through distributors"
+ },
+ "card": {
+  "rank": 16,
+  "buyer": "Founder or finance lead at a $2-50M food or beverage brand",
+  "why": "Deductions take 5-15% of invoices and dispute windows close in 30 to 90 days",
+  "risk": "distributors slow-walk disputes and cash arrives months later",
+  "fields": [
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   },
+   {
+    "id": "sales-revops",
+    "name": "Sales",
+    "face": "shell"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "15-25% of recovered dollars"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "How to Fight UNFI and KeHE Deductions and Chargebacks (Opener)",
+      "where": "https://blog.getopener.ai/mastering-unfi-kehe-deductions-chargebacks"
+     },
+     {
+      "title": "Glimpse (tryglimpse.com) funding profile (Extruct AI)",
+      "where": "https://www.extruct.ai/hub/tryglimpse-com-funding/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

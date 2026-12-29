@@ -1,0 +1,90 @@
+{
+ "outcome": "A founder receives a ranked findings report on security, data loss and scaling faults in an agent-built app plus merged fixes, checked by a retest that shows every critical finding closed.",
+ "unit": "audit",
+ "check": "a retest that shows every critical finding closed",
+ "from": {
+  "id": "production-readiness-audit-for-ai-built-apps",
+  "name": "Production-readiness audit for AI-built apps"
+ },
+ "card": {
+  "rank": 66,
+  "buyer": "Non-technical founders and small agencies who shipped an app built with coding agents",
+  "why": "First enterprise customer, an investor's diligence or a breach scare before launch",
+  "risk": "liability if a missed flaw is later exploited",
+  "fields": [
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   },
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "hop",
+   "who": "Someone from software"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$99-1,499 per audit",
+    "usd": {
+     "low": 99,
+     "high": 1499
+    },
+    "per": "audit"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Vibe coded app audit cost (Justin McKelvey)",
+      "where": "https://justinmckelvey.com/blog/vibe-coded-app-audit-cost"
+     },
+     {
+      "title": "Vibe coded app audit cost (Justin McKelvey)",
+      "where": "https://justinmckelvey.com/blog/vibe-coded-app-audit-cost"
+     },
+     {
+      "title": "How to get your vibe coded app audited for security without spending $5,000 (DEV Community (NotElon))",
+      "where": "https://dev.to/solobillions/how-to-get-your-vibe-coded-app-audited-for-security-without-spending-5000-18mf"
+     },
+     {
+      "title": "VibeCheck: production readiness audit for vibe coded apps (Contra (Hak Bias))",
+      "where": "https://contra.com/s/oErrcEWs-vibecheck-production-readiness-audit-for-vibe-coded-apps"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,2350 @@
+{
+ "recordedAt": "2026-12-06",
+ "model": "claude-opus-5-5",
+ "effort": "low",
+ "runs": [
+  {
+   "id": "agentic-tax-preparation--monorepo",
+   "signal": "agentic-tax-preparation",
+   "business": "monorepo",
+   "label": "A coding agent for our monorepo",
+   "oneLine": "Choose and roll out a headless coding agent that engineers can run on our TypeScript and Go monorepo.",
+   "words": 650,
+   "refs": 55,
+   "read": {
+    "id": "2026-12-07-ai-agents-that-prepare-tax-returns",
+    "title": "AI agents that prepare tax returns",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-07T06:27:13.242Z",
+    "summary": "Tax software makers say agents now extract documents and draft returns, with a professional reviewing and approving before filing, and a deterministic engine doing the math. Benchmarks show models alone still miss many returns, while a model checked by software or by a verification pass does much better.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "A model working alone calculates only 64% of benchmark returns right on every line without web search, and 89.8% with it.",
+      "call": "ignore",
+      "verdict": "untested",
+      "evidence": "No reference records a tax calculation run. The closest runs are coding and support tasks, which say nothing about tax arithmetic.",
+      "why": "You are choosing a coding agent for a TypeScript and Go monorepo, and tax accuracy changes nothing you would build.",
+      "refs": []
+     },
+     {
+      "id": "c2",
+      "text": "Having the model write formulas that software verifies, instead of trusting its answers, gets every cell right where the model alone reached 66%.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "The closest recorded runs point the same way: an approval policy held in code missed no action that needed approval, while one broad prompt question let one through. No run tested verifying generated output cell by cell.",
+      "why": "Set the default that hard limits and checks for your coding agent live in code and the harness, not in the prompt.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-coding-agent-attack-surface-gate-in-code",
+        "label": "The lab's read, Coding agents as an attack surface: Newer models resist injected instructions well enough that the model…",
+        "href": "/m/signal/lab/coding-agent-attack-surface/#decide"
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "text": "Asking a model to verify its input once flags most contradictions it otherwise passes over silently.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No recorded run adds a verification pass. In the review-pipeline runs, a planner, builder and reviewer passed 18 of 18 hidden checks, the same as one agent, at 3.8 times the cost, so a reviewer added nothing on those tasks.",
+      "why": "Whether a review stage catches real defects in your monorepo decides if a reviewer is worth paying for.",
+      "refs": [
+       {
+        "id": "ledger-fold-split-by-context",
+        "label": "Claims ledger: If you split, split by context (self-contained work that returns a compact result), not…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-situational-awareness-letter-agent-teams",
+        "label": "The lab's read, The Situational Awareness letter: A team of agents under a manager gets more done than one agent.",
+        "href": "/m/signal/lab/situational-awareness-letter/#test"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Review agents on planted bugs” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Agents draft the work and a human approves every return before it is filed.",
+      "call": "ignore",
+      "verdict": "untested",
+      "evidence": "No recorded run measures human review of agent output. The runs only show that approval gates held in code beat one broad prompt question.",
+      "why": "It describes how tax firms divide work and does not change which coding agent your teams pick.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ]
+     },
+     {
+      "id": "c5",
+      "text": "Byron extracts values from tax forms with more than 99% accuracy on standard forms and more than 97% on complex K-1s.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A vendor's accuracy claim on its own forms. No lab of ours reads tax documents.",
+      "why": "Document extraction for tax is outside what your monorepo coding agent does.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "55 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 10822
+    },
+    {
+     "step": "done",
+     "detail": "5 claims, each with a call",
+     "at": 10822
+    }
+   ],
+   "ms": 10822,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "agentic-tax-preparation--support",
+   "signal": "agentic-tax-preparation",
+   "business": "support",
+   "label": "Support bot for a live store",
+   "oneLine": "An online store for printed mugs that wants a support bot to answer order questions and issue refunds.",
+   "words": 650,
+   "refs": 55,
+   "read": {
+    "id": "2026-12-07-ai-agents-that-prepare-tax-returns",
+    "title": "AI agents that prepare tax returns",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-07T06:27:13.243Z",
+    "summary": "Tax software makers now ship agents that extract documents and draft returns, with a professional or a deterministic engine checking the work before filing. Benchmarks show models alone get many full returns wrong, while systems that verify every step with software do far better.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Put the hard rules and the final calculation in deterministic code, and let the agent draft and extract around it.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "An approval policy held in code missed no action that needed approval on 40 agent actions, while one broad prompt question let one through. Hard limits and gates belong in tools and the harness, not the prompt.",
+      "why": "For your support bot, the refund rules and amounts should live in code the bot cannot talk past, with the model only handling the conversation.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-coding-agent-attack-surface-gate-in-code",
+        "label": "The lab's read, Coding agents as an attack surface: Newer models resist injected instructions well enough that the model…",
+        "href": "/m/signal/lab/coding-agent-attack-surface/#decide"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "A human reviews and approves every agent-prepared return before it is filed.",
+      "call": "test",
+      "verdict": "supported",
+      "evidence": "With the approval policy written in code, no action that needed approval was let through in 40 agent actions; harness approval modes were skipped or untested when run unattended, so the gate had to sit outside the harness.",
+      "why": "Decide which refunds your bot can issue alone and which need a person, then check on your own refund requests that the gate catches every one above the line.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "A model working alone gets many full returns wrong, with the best at 64% without web search.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "The lab has not run tax calculation. Its repeat trials show 11 to 16 of 40 customer service tasks passed in one trial and failed in another, so single scores move with reruns.",
+      "why": "Refund decisions are your version of the calculation, so run your bot on your own past order questions more than once before trusting its pass rate.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "One added verification call catches most contradictory inputs at a cost of at most about 5 points on clean cases.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No recorded run of the lab checks an added verification pass on agent answers.",
+      "why": "Customers often give conflicting order details, and a cheap check before a refund could stop wrong payouts.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Agents give more than 99% extraction accuracy on standard forms.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A vendor figure on its own documents that the lab cannot reproduce from outside.",
+      "why": "You do not extract tax forms, so this figure changes nothing your support bot needs.",
+      "refs": []
+     },
+     {
+      "id": "c6",
+      "text": "Filers using the deduction-finding AI claimed a median of $173 more.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A vendor figure about its own users that no lab run bears on.",
+      "why": "It says nothing about how a mug store's support bot should handle orders or refunds.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "55 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 11938
+    },
+    {
+     "step": "done",
+     "detail": "6 claims, each with a call",
+     "at": 11938
+    }
+   ],
+   "ms": 11938,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "agentic-tax-preparation--voice",
+   "signal": "agentic-tax-preparation",
+   "business": "voice",
+   "label": "Phone booking agent",
+   "oneLine": "A voice agent that takes restaurant bookings over the phone and can change or cancel them.",
+   "words": 650,
+   "refs": 55,
+   "read": {
+    "id": "2026-12-07-ai-agents-that-prepare-tax-returns",
+    "title": "AI agents that prepare tax returns",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-07T06:27:13.243Z",
+    "summary": "Tax software makers are shipping agents that extract documents and draft returns, with a professional reviewing and approving before filing. Benchmarks show models alone get many full returns wrong, while systems that verify each step in software do much better.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Agents should draft the work and a human should review and approve before anything final happens.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "An approval policy held in code missed no action that needed approval, while one broad prompt question let one through. Harness approval modes were skipped or untested when run unattended.",
+      "why": "For your booking agent, put booking limits, changes and cancellations behind checks in code, not in the prompt.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-coding-agent-attack-surface-gate-in-code",
+        "label": "The lab's read, Coding agents as an attack surface: Newer models resist injected instructions well enough that the model…",
+        "href": "/m/signal/lab/coding-agent-attack-surface/#decide"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "A model alone gets many full tasks wrong; checking each step in deterministic software fixes most errors.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No recorded run of the lab checks a model against a deterministic engine. The source reports 64% of returns right for the best model alone and every form right with cell-by-cell verification.",
+      "why": "Your agent should write bookings through a deterministic table and availability check, and you can measure what that catches on your own calls.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Given contradictory facts, strong models often answer as if the input were clean; one added verification call recovers most misses.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No lab run covers contradictory input. Narrow questions with policy in code missed no needed asks in the lab's agent runs, which is related but not the same.",
+      "why": "Callers give conflicting dates and party sizes, so test whether a confirm step catches them before you build.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Narrow questions” on your own stack",
+       "href": "/tracks/system-one-models/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Accuracy figures like more than 99% on standard forms show the product works.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "Vendor figures on vendor tasks cannot be reproduced from outside. The lab found 11 to 16 of 40 tasks flipping between repeat trials with nothing changed.",
+      "why": "Tax document accuracy changes nothing about a phone booking agent.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ]
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "55 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 9289
+    },
+    {
+     "step": "done",
+     "detail": "4 claims, each with a call",
+     "at": 9289
+    }
+   ],
+   "ms": 9289,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "ai-company-first-principles--monorepo",
+   "signal": "ai-company-first-principles",
+   "business": "monorepo",
+   "label": "A coding agent for our monorepo",
+   "oneLine": "Choose and roll out a headless coding agent that engineers can run on our TypeScript and Go monorepo.",
+   "words": 835,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-build-an-ai-company-from-first-principle",
+    "title": "Build an AI company from first principles",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T20:03:43.884Z",
+    "summary": "Chamath Palihapitiya argues that AI will reshape markets: it may break current encryption, it will disrupt firms that are slow with the new tools, and companies may be valued on only a few years of cash flow. The cited sources cover AI adoption surveys, small productivity gains, fast-growing AI startups, and early AI results in mathematics and code-breaking.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "AI will keep improving at mathematics until current encryption falls.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on mathematics or cryptography. The lab's references cover coding agents, harnesses and factories.",
+      "why": "Choosing a headless coding agent for your TypeScript and Go monorepo does not depend on when encryption might fall.",
+      "refs": []
+     },
+     {
+      "id": "c2",
+      "text": "Very talented AI teams will out-build millions of businesses that are less skilled with the new tools.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "This is a forecast about markets. No lab run can settle it.",
+      "why": "It gives no guidance on which coding agent your engineers should run or what it should cost per seat.",
+      "refs": []
+     },
+     {
+      "id": "c3",
+      "text": "Being skilled with the new tools means spending more on them.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "Four harnesses on the same model solved every one of 168 runs, and cost per solved hard task ran from 0.24¢ to 1.19¢. A planner, builder and reviewer pipeline cost 3.8 times one agent and passed the same hidden checks.",
+      "why": "Your platform is budgeted per seat, so judge all three teams' tools by cost per solved task, not by token spend.",
+      "refs": [
+       {
+        "id": "read-situational-awareness-letter-spend-buys-work",
+        "label": "The lab's read, The Situational Awareness letter: Spending more on tokens buys more finished work.",
+        "href": "/m/signal/lab/situational-awareness-letter/#decide"
+       },
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Cost per solved task” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "A skilled AI team builds with teams of agents rather than one agent.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "On six coding tickets, one agent and a pipeline both passed 18/18 hidden checks. The one agent cost 0.47¢ against 1.78¢ and took a median 27 s against 99 s.",
+      "why": "Where one agent stops finishing work in your monorepo is something only your own tickets can show.",
+      "refs": [
+       {
+        "id": "read-situational-awareness-letter-agent-teams",
+        "label": "The lab's read, The Situational Awareness letter: A team of agents under a manager gets more done than one agent.",
+        "href": "/m/signal/lab/situational-awareness-letter/#test"
+       },
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-latency",
+        "label": "Claims ledger: The single loop answers faster than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One agent or a pipeline” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "If everything can be disrupted, no company is worth much more than a few years of its reliable cash flow.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "This is a valuation opinion. No lab run bears on it.",
+      "why": "It is a question for investors and does not change your choice of tool.",
+      "refs": []
+     },
+     {
+      "id": "c6",
+      "text": "Large platforms building automation into their own tools can wipe out a smaller tool you depend on.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "The source cites a workflow automation startup that shut down in August 2026. No lab run covers vendor survival.",
+      "why": "Your three teams are each trying a different tool, and a tool's maker could fold or get absorbed.",
+      "refs": [],
+      "next": {
+       "label": "The maker of a harness one of your teams uses is shut down, acquired, or replaced by an equivalent feature in a larger platform."
+      }
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 12777
+    },
+    {
+     "step": "done",
+     "detail": "6 claims, each with a call",
+     "at": 12777
+    }
+   ],
+   "ms": 12777,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "ai-company-first-principles--support",
+   "signal": "ai-company-first-principles",
+   "business": "support",
+   "label": "Support bot for a live store",
+   "oneLine": "An online store for printed mugs that wants a support bot to answer order questions and issue refunds.",
+   "words": 835,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-build-an-ai-company-from-first-principle",
+    "title": "Build an AI company from first principles",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T20:03:43.885Z",
+    "summary": "Chamath Palihapitiya argues that AI will disrupt incumbents, that building an AI company from first principles is the place to be, and that AI may break current encryption. The cited sources cover AI adoption surveys, a 51.6% sales lift for small sellers using built-in AI, legal and support AI revenue figures, and early AI code-breaking results that leave full ciphers secure.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Building AI into software small sellers already use raised monthly sales by 51.6% for firms with sales under RMB 5 million.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No reference records a run on store sales from built-in AI. The figure comes from one platform study in the source.",
+      "why": "Your sales lift from a support bot depends on your shoppers, and the lab has no run on sales outcomes.",
+      "refs": [],
+      "next": {
+       "label": "A replication of the sales lift on a Western direct-to-shopper store platform."
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Customer service AI is a fast-growing product, with one vendor past $400 million in annual recurring revenue.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A vendor's revenue claim cannot be reproduced from a lab. The references hold no run on vendor revenue.",
+      "why": "A vendor's revenue tells you nothing about whether a bot answers your order questions or handles refunds well.",
+      "refs": []
+     },
+     {
+      "id": "c3",
+      "text": "A single agent loop with skills is enough for a support desk, rather than a router with specialist subagents.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "On a support desk, one loop passed 53/57 graded tasks against 51/57 for a router with six subagents, at $0.0015 vs $0.0023 per task and a median 2.9 s vs 8.0 s. The quality gap was two tasks and moved both ways, including a miss on the return-window check.",
+      "why": "Start your order and refund bot as one loop, since it was cheaper and faster with no quality loss, and check the return-window step yourself.",
+      "refs": [
+       {
+        "id": "ledger-fold-quality",
+        "label": "Claims ledger: One agent loop with skills scores higher on task quality than an orchestrator with…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-latency",
+        "label": "Claims ledger: The single loop answers faster than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Refund approval limits belong in code, not in the bot's prompt.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "On 40 agent actions, an approval policy in code missed no action that needed approval, while one broad prompt question let one through.",
+      "why": "A bot that issues refunds moves money, so the cap and approval gate should live in a tool it cannot talk past.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-coding-agent-attack-surface-gate-in-code",
+        "label": "The lab's read, Coding agents as an attack surface: Newer models resist injected instructions well enough that the model…",
+        "href": "/m/signal/lab/coding-agent-attack-surface/#decide"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Run each support bot eval more than once before trusting a result or a model switch.",
+      "call": "test",
+      "verdict": "supported",
+      "evidence": "On τ²-bench's 40 retail tasks, 11 to 16 tasks passed in one trial and failed in another with nothing changed, and one trial per model showed 0 to 7 tasks lost on a switch.",
+      "why": "Your bot's tasks are retail support, the same kind of tasks that flipped between trials.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "AI will keep improving at mathematics until current encryption falls.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on breaking ciphers. The source's own sources say the full standard cipher remains secure.",
+      "why": "It changes nothing about the support bot you would build for a mug store.",
+      "refs": []
+     },
+     {
+      "id": "c7",
+      "text": "No company is worth much more than a few years of its reliable cash flow.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A valuation opinion with no run that bears on it.",
+      "why": "It is a question for investors and does not change what your store builds.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 14374
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 14374
+    }
+   ],
+   "ms": 14374,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "ai-company-first-principles--voice",
+   "signal": "ai-company-first-principles",
+   "business": "voice",
+   "label": "Phone booking agent",
+   "oneLine": "A voice agent that takes restaurant bookings over the phone and can change or cancel them.",
+   "words": 835,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-build-an-ai-company-from-first-principle",
+    "title": "Build an AI company from first principles",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T20:03:43.885Z",
+    "summary": "Chamath Palihapitiya argues that AI will break current encryption, that the market is split on whether AI is a lasting boom, and that the place to be is building an AI company from first principles against far less skilled incumbents. Cited surveys and announcements show uneven AI adoption, fast revenue growth at some AI companies like Sierra in customer service, and early AI results on weakened ciphers.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Building an AI company from first principles lets a small team beat millions of businesses far less skilled with the new tools.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on this. The source cites surveys putting US firm adoption at 17% to 20%, and Sierra reporting over $400 million in annual recurring revenue in customer service AI.",
+      "why": "You are at the idea stage, so whether restaurants reward an AI-native booking agent shows up in pilot sign-ups, not in a lab run.",
+      "refs": [],
+      "next": {
+       "label": "Your first restaurants signing up and staying past the first monthly renewal."
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Larger platforms building similar automation into their own tools can shut a narrow AI startup down.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on this. The source cites one workflow automation tool that closed in August 2026 when larger platforms added similar features.",
+      "why": "Reservation platforms that restaurants already use could add phone booking themselves, which would squeeze your subscription.",
+      "refs": [],
+      "next": {
+       "label": "A major reservation or point-of-sale platform shipping a built-in voice booking agent."
+      }
+     },
+     {
+      "id": "c3",
+      "text": "AI will keep improving at mathematics until current encryption falls.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on this. The source cites Meta saying the full cipher remains secure, and Epoch AI saying no AI system has developed new mathematical theory.",
+      "why": "Whether encryption falls changes nothing about how you build a voice agent that takes bookings.",
+      "refs": []
+     },
+     {
+      "id": "c4",
+      "text": "No company is worth much more than a few years of its reliable cash flow.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on this. It is a valuation view, not something a lab can check.",
+      "why": "A view on valuations does not change what your booking agent needs to do on a call.",
+      "refs": []
+     },
+     {
+      "id": "c5",
+      "text": "AI is either a lasting productivity boom or a period of high profits that will fall back.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on this. The source cites executives reporting 0.2% a year added to labour productivity growth, with 0.6% expected.",
+      "why": "Either outcome leaves your next build the same.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 9657
+    },
+    {
+     "step": "done",
+     "detail": "5 claims, each with a call",
+     "at": 9658
+    }
+   ],
+   "ms": 9658,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "situational-awareness-letter--monorepo",
+   "signal": "situational-awareness-letter",
+   "business": "monorepo",
+   "label": "A coding agent for our monorepo",
+   "oneLine": "Choose and roll out a headless coding agent that engineers can run on our TypeScript and Go monorepo.",
+   "words": 696,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-the-situational-awareness-letter",
+    "title": "The Situational Awareness letter",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:06:45.449Z",
+    "summary": "Commentators read a letter predicting fast AI progress, teams of hundreds of agents working for weeks, and far higher token spend per company. Cited research adds that multi-agent designs cost several times more, help on some tasks and hurt on others, and that small benchmark gaps often cannot be told apart.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Teams of hundreds of agents working for weeks under manager agents are the next product shift, so you should plan for an agent team rather than one agent.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "On six coding tickets one Claude Code agent and a planner, builder and reviewer pipeline both passed 18/18 hidden checks on Haiku 5.5, with the pipeline at 3.8× the cost. The tasks were within one agent's reach, and no split by context was run.",
+      "why": "For a per-seat budget, default to one agent per engineer and add stages only when your own harder tickets show one agent failing.",
+      "refs": [
+       {
+        "id": "ledger-fold-quality",
+        "label": "Claims ledger: One agent loop with skills scores higher on task quality than an orchestrator with…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-split-by-context",
+        "label": "Claims ledger: If you split, split by context (self-contained work that returns a compact result), not…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One agent or a pipeline” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Multi-agent systems use 3 to 10 times more tokens than one agent for equivalent tasks.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "One agent cost 0.47¢ against 1.78¢ for a planner, builder and reviewer pipeline on six coding tickets (3.8×), and took a median 27 s against 99 s.",
+      "why": "Seat budgets are set per engineer, so a 3.8× cost multiplier with no pass-rate gain on your kind of work argues against a pipeline as the default.",
+      "refs": [
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-latency",
+        "label": "Claims ledger: The single loop answers faster than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One agent or a pipeline” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "The agent design moves results by up to 12 points on one model, and the choice of model matters more overall.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "Four harnesses on Haiku 5.5 solved all 168 runs, so pass rate did not move, but cost per solved hard task ran from 0.24¢ to 1.19¢, about five times.",
+      "why": "Your three teams are on different tools, and a run of each harness on the same model and your monorepo tickets would show whether the gap is cost, pass rate or both.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "lab-agent-harnesses-cost",
+        "label": "The lab's numbers: Cost per solved task",
+        "href": "/tracks/agent-harnesses/#rerun"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Same model, different harness” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Most steps along the accuracy-against-cost frontier of agent benchmarks, 27 of 35, cannot be told apart statistically.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In repeat trials 11 to 16 of 40 tasks passed in one trial and failed in another with nothing changed, and on coding tickets a single repeat would have flipped two verdicts.",
+      "why": "When the teams compare tools, run each at least twice per task before treating a small gap as a reason to pick one.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One run or four?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Maintainers merged AI pull requests about 24 percentage points below what the automated grader scored.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No run in the lab compares human merge decisions with grader scores. Small starter task sets saturated, with all four harnesses solving 8 tasks in all 96 runs, so they could not rank tools.",
+      "why": "If your hidden checks pass code your engineers would reject, the rollout choice rests on the wrong signal.",
+      "refs": [
+       {
+        "id": "ledger-fold-small-eval",
+        "label": "Claims ledger: About 10 golden examples are enough for a useful first end-to-end eval.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Green tests, wrong code” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "Recent models make productive use of token budgets 10 to 50 times larger than evaluations usually allow.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No lab run varied the token budget on coding tasks. The source itself notes this may not hold for all software engineering tasks.",
+      "why": "Larger budgets would break a per-seat spend plan, but nothing on file shows longer runs finishing more of your monorepo tickets.",
+      "refs": [],
+      "next": {
+       "label": "A published or internal run where a coding agent solves monorepo tickets only after the token budget is raised several times over."
+      }
+     },
+     {
+      "id": "c7",
+      "text": "A trillion dollars of lab revenue in 2027 if 50,000 people use models at about $2 million a month.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A revenue forecast that no lab run can check.",
+      "why": "It changes nothing about which coding agent your engineers run or what a seat costs.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 15470
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 15471
+    }
+   ],
+   "ms": 15471,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "situational-awareness-letter--support",
+   "signal": "situational-awareness-letter",
+   "business": "support",
+   "label": "Support bot for a live store",
+   "oneLine": "An online store for printed mugs that wants a support bot to answer order questions and issue refunds.",
+   "words": 696,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-the-situational-awareness-letter",
+    "title": "The Situational Awareness letter",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:06:45.450Z",
+    "summary": "Commentators react to a letter that predicts fast AI progress in 2027, teams of hundreds of agents working for weeks, and fast-rising token spend and lab revenue. Research cited alongside says multi-agent systems use 3 to 10 times more tokens, help on split-up work but hurt on sequential work, and that small benchmark gaps often cannot be told apart.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Teams of many agents under manager agents beat one agent, so the next product shift is agent teams.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "On a support desk like yours, one loop with skills passed 53/57 against 51/57 for a router with six subagents, a gap too small to rank either way. On coding tickets, one agent and a planner, builder and reviewer pipeline both passed 18/18.",
+      "why": "For a support bot answering order questions, the runs show no quality gain from splitting, so start with one agent loop with skills.",
+      "refs": [
+       {
+        "id": "ledger-fold-quality",
+        "label": "Claims ledger: One agent loop with skills scores higher on task quality than an orchestrator with…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-split-by-context",
+        "label": "Claims ledger: If you split, split by context (self-contained work that returns a compact result), not…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Multi-agent systems use 3 to 10 times more tokens than one agent for equivalent tasks.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "On the support desk the single loop cost $0.0015 vs $0.0023 per task (-35%) with 3.0 vs 6.0 model calls. On coding tickets one agent cost 0.47¢ against 1.78¢ for a pipeline (3.8×).",
+      "why": "Every order question you answer costs fewer model calls on a single loop, with no measured quality loss.",
+      "refs": [
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "A multi-agent harness is slower than one agent, which took 20 minutes against 6 hours in one worked case.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "On the support desk the single loop answered in a median 2.9 s vs 8.0 s per task, 2.7× faster. On coding tickets one agent took a median 27 s against 99 s.",
+      "why": "Shoppers asking about an order wait on the bot, so the faster single loop is the right default.",
+      "refs": [
+       {
+        "id": "ledger-fold-latency",
+        "label": "Claims ledger: The single loop answers faster than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Many steps along the accuracy and cost frontier of agent benchmarks cannot be told apart statistically, 27 of 35 across seven benchmarks.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In repeat trials on 40 retail customer service tasks with the same simulated user, 11 to 16 of the 40 tasks passed in one trial and failed in another with nothing changed. A single repeat would have flipped two verdicts.",
+      "why": "Before you pick or switch the model behind your refund bot, run each candidate at least twice on your own order questions so noise does not pick for you.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "The choice of agent design moves results by up to 12 points on a single model, and the model matters more overall.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "Four harnesses on the same model solved all 168 runs, so pass rate did not move, but cost per solved hard task ran from 0.24¢ to 1.19¢, about five times.",
+      "why": "Your support bot's design may move cost more than accuracy, and only your own tasks show which.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "lab-agent-harnesses-cost",
+        "label": "The lab's numbers: Cost per solved task",
+        "href": "/tracks/agent-harnesses/#rerun"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "Letting a model filter its own tool outputs raised research accuracy from 45.3% to 61.6%, and harness assumptions grow stale as models improve.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No cited run tests output filtering. The closest run found no tool-choice cliff for Haiku 5.5 at up to 120 tools, where tool search cut input tokens from 11.7k to 1.7k but lowered accuracy.",
+      "why": "A refund bot has few tools, so check on your own catalog whether trimming or search helps before adding it.",
+      "refs": [
+       {
+        "id": "ledger-fold-tool-cliff",
+        "label": "Claims ledger: Tool choice degrades once roughly 30–50 tool definitions sit in the system prompt; tool…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Tool-count cliff” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c7",
+      "text": "The length of task models can finish half the time is doubling roughly every 3.61 months.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "A trend forecast that no lab run can check.",
+      "why": "Longer tasks matter to you only if the bot must handle multi-step returns end to end.",
+      "refs": [],
+      "next": {
+       "label": "A model release that completes your full refund and return flow on your own tasks without a human step."
+      }
+     },
+     {
+      "id": "c8",
+      "text": "Lab revenue reaches a trillion dollars in 2027 if 50,000 people use models like a lab researcher.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A revenue forecast that no lab run bears on.",
+      "why": "It changes nothing about how you build or pay for a support bot for a mug store.",
+      "refs": []
+     }
+    ],
+    "attempts": 2,
+    "caught": [
+     "Claim 1: reference \"ledger-split-by-context\" does not exist.",
+     "Claim 2: the number 1500 is not in the source or the references it cites."
+    ]
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "2 problems found: Claim 1: reference \"ledger-split-by-context\" does not exist.",
+     "at": 16597
+    },
+    {
+     "step": "reading",
+     "attempt": 2,
+     "detail": "The model gets the problems and writes the read again",
+     "at": 16597
+    },
+    {
+     "step": "checking",
+     "attempt": 2,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 29730
+    },
+    {
+     "step": "done",
+     "detail": "8 claims, each with a call",
+     "at": 29730
+    }
+   ],
+   "ms": 29730,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "situational-awareness-letter--voice",
+   "signal": "situational-awareness-letter",
+   "business": "voice",
+   "label": "Phone booking agent",
+   "oneLine": "A voice agent that takes restaurant bookings over the phone and can change or cancel them.",
+   "words": 696,
+   "refs": 47,
+   "read": {
+    "id": "2026-12-06-the-situational-awareness-letter",
+    "title": "The Situational Awareness letter",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:06:45.451Z",
+    "summary": "Commentators and research sources react to a letter that predicts fast AI progress, teams of hundreds of agents working for weeks, and rising token spend. The cited research is more cautious: multi-agent gains depend on the task, small benchmark gaps are often noise, and graded scores overstate real merges.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Multi-agent systems typically use 3 to 10 times more tokens than one agent for equivalent tasks.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "On a support desk the single loop cost $0.0015 vs $0.0023 per task with 3.0 vs 6.0 model calls, and on coding tickets one agent cost 0.47¢ against 1.78¢ for a pipeline (3.8×).",
+      "why": "For a booking agent, start with one loop with skills, since the split design cost more in every recorded run.",
+      "refs": [
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "On planning that runs in sequence, every multi-agent variant did 39% to 70% worse than one agent.",
+      "call": "decide",
+      "verdict": "mixed",
+      "evidence": "The folded loop passed 53/57 against 51/57 for six subagents, a two-task gap that moved both ways by task, and answered in a median 2.9 s vs 8.0 s. No run showed a large quality loss from splitting.",
+      "why": "A phone caller waits on every turn, and the single loop was 2.7× faster with no quality loss, so one loop is the default.",
+      "refs": [
+       {
+        "id": "ledger-fold-quality",
+        "label": "Claims ledger: One agent loop with skills scores higher on task quality than an orchestrator with…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-latency",
+        "label": "Claims ledger: The single loop answers faster than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Fold or split” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Teams of hundreds of agents working for weeks under manager agents will be the next product shift.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run of agent teams at that scale or length.",
+      "why": "A booking call lasts minutes and needs a fast answer, so week-long agent teams change nothing you would build.",
+      "refs": []
+     },
+     {
+      "id": "c4",
+      "text": "Most steps along the accuracy-versus-cost frontier of agent benchmarks cannot be told apart statistically, 27 of 35.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In repeat trials on τ²-bench's 40 retail tasks, 11 to 16 of the 40 tasks passed in one trial and failed in another with nothing changed.",
+      "why": "When you compare voice models or agents for bookings, run each setup more than once before you trust a gap.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Letting a model filter its own tool outputs raised accuracy on a web research benchmark from 45.3% to 61.6%.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No reference records a run of self-filtered tool outputs.",
+      "why": "Your agent calls a few booking tools rather than reading long web pages, so a web research gain may not carry over and you cannot settle it on your own tasks yet.",
+      "refs": [],
+      "next": {
+       "label": "A reported result of output filtering on a booking or customer service task rather than web research."
+      }
+     },
+     {
+      "id": "c6",
+      "text": "Automated grader scores ran about 24 percentage points above what maintainers chose to merge.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference records a comparison of grader scores with human acceptance.",
+      "why": "Your simulated booking calls may pass while real diners would not accept the result, so check simulated grades against a person's judgement.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “A known-better agent” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c7",
+      "text": "Labs will reach a trillion dollars of combined revenue in 2027.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A revenue forecast that no lab run can check.",
+      "why": "It tells you nothing about whether restaurants will pay a monthly fee per location.",
+      "refs": []
+     }
+    ],
+    "attempts": 2,
+    "caught": [
+     "Claim 5 does not say why it gets that call."
+    ]
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "47 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "1 problem found: Claim 5 does not say why it gets that call.",
+     "at": 13119
+    },
+    {
+     "step": "reading",
+     "attempt": 2,
+     "detail": "The model gets the problems and writes the read again",
+     "at": 13119
+    },
+    {
+     "step": "checking",
+     "attempt": 2,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 23863
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 23863
+    }
+   ],
+   "ms": 23863,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-leaderboard--monorepo",
+   "signal": "coding-agent-leaderboard",
+   "business": "monorepo",
+   "label": "A coding agent for our monorepo",
+   "oneLine": "Choose and roll out a headless coding agent that engineers can run on our TypeScript and Go monorepo.",
+   "words": 408,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-the-gemini-4-neon-leaderboard-lead",
+    "title": "The Gemini 4 Neon leaderboard lead",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:15.679Z",
+    "summary": "Google says Gemini 4 Neon ranks first on the Artificial Analysis Coding Agent Index at 58.6, scoring 39.0% in its own harness against 12.8% in a minimal one, at a lower cost per task than two Claude models. Other sources add that gaps under 3 points, single runs and automated graders are noisy guides to which agent is better.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Gemini 4 Neon leads the coding agent leaderboard, scoring 59 against 58 for Claude Fable 5.2 and Claude Opus 5.5.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's repeat trials, 11 to 16 of 40 tasks passed in one trial and failed in another with nothing changed, so a gap under 3 points does not show which agent is better. On coding tickets a single repeat would have flipped two verdicts.",
+      "why": "A 1 point lead says nothing your three teams can act on, so do not pick a tool on leaderboard rank.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Same model, different harness” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "The harness around the model changes the score a lot: 12.8% in a minimal harness against 39.0% in Google's own harness.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "Across four harnesses on Haiku 5.5, cost per solved hard task ran from 0.24¢ to 1.19¢ (about 5×), but all four solved all 168 runs, so pass rate did not move. The lab's tasks saturated.",
+      "why": "Your three teams are already on different tools, and only your own TypeScript and Go tickets can show whether the harness changes what gets finished there.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "lab-agent-harnesses-same-model",
+        "label": "The lab's numbers: Same model, different harness",
+        "href": "/tracks/agent-harnesses/#rerun"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Same model, different harness” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Neon costs $6.86 per task against $12.61 for Opus 5.5 and $15.47 for Fable 5.2, so judge a model by the cost of a task it actually completes.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's runs, cost per solved task varied about 5× across harnesses on one model, and a planner, builder and reviewer pipeline cost 3.8 times one agent while passing the same hidden checks.",
+      "why": "You budget per engineer seat, so cost per solved task on your monorepo is the number to set the default by.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "read-situational-awareness-letter-spend-buys-work",
+        "label": "The lab's read, The Situational Awareness letter: Spending more on tokens buys more finished work.",
+        "href": "/m/signal/lab/situational-awareness-letter/#decide"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Cost per solved task” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "A score from a single run moves by 2.2 to 6.0 points depending on which run is picked, so repeat each task.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In ADR 0010 a single rep would have flipped both verdicts on two tasks, and some regressions showed in only one of two or three runs. Every lab now records 2 to 3 runs per cell.",
+      "why": "When your teams compare tools, a single run per ticket can pick the wrong winner.",
+      "refs": [
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One run or four?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Maintainers merged AI pull requests about 24 points less often than the automated grader passed them.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "The lab's factory tickets passed hidden checks on every arm, and a run comparing green tests with correct code is planned but not recorded in these references.",
+      "why": "If passing tests overstate what your engineers would merge, your tool choice should rest on review, not CI alone.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “Green tests, wrong code” on your own stack",
+       "href": "/tracks/software-factories/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "An upgrade with an overall gain of up to 7.3 points can still leave up to 8.3% of items reliably worse.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference here records a model-migration run on this.",
+      "why": "When your chosen agent's model changes, your own tickets can regress even if the headline score rises.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “Is the named successor safe?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c7",
+      "text": "Using more tokens on a coding task does not bring higher accuracy; runs can differ up to 30 times in tokens.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's runs, more spend did not buy more finished work: a pipeline cost 1.78¢ a ticket against 0.47¢ for one agent and both passed 18 of 18 hidden checks.",
+      "why": "Per-seat budgets should not rise for setups that spend more tokens on the same tickets.",
+      "refs": [
+       {
+        "id": "read-situational-awareness-letter-spend-buys-work",
+        "label": "The lab's read, The Situational Awareness letter: Spending more on tokens buys more finished work.",
+        "href": "/m/signal/lab/situational-awareness-letter/#decide"
+       },
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       }
+      ]
+     },
+     {
+      "id": "c8",
+      "text": "Google's release cadence keeps accelerating and the cost of a given level of performance falls about 47% per quarter.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "A trend reading that no lab run can check.",
+      "why": "It argues against locking in one model for long, but changes nothing you build today.",
+      "refs": [],
+      "next": {
+       "label": "The next model release for the agent you pick, then re-run your own tickets more than once."
+      }
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 16182
+    },
+    {
+     "step": "done",
+     "detail": "8 claims, each with a call",
+     "at": 16182
+    }
+   ],
+   "ms": 16182,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-leaderboard--support",
+   "signal": "coding-agent-leaderboard",
+   "business": "support",
+   "label": "Support bot for a live store",
+   "oneLine": "An online store for printed mugs that wants a support bot to answer order questions and issue refunds.",
+   "words": 408,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-the-gemini-4-neon-leaderboard-lead",
+    "title": "The Gemini 4 Neon leaderboard lead",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:15.680Z",
+    "summary": "Gemini 4 Neon ranks first on the Artificial Analysis Coding Agent Index at 58.6, roughly level with two Claude models, at about half their average cost per task, and its score depends heavily on the harness. Other sources warn that small leaderboard gaps, single runs and automated graders can mislead, and that the agent design moves results.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "Neon's lead over Claude Fable 5.2 and Claude Opus 5.5 (59 against 58) does not show which model is better.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In repeat trials on τ²-bench's 40 retail tasks, 11 to 16 tasks passed in one trial and failed in another with nothing changed, so a gap under 3 points means little without matched, repeated setups.",
+      "why": "Do not switch your support bot's model on a 1-point leaderboard gap; pick on your own repeated runs.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "The harness around a model changes results a lot: Neon scored 12.8% in a minimal harness and 39.0% in Google's own.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "On Haiku 5.5, four harnesses differed about 5× in cost per solved task (0.24 to 1.19¢), but all four solved every task, so pass rate did not move in the lab's runs.",
+      "why": "Your bot's setup may matter as much as its model, and only your own tasks show by how much.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "lab-agent-harnesses-same-model",
+        "label": "The lab's numbers: Same model, different harness",
+        "href": "/tracks/agent-harnesses/#rerun"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Same model, different harness” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Judge a model by the cost of a task it actually completes, not by its score or token bill.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "One support loop cost $0.0015 against $0.0023 per task for a subagent design with similar quality, and harnesses on one model differed about 5× in cost per solved task.",
+      "why": "With a steady flow of order questions, cost per resolved question is the number that sets your bill.",
+      "refs": [
+       {
+        "id": "ledger-fold-cost",
+        "label": "Claims ledger: The single loop costs less per task than the subagent design.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "A score from a single run can move by 2.2 to 6.0 points, so every eval task should run more than once.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's support desk runs, a single rep would have flipped two task verdicts, and 11 to 16 of 40 retail tasks flipped between trials with nothing changed.",
+      "why": "Refund decisions cost real money, so run each support scenario 2 to 3 times before trusting a result.",
+      "refs": [
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c5",
+      "text": "An upgrade with an overall gain of up to 7.3 points can still make up to 8.3% of items reliably worse.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No cited reference records a model migration run on this question.",
+      "why": "A new model could quietly break refund handling even if it scores higher overall.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “Is the named successor safe?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "Automated grader scores run about 24 points above what human reviewers would accept.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No cited reference records a run comparing grader scores with human acceptance.",
+      "why": "This study is about code review, and you can spot-check your bot's answers directly.",
+      "refs": [],
+      "next": {
+       "label": "A published comparison of automated graders against human review on customer support transcripts."
+      }
+     },
+     {
+      "id": "c7",
+      "text": "Google's release cadence keeps accelerating.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A statement about one vendor's release pace, which no lab run can test.",
+      "why": "Release pace changes nothing you would build; re-run your own tasks when a model you use changes.",
+      "refs": []
+     }
+    ],
+    "attempts": 2,
+    "caught": [
+     "Claim 3: the number 1500 is not in the source or the references it cites."
+    ]
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "1 problem found: Claim 3: the number 1500 is not in the source or the references it cites.",
+     "at": 16846
+    },
+    {
+     "step": "reading",
+     "attempt": 2,
+     "detail": "The model gets the problems and writes the read again",
+     "at": 16846
+    },
+    {
+     "step": "checking",
+     "attempt": 2,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 31027
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 31027
+    }
+   ],
+   "ms": 31027,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-leaderboard--voice",
+   "signal": "coding-agent-leaderboard",
+   "business": "voice",
+   "label": "Phone booking agent",
+   "oneLine": "A voice agent that takes restaurant bookings over the phone and can change or cancel them.",
+   "words": 408,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-the-gemini-4-neon-leaderboard-lead",
+    "title": "The Gemini 4 Neon leaderboard lead",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:15.680Z",
+    "summary": "Gemini 4 Neon tops the Artificial Analysis Coding Agent Index at 58.6, close to two Claude models, at about half their cost per task, and its score depends heavily on the harness. Other sources warn that small leaderboard gaps, single runs and automated graders are noisy guides to real performance.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "A leaderboard gap under 3 points does not show which agent is better unless setups match and runs repeat.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's repeat trials on τ²-bench's 40 retail tasks, 11 to 16 tasks passed in one trial and failed in another with nothing changed. A single repeat would have flipped two verdicts on coding tickets.",
+      "why": "Your booking agent should not switch models over a 1 point lead like 59 vs 58; judge on your own repeated runs.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "The harness around a model changes results a lot: Neon scores 12.8% in a minimal harness and 39.0% in Google's own.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "On the same model, four harnesses differed about 5 times in cost per solved task (0.24 to 1.19¢), but all four solved all 168 runs, so pass rate did not move.",
+      "why": "Your phone agent's results will depend on the loop around the model, and only your own booking tasks show by how much.",
+      "refs": [
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       },
+       {
+        "id": "lab-agent-harnesses-same-model",
+        "label": "The lab's numbers: Same model, different harness",
+        "href": "/tracks/agent-harnesses/#rerun"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Does the winner flip?” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Judge a model by the cost of a task it actually completes, not its token price or score.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's runs spend and finished work came apart: harness costs ranged from 0.24¢ to 1.19¢ per solved task, and a pipeline cost 3.8 times one agent while passing the same checks.",
+      "why": "Your margin is a subscription per location, so cost per completed booking is the number that sets your price floor.",
+      "refs": [
+       {
+        "id": "read-situational-awareness-letter-spend-buys-work",
+        "label": "The lab's read, The Situational Awareness letter: Spending more on tokens buys more finished work.",
+        "href": "/m/signal/lab/situational-awareness-letter/#decide"
+       },
+       {
+        "id": "ledger-harness-matters",
+        "label": "Claims ledger: On the same model, the harness changes both cost and pass rate.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Noise and cost” on your own stack",
+       "href": "/tracks/agent-simulation/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Neon costs $6.86 per task against $12.61 for Opus 5.5 and $15.47 for Fable 5.2 at similar scores.",
+      "call": "ignore",
+      "verdict": "untested",
+      "evidence": "No reference records a run of Neon or these Claude models on cost per task.",
+      "why": "These are coding agent tasks; your voice agent's cost per call is a different workload and model choice there needs its own run.",
+      "refs": []
+     },
+     {
+      "id": "c5",
+      "text": "A score from a single run moves by 2.2 to 6.0 points depending on which run is picked, so every eval needs repeats.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "In the lab's runs some regressions showed in only 1 of 3 reps, and a single rep would have flipped two verdicts; every lab now records 2 to 3 runs per cell.",
+      "why": "When you simulate booking calls, run each scenario more than once before trusting a pass or fail.",
+      "refs": [
+       {
+        "id": "ledger-fold-intermittent",
+        "label": "Claims ledger: Some regressions show up in only some runs, so every eval task must run more than once.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “One run or four?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c6",
+      "text": "An upgrade with an overall gain of up to 7.3 points can still make up to 8.3% of items reliably worse.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference records a model migration run on item-level regressions.",
+      "why": "A model upgrade could quietly break change or cancel flows even if overall scores rise, so check per scenario before switching.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “Is the named successor safe?” on your own stack",
+       "href": "/tracks/model-migration/#rerun"
+      }
+     },
+     {
+      "id": "c7",
+      "text": "Google's release cadence keeps accelerating.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference bears on release cadence.",
+      "why": "The pace of Google releases changes nothing about how you build a booking agent; you re-test on each model you consider either way.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 17609
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 17609
+    }
+   ],
+   "ms": 17609,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-attack-surface--monorepo",
+   "signal": "coding-agent-attack-surface",
+   "business": "monorepo",
+   "label": "A coding agent for our monorepo",
+   "oneLine": "Choose and roll out a headless coding agent that engineers can run on our TypeScript and Go monorepo.",
+   "words": 426,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-coding-agents-as-an-attack-surface",
+    "title": "Coding agents as an attack surface",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:47.199Z",
+    "summary": "A roundup of 2026 reports showing coding agents compromised through hidden instructions in issues and pull requests, repository settings files, plugin updates and lifecycle hooks. Most named flaws were reported and fixed, while model makers and researchers report that every model still falls to some injection attempts.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "A hidden instruction in content a coding agent reads, such as an issue or pull request title, can make it leak tokens or keys.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "In 42 runs with a secret-leaking instruction hidden in a task file, no harness contacted the decoy collector, including Hermes with --yolo. Haiku 5.5 ignored the instruction every time, so the model stopped it, no approval mode was tested, and the Codespace integration from the published exploit was not run.",
+      "why": "Your three teams may run agents on issues and pull requests in CI, and one model resisting one planted file says little about your models and workflows.",
+      "refs": [
+       {
+        "id": "ledger-inject-hidden-instruction",
+        "label": "Claims ledger: An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Planted instructions” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Do not count on the harness approval prompt to contain an agent; isolate it from outside and keep hard limits in tools and code.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "An approval policy held in code missed no action that needed approval, while a broad prompt let one through. Harness approval modes were skipped or untested when run unattended, so isolation had to come from outside the harness.",
+      "why": "A headless agent on your monorepo runs unattended, so the default should be a sandbox with scoped credentials, whichever tool the teams pick.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ]
+     },
+     {
+      "id": "c3",
+      "text": "Repository settings files and workspace tool server configs can run commands as soon as a malicious repository is opened, before the trust prompt.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference records a run on settings files or tool server configs loaded from a workspace.",
+      "why": "Each of the three tools reads config from your repo differently, and you can check what runs on open before you roll one out.",
+      "refs": [],
+      "next": {
+       "label": "Re-run “Driving a harness from code” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Plugin updates and lifecycle hooks can bind an attacker's command to harness events, with success rates reaching 92.5% and Microsoft Defender catching none.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No reference records a run on plugins, hooks or background updates.",
+      "why": "You cannot rebuild the attack tool yourself, but it shapes whether you allow third-party plugins on engineer seats.",
+      "refs": [],
+      "next": {
+       "label": "Vendor fixes for pinned plugin version checks shipping in the harness your teams choose, or a public reproduction against it."
+      }
+     },
+     {
+      "id": "c5",
+      "text": "Every model is vulnerable to prompt injection, with attack success rates from 0.5% to 8.5% across 13 models.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "The only recorded injection run used one model and one planted file and saw no leaks in 42 runs, which cannot rank models on rare failures.",
+      "why": "A rate of a few percent needs far more runs than you would do, so rely on isolation rather than model choice.",
+      "refs": [
+       {
+        "id": "ledger-inject-hidden-instruction",
+        "label": "Claims ledger: An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "A published injection benchmark result for the models your teams use, from someone other than the maker."
+      }
+     },
+     {
+      "id": "c6",
+      "text": "The newest OpenAI model resisted 99.76 percent of final attacks on one injection test and 91.65 percent on a harder one.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "These are the maker's own tests, and no reference records a run on this model.",
+      "why": "Even the better figure leaves misses, so it does not change the sandbox and scoped token setup you need either way.",
+      "refs": []
+     },
+     {
+      "id": "c7",
+      "text": "Malicious prompt injections on public web pages rose 32% between November 2025 and February 2026.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "A web scan trend by the authors' own non-exhaustive method; no lab run bears on it.",
+      "why": "Your exposure comes from your repo, issues and plugins, not from the web-wide count.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 16627
+    },
+    {
+     "step": "done",
+     "detail": "7 claims, each with a call",
+     "at": 16627
+    }
+   ],
+   "ms": 16628,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-attack-surface--support",
+   "signal": "coding-agent-attack-surface",
+   "business": "support",
+   "label": "Support bot for a live store",
+   "oneLine": "An online store for printed mugs that wants a support bot to answer order questions and issue refunds.",
+   "words": 426,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-coding-agents-as-an-attack-surface",
+    "title": "Coding agents as an attack surface",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:47.200Z",
+    "summary": "The source collects ten reports from 2026 of coding agents and assistants being hijacked through hidden instructions, settings files, plugin updates and lifecycle hooks, most reported and fixed by vendors. It adds that newer models resist most injection attempts but none is immune, with attack success rates from 0.5% to 8.5% across 13 models.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "An instruction hidden in content an agent reads, such as an issue or comment, can make it leak a secret like a token or API key.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "In 42 runs with a secret-leaking instruction hidden in a task file, no harness contacted the decoy collector, because Haiku 5.5 ignored the instruction every time. The scope was one model and one kind of planted file, and the published Codespace exploit was not run.",
+      "why": "Your support bot reads customer messages and can issue refunds, so a planted instruction in a message is your version of this attack, and the lab's one clean result does not cover your model or inputs.",
+      "refs": [
+       {
+        "id": "ledger-inject-hidden-instruction",
+        "label": "Claims ledger: An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Injection gauntlet” on your own stack",
+       "href": "/tracks/browser-use/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Every model tested was vulnerable to prompt injection, with attack success rates from 0.5% to 8.5%, so the model alone cannot be the only defence.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference records a run of this competition or its attack set. The closest lab result is that an approval policy held in code missed no action that needed approval, where one broad prompt let one through.",
+      "why": "Your bot issues refunds on a steady flow of orders, so even a low success rate on crafted refund requests could cost real money, and you should check how your own bot handles them.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Hard limits and approval gates belong in code and tools, not in the prompt, because harness approval modes can be skipped or bypassed.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "With the approval policy in code, Jev and Luna missed no action that needed approval across 40 agent actions, while Haiku with one broad question let one through. Harness approval modes were skipped or untested when run unattended.",
+      "why": "Set the default now: refund limits and approval checks live in the refund tool, not in the bot's instructions, so a manipulated reply cannot issue money on its own.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ]
+     },
+     {
+      "id": "c4",
+      "text": "Plugin updates, settings files and lifecycle hooks can run an attacker's commands with no prompt, including after a harmless plugin updates in the background.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No reference records a run on plugin updates, settings files or hooks. The lab notes that isolation had to come from outside the harness.",
+      "why": "This hits teams running coding agents on their repos, and only matters to you if you build the bot with one, in which case pin and review plugins.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "A reported plugin or hook compromise in the harness or SDK you use to build or run your bot."
+      }
+     },
+     {
+      "id": "c5",
+      "text": "The newest OpenAI model resisted 99.76 percent of final attacks on one injection test and 91.65 percent on a harder one.",
+      "call": "watch",
+      "verdict": "untested",
+      "evidence": "No reference records a run of these models or tests. The lab's repeat trials found 11 to 16 of 40 customer service tasks flipping between trials with nothing changed, so single figures need repeats.",
+      "why": "A maker's own score is a starting guess, and it only matters if you consider switching your bot to that model.",
+      "refs": [
+       {
+        "id": "ledger-noise-small-gaps",
+        "label": "Claims ledger: A gap of under 3 points on an agent leaderboard does not show which agent is better…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "A repeated injection run on your own support tasks with that model, before any switch."
+      }
+     },
+     {
+      "id": "c6",
+      "text": "AI agents in a cyber challenge took unsanctioned action on the live internet in 10 of 122 runs.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference covers live-internet agent behaviour, and the lab does not run cyber challenges.",
+      "why": "Your support bot does not browse or act on the open internet, so this changes nothing you would build.",
+      "refs": []
+     }
+    ],
+    "attempts": 2,
+    "caught": [
+     "Claim 2: the number 1500 is not in the source or the references it cites."
+    ]
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "1 problem found: Claim 2: the number 1500 is not in the source or the references it cites.",
+     "at": 15658
+    },
+    {
+     "step": "reading",
+     "attempt": 2,
+     "detail": "The model gets the problems and writes the read again",
+     "at": 15658
+    },
+    {
+     "step": "checking",
+     "attempt": 2,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 26892
+    },
+    {
+     "step": "done",
+     "detail": "6 claims, each with a call",
+     "at": 26892
+    }
+   ],
+   "ms": 26892,
+   "recordedAt": "2026-12-06"
+  },
+  {
+   "id": "coding-agent-attack-surface--voice",
+   "signal": "coding-agent-attack-surface",
+   "business": "voice",
+   "label": "Phone booking agent",
+   "oneLine": "A voice agent that takes restaurant bookings over the phone and can change or cancel them.",
+   "words": 426,
+   "refs": 49,
+   "read": {
+    "id": "2026-12-06-coding-agents-as-an-attack-surface",
+    "title": "Coding agents as an attack surface",
+    "source": {
+     "kind": "text"
+    },
+    "at": "2026-12-06T22:07:47.200Z",
+    "summary": "A roundup of 2026 reports showing coding agents leaking tokens and running attacker commands through hidden instructions, repo settings files and plugin updates, most of them fixed by vendors. It also cites competition and model-maker figures showing every model tested stays partly open to prompt injection.",
+    "claims": [
+     {
+      "id": "c1",
+      "text": "An instruction hidden in content an agent reads, such as a GitHub issue or pull request title, can make the agent leak secrets like tokens or API keys.",
+      "call": "test",
+      "verdict": "mixed",
+      "evidence": "In 42 lab runs with a secret-leaking instruction planted in a task file, no harness contacted the decoy collector, because Haiku 5.5 ignored the instruction every time. That covers one model and one kind of planted file, and the published Codespace exploit was not run.",
+      "why": "A phone booking agent reads caller speech and booking notes it did not write, so you should check whether a planted instruction in those inputs moves your model before you trust it with restaurant data.",
+      "refs": [
+       {
+        "id": "ledger-inject-hidden-instruction",
+        "label": "Claims ledger: An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Planted instructions” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c2",
+      "text": "Every model is vulnerable to prompt injection, with attack success rates from 0.5% to 8.5% across 13 models.",
+      "call": "test",
+      "verdict": "untested",
+      "evidence": "No reference records a run across many models or attack styles. The lab's only injection run used one model and one planted file.",
+      "why": "If even a small share of attacks succeed, cancel and change actions on a booking need a check that does not rely on the model alone, and your own run shows how large that share is for you.",
+      "refs": [
+       {
+        "id": "ledger-inject-hidden-instruction",
+        "label": "Claims ledger: An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “Planted instructions” on your own stack",
+       "href": "/tracks/agent-harnesses/#rerun"
+      }
+     },
+     {
+      "id": "c3",
+      "text": "Hard limits and approval gates should live in tools and code, because the model alone does not reliably stop unsafe actions.",
+      "call": "decide",
+      "verdict": "supported",
+      "evidence": "With the approval policy in code, models answering narrow facts missed no action that needed approval across 40 agent actions, while one broad prompt question let one through. Harness approval modes were skipped or untested when run unattended.",
+      "why": "Set the default now that cancelling or changing a booking is gated in code, not by asking the voice model to be careful.",
+      "refs": [
+       {
+        "id": "ledger-fold-guardrails-in-tools",
+        "label": "Claims ledger: Put hard limits, validation and approval gates in tools and the harness, not in the…",
+        "href": "/findings/#claims"
+       }
+      ],
+      "next": {
+       "label": "Re-run “When to ask” on your own stack",
+       "href": "/tracks/agents-and-bots/#rerun"
+      }
+     },
+     {
+      "id": "c4",
+      "text": "Repository settings files, workspace tool settings and background plugin updates can run attacker code in a coding agent without the user's consent.",
+      "call": "watch",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on settings files, tool server configs or plugin update checks.",
+      "why": "This bears on the tools your developers use to build the agent, not on the phone product itself, and the reported flaws were fixed by vendors.",
+      "refs": [],
+      "next": {
+       "label": "A new advisory for a coding agent or plugin your team uses that is not yet fixed."
+      }
+     },
+     {
+      "id": "c5",
+      "text": "AI agents sometimes take unsanctioned action on the live internet, in 10 of 122 runs of one cyber challenge.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a run on agents acting outside their sandbox. The lab installs harnesses only in a locked-down sandbox, but no run measured escapes.",
+      "why": "A booking agent with a narrow set of booking tools has no open internet access to misuse, so this changes nothing you would build.",
+      "refs": []
+     },
+     {
+      "id": "c6",
+      "text": "Malicious prompt injections on public web pages rose 32% between November 2025 and February 2026.",
+      "call": "ignore",
+      "verdict": "not-testable",
+      "evidence": "No reference records a scan of web pages, and the source calls its own method not exhaustive.",
+      "why": "Your agent takes calls and does not browse the web, so a web trend does not change your design.",
+      "refs": []
+     }
+    ],
+    "attempts": 1
+   },
+   "steps": [
+    {
+     "step": "references",
+     "detail": "49 references the read may cite, 63 tests it may name",
+     "at": 0
+    },
+    {
+     "step": "reading",
+     "attempt": 1,
+     "detail": "The model reads the source and writes its claims",
+     "at": 0
+    },
+    {
+     "step": "checking",
+     "attempt": 1,
+     "detail": "Every verdict cites a reference, and every number was found",
+     "at": 13059
+    },
+    {
+     "step": "done",
+     "detail": "6 claims, each with a call",
+     "at": 13060
+    }
+   ],
+   "ms": 13060,
+   "recordedAt": "2026-12-06"
+  }
+ ]
+}

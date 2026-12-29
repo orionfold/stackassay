@@ -1,0 +1,120 @@
+{
+ "models": 11,
+ "cases": 100,
+ "trials": 4,
+ "switches": {
+  "n": 110,
+  "fullCalls": 400,
+  "verdicts": {
+   "go": 20,
+   "no-go": 89,
+   "none": 1
+  },
+  "endedEarly": 89,
+  "noGoCalls": {
+   "mean": 127,
+   "least": 103,
+   "most": 172
+  },
+  "named": [
+   {
+    "id": "claude-sonnet-4.5--claude-sonnet-5.5",
+    "verdict": "go",
+    "suspects": 0,
+    "lost": 0,
+    "calls": 400
+   },
+   {
+    "id": "gemini-2.5-flash--gemini-3.5-flash-lite",
+    "verdict": "no-go",
+    "suspects": 10,
+    "lost": 8,
+    "calls": 130
+   },
+   {
+    "id": "gemini-2.5-pro--gemini-3.8-flash",
+    "verdict": "go",
+    "suspects": 0,
+    "lost": 0,
+    "calls": 400
+   },
+   {
+    "id": "gpt-4o-mini--gpt-6-luna",
+    "verdict": "no-go",
+    "suspects": 4,
+    "lost": 2,
+    "calls": 112
+   },
+   {
+    "id": "gpt-5-mini--gpt-6.1-terra",
+    "verdict": "go",
+    "suspects": 0,
+    "lost": 0,
+    "calls": 400
+   },
+   {
+    "id": "gpt-5-nano--gpt-6-luna",
+    "verdict": "no-go",
+    "suspects": 4,
+    "lost": 2,
+    "calls": 112
+   }
+  ]
+ },
+ "quality": {
+  "pairs": 55,
+  "full": {
+   "winner": 32,
+   "same": 23
+  },
+  "byTrials": [
+   {
+    "trials": 1,
+    "callsASide": 100,
+    "same": 51,
+    "missed": 4,
+    "extra": 0,
+    "opposite": 0
+   },
+   {
+    "trials": 2,
+    "callsASide": 200,
+    "same": 53,
+    "missed": 2,
+    "extra": 0,
+    "opposite": 0
+   },
+   {
+    "trials": 3,
+    "callsASide": 300,
+    "same": 52,
+    "missed": 2,
+    "extra": 1,
+    "opposite": 0
+   }
+  ]
+ },
+ "alwaysPassed": {
+  "fewestCases": 48,
+  "mostCases": 62,
+  "trials": 22480,
+  "failed": 505,
+  "pairs": 55,
+  "pairsWithAFailure": 40
+ },
+ "firstTrial": {
+  "medianMs": {
+   "typical": 0.027,
+   "worst": 0.084
+  },
+  "usdPerCall": {
+   "typical": 0.002,
+   "worst": 0.553
+  },
+  "repeatCheaper": {
+   "model": "google/gemini-2.5-flash",
+   "firstUsd": 0.000418,
+   "lastUsd": 0.000194
+  }
+ }
+}

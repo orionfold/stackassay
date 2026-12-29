@@ -1,0 +1,89 @@
+{
+ "outcome": "Stolen copies of a course found across file hosts, marketplaces and chat groups and removed, checked by each link returning gone.",
+ "check": "each link returning gone",
+ "from": {
+  "id": "pirated-course-takedowns-for-course-creators",
+  "name": "Pirated course takedowns for course creators"
+ },
+ "card": {
+  "rank": 3,
+  "buyer": "Creators selling courses above $200",
+  "why": "The creator finds their course on a resale site at a tenth of the price",
+  "risk": "Takedown services already exist and pirates repost",
+  "fields": [
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   },
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$200-500 per month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Delister: Piracy takedowns for course creators (Delister)",
+      "where": "https://delister.co/"
+     },
+     {
+      "title": "Best DMCA Takedown Services for Course Creators (2026) (DMCA Masters)",
+      "where": "https://dmcamasters.com/resources/best-dmca-takedown-services-for-course-creators"
+     },
+     {
+      "title": "KOHZA, Professional Piracy Removal (KOHZA)",
+      "where": "https://kohza.org/"
+     },
+     {
+      "title": "DMCA Takedowns (DMCA.com)",
+      "where": "https://www.dmca.com/takedowns.aspx"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

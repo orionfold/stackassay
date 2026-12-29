@@ -1,0 +1,83 @@
+{
+ "outcome": "A suspended listing is reinstated with the evidence pack the review asks for, then kept accurate each month across hours, services and photos.",
+ "from": {
+  "id": "google-business-profile-reinstatement-and-upkeep-for-local-trades",
+  "name": "Google Business Profile reinstatement and upkeep for local trades"
+ },
+ "card": {
+  "rank": 57,
+  "buyer": "Plumbers, locksmiths, movers and other local trades whose listing was suspended",
+  "why": "A suspended listing stops calls the same day",
+  "risk": "The outcome rests on Google's review; cheap freelancers",
+  "fields": [
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   },
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "sprout",
+   "who": "A marketing operations lead"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$300-600 per reinstatement, then $50 a month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Google Business Profile Reinstatement Service (Whitespark)",
+      "where": "https://whitespark.ca/gbp-reinstatement-service/"
+     },
+     {
+      "title": "Google Business Profile Suspension Help (Sterling Sky)",
+      "where": "https://www.sterlingsky.ca/google-business-profile-suspension-help/"
+     },
+     {
+      "title": "Google Business Profile Management Pricing: The Complete Guide (Merchynt)",
+      "where": "https://merchynt.com/post/google-my-business-management-pricing"
+     },
+     {
+      "title": "Google My Business reinstatement and management (Steady Demand)",
+      "where": "http://www.steadydemand.com/reinstatement.html"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

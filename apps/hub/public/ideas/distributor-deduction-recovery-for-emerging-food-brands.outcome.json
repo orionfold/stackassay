@@ -1,0 +1,61 @@
+{
+ "outcome": "Invalid UNFI and KeHE deductions are disputed with backup documents and the brand receives recovered credits, checked against remittance statements.",
+ "check": "remittance statements",
+ "from": {
+  "id": "distributor-deduction-recovery-for-emerging-food-brands",
+  "name": "Distributor deduction recovery for emerging food brands"
+ },
+ "card": {
+  "rank": 32,
+  "buyer": "Founders and finance leads of food and beverage brands with $1-30M revenue selling through natural distributors",
+  "why": "Deductions take 10-20% of distributor revenue and dispute windows close in 90 days",
+  "risk": "distributor portals change and recovery lags by months",
+  "fields": [
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": null,
+   "empty": "No page read for this brief states its price, so the brief’s own estimate is not carried here."
+  }
+ }
+}

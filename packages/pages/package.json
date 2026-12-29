@@ -1,0 +1,42 @@
+{
+  "name": "@stackassay/pages",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The lab's research pages (tracks, findings, stories, Stacks, the hero map) as bodies any app can wrap in its own shell, with links resolved and actions filled by that app (ADR 0039).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./profile": "./src/profile.ts",
+    "./manifest": "./src/manifest.ts",
+    "./personalize": "./src/personalize.ts",
+    "./story.css": "./story.css",
+    "./stories": "./src/stories.ts",
+    "./shared": "./src/shared.ts",
+    "./books": "./src/books.ts",
+    "./bridge": "./src/Bridge.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@stackassay/inform": "workspace:*",
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/scenes": "workspace:*",
+    "@stackassay/tracks": "workspace:*",
+    "lucide-react": "1.78.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "happy-dom": "21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

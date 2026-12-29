@@ -1,0 +1,272 @@
+{
+ "pages": 543,
+ "changed": {
+  "briefs": 65,
+  "answers": 39
+ },
+ "briefs": {
+  "surprise-billing-dispute-packets-for-out-of-network-providers": {
+   "pages": 9,
+   "changed": "2026-12-05"
+  },
+  "multi-state-charitable-solicitation-registration-for-small-nonprofits": {
+   "pages": 17,
+   "changed": "2026-12-05"
+  },
+  "pirated-course-takedowns-for-course-creators": {
+   "pages": 12,
+   "changed": "2026-12-05"
+  },
+  "multi-state-contractor-licence-applications-and-renewals": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "state-payroll-tax-account-registration-for-remote-hires": {
+   "pages": 12,
+   "changed": "2026-12-05"
+  },
+  "multi-state-medical-licence-applications-for-telehealth-clinicians": {
+   "pages": 9,
+   "changed": "2026-12-05"
+  },
+  "epub-accessibility-remediation-for-publisher-backlists": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "epub-accessibility-remediation-for-the-european-accessibility-act": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "lodging-tax-filings-for-short-term-rental-hosts": {
+   "pages": 14,
+   "changed": "2026-12-05"
+  },
+  "ecovadis-and-supplier-sustainability-assessments-completed": {
+   "pages": 6,
+   "changed": "2026-12-07"
+  },
+  "retailer-item-setup-for-small-suppliers": {
+   "pages": 8,
+   "changed": "2026-12-05"
+  },
+  "home-care-licence-application-and-policy-manuals": {
+   "pages": 8,
+   "changed": "2026-12-05"
+  },
+  "chargeback-dispute-packets-for-subscription-and-travel-merchants": {
+   "pages": 8,
+   "changed": "2026-12-05"
+  },
+  "continuing-education-course-approval-applications-by-board": {
+   "pages": 7,
+   "changed": "2026-12-05"
+  },
+  "safety-data-sheets-for-small-chemical-formulators": {
+   "pages": 17,
+   "changed": "2026-12-07"
+  },
+  "deduction-recovery-for-food-brands-selling-through-distributors": {
+   "pages": 15,
+   "changed": "2026-12-05"
+  },
+  "lobbying-disclosure-filings-for-small-lobbying-firms": {
+   "pages": 10,
+   "changed": "2026-12-05"
+  },
+  "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts": {
+   "pages": 15,
+   "changed": "2026-12-07"
+  },
+  "amazon-vendor-shortage-and-chargeback-disputes": {
+   "pages": 5,
+   "changed": "2026-12-05"
+  },
+  "course-material-accessibility-remediation-for-public-colleges": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "multi-state-charitable-solicitation-registration": {
+   "pages": 11,
+   "changed": "2026-12-07"
+  },
+  "google-business-profile-suspension-appeals-and-reinstatement": {
+   "pages": 6,
+   "changed": "2026-12-05"
+  },
+  "student-data-privacy-agreement-desk-for-edtech-vendors": {
+   "pages": 6,
+   "changed": "2026-12-05"
+  },
+  "app-store-deadline-updates-for-apps-whose-developer-left": {
+   "pages": 11,
+   "changed": "2026-12-05"
+  },
+  "provider-credentialing-and-payer-enrolment-for-small-groups": {
+   "pages": 16,
+   "changed": "2026-12-07"
+  },
+  "material-compliance-declarations-for-component-makers": {
+   "pages": 16,
+   "changed": "2026-12-07"
+  },
+  "county-specific-eviction-filing-packets-for-property-managers": {
+   "pages": 13,
+   "changed": "2026-12-07"
+  },
+  "sign-permit-packets-for-sign-companies": {
+   "pages": 13,
+   "changed": "2026-12-07"
+  },
+  "google-business-profile-suspension-reinstatement": {
+   "pages": 6,
+   "changed": "2026-12-05"
+  },
+  "nonresident-pharmacy-licences-across-states": {
+   "pages": 8,
+   "changed": "2026-12-07"
+  },
+  "dissertation-formatting-to-the-university-template": {
+   "pages": 15,
+   "changed": "2026-12-05"
+  },
+  "distributor-deduction-recovery-for-emerging-food-brands": {
+   "pages": 8,
+   "changed": "2026-12-07"
+  },
+  "state-nursing-licence-packets-for-foreign-trained-nurses": {
+   "pages": 11,
+   "changed": "2026-12-05"
+  },
+  "delivery-platform-error-charge-disputes-for-restaurants": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "short-term-rental-permit-applications-and-renewals": {
+   "pages": 9,
+   "changed": "2026-12-05"
+  },
+  "lien-sale-and-abandoned-vehicle-notices-for-towing-companies": {
+   "pages": 16,
+   "changed": "2026-12-07"
+  },
+  "security-questionnaire-completion-for-software-vendors": {
+   "pages": 19,
+   "changed": "2026-12-05"
+  },
+  "insurance-eligibility-checked-before-every-dental-appointment": {
+   "pages": 26,
+   "changed": "2026-12-05"
+  },
+  "form-5472-and-pro-forma-1120-for-foreign-owned-llcs": {
+   "pages": 14,
+   "changed": "2026-12-05"
+  },
+  "counterfeit-and-infringement-takedowns-on-marketplaces": {
+   "pages": 16,
+   "changed": "2026-12-05"
+  },
+  "brief-cite-checking-and-court-rule-formatting-for-small-firms": {
+   "pages": 17,
+   "changed": "2026-12-07"
+  },
+  "iep-review-and-meeting-preparation-report-for-parents": {
+   "pages": 11,
+   "changed": "2026-12-07"
+  },
+  "marketplace-seller-reinstatement-appeals": {
+   "pages": 11,
+   "changed": "2026-12-05"
+  },
+  "foreign-registration-and-annual-reports-for-remote-tiny-companies": {
+   "pages": 12,
+   "changed": "2026-12-05"
+  },
+  "children-s-product-certificates-and-test-plans-for-importers": {
+   "pages": 6,
+   "changed": "2026-12-05"
+  },
+  "water-and-wastewater-operator-exam-preparation-by-state": {
+   "pages": 9,
+   "changed": "2026-12-07"
+  },
+  "visa-sponsoring-employer-job-feed-for-international-graduates": {
+   "pages": 3
+  },
+  "speed-to-lead-phone-and-text-responder-for-home-services": {
+   "pages": 22,
+   "changed": "2026-12-10"
+  },
+  "harassment-prevention-training-with-completion-records": {
+   "pages": 11,
+   "changed": "2026-12-10"
+  },
+  "catch-up-bookkeeping-for-businesses-behind-on-their-books": {
+   "pages": 9,
+   "changed": "2026-12-05"
+  },
+  "short-term-rental-permits-obtained-and-renewed-for-hosts": {
+   "pages": 6,
+   "changed": "2026-12-05"
+  },
+  "visa-application-checks-and-packets-for-travellers": {
+   "pages": 9,
+   "changed": "2026-12-05"
+  },
+  "coach-background-and-safety-training-checks-for-youth-leagues": {
+   "pages": 15,
+   "changed": "2026-12-05"
+  },
+  "medicaid-billing-and-visit-verification-clean-up-for-home-care": {
+   "pages": 12,
+   "changed": "2026-12-07"
+  },
+  "10dlc-brand-and-campaign-registration-approved-first-time": {
+   "pages": 11,
+   "changed": "2026-12-05"
+  },
+  "dmarc-enforcement-without-breaking-mail": {
+   "pages": 13,
+   "changed": "2026-12-05"
+  },
+  "google-business-profile-reinstatement-and-upkeep-for-local-trades": {
+   "pages": 14,
+   "changed": "2026-12-05"
+  },
+  "pci-dss-self-assessment-completion-for-small-merchants": {
+   "pages": 15,
+   "changed": "2026-12-05"
+  },
+  "written-information-security-plans-for-tax-preparers": {
+   "pages": 14,
+   "changed": "2026-12-07"
+  },
+  "benefit-manager-audit-response-packets-for-independent-pharmacies": {
+   "pages": 9,
+   "changed": "2026-12-07"
+  },
+  "new-entrant-safety-audit-preparation-for-new-carriers": {
+   "pages": 7,
+   "changed": "2026-12-04"
+  },
+  "catch-up-bookkeeping-for-sole-proprietors-years-behind": {
+   "pages": 14,
+   "changed": "2026-12-05"
+  },
+  "10dlc-and-toll-free-messaging-registration-approvals": {
+   "pages": 9,
+   "changed": "2026-12-04"
+  },
+  "hacked-wordpress-site-cleanup-and-hardening": {
+   "pages": 11,
+   "changed": "2026-12-05"
+  },
+  "supabase-and-firebase-access-rule-audit-with-fixes-shipped": {
+   "pages": 10,
+   "changed": "2026-12-05"
+  },
+  "production-readiness-audit-for-ai-built-apps": {
+   "pages": 8,
+   "changed": "2026-12-05"
+  }
+ }
+}

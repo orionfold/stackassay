@@ -1,0 +1,4 @@
+{
+ "step": 1,
+ "ticket": "Add `split_weight(grams, boxes)` to `parcels`: split a weight across `boxes` boxes so that they add up to it."
+}

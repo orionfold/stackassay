@@ -1,0 +1,84 @@
+{
+ "outcome": "State, county and city occupancy tax returns filed each period from the host's booking data, checked by filing confirmations and zero notices.",
+ "check": "filing confirmations and zero notices",
+ "from": {
+  "id": "lodging-tax-filings-for-short-term-rental-hosts",
+  "name": "Lodging tax filings for short-term rental hosts"
+ },
+ "card": {
+  "rank": 9,
+  "buyer": "Short-term rental hosts and small managers with direct bookings or uncollected local taxes",
+  "why": "Monthly or quarterly filing deadlines with penalties and permit revocation",
+  "risk": "an established filing vendor and booking platforms collecting more taxes themselves",
+  "fields": [
+   {
+    "id": "tax",
+    "name": "Tax",
+    "face": "clause"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$20-40 per property per month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "MyLodgeTax for Vrbo hosts (Avalara MyLodgeTax)",
+      "where": "https://www.avalara.com/mylodgetax/en/resources/vrbo.html"
+     },
+     {
+      "title": "MyLodgeTax for hotels and lodging businesses (property managers) (Avalara MyLodgeTax)",
+      "where": "https://www.avalara.com/mylodgetax/en/solutions/property-manager.html"
+     },
+     {
+      "title": "TIDY vs Avalara (MyLodgeTax) (TIDY)",
+      "where": "https://www.tidy.com/comparisons/avalara"
+     },
+     {
+      "title": "www.mylodgetax.com worth it? (BiggerPockets forum)",
+      "where": "https://www.biggerpockets.com/forums/530/topics/1100417-wwwmylodgetaxcom-worth-it"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

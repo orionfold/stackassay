@@ -1,0 +1,77 @@
+{
+ "outcome": "A suspended local business gets its evidence packet and appeal filed and the listing back on Maps; delivery is checked by the profile showing live.",
+ "unit": "reinstatement",
+ "check": "the profile showing live",
+ "from": {
+  "id": "google-business-profile-suspension-reinstatement",
+  "name": "Google Business Profile suspension reinstatement"
+ },
+ "card": {
+  "rank": 29,
+  "buyer": "Owners of local service businesses (locksmiths, contractors, clinics, law offices)",
+  "why": "Google suspends the profile and calls stop the same day",
+  "risk": "Google decides, and repeat denials cannot be forced",
+  "fields": [
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "sprout",
+   "who": "A marketing operations lead"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$300-900 per reinstatement",
+    "usd": {
+     "low": 300,
+     "high": 900
+    },
+    "per": "reinstatement"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Google Business Profile Suspension Help (Sterling Sky)",
+      "where": "https://www.sterlingsky.ca/google-business-profile-suspension-help/"
+     },
+     {
+      "title": "GBP Reinstatement Service (Whitespark)",
+      "where": "https://whitespark.ca/gbp-reinstatement-service/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

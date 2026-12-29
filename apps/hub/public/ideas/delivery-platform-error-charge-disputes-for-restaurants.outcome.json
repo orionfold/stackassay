@@ -1,0 +1,79 @@
+{
+ "outcome": "Every disputable order adjustment on the delivery platforms prepared with its evidence for the restaurant to file itself inside the window, reported as dollars refunded.",
+ "from": {
+  "id": "delivery-platform-error-charge-disputes-for-restaurants",
+  "name": "Delivery-platform error charge disputes for restaurants"
+ },
+ "card": {
+  "rank": 34,
+  "buyer": "Independent restaurants and small groups selling through delivery apps",
+  "why": "Delivery platforms deduct for errors and the dispute window closes in days",
+  "risk": "DoorDash bars third-party portal access and third-party dispute filing, and Uber Eats takes disputes only from the restaurant’s own admin and manager users. Other delivery platforms could set the same rule",
+  "fields": [
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "8% of money recovered, or $29 a month for a small restaurant"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "When Small Refunds Become Big Losses (Checkmate (itsacheckmate.com))",
+      "where": "https://www.itsacheckmate.com/blog/when-small-refunds-become-big-losses"
+     },
+     {
+      "title": "Dispute Management Assistant (Orders.co)",
+      "where": "https://orders.co/dispute-management-assistant/"
+     },
+     {
+      "title": "Top tools to automate DoorDash disputes in 2026 (MindStick)",
+      "where": "https://www.mindstick.com/blog/307107/top-tools-to-automate-doordash-disputes-in-2026"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

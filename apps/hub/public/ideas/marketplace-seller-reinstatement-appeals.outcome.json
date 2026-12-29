@@ -1,0 +1,76 @@
+{
+ "outcome": "A plan of action and evidence file for a suspended Amazon, Walmart or Etsy account or listing, checked by the account being reinstated.",
+ "check": "the account being reinstated",
+ "from": {
+  "id": "marketplace-seller-reinstatement-appeals",
+  "name": "Marketplace seller reinstatement appeals"
+ },
+ "card": {
+  "rank": 43,
+  "buyer": "Suspended marketplace sellers",
+  "why": "The marketplace blocks all sales and holds funds until the appeal is accepted",
+  "risk": "outcome depends on the marketplace's opaque reviewers",
+  "fields": [
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$500-2,500 per appeal, part on reinstatement"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Account Rescue (SellerEngine)",
+      "where": "https://sellerengine.com/services/account-rescue/"
+     },
+     {
+      "title": "Amazon Account Reinstatement (AMZ Sellers Attorney)",
+      "where": "https://www.amazonsellers.attorney/amazon-account-reinstatement.html"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

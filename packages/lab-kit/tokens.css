@@ -1,0 +1,25 @@
+/* Generated from tokens/lab-kit.tokens.json by `pnpm --filter @stackassay/lab-kit build:tokens`. Do not edit. */
+:root {
+  --bg: #f9fafb; /* Page background and grey bands: the lightest grey that still reads apart from white. Was #f5f6f7. */
+  --surface: #ffffff; /* Panels and cards */
+  --surface-2: #eceef1; /* Inset areas and hovers */
+  --ink: #16181b; /* Primary text */
+  --ink-2: #474c54; /* Secondary text */
+  --ink-3: #5b616a; /* Tertiary text: 4.6:1 on surface-2. Was #8a867e (3.1:1) until audit:site failed it. */
+  --line: #dadee3; /* Borders and rules (not text) */
+  --accent: #0b63b6; /* Links and focus */
+  --highlight: #e7eff9; /* Selected and current-step tint (not text) */
+  --you: #155e9e; /* The person's turns and series: 4.7:1 on its own tints. Was #2f6fed. */
+  --ai: #0c6e56; /* The model's turns and series: 4.7:1 on its own tints. Was #12a37f. */
+  --warn: #a3370a; /* Warnings and failures: 4.7:1 on its own tints. Was #c2410c. */
+  --code-bg: #1b1b1f; /* Code block background */
+  --code-ink: #e6e4df; /* Code block text */
+  --brand-plate-1: #0b63b6; /* Mark: top plate (the accent). Brand mark only (ADR 0036): not for text, fills or charts */
+  --brand-plate-2: #13876d; /* Mark: second plate (ai, lightened). Brand mark only (ADR 0036): not for text, fills or charts */
+  --brand-plate-3: #d4961f; /* Mark: third plate (ochre); never text. Brand mark only (ADR 0036): not for text, fills or charts */
+  --brand-plate-4: #b8420f; /* Mark: bottom plate (warn, brightened). Brand mark only (ADR 0036): not for text, fills or charts */
+  --lk-font-sans: "Source Sans 3 Variable", ui-sans-serif, system-ui, sans-serif; /* UI and body text (DESIGN.md). Self-hosted, OFL. */
+  --lk-font-display: "Source Serif 4 Variable", Georgia, serif; /* Headlines and big numbers only, never body text (DESIGN.md). Self-hosted, OFL. */
+  --lk-font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace; /* Data, code, ids and receipts (DESIGN.md). Self-hosted, OFL. */
+  color-scheme: light;
+}

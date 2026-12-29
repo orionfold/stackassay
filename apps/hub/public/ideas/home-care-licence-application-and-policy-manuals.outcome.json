@@ -1,0 +1,91 @@
+{
+ "outcome": "A state-specific policy and procedure manual and the complete licence application for a new home care agency; checked by the state accepting it without deficiencies.",
+ "unit": "state licence",
+ "check": "the state accepting it without deficiencies",
+ "from": {
+  "id": "home-care-licence-application-and-policy-manuals",
+  "name": "Home care licence application and policy manuals"
+ },
+ "card": {
+  "rank": 12,
+  "buyer": "People starting a non-medical home care or home health agency",
+  "why": "The state will not issue a licence without the manuals and the application",
+  "risk": "Template sellers undercut on price",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "A home health administrator",
+   "said": "I write the policy manuals a home care agency needs for its licence. The state sends the file back for one missing policy."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$1,500-4,500 per state licence",
+    "usd": {
+     "low": 1500,
+     "high": 4500
+    },
+    "per": "state licence"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "TX Non Medical Homecare Initial Application policy and procedure manuals (Home Care Success Circle (Stan Store))",
+      "where": "https://stan.store/homecaresuccesscircle/p/txpolicy-and-procedure-manuals"
+     },
+     {
+      "title": "CarePolicy.US home page (CarePolicy.US)",
+      "where": "https://carepolicy.us"
+     },
+     {
+      "title": "Non-medical home care business bundle with PCS policy and procedure manual (coachrosalyn (Payhip))",
+      "where": "https://payhip.com/b/u19vq"
+     },
+     {
+      "title": "Steps to Obtain a Home Care Licensure (EatHealthy365)",
+      "where": "https://eathealthy365.com/steps-to-obtain-a-home-care-licensure/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

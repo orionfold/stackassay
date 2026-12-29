@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://stackassay.com/stories/</id>
+  <title>Stack Assay: Lab stories</title>
+  <subtitle>Why an AI trend matters, who the players are, what the outside evidence says and what our lab measured, one trend at a time.</subtitle>
+  <link rel="self" href="https://stackassay.com/stories/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://stackassay.com/stories/"/>
+  <author><name>Stack Assay</name></author>
+  <rights>Text under CC BY 4.0</rights>
+  <updated>2026-12-28T00:00:00Z</updated>
+  <entry>
+    <id>https://stackassay.com/stories/model-migration-to-stack/</id>
+    <title>Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time.</title>
+    <link rel="alternate" type="text/html" href="https://stackassay.com/stories/model-migration-to-stack/"/>
+    <link rel="alternate" type="text/markdown" href="https://stackassay.com/stories/model-migration-to-stack.md"/>
+    <published>2026-12-02T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Model vendors now retire models on dates, and each names a successor and tells teams to test before switching. We sent the same 100 calls to six retiring models and their named successors, four times each. One successor passed 80.0% of its trials against the old model's 79.5%, and under that score 8 calls that had always worked failed every time. One run of each model blamed a successor for 5 to 9 losses where 2 were real. Three of six successors got a no-go. The Model migration Stack is that check, kept in your repository. It records the model you run before it is retired, replays each candidate and says go or no-go with every lost case named. It is the first Stack with a station, one screen in your browser where you run each step, prove each fix on a replay and trace any number to its record.</summary>
+  </entry>
+  <entry>
+    <id>https://stackassay.com/stories/lab-to-platform/</id>
+    <title>A benchmark is a photograph of someone else's stack. We built the lab you run on your own.</title>
+    <link rel="alternate" type="text/html" href="https://stackassay.com/stories/lab-to-platform/"/>
+    <link rel="alternate" type="text/markdown" href="https://stackassay.com/stories/lab-to-platform.md"/>
+    <published>2026-11-24T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Teams now build on many AI layers at once, and each ships new versions faster than anyone re-checks the last result. Published benchmarks measure someone else's tasks on the day they ran, and research shows the same model service can behave very differently months later. Across three tracks our lab found results that turn on the stack around the model. One harness cost 4.9× as much per solved task as another on the same model, a pipeline passed no more tickets than one agent, and a leaderboard's winner flipped with the simulated user. Those answers belong to a stack, so they have to be measured on yours, and measured again. Assay Platform puts the lab on your machine, so you know by morning what got worse on your own work, start from the stacks that won, and ask the lab for answers checked against its numbers.</summary>
+  </entry>
+  <entry>
+    <id>https://stackassay.com/stories/simulated-customers-to-stack/</id>
+    <title>Simulated customers disagree on the best agent. We measured five, then built a screen that says so.</title>
+    <link rel="alternate" type="text/html" href="https://stackassay.com/stories/simulated-customers-to-stack/"/>
+    <link rel="alternate" type="text/markdown" href="https://stackassay.com/stories/simulated-customers-to-stack.md"/>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>Before a customer-facing agent goes live, teams now test it on simulated customers. A model plays a person with a hidden goal, the tools answer from mocks, and the conversation is scored. Published research finds these simulated customers easier to serve than people, and finds that the choice of simulator moves scores by up to 15.2 points. We put 3 agents in front of 5 simulated customers on 40 retail tasks. Every agent came first under at least one of them, by margins no larger than trial-to-trial noise, and only 2 of the 5 ranked a known-better agent first. We built the method into the agent simulation Stack, a pre-launch screen that runs on a team's own tools, never trusts one simulated customer, and names a winner only above the noise. In its own lab it matched our scores and declined to call a tie. It runs on your tools.</summary>
+  </entry>
+  <entry>
+    <id>https://stackassay.com/stories/factory-lab-to-stack/</id>
+    <title>Software factories sell pipelines of agents. We measured what they add, then built one.</title>
+    <link rel="alternate" type="text/html" href="https://stackassay.com/stories/factory-lab-to-stack/"/>
+    <link rel="alternate" type="text/markdown" href="https://stackassay.com/stories/factory-lab-to-stack.md"/>
+    <published>2026-11-23T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>By late 2026 large teams merge thousands of agent-written pull requests a week, and software factories sell the machinery around them. That machinery, from triggers and roles to a model per stage and a merge gate, is sold on vendor-defined numbers that are hard to compare. We studied the trend, then ran eight experiments on six ticket-style tasks with hidden checks. One agent passed 18/18 runs at 0.47¢ each; a planner, builder and reviewer pipeline passed the same at 3.8× the cost. Agents' own tests were green in every run, including 2 wrong ones, and review agents caught every planted bug while flagging many correct changes. We packaged the shape the evidence supports as the software factories Stack, ran it as an arm in its own lab, and explain here how it works and who it suits, so teams start from what held up and keep up as agents change.</summary>
+  </entry>
+  <entry>
+    <id>https://stackassay.com/stories/harness-bench-to-stack/</id>
+    <title>The harness is the new product layer. We measured four of them, then built one.</title>
+    <link rel="alternate" type="text/html" href="https://stackassay.com/stories/harness-bench-to-stack/"/>
+    <link rel="alternate" type="text/markdown" href="https://stackassay.com/stories/harness-bench-to-stack.md"/>
+    <published>2026-11-20T00:00:00Z</published>
+    <updated>2026-12-28T00:00:00Z</updated>
+    <summary>In 2026 most professional developers use a coding agent every week, and the product they choose is less a model than a harness (the loop, tools, memory and sandbox around the model). Vendors, open-source projects and gateways now compete on that layer, and public benchmarks disagree on how much it matters. We studied the trend, then ran four leading harnesses on one model across five experiments. All four solved all 168 of our runs; they differed in cost, by 4.9× per solved task, mostly through prompt caching, and in how safely they can be driven from code and where they keep memory. Two independent papers found the same shape. We packaged the method and the defaults as the agent harnesses Stack, ran it as an arm in its own lab, and describe how a team uses it to know what wins on its tasks and keep up as harnesses change.</summary>
+  </entry>
+</feed>

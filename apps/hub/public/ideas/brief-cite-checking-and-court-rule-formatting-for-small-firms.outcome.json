@@ -1,0 +1,90 @@
+{
+ "outcome": "A brief returned with every citation verified against the source, quotes checked, a table of authorities and local-rule formatting; checked by the clerk accepting the filing and zero bad cites.",
+ "unit": "brief",
+ "check": "the clerk accepting the filing and zero bad cites",
+ "from": {
+  "id": "brief-cite-checking-and-court-rule-formatting-for-small-firms",
+  "name": "Brief cite-checking and court-rule formatting for small firms"
+ },
+ "card": {
+  "rank": 41,
+  "buyer": "Solo and small litigation firms filing in state and federal courts",
+  "why": "Filing deadline, clerk rejection, and sanctions for fabricated citations",
+  "risk": "A missed bad citation becomes the firm's sanction and our reputation",
+  "fields": [
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "writing-editorial-media",
+    "name": "Writing and media",
+    "face": "hop"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-400 per brief",
+    "usd": {
+     "low": 150,
+     "high": 400
+    },
+    "per": "brief"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Pricing (TypeLaw)",
+      "where": "https://www.typelaw.com/pricing"
+     },
+     {
+      "title": "Pricing (Clearbrief)",
+      "where": "https://clearbrief.com/pricing"
+     },
+     {
+      "title": "Pricing (BriefCatch)",
+      "where": "https://www.briefcatch.com/pricing"
+     },
+     {
+      "title": "Home page (LAWCLERK)",
+      "where": "https://www.lawclerk.legal/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "outcome": "A complete visa application with photos and supporting documents checked against the consulate's list, verified by acceptance at submission.",
+ "unit": "application",
+ "from": {
+  "id": "visa-application-checks-and-packets-for-travellers",
+  "name": "Visa application checks and packets for travellers"
+ },
+ "card": {
+  "rank": 52,
+  "buyer": "Leisure and business travellers and small tour operators",
+  "why": "The trip date and consulate appointment",
+  "risk": "many visa agencies and governments moving to simple e-visas",
+  "fields": [
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   },
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "atlas",
+   "who": "A support lead"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$39-129 per application",
+    "usd": {
+     "low": 39,
+     "high": 129
+    },
+    "per": "application"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "CIBTvisas Visa Pre-Check (CIBTvisas)",
+      "where": "https://cibtvisas.com/visa-pre-check-service"
+     },
+     {
+      "title": "Service Fees (CIBTvisas)",
+      "where": "https://cibtvisas.com/service-fees"
+     },
+     {
+      "title": "iVisa+ (iVisa)",
+      "where": "https://www.ivisa.com/plus"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

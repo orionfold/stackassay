@@ -1,0 +1,83 @@
+{
+ "outcome": "An employer gets state-specific interactive training delivered to every employee and a dated completion record per person for inspection.",
+ "from": {
+  "id": "harassment-prevention-training-with-completion-records",
+  "name": "Harassment-prevention training with completion records"
+ },
+ "card": {
+  "rank": 49,
+  "buyer": "Owners and HR leads at small employers in California, New York, Illinois and Connecticut",
+  "why": "State laws require training on a fixed cycle and within months of hire",
+  "risk": "price already driven to the floor by course vendors and payroll bundles",
+  "fields": [
+   {
+    "id": "hr-recruiting",
+    "name": "HR and recruiting",
+    "face": "sprout"
+   },
+   {
+    "id": "education-training",
+    "name": "Education",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "sprout",
+   "who": "Someone from hr and recruiting"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$10-25 per employee per year"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "California sexual harassment prevention training courses (Coggno)",
+      "where": "https://www.coggno.com/online-courses/california-sexual-harassment-prevention-training"
+     },
+     {
+      "title": "Traliant pricing (Traliant)",
+      "where": "https://www.traliant.com/pricing/"
+     },
+     {
+      "title": "EasyLlama pricing (EasyLlama)",
+      "where": "https://www.easyllama.com/pricing"
+     },
+     {
+      "title": "Free sexual harassment training vs EasyLlama (EasyLlama)",
+      "where": "https://easyllama.com/blog/free-sexual-harassment-training-vs-easyllama"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

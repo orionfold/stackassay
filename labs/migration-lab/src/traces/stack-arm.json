@@ -1,0 +1,68 @@
+{
+ "engine": "model-migration@0.1.0",
+ "answers": 4400,
+ "compared": 4400,
+ "differ": [],
+ "pairs": [
+  {
+   "id": "claude-sonnet-4.5--claude-sonnet-5.5",
+   "stackVerdict": "go",
+   "labVerdict": "go",
+   "stackLost": 0,
+   "labLost": 0,
+   "sameKind": 100,
+   "cases": 100
+  },
+  {
+   "id": "gemini-2.5-flash--gemini-3.5-flash-lite",
+   "stackVerdict": "no-go",
+   "labVerdict": "no-go",
+   "stackLost": 8,
+   "labLost": 8,
+   "sameKind": 100,
+   "cases": 100
+  },
+  {
+   "id": "gemini-2.5-pro--gemini-3.8-flash",
+   "stackVerdict": "go",
+   "labVerdict": "go",
+   "stackLost": 0,
+   "labLost": 0,
+   "sameKind": 100,
+   "cases": 100
+  },
+  {
+   "id": "gpt-4o-mini--gpt-6-luna",
+   "stackVerdict": "no-go",
+   "labVerdict": "no-go",
+   "stackLost": 2,
+   "labLost": 2,
+   "sameKind": 100,
+   "cases": 100
+  },
+  {
+   "id": "gpt-5-mini--gpt-6.1-terra",
+   "stackVerdict": "go",
+   "labVerdict": "go",
+   "stackLost": 0,
+   "labLost": 0,
+   "sameKind": 100,
+   "cases": 100
+  },
+  {
+   "id": "gpt-5-nano--gpt-6-luna",
+   "stackVerdict": "no-go",
+   "labVerdict": "no-go",
+   "stackLost": 2,
+   "labLost": 2,
+   "sameKind": 100,
+   "cases": 100
+  }
+ ],
+ "planted": {
+  "expected": 100,
+  "expectedPassed": 100,
+  "wrong": 240,
+  "wrongCaught": 240
+ }
+}

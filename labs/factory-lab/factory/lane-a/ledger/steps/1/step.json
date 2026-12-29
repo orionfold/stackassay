@@ -1,0 +1,4 @@
+{
+ "step": 1,
+ "ticket": "Add `split(amount, parts)` to `ledger`: split an amount into `parts` shares that add up to it."
+}

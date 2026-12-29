@@ -1,0 +1,84 @@
+{
+ "outcome": "A complete permit or registration application for the property's city (forms, floor plan, safety checklist, neighbour notices), checked by the permit number issued.",
+ "check": "the permit number issued",
+ "from": {
+  "id": "short-term-rental-permit-applications-and-renewals",
+  "name": "Short-term rental permit applications and renewals"
+ },
+ "card": {
+  "rank": 35,
+  "buyer": "Short-term rental hosts and property managers",
+  "why": "Booking platforms delist properties without a permit number; city fines",
+  "risk": "cities cap or ban permits",
+  "fields": [
+   {
+    "id": "real-estate",
+    "name": "Real estate",
+    "face": "clause"
+   },
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "Someone from real estate"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$250-600 per application, $100 per renewal"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "MyLodgeTax for hotels and lodging businesses (property manager page) (Avalara MyLodgeTax)",
+      "where": "https://www.avalara.com/mylodgetax/en/solutions/property-manager.html"
+     },
+     {
+      "title": "MyLodgeTax for Vrbo hosts (Avalara MyLodgeTax)",
+      "where": "https://www.avalara.com/mylodgetax/en/resources/vrbo.html"
+     },
+     {
+      "title": "Avalara MyLodgeTax Review: Lodging Tax Compliance (2026) (STR Specialist)",
+      "where": "https://strspecialist.com/reviews/avalara-mylodgetax-tax-compliance-review"
+     },
+     {
+      "title": "Short-Term Rental Property Permit Renewals (scam notice) (Metro Nashville Codes)",
+      "where": "https://www.nashville.gov/departments/codes/strp-scam-notice"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,161 @@
+import type { Track } from '@stackassay/lab-kit'
+import { explorablesPlayers } from './players/explorables'
+
+export const explorables: Track = {
+  id: 'explorables',
+  title: 'Explorables',
+  tagline: 'Interactive visual explanations made with models',
+  asOf: '2026-11-17',
+  status: 'built',
+  appUrl: 'http://localhost:5180/',
+  accent: '#0f766e',
+  framing:
+    'Explorable explanations such as Bret Victor’s essays, Distill and Bartosz Ciechanowski’s pages used to take an expert weeks. Now an agent makes one in a minute. Claude draws interactive visuals inline (March 2026), Gemini writes a custom page per question, and Claude Code skills turn a codebase or a lecture into an animated walkthrough. Sites such as designed-to-scale show the other way to build them, with a small domain grammar (servers, requests, failures, metrics), one renderer and every lesson written as data. Generative UI asks whether an interface works; design systems ask whether it is on-brand. This track asks what neither does, which is whether the explanation is true, whether it works when you touch it, and whether it teaches.',
+  findings: [
+    {
+      title: 'A grammar makes explainers work and pass WCAG by default',
+      body: 'Every page drawn from a model’s scene (31 of 31) loaded, stepped through and passed axe-core’s WCAG 2.2 A/AA rules, and all 260 of its controls did something. Among bespoke pages from the same briefs, 2 crashed on load (Sonnet 5.5, token bucket, both runs), 5 of 76 controls did nothing, and 8 of 32 failed WCAG (contrast, target size). The renderer owns what breaks.',
+    },
+    {
+      title: 'The concepts are right; the numbers are not',
+      body: 'The judge found no stated fact contradicted, and 98% of facts conveyed from scenes vs 85% from bespoke code (91% excluding the crashed pages). But 47% of bespoke pages and 39% of scene pages showed a number or state that disagrees with their own text, such as a 90% hit rate after 2 hits and 2 misses, a queue “draining” while arrivals exceed processing, or counters going backwards. The gap is within the judge’s own noise (re-judging the same 31 scenes moved the count from 10 to 12). Models explain mechanisms well and do arithmetic badly, whatever they write.',
+    },
+    {
+      title: 'Specs are smaller and faster',
+      body: 'A scene took about 1.6k output tokens from Haiku 5.5 vs 3.6k for a bespoke page (characters ÷ 4), and Sonnet 5.5 answered in 16.7 s vs 23.8 s (p50). The grammar moves layout, animation and the step player out of every answer into one renderer.',
+    },
+    {
+      title: 'Lessons as data can be checked',
+      body: 'designed-to-scale writes all 40 lessons as data in a closed vocabulary drawn by one engine. In our grammar a structural check caught a request routed through a service the same step showed as down. A reader sees that error, but a source review of bespoke code would not. One scene failed validation on a metric label 1 character too long, so the grammar can also be too strict.',
+    },
+    {
+      title: 'One scene, five views, nothing re-asked',
+      body: 'Every one of the 31 recorded scenes was drawn four more ways with no model call (isometric, flat 2D, a sequence diagram and charts of the metrics across steps). All 124 pages loaded, stepped, passed WCAG and kept 260/260 controls working, at 16–23 kB each. A three.js view adds orbitable depth but is invisible to axe-core and screen readers, so it ships with a text summary and live narration. Only the charts show a metric’s trend across steps, which is where the inconsistent numbers of Experiment 1 are easiest to see.',
+    },
+    {
+      title: 'Runtime visual answers ship without a truth check',
+      body: 'Claude (inline visuals, March 2026), Gemini (dynamic view, November 2025) and ChatGPT now draw interactive explanations per question. Google’s own post admits “occasional inaccuracies” and publishes no preference numbers; chart benchmarks (VisEval, nvBench) score charts from data, not explanations. Nobody publishes how often these are true.',
+    },
+  ],
+  layers: [
+    { name: 'Learning outcomes', eg: 'quiz lift vs a text answer; no public benchmark', maturity: 'frontier', experiment: 'Experiment 6' },
+    { name: 'Truth checking', eg: 'fact-check skills (explain-this), model judges, simulation invariants', maturity: 'frontier', experiment: 'Experiment 4' },
+    { name: 'Computed numbers', eg: 'metrics simulated from flows and rates instead of written by the model (designed-to-scale’s flows carry rates)', maturity: 'frontier', experiment: 'Experiment 3' },
+    { name: 'Domain scene grammars', eg: 'designed-to-scale’s lesson specs; this lab’s Scene grammar', maturity: 'emerging', experiment: 'Experiment 1' },
+    { name: 'Runtime visual answers', eg: 'Claude inline visuals, Gemini dynamic view, ChatGPT concept modules', maturity: 'emerging', experiment: 'Experiment 5' },
+    { name: 'Explainer authoring skills', eg: 'Claude Code explainer and walkthrough skills, frontend-design, algorithmic-art', maturity: 'emerging', experiment: 'Experiment 1' },
+    { name: 'Chart and diagram tools for agents', eg: 'AntV mcp-server-chart, Vega-Lite MCP, Excalidraw MCP, Mermaid', maturity: 'converging' },
+    { name: 'Visual forms', eg: 'isometric scenes (Isoflow, designed-to-scale), sequence diagrams (LikeC4, Ilograph), charts, 3D (three.js), timeline engines (Manim, Motion Canvas, Remotion)', maturity: 'converging', experiment: 'Experiment 2' },
+    { name: 'Rendering', eg: 'SVG, canvas, D3, p5.js, three.js', maturity: 'commodity' },
+  ],
+  choices: [
+    {
+      title: 'Output form: what the model writes',
+      items: [
+        { key: 'code', name: 'Bespoke code', what: 'The model writes the whole page, with its diagram, animation and controls.', who: 'Claude inline visuals, Gemini dynamic view, explainer skills, Simon Willison’s interactive explanations', strengths: 'Anything is possible; one file to share.', costs: 'Every page re-implements layout, animation and accessibility; no structure to check against.' },
+        { key: 'spec', name: 'Spec in a domain grammar', what: 'The model writes data in a closed vocabulary; one renderer draws every lesson.', who: 'designed-to-scale (hand-authored), this lab’s Scene grammar', strengths: 'The renderer owns animation and accessibility; the diagram can be checked for internal consistency.', costs: 'Limited to what the grammar can say; a grammar per domain.' },
+        { key: 'tool', name: 'Chart tool call', what: 'The model picks a chart type and passes data to an MCP tool.', who: 'AntV mcp-server-chart, Vega-Lite MCP, Excalidraw MCP', strengths: 'Correct rendering of standard charts.', costs: 'Charts only, with no steps or narrative to explain them.' },
+      ],
+    },
+    {
+      title: 'When the model works: authoring or runtime',
+      items: [
+        { key: 'authoring', name: 'Authoring time', what: 'An agent writes the explainer once; people read the shipped page.', who: 'Claude Code skills, course sites', strengths: 'Can be reviewed and fact-checked before anyone reads it.', costs: 'Fixed to the questions the author anticipated.' },
+        { key: 'runtime', name: 'Runtime', what: 'The assistant draws a visual for each question.', who: 'Claude, Gemini, ChatGPT', strengths: 'Answers the reader’s own question.', costs: 'No review; latency and cost on every question; errors reach the reader directly.' },
+      ],
+    },
+  ],
+  comparison: explorablesPlayers,
+  players: [
+    { name: 'Claude inline visuals', who: 'Anthropic', category: 'Runtime', url: 'https://claude.com/blog/claude-builds-visuals', note: 'Interactive charts and diagrams in chat since 2026-03-12, all plans; ephemeral, Artifacts stay the durable form.' },
+    { name: 'Gemini generative UI', who: 'Google', category: 'Runtime', url: 'https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/', note: 'Dynamic view and visual layout in Gemini, and AI Mode in Search (2025-11-18). Raters preferred it to text; no percentages published.' },
+    { name: 'ChatGPT math and science visuals', who: 'OpenAI', category: 'Runtime', url: 'https://openai.com/index/new-ways-to-learn-math-and-science-in-chatgpt', note: '70+ curated interactive concept modules (2026-03).' },
+    { name: 'designed-to-scale', who: 'Dilum Sanjaya', category: 'Course', url: 'https://designed-to-scale.vercel.app/', note: '40 stepped system-design lessons, each written as data in a domain grammar and drawn by one isometric SVG engine; no model at runtime.' },
+    { name: 'Interactive explanations', who: 'Simon Willison', category: 'Pattern', url: 'https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/', note: 'Agents build animated explainers to pay down “cognitive debt” in agent-written code.' },
+    { name: 'explain-this', who: 'analyticalmonk', category: 'Skill', url: 'https://awesome.ecosyste.ms/projects/github.com%2Fanalyticalmonk%2Fexplain-this', note: 'Claude Code plugin for Distill-style explainers with a fact-checking skill (unverified, small).' },
+    { name: 'Anthropic skills', who: 'Anthropic', category: 'Skill', url: 'https://github.com/anthropics/skills', note: 'frontend-design, algorithmic-art and canvas-design, which give agents visual craft.' },
+    { name: 'mcp-server-chart', who: 'AntV', category: 'Tool', url: 'https://glama.ai/mcp/servers/@antvis/mcp-server-chart', note: '25+ chart types and diagrams as MCP tools.' },
+    { name: 'Data Formulator / LIDA', who: 'Microsoft Research', category: 'Research', url: 'https://www.microsoft.com/en-us/research/blog/data-formulator-a-concept-driven-ai-powered-approach-to-data-visualization/', note: 'Concept-driven natural-language charting.' },
+  ],
+  benchmarks: [
+    {
+      title: 'Spec or code: 8 concepts × 2 models × 2 runs',
+      source: 'Stack Assay, Experiment 1 (2026-11-17)',
+      sourceUrl: 'http://localhost:5180/#spec-vs-code',
+      vendor: false,
+      note: 'Headless Chromium probe on every page; facts judged by Opus 5.5 from what a reader sees. Haiku 5.5 via OpenRouter, Sonnet 5.5 via the Claude Code CLI.',
+      metrics: [
+        { key: 'working', label: 'Pages that load and step', unit: '%', better: 'higher' },
+        { key: 'wcag', label: 'WCAG A/AA clean', unit: '%', better: 'higher' },
+        { key: 'facts', label: 'Facts conveyed', unit: '%', better: 'higher' },
+        { key: 'false', label: 'Pages with a false or inconsistent claim', unit: '%', better: 'lower' },
+        { key: 'tokens', label: 'Output (est. tokens)', better: 'lower' },
+      ],
+      rows: [
+        { label: 'Haiku 5.5, bespoke code', color: '#c2410c', values: { working: 100, wcag: 63, facts: 91, false: 50, tokens: 3639 } },
+        { label: 'Haiku 5.5, scene spec', color: '#0f766e', values: { working: 94, wcag: 100, facts: 97, false: 53, tokens: 1595 } },
+        { label: 'Sonnet 5.5, bespoke code', color: '#ea580c', values: { working: 88, wcag: 88, facts: 80, false: 44, tokens: 1952 } },
+        { label: 'Sonnet 5.5, scene spec', color: '#14b8a6', values: { working: 100, wcag: 100, facts: 100, false: 25, tokens: 1801 } },
+      ],
+    },
+  ],
+  timeline: [
+    { date: '2011-03', label: 'Bret Victor, “Explorable Explanations”' },
+    { date: '2016-10', label: 'Distill launches' },
+    { date: '2025-07', label: 'Observable Canvases AI' },
+    { date: '2025-11-18', label: 'Google ships generative UI in Gemini and AI Mode' },
+    { date: '2026-03-10', label: 'ChatGPT interactive math and science visuals' },
+    { date: '2026-03-12', label: 'Claude creates interactive charts and diagrams inline' },
+    { date: '2026-04-22', label: 'Inline visuals reach Claude Cowork' },
+    { date: '2026-11-17', label: 'Stack Assay probes and judges spec vs code' },
+    { date: '2026-11-18', label: 'Renderer v2 for the hub, with entity glyphs, upright labels, axis-routed dashed flows, a 3D view with visible controls' },
+  ],
+  sources: [
+    { id: 'ee-eval', title: 'Evaluating Interactivity: Toward Automated Assessment of AI-Generated Explorable Explanations (EE-Eval)', who: 'arXiv 2606.31012, June 2026', url: 'https://arxiv.org/abs/2606.31012', kind: 'research', takeaway: 'Scores interaction quality as a state machine against an ideal model, across 127 concepts and 6 models; does not check facts.' },
+    { id: 'claude-visuals', title: 'Claude now creates interactive charts, diagrams and visualizations', who: 'Anthropic', url: 'https://claude.com/blog/claude-builds-visuals', kind: 'post', takeaway: 'Inline, ephemeral visuals on every plan; Artifacts remain for durable work.' },
+    { id: 'google-genui', title: 'Generative UI: a rich, custom, visual interactive user experience for any prompt', who: 'Google Research', url: 'https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/', kind: 'research', takeaway: 'Preferred to text by raters, behind expert sites; can take a minute or more; occasional inaccuracies.' },
+    { id: 'willison', title: 'Interactive explanations', who: 'Simon Willison', url: 'https://simonwillison.net/guides/agentic-engineering-patterns/interactive-explanations/', kind: 'post', takeaway: 'Animated explainers as a way to understand agent-written code.' },
+    { id: 'dts', title: 'System Design: an interactive course', who: 'Dilum Sanjaya', url: 'https://designed-to-scale.vercel.app/', kind: 'demo', takeaway: 'Lessons as data in a closed domain vocabulary, one renderer.' },
+    { id: 'viseval', title: 'VisEval: a benchmark for data visualization in the era of LLMs', who: 'Chen et al., TVCG 2024', url: 'https://arxiv.org/abs/2407.00981', kind: 'benchmark', takeaway: 'Validity, legality and readability of generated charts; charts, not explanations.' },
+    { id: 'nvbench2', title: 'nvBench 2.0', who: 'Luo et al.', url: 'https://arxiv.org/abs/2503.12880', kind: 'benchmark', takeaway: 'Ambiguous natural-language-to-visualization queries.' },
+    { id: 'victor', title: 'Explorable Explanations', who: 'Bret Victor', url: 'http://worrydream.com/ExplorableExplanations/', kind: 'post', takeaway: 'The original case for reading environments you can touch.' },
+  ],
+  capabilities: [
+    { name: 'Draw a stepped, animated system diagram from a brief', maturity: 'converging', evidence: 'In Experiment 1, 61 of 64 answers produced a working page; 2 bespoke pages crashed and 1 scene failed validation.' },
+    { name: 'Convey the mechanism correctly', maturity: 'converging', evidence: 'In Experiment 1, 85–98% of held-back facts were conveyed and none contradicted.' },
+    { name: 'Keep numbers and state consistent with the text', maturity: 'frontier', evidence: 'In Experiment 1, 39–47% of pages had a number or state that disagrees with their own text.' },
+    { name: 'Check an explanation’s facts automatically', maturity: 'frontier', evidence: 'Model judges and fact-check skills; no public benchmark.' },
+    { name: 'Show the teaching effect over text', maturity: 'frontier', evidence: 'Google’s preference study publishes no numbers; Experiment 6 planned.' },
+  ],
+  stack: [
+    { dimension: 'runtime', layer: 'Renderer', pick: 'One renderer per domain that owns layout, animation, the step player, reduced motion and accessibility; the model never writes rendering code', why: 'In Experiment 1 every scene page worked and passed WCAG; bespoke pages crashed (2/32), had dead controls (5/76) and failed WCAG (8/32).', confidence: 'medium' },
+    { dimension: 'contract', layer: 'Scene grammar', pick: 'A closed domain vocabulary as zod schemas (JSON Schema generated for the prompt), plus structural checks; next, numbers computed from flows and rates instead of written by the model', why: 'In Experiment 1 scenes conveyed 98% of facts at under half Haiku’s bespoke output, but hand-written metrics were still inconsistent in 39% of pages.', confidence: 'medium' },
+    { dimension: 'execution', layer: 'Probe', pick: 'A headless browser that steps every page, tries every control and runs axe-core before it ships', why: 'Experiment 1 uses it on both arms; dead controls and script errors are invisible in the source.', confidence: 'medium' },
+    { dimension: 'protocol', layer: 'Chart tools', pick: 'MCP chart tools for standard charts; a domain grammar for explanations', why: 'Chart servers render data well but carry no steps or narrative.', confidence: 'low' },
+    { dimension: 'safety', layer: 'Truth gate', pick: 'A different, stronger model judges what the reader sees (text and diagram labels, step by step) against held-back facts, and flags numbers that disagree with the text', why: 'In Experiment 1 the judge caught 54 false or inconsistent claims across 63 pages, nearly all numeric, with run-to-run noise of about two pages in 31; the authors were not asked to check themselves (Experiment 4).', confidence: 'medium' },
+    { dimension: 'model', layer: 'Model', pick: 'Haiku 5.5 for drafts and Sonnet 5.5 when the numbers matter, until computed numbers (Experiment 3) make the cheaper model enough; Opus 5.5 as the judge', why: 'In Experiment 1 Haiku scenes conveyed 97% of facts in about 3 s and 1.6k tokens but 8 of 15 had an inconsistent number; Sonnet scenes 100% of facts and 4 of 16, at 16.7 s.', confidence: 'low' },
+    { dimension: 'differentiator', layer: 'Differentiator', pick: 'Measured truth and teaching value of visual explanations', why: 'Chart benchmarks (VisEval, nvBench) score charts from data. EE-Eval (June 2026, 127 concepts, 6 models) now scores how model-made explanations behave, but no public benchmark checks that their numbers are true.', confidence: 'bet' },
+  ],
+  risks: [
+    'A model judge is not ground truth; facts are textbook-level and held back from the author, but subtle errors may pass.',
+    'The judge sees text and diagram labels only; canvas drawings are invisible to it.',
+    'The grammar is ours, and a different grammar could be easier or harder for models.',
+    'Fast-moving runtime products (Claude, Gemini) change behaviour without notice.',
+  ],
+  openQuestions: [
+    'Does a separate fact-check pass catch what the author missed, and at what cost?',
+    'Does computing metrics from flows remove the numeric inconsistencies, or move them into the rates the model chooses?',
+    'Are runtime visuals as accurate as authored pages on the same question?',
+    'Does a stepped visual teach more than a good text answer, for whom, and on which concepts?',
+    'How do you score whether the form is proportionate to the question (no app where a sentence would do)?',
+    'Can one grammar cover many domains, or does each domain need its own?',
+  ],
+  experiments: [
+    { id: 'spec-vs-code', title: 'Spec or code?', kicker: 'Experiment 1, Output form', question: 'When a model makes a stepped visual explainer, is it more often true, working and accessible if it writes bespoke code or a spec in a domain grammar?', status: 'built' },
+    { id: 'many-views', title: 'One scene, many views', kicker: 'Experiment 2, Visual form', question: 'Can one scene the model wrote be drawn as an isometric scene, a flat diagram, a sequence diagram, charts and a 3D space, and what does each view show, cost and break?', status: 'built' },
+    { id: 'computed-numbers', title: 'Computed or written numbers?', kicker: 'Experiment 3, Simulation', question: 'If the renderer computes metrics from flows and rates instead of the model writing them, do the numeric inconsistencies disappear?', status: 'planned' },
+    { id: 'fact-check', title: 'Does a fact-check pass help?', kicker: 'Experiment 4, Truth gate', question: 'Does a second pass that reviews the explainer against the judge’s findings fix false claims, and what does it cost?', status: 'planned' },
+    { id: 'runtime-vs-authored', title: 'Runtime or authored?', kicker: 'Experiment 5, When the model works', question: 'On the same question, are runtime visual answers as accurate and usable as an explainer authored ahead of time?', status: 'planned' },
+    { id: 'does-it-teach', title: 'Does it teach?', kicker: 'Experiment 6, Learning', question: 'Does a stepped visual explainer raise quiz scores more than a text answer of the same length?', status: 'planned' },
+  ],
+}

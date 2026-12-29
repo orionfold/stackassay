@@ -1,0 +1,32 @@
+{
+  "name": "@stackassay/scenes",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "description": "Scene grammar, checker and renderer for stepped explainers (explorables track); used by the explorables lab and the hub.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./3d": "./src/Scene3D.tsx",
+    "./snapshot": "./src/Snapshot.tsx",
+    "./track-map": "./src/TrackMap.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/three": "0.187.0",
+    "react": "^19.3.1",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

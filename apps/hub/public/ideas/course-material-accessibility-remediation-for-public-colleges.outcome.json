@@ -1,0 +1,89 @@
+{
+ "outcome": "Each course's PDFs, slides and documents remediated to WCAG 2.1 AA, checked by an automated checker report plus a screen reader spot check.",
+ "check": "an automated checker report plus a screen reader spot check",
+ "from": {
+  "id": "course-material-accessibility-remediation-for-public-colleges",
+  "name": "Course material accessibility remediation for public colleges"
+ },
+ "card": {
+  "rank": 20,
+  "buyer": "Accessibility and online learning offices at public colleges and universities",
+  "why": "The ADA Title II web rule's compliance dates and complaints to the Office for Civil Rights",
+  "risk": "Per-page prices are already falling and vendors are many",
+  "fields": [
+   {
+    "id": "education-training",
+    "name": "Education",
+    "face": "ember"
+   },
+   {
+    "id": "design-ux",
+    "name": "Design",
+    "face": "tally"
+   },
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "Someone from education"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$3-8 per page or $150-400 per course"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Document Accessibility Services (Georgia Tech Center for Inclusive Design and Innovation)",
+      "where": "https://cidi.gatech.edu/services/DAS"
+     },
+     {
+      "title": "Membership (Georgia Tech Center for Inclusive Design and Innovation)",
+      "where": "https://cidi.gatech.edu/membership"
+     },
+     {
+      "title": "Allyant Remediation Services (Syracuse University, Information Technology Services)",
+      "where": "https://itsaccessibility.syr.edu/accessible-documents/allyant-remediation-services"
+     },
+     {
+      "title": "Accessibility Services Pricing (Accessible.org)",
+      "where": "https://accessible.org/pricing/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

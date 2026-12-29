@@ -1,0 +1,77 @@
+{
+ "outcome": "Quarterly federal LD-2 and LD-203 reports and state lobbyist expense reports prepared from time and expense records and filed; checked by accepted filings.",
+ "check": "accepted filings",
+ "from": {
+  "id": "lobbying-disclosure-filings-for-small-lobbying-firms",
+  "name": "Lobbying disclosure filings for small lobbying firms"
+ },
+ "card": {
+  "rank": 17,
+  "buyer": "Small lobbying and public affairs firms registered in several states",
+  "why": "Statutory filing dates with fines and public late lists",
+  "risk": "A small market of a few thousand firms",
+  "fields": [
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-500 per month per registrant"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Pricing (LegiStorm)",
+      "where": "https://info.legistorm.com/pricing"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

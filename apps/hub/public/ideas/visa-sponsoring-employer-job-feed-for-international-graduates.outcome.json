@@ -1,0 +1,76 @@
+{
+ "outcome": "A daily feed of open roles at employers with a recent record of sponsoring that job title, checked against public labour condition filings.",
+ "check": "public labour condition filings",
+ "from": {
+  "id": "visa-sponsoring-employer-job-feed-for-international-graduates",
+  "name": "Visa-sponsoring employer job feed for international graduates"
+ },
+ "card": {
+  "rank": 47,
+  "buyer": "International students and graduates on work authorisation",
+  "why": "The work authorisation clock after graduation",
+  "risk": "Rivals exist, policy can shrink the audience, and subscribers leave when hired",
+  "fields": [
+   {
+    "id": "data-analytics",
+    "name": "Data",
+    "face": "atlas"
+   },
+   {
+    "id": "hr-recruiting",
+    "name": "HR and recruiting",
+    "face": "sprout"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "Someone from data"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$15-30 per month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Never miss an H1B job again (premium offer page) (H1B Visa Jobs)",
+      "where": "https://h1bvisajobs.com/lifetime-deal"
+     },
+     {
+      "title": "Best Job Search Service for International Students in 2026: A Priced, Dated Comparison (F1Jobs)",
+      "where": "https://www.f1jobs.io/resources/blog/best-job-search-service-international-students-2026"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

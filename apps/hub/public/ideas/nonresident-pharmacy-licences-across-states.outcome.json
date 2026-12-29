@@ -1,0 +1,72 @@
+{
+ "outcome": "Applications, inspections evidence and pharmacist-in-charge filings for every state a mail-order pharmacy ships to, with renewals kept; checked by each licence on the board's lookup.",
+ "check": "each licence on the board's lookup",
+ "from": {
+  "id": "nonresident-pharmacy-licences-across-states",
+  "name": "Nonresident pharmacy licences across states"
+ },
+ "card": {
+  "rank": 30,
+  "buyer": "Mail-order, specialty and telehealth-partner pharmacies",
+  "why": "Shipping into a state without the licence draws fines and payer network removal",
+  "risk": "Boards are slow and some want fingerprints and inspections",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$600-1,200 per state, $100 per state per year for renewals"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Verified Pharmacy Program pricing (National Association of Boards of Pharmacy (NABP))",
+      "where": "https://nabp.pharmacy/accreditation-inspections-pricing/verified-pharmacy-program/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

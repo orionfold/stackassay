@@ -1,0 +1,23 @@
+{
+ "id": "agent-simulation",
+ "name": "Agent simulation Stack",
+ "package": "@stackassay/stack-agent-simulation",
+ "upgrade": "npm i @stackassay/stack-agent-simulation@latest",
+ "url": "https://stackassay.com/stacks/agent-simulation/",
+ "why": "Catch the change that makes your support agent worse",
+ "what": "Screens a customer-facing agent before launch and before every change, with simulated customers on your own policy and mocks of your tools, several simulated users, a score that says how far to trust it, and a gate that fails a release that got worse.",
+ "releases": [
+  {
+   "version": "0.6.0",
+   "date": "2026-12-28",
+   "notes": [
+    "No defaults changed.",
+    "The agent simulation Stack is open source under the Apache License 2.0. Install it with `npm i -D @stackassay/stack-agent-simulation` from the public npm registry: no key, no licence file and no `.npmrc` lines. If your `.npmrc` still has the two `@stackassay` registry lines, remove them, or npm will look in the old place.",
+    "The licence check is gone. `sim licence` is removed, no command prints a licence line, `sim doctor` has no licence row, and run records no longer carry `licensed`. Records written before this release still read. `STACKASSAY_KEY`, `STACKASSAY_LICENCE` and `.stackassay/licence.json` are no longer read, so you can delete them.",
+    "`sim doctor` asks the public npm registry for the newest version, and no other host. It sends the package name and nothing else.",
+    "The workflow `sim init` writes installs the Stack from npm and needs only your model key. In a workflow written by an earlier `init`, remove the `STACKASSAY_KEY` and `STACKASSAY_LICENCE` lines.",
+    "The station's Guide no longer has an \"Add your licence\" step, and the station says nothing about a licence."
+   ]
+  }
+ ]
+}

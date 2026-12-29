@@ -1,0 +1,810 @@
+[
+ {
+  "id": "so-2026",
+  "who": "Stack Overflow",
+  "title": "Stack Overflow Developer Survey 2026: AI",
+  "url": "https://survey.stackoverflow.co/2026/ai",
+  "date": "2026-10-06",
+  "kind": "survey",
+  "values": {
+   "responses": "30,903",
+   "daily": "73%",
+   "claude-code": "66%",
+   "copilot": "59%",
+   "trust-validate": "48%"
+  }
+ },
+ {
+  "id": "jetbrains-2026",
+  "who": "JetBrains Research",
+  "title": "AI Coding Agents: Adoption Trends (Developer Ecosystem Survey 2026)",
+  "url": "https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/",
+  "date": "2026-08",
+  "kind": "survey",
+  "values": {
+   "weekly": "90%",
+   "daily": "68%",
+   "claude-code": "39%",
+   "claude-code-jan": "18%",
+   "opencode": "7%"
+  }
+ },
+ {
+  "id": "anthropic-series-g",
+  "who": "Anthropic",
+  "title": "Anthropic raises $30B Series G at $380B valuation",
+  "url": "https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation",
+  "date": "2026-02-12",
+  "kind": "vendor",
+  "values": {
+   "claude-code-run-rate": "$2.5 billion"
+  }
+ },
+ {
+  "id": "gartner-apps",
+  "who": "Gartner",
+  "title": "Gartner Predicts 40% of Enterprise Apps Will Feature Task-Specific AI Agents by 2026, Up from Less Than 5% in 2025",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-08-26-gartner-predicts-40-percent-of-enterprise-apps-will-feature-task-specific-ai-agents-by-2026-up-from-less-than-5-percent-in-2025",
+  "date": "2025-08-26",
+  "kind": "analyst",
+  "values": {
+   "apps-2026": "40%",
+   "apps-2025": "5%"
+  }
+ },
+ {
+  "id": "gartner-cancel",
+  "who": "Gartner",
+  "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+  "date": "2025-06-25",
+  "kind": "analyst",
+  "values": {
+   "canceled": "40%",
+   "real-vendors": "130"
+  }
+ },
+ {
+  "id": "gartner-reliability",
+  "who": "Gartner",
+  "title": "AI Agent Success Hinges on Reliability, Not Autonomy",
+  "url": "https://www.gartner.com/en/articles/ai-agent-reality-check",
+  "date": "2026",
+  "kind": "analyst",
+  "quote": "The biggest risk is deploying agents with more autonomy than their reliability supports."
+ },
+ {
+  "id": "harness-tokens",
+  "who": "Yangze Liu and Zhongyi Han",
+  "title": "What Does a Harness Buy? Tokens, Mostly (arXiv 2610.04433)",
+  "url": "https://arxiv.org/abs/2610.04433",
+  "date": "2026-10-03",
+  "kind": "independent",
+  "values": {
+   "models": "7",
+   "harnesses": "3",
+   "bound": "2 to 5 points",
+   "cost-spread": "3 to 4 times"
+  }
+ },
+ {
+  "id": "harness-bench",
+  "who": "Yilun Yao and colleagues",
+  "title": "Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows (arXiv 2605.27922)",
+  "url": "https://arxiv.org/abs/2605.27922",
+  "date": "2026-05-27",
+  "kind": "independent",
+  "values": {
+   "tasks": "106",
+   "trajectories": "5,194"
+  },
+  "quote": "agent capability should be reported at the model-harness configuration level"
+ },
+ {
+  "id": "vals-tb21",
+  "who": "Vals.ai",
+  "title": "Terminal-Bench 2.1",
+  "url": "https://www.vals.ai/benchmarks/terminal-bench-2-1",
+  "date": "2026-10-01",
+  "kind": "independent"
+ },
+ {
+  "id": "kimchi",
+  "who": "Kimchi",
+  "title": "Same model, different harness: Terminal-Bench",
+  "url": "https://kimchi.dev/blog/same-model-different-harness-terminal-bench",
+  "date": "2026-09-07",
+  "kind": "vendor"
+ },
+ {
+  "id": "tbench",
+  "who": "tbench.ai",
+  "title": "Terminal-Bench leaderboard",
+  "url": "https://www.tbench.ai/leaderboard",
+  "date": "2026-11-16",
+  "kind": "independent"
+ },
+ {
+  "id": "ori-harness",
+  "who": "OpenRouter",
+  "title": "Ori Harness",
+  "url": "https://openrouter.ai/docs/guides/ori/harness.md",
+  "date": "2026-11-16",
+  "kind": "vendor",
+  "values": {
+   "clis": "19"
+  }
+ },
+ {
+  "id": "hermes",
+  "who": "Nous Research",
+  "title": "Hermes Agent repository",
+  "url": "https://github.com/NousResearch/hermes-agent",
+  "date": "2026-11-16",
+  "kind": "vendor"
+ },
+ {
+  "id": "clawhavoc",
+  "who": "eSecurity Planet, reporting Koi Security",
+  "title": "Hundreds of malicious skills found in OpenClaw's ClawHub",
+  "url": "https://esecurityplanet.com/threats/hundreds-of-malicious-skills-found-in-openclaws-clawhub",
+  "date": "2026-02",
+  "kind": "press"
+ },
+ {
+  "id": "pillar",
+  "who": "BleepingComputer",
+  "title": "Cursor, Codex, Gemini CLI, Antigravity hit by sandbox escapes",
+  "url": "https://www.bleepingcomputer.com/news/security/cursor-codex-gemini-cli-antigravity-hit-by-sandbox-escapes/",
+  "date": "2026-07-20",
+  "kind": "press"
+ },
+ {
+  "id": "csa-ci",
+  "who": "Cloud Security Alliance",
+  "title": "AI coding agent CI prompt injection (research note)",
+  "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-ci-prompt-injection-202608/",
+  "date": "2026-08-07",
+  "kind": "independent",
+  "values": {
+   "cvss": "10.0"
+  }
+ },
+ {
+  "id": "aaif",
+  "who": "Linux Foundation",
+  "title": "Linux Foundation announces the formation of the Agentic AI Foundation (AAIF)",
+  "url": "https://aaif.io/news/linux-foundation-announces-formation-of-aaif",
+  "date": "2025-12-09",
+  "kind": "press"
+ },
+ {
+  "id": "acp",
+  "who": "Zed",
+  "title": "Agent Client Protocol",
+  "url": "https://github.com/agentclientprotocol/agent-client-protocol",
+  "date": "2026",
+  "kind": "vendor"
+ },
+ {
+  "id": "harbor",
+  "who": "Terminal-Bench team",
+  "title": "Harbor",
+  "url": "https://github.com/harbor-framework/harbor",
+  "date": "2026",
+  "kind": "independent"
+ },
+ {
+  "id": "hermes-security",
+  "who": "Nous Research",
+  "title": "Hermes Agent security guide",
+  "url": "https://hermes-agent.nousresearch.com/docs/user-guide/security",
+  "date": "2026",
+  "kind": "vendor"
+ },
+ {
+  "id": "ori-docs",
+  "who": "OpenRouter",
+  "title": "Ori overview, Harness and changelog",
+  "url": "https://openrouter.ai/docs/guides/ori/overview.md",
+  "date": "2026",
+  "kind": "vendor"
+ },
+ {
+  "id": "or-agent-sdk",
+  "who": "OpenRouter",
+  "title": "OpenRouter Agent SDK",
+  "url": "https://openrouter.ai/docs/agent-sdk/overview.md",
+  "date": "2026",
+  "kind": "vendor"
+ },
+ {
+  "id": "stripe-minions",
+  "who": "Stripe",
+  "title": "Minions: Stripe’s one-shot, end-to-end coding agents—Part 2",
+  "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+  "date": "2026-02-19",
+  "kind": "press",
+  "values": {
+   "weekly": "1,300",
+   "earlier": "1,000"
+  },
+  "quote": "human-reviewed, but containing no human-written code"
+ },
+ {
+  "id": "ramp-inspect",
+  "who": "Ramp",
+  "title": "Why We Built Our Own Background Agent",
+  "url": "https://builders.ramp.com/post/why-we-built-our-background-agent",
+  "date": "2026-01",
+  "kind": "press",
+  "values": {
+   "share": "30%"
+  },
+  "quote": "You do not want to knowingly create a vector for unreviewed code"
+ },
+ {
+  "id": "airbnb-migration",
+  "who": "Airbnb",
+  "title": "Accelerating Large-Scale Test Migration with LLMs",
+  "url": "https://airbnb.tech/?p=366",
+  "date": "2025-03",
+  "kind": "press",
+  "values": {
+   "files": "3.5K",
+   "weeks": "6",
+   "estimate": "1.5 years",
+   "first-hours": "75%"
+  }
+ },
+ {
+  "id": "dotnet-cca",
+  "who": "Microsoft .NET team",
+  "title": "Ten Months with Copilot Coding Agent in dotnet/runtime",
+  "url": "https://devblogs.microsoft.com/dotnet/ten-months-with-cca-in-dotnet-runtime/",
+  "date": "2026-03-23",
+  "kind": "vendor",
+  "values": {
+   "prs": "878",
+   "merged": "535",
+   "rate": "67.9%",
+   "human-rate": "84.9%",
+   "ms-human-rate": "87.1%",
+   "median": "~2 days"
+  },
+  "quote": "CCA cannot open PRs on its own."
+ },
+ {
+  "id": "warpbench",
+  "who": "Warp",
+  "title": "Using Benchmarks, we reduced Warp’s internal factory cost per PR from $80 to $30",
+  "url": "https://warp.dev/factories/benchmarks/warpbench",
+  "date": "2026-09-02",
+  "kind": "vendor",
+  "values": {
+   "claim-before": "$80",
+   "claim-after": "$30",
+   "chart-before": "$81.13",
+   "chart-after": "$19.06",
+   "tasks": "30"
+  }
+ },
+ {
+  "id": "ona-memo",
+  "who": "Ona",
+  "title": "The software factory (Memo)",
+  "url": "https://www.software-factory.dev/",
+  "date": "2026-04",
+  "kind": "vendor",
+  "values": {
+   "prs-banner": "688",
+   "prs-finale": "375",
+   "auto-banner": "88%",
+   "auto-finale": "87%",
+   "ci": "100%",
+   "merge-time": "4.9 minutes"
+  }
+ },
+ {
+  "id": "aidev",
+  "who": "Hao Li, Haoxiang Zhang and Ahmed E. Hassan",
+  "title": "The Rise of AI Teammates in Software Engineering (SE) 3.0 (arXiv 2507.15003)",
+  "url": "https://arxiv.org/html/2507.15003v1",
+  "date": "2025-07-20",
+  "kind": "independent",
+  "values": {
+   "prs": "456,535",
+   "repos": "61,453",
+   "human": "76.8%",
+   "codex": "65.3%",
+   "claude-code": "52.5%",
+   "copilot": "38.2%"
+  }
+ },
+ {
+  "id": "failed-prs",
+  "who": "Ramtin Ehsani and colleagues",
+  "title": "Where Do AI Coding Agents Fail? An Empirical Study of Failed Agentic Pull Requests in GitHub (arXiv 2601.15195)",
+  "url": "https://arxiv.org/abs/2601.15195",
+  "date": "2026-01-21",
+  "kind": "independent",
+  "values": {
+   "prs": "33k",
+   "sample": "600"
+  }
+ },
+ {
+  "id": "impossiblebench",
+  "who": "Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini",
+  "title": "ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases (arXiv 2510.20270)",
+  "url": "https://arxiv.org/html/2510.20270",
+  "date": "2025-10-23",
+  "kind": "independent",
+  "values": {
+   "gpt5": "54%",
+   "gpt5-abort": "9%"
+  }
+ },
+ {
+  "id": "framework-costs",
+  "who": "Zhuowen Yin and colleagues",
+  "title": "A Comprehensive Empirical Evaluation of Agent Frameworks on Code-centric Software Engineering Tasks (arXiv 2511.00872)",
+  "url": "https://arxiv.org/html/2511.00872v1",
+  "date": "2025-11-02",
+  "kind": "independent",
+  "values": {
+   "planner": "67.2%",
+   "frameworks": "seven"
+  }
+ },
+ {
+  "id": "luxor-review",
+  "who": "Luxor",
+  "title": "Code reviewer benchmark",
+  "url": "https://luxor.ai/benchmarks/code-reviewer",
+  "date": "2026",
+  "kind": "vendor",
+  "values": {
+   "prs": "50",
+   "bugs": "122",
+   "graphite": "3.3%"
+  }
+ },
+ {
+  "id": "strongdm",
+  "who": "Simon Willison",
+  "title": "How StrongDM’s AI team build serious software without even looking at the code",
+  "url": "https://simonwillison.net/2026/Feb/7/software-factory/",
+  "date": "2026-02-07",
+  "kind": "press",
+  "quote": "Code must not be reviewed by humans"
+ },
+ {
+  "id": "five-levels",
+  "who": "Dan Shapiro",
+  "title": "The Five Levels: from Spicy Autocomplete to the Dark Factory",
+  "url": "https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/",
+  "date": "2026-01-23",
+  "kind": "press",
+  "quote": "It's a black box that turns specs into software."
+ },
+ {
+  "id": "agent-hq",
+  "who": "GitHub",
+  "title": "Pick your agent: Use Claude and Codex on Agent HQ",
+  "url": "https://github.blog/news-insights/product-news/pick-your-agent-use-claude-and-codex-on-agent-hq/",
+  "date": "2026-02-04",
+  "kind": "vendor"
+ },
+ {
+  "id": "sim2real",
+  "who": "Xuhui Zhou, Graham Neubig, Maarten Sap et al.",
+  "title": "Mind the Sim2Real Gap in User Simulation for Agentic Tasks (arXiv 2603.11245)",
+  "url": "https://arxiv.org/html/2603.11245v2",
+  "date": "2026-03-11",
+  "kind": "independent",
+  "values": {
+   "people": "451",
+   "tasks": "165",
+   "simulators": "31",
+   "humans": "63.6%",
+   "sims": "77.8%",
+   "usi-best": "76.0",
+   "usi-human": "92.7",
+   "usi-gpt5": "72.4"
+  },
+  "quote": "LLM simulators are excessively cooperative, stylistically uniform, and lack realistic frustration or ambiguity"
+ },
+ {
+  "id": "lost-in-sim",
+  "who": "Preethi Seshadri, Samuel Cahyawijaya, Ayomide Odumakinde, Sameer Singh and Seraphina Goldfarb-Tarrant",
+  "title": "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations (arXiv 2601.17087)",
+  "url": "https://arxiv.org/html/2601.17087v2",
+  "date": "2026-01-28",
+  "kind": "independent",
+  "values": {
+   "questions-sim": "18.8%",
+   "questions-human": "9.8%",
+   "polite-sim": "39.2%",
+   "polite-human": "19.9%",
+   "blame-sim": "48.9%",
+   "blame-human": "24.5%",
+   "user-low": "67.0%",
+   "user-high": "75.9%"
+  }
+ },
+ {
+  "id": "userproxybench",
+  "who": "Ashish Jain and Armaan Sandhu",
+  "title": "UserProxyBench: Evaluating LLM User Simulators for Agent Benchmarks and Training (arXiv 2609.38043)",
+  "url": "https://arxiv.org/abs/2609.38043v1",
+  "date": "2026-09-29",
+  "kind": "independent",
+  "values": {
+   "shift": "15.2 points",
+   "proxies": "seven",
+   "tasks": "375",
+   "violations": "24.4%"
+  }
+ },
+ {
+  "id": "nubank-screen",
+  "who": "Edesio Alcobaça, Kevin Rossell, Shreya Rajpal, Rohan Ramanath et al. (Nubank and Snowglobe)",
+  "title": "Screen Before You Serve: Simulation for Production Customer Experience AI Agents at 140M Scale (arXiv 2609.30137)",
+  "url": "https://arxiv.org/html/2609.30137v2",
+  "date": "2026-11-05",
+  "kind": "vendor",
+  "values": {
+   "r": "0.74",
+   "tau": "0.67",
+   "baseline": "−0.09",
+   "versions": "4",
+   "tnps": "36.69 points",
+   "ssr": "8.82 percentage points",
+   "screened": "16,000",
+   "real": "8,000",
+   "faster": "4.8 times",
+   "turns-sim": "6",
+   "turns-real": "3"
+  },
+  "quote": "The approach deliberately stops at the tool boundary."
+ },
+ {
+  "id": "eval-user-sims",
+  "who": "Hengguang Zhou, Anastasios Angelopoulos, Wei-Lin Chiang, Ion Stoica, Cho-Jui Hsieh et al.",
+  "title": "On Evaluating User Simulators for Interactive Agents (arXiv 2611.24892)",
+  "url": "https://arxiv.org/html/2611.24892",
+  "date": "2026-11-18",
+  "kind": "independent",
+  "values": {
+   "tau-best": "0.67",
+   "tau-low": "0.44",
+   "sessions": "about 1,000"
+  }
+ },
+ {
+  "id": "tau2-paper",
+  "who": "Victor Barres, Honghua Dong, Soham Ray, Xujie Si and Karthik Narasimhan (Sierra)",
+  "title": "τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment (arXiv 2506.07982)",
+  "url": "https://arxiv.org/html/2506.07982",
+  "date": "2025-06-09",
+  "kind": "independent",
+  "values": {
+   "airline": "47%",
+   "retail": "40%",
+   "telecom": "16%",
+   "retail-critical": "12%"
+  }
+ },
+ {
+  "id": "tau2-release",
+  "who": "Sierra",
+  "title": "τ-bench 2.0.0: Multilingual and Voice (release notes)",
+  "url": "https://github.com/sierra-research/tau2-bench/releases/tag/v2.0.0",
+  "date": "2026-10-19",
+  "kind": "vendor",
+  "quote": "Re-run rather than compare 1.x results with 2.0 numbers."
+ },
+ {
+  "id": "doordash-flywheel",
+  "who": "DoorDash Engineering (Lewis Warne, Chenran Gong, Aditi Bamba, Matt Gode)",
+  "title": "A simulation and evaluation flywheel to develop LLM chatbots at scale",
+  "url": "https://careersatdoordash.com/blog/doordash-simulation-evaluation-flywheel-to-develop-llm-chatbots-at-scale/",
+  "date": "2026-01-26",
+  "kind": "vendor",
+  "values": {
+   "hallucinations": "90%",
+   "conversations": "more than 200",
+   "minutes": "under five minutes",
+   "evaluations": "more than 50"
+  },
+  "quote": "without sacrificing quality or using customers as test cases"
+ },
+ {
+  "id": "coval-zoom",
+  "who": "Coval",
+  "title": "Zoom customer story: multi-language voice support",
+  "url": "https://www.coval.ai/customers/zoom/",
+  "date": "2026",
+  "kind": "vendor",
+  "values": {
+   "simulations": "22,171",
+   "days": "174",
+   "test-sets": "70",
+   "locales": "eight or more"
+  },
+  "quote": "Production-blocking issues were surfaced before customer exposure"
+ },
+ {
+  "id": "hamming-bland",
+  "who": "Hamming",
+  "title": "Bland Labs catches critical bugs before customers do with Hamming",
+  "url": "https://hamming.ai/case-studies/bland-labs",
+  "date": "2026",
+  "kind": "vendor",
+  "values": {
+   "faster": "3x",
+   "calls": "100 to 200"
+  },
+  "quote": "It’s like going from manual labor to using a tractor."
+ },
+ {
+  "id": "gartner-cs",
+  "who": "Gartner",
+  "title": "Gartner Predicts Agentic AI Will Autonomously Resolve 80% of Common Customer Service Issues Without Human Intervention by 2029",
+  "url": "https://www.gartner.com/en/newsroom/press-releases/2025-03-05-gartner-predicts-agentic-ai-will-autonomously-resolve-80-percent-of-common-customer-service-issues-without-human-intervention-by-20290",
+  "date": "2025-03-05",
+  "kind": "analyst",
+  "values": {
+   "resolve": "80%",
+   "year": "2029"
+  }
+ },
+ {
+  "id": "coval-series-a",
+  "who": "Coval",
+  "title": "Coval raises $28M Series A to make voice AI deployment-ready",
+  "url": "https://www.coval.ai/blog/coval-series-a",
+  "date": "2026-06-23",
+  "kind": "vendor",
+  "values": {
+   "raised": "$28 million",
+   "total": "$31 million"
+  }
+ },
+ {
+  "id": "llm-drift",
+  "who": "Lingjiao Chen, Matei Zaharia and James Zou",
+  "title": "How Is ChatGPT’s Behavior Changing over Time? (arXiv 2307.09009)",
+  "url": "https://arxiv.org/abs/2307.09009",
+  "date": "2023-07-18",
+  "kind": "independent",
+  "values": {
+   "primes-march": "84%",
+   "primes-june": "51%"
+  },
+  "quote": "the behavior of the “same” LLM service can change substantially"
+ },
+ {
+  "id": "anthropic-deprecations",
+  "who": "Anthropic",
+  "title": "Model deprecations",
+  "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+  "date": "2026-11-23",
+  "kind": "vendor",
+  "values": {
+   "opus-4-5-name": "Claude Opus 4.5",
+   "opus-4-5-id": "claude-opus-4-5-20251101",
+   "opus-4-5-retires": "January 22, 2027",
+   "sonnet-4-5-id": "claude-sonnet-4-5-20250929",
+   "sonnet-4-5-retires": "November 30, 2026"
+  }
+ },
+ {
+  "id": "cursor-incident",
+  "who": "Cursor",
+  "title": "An update on our recent security incident",
+  "url": "https://cursor.com/blog/security-incident-update",
+  "date": "2026-11-13",
+  "kind": "vendor",
+  "values": {
+   "exposed": "0.01%",
+   "hours": "11",
+   "users": "5,000"
+  }
+ },
+ {
+  "id": "action-approval",
+  "who": "Yinan Wu, Dominik Wermke, Ze Shi Li, Kathryn Thomasset Stolee and Bowen Xu",
+  "title": "From Delegation to Action Approval: An Exploratory Study of Developers’ Practices in Collaborating with AI Coding Agents (arXiv 2611.10058)",
+  "url": "https://arxiv.org/abs/2611.10058",
+  "date": "2026-11-06",
+  "kind": "independent",
+  "values": {
+   "developers": "203",
+   "unreviewed": "61%"
+  }
+ },
+ {
+  "id": "octoverse-2026",
+  "who": "GitHub",
+  "title": "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents",
+  "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+  "date": "2026-10-28",
+  "kind": "vendor",
+  "values": {
+   "agent-prs": "40%",
+   "agent-prs-march": "17%",
+   "agent-merged": "90%",
+   "other-merged": "86%"
+  }
+ },
+ {
+  "id": "kim-retires",
+  "who": "Kim",
+  "title": "When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications (arXiv 2609.31288)",
+  "url": "https://arxiv.org/abs/2609.31288",
+  "date": "2026-09-25",
+  "kind": "independent",
+  "values": {
+   "commits": "22,555",
+   "repos": "17,703",
+   "late": "82%",
+   "anthropic-late": "89%",
+   "openai-late": "13%"
+  }
+ },
+ {
+  "id": "atil-determinism",
+  "who": "Atil et al.",
+  "title": "Non-Determinism of “Deterministic” LLM Settings (arXiv 2408.04667)",
+  "url": "https://arxiv.org/abs/2408.04667",
+  "date": "2024",
+  "kind": "independent",
+  "values": {
+   "var": "15%"
+  }
+ },
+ {
+  "id": "miller-error-bars",
+  "who": "Miller",
+  "title": "Adding Error Bars to Evals (arXiv 2411.00640)",
+  "url": "https://arxiv.org/abs/2411.00640",
+  "date": "2024-11",
+  "kind": "independent"
+ },
+ {
+  "id": "ma-regression",
+  "who": "Ma, Yang and Kästner",
+  "title": "(Why) Is My Prompt Getting Worse? Rethinking Regression Testing for Evolving LLM APIs (arXiv 2311.11123)",
+  "url": "https://arxiv.org/abs/2311.11123",
+  "date": "2023-11",
+  "kind": "independent"
+ },
+ {
+  "id": "retain",
+  "who": "Dixit et al.",
+  "title": "RETAIN: Interactive Tool for Regression Testing Guided LLM Migration (arXiv 2409.03928)",
+  "url": "https://arxiv.org/abs/2409.03928",
+  "date": "2024-09",
+  "kind": "independent"
+ },
+ {
+  "id": "tursio-migration",
+  "who": "Tripathi et al. (Tursio)",
+  "title": "Prompt Migration: Stabilizing GenAI Applications with Evolving Large Language Models (arXiv 2507.05573)",
+  "url": "https://arxiv.org/html/2507.05573v1",
+  "date": "2025-07-08",
+  "kind": "independent",
+  "values": {
+   "questions": "110",
+   "old": "100%",
+   "gpt41": "98%",
+   "gpt45": "97.3%"
+  },
+  "quote": "Prompt migration is non-trivial, and we faced several challenges at Tursio."
+ },
+ {
+  "id": "zapier-switch",
+  "who": "Zapier with Braintrust, at AI Engineer",
+  "title": "How Zapier Builds AI Products and Features With the Help of Braintrust",
+  "url": "https://ai.engineer/talks/fOtTHWeU6B8-zapier-builds-ai-products-features-help-braintrust",
+  "date": "2024",
+  "kind": "vendor",
+  "values": {
+   "tests": "800",
+   "regressions": "22"
+  }
+ },
+ {
+  "id": "asana-playbook",
+  "who": "Asana",
+  "title": "Asana’s LLM testing playbook: our analysis of Claude 3.5 Sonnet",
+  "url": "https://asana.com/inside-asana/llm-testing-claude-sonnet-analysis",
+  "date": "2024-07-01",
+  "kind": "press",
+  "values": {
+   "unit-new": "78%",
+   "unit-old": "59%",
+   "tool-old": "76%",
+   "tool-new": "90%"
+  }
+ },
+ {
+  "id": "openai-deprecations",
+  "who": "OpenAI",
+  "title": "Deprecations",
+  "url": "https://developers.openai.com/api/docs/deprecations",
+  "date": "2026-11-29",
+  "kind": "vendor"
+ },
+ {
+  "id": "gemini-deprecations",
+  "who": "Google",
+  "title": "Gemini deprecations",
+  "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+  "date": "2026-11-29",
+  "kind": "vendor"
+ },
+ {
+  "id": "sonnet55-guide",
+  "who": "Anthropic",
+  "title": "Claude Sonnet 5.5 migration guide",
+  "url": "https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide",
+  "date": "2026-11-29",
+  "kind": "vendor"
+ },
+ {
+  "id": "openai-upgrade-guide",
+  "who": "OpenAI",
+  "title": "Upgrading to GPT-5.6 Sol",
+  "url": "https://developers.openai.com/api/docs/guides/upgrading-to-gpt-5p6-sol.md",
+  "date": "2026-11-29",
+  "kind": "vendor",
+  "quote": "Do not perform a blind model-string replacement."
+ },
+ {
+  "id": "google-migrate-guide",
+  "who": "Google",
+  "title": "Migrate to the latest Gemini models",
+  "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/migrate",
+  "date": "2026-11-29",
+  "kind": "vendor",
+  "quote": "This type of regression testing is always required."
+ },
+ {
+  "id": "promptfoo-deal",
+  "who": "OpenAI",
+  "title": "OpenAI to acquire Promptfoo",
+  "url": "https://openai.com/index/openai-to-acquire-promptfoo/",
+  "date": "2026-03-09",
+  "kind": "vendor"
+ },
+ {
+  "id": "bedrock-migration",
+  "who": "Amazon Web Services",
+  "title": "Amazon Bedrock Advanced Prompt Optimization, a prompt optimization and migration tool",
+  "url": "https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-bedrock-advanced-prompt-optimization-migration-tool/",
+  "date": "2026-05-14",
+  "kind": "vendor"
+ },
+ {
+  "id": "litellm-deprecations",
+  "who": "LiteLLM",
+  "title": "Model deprecation alerts",
+  "url": "https://docs.litellm.ai/docs/proxy/alerts/model-deprecations",
+  "date": "2026-11-29",
+  "kind": "vendor"
+ },
+ {
+  "id": "evalshift",
+  "who": "EvalShift",
+  "title": "EvalShift",
+  "url": "https://www.evalshift.dev/",
+  "date": "2026-11-29",
+  "kind": "vendor",
+  "values": {
+   "price": "$49"
+  }
+ }
+]

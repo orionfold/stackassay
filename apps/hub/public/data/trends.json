@@ -1,0 +1,112 @@
+{
+ "title": "Stack Assay trends",
+ "description": "The trends the lab follows, newest first, as on the home page: each in a few words, why a team building with AI should care, the source it cites and the track it feeds.",
+ "publisher": "Stack Assay",
+ "url": "https://stackassay.com",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "updated": "2026-11-23",
+ "home": "https://stackassay.com/#why",
+ "trends": [
+  {
+   "trend": "Models are retired on a schedule",
+   "why": "A team pinned to a retired model has to re-test on its replacement before the date. Claude Sonnet 4.5 had a retirement date of November 30, 2026, and Claude Opus 4.5 retires on January 22, 2027.",
+   "who": "Anthropic",
+   "title": "Model deprecations",
+   "date": "2026-11-23",
+   "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "track": "agent-harnesses",
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/"
+  },
+  {
+   "trend": "A coding tool’s supply chain is a way in",
+   "why": "Agent traces held credentials, and a marketplace extension delivered the malicious build. What a harness stores and what it loads are both part of its attack surface.",
+   "who": "Cursor",
+   "title": "An update on our recent security incident",
+   "date": "2026-11-13",
+   "source": "https://cursor.com/blog/security-incident-update",
+   "track": "agent-harnesses",
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/"
+  },
+  {
+   "trend": "Code gets reviewed, agent actions get waved through",
+   "why": "Approval prompts are the control most sandboxes lean on. If people approve without reading, the sandbox has to hold on its own.",
+   "who": "arXiv",
+   "title": "From Delegation to Action Approval: An Exploratory Study of Developers’ Practices in Collaborating with AI Coding Agents (arXiv 2611.10058)",
+   "date": "2026-11-06",
+   "source": "https://arxiv.org/abs/2611.10058",
+   "track": "agent-harnesses",
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/"
+  },
+  {
+   "trend": "Customer agents get screened before launch",
+   "why": "Simulation is becoming the release gate for support and sales agents, and the score is only as good as the simulated customer.",
+   "who": "Nubank and Snowglobe",
+   "title": "Screen Before You Serve: Simulation for Production Customer Experience AI Agents at 140M Scale (arXiv 2609.30137)",
+   "date": "2026-11-05",
+   "source": "https://arxiv.org/html/2609.30137v2",
+   "track": "agent-simulation",
+   "trackUrl": "https://stackassay.com/tracks/agent-simulation/"
+  },
+  {
+   "trend": "Agents now open the pull request",
+   "why": "When an agent writes the first draft, review is the step that limits how much ships. A factory earns its cost only if its changes get through review.",
+   "who": "GitHub",
+   "title": "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents",
+   "date": "2026-10-28",
+   "source": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "track": "software-factories",
+   "trackUrl": "https://stackassay.com/tracks/software-factories/"
+  },
+  {
+   "trend": "Coding agents are a daily tool",
+   "why": "Your engineers already run an agent. Which harness and model they run decides what each change costs and how safe it is.",
+   "who": "Stack Overflow",
+   "title": "Stack Overflow Developer Survey 2026: AI",
+   "date": "2026-10-06",
+   "source": "https://survey.stackoverflow.co/2026/ai",
+   "track": "agent-harnesses",
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/"
+  },
+  {
+   "trend": "Cost per pull request is the new metric",
+   "why": "Teams now measure agent pipelines in dollars per merged change, so a factory has to earn its extra seats against one agent.",
+   "who": "Warp",
+   "title": "Using Benchmarks, we reduced Warp’s internal factory cost per PR from $80 to $30",
+   "date": "2026-09-02",
+   "source": "https://warp.dev/factories/benchmarks/warpbench",
+   "track": "software-factories",
+   "trackUrl": "https://stackassay.com/tracks/software-factories/"
+  },
+  {
+   "trend": "The sandbox is a buying criterion",
+   "why": "An agent with a shell is an attack surface. Where it runs, and what it can reach, now matters as much as how well it codes.",
+   "who": "BleepingComputer",
+   "title": "Cursor, Codex, Gemini CLI, Antigravity hit by sandbox escapes",
+   "date": "2026-07-20",
+   "source": "https://www.bleepingcomputer.com/news/security/cursor-codex-gemini-cli-antigravity-hit-by-sandbox-escapes/",
+   "track": "agent-harnesses",
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/",
+   "read": "coding-agent-attack-surface"
+  },
+  {
+   "trend": "Tickets become merged changes",
+   "why": "Agents that take a ticket to a reviewed pull request are in production at large engineering teams, and the review step is where quality is won.",
+   "who": "Stripe",
+   "title": "Minions: Stripe’s one-shot, end-to-end coding agents—Part 2",
+   "date": "2026-02-19",
+   "source": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+   "track": "software-factories",
+   "trackUrl": "https://stackassay.com/tracks/software-factories/"
+  },
+  {
+   "trend": "Reliability decides who ships agents",
+   "why": "Analysts expect many agent projects to stall on reliability rather than capability, so measuring an agent before customers meet it is the work.",
+   "who": "Gartner",
+   "title": "AI Agent Success Hinges on Reliability, Not Autonomy",
+   "date": "2026",
+   "source": "https://www.gartner.com/en/articles/ai-agent-reality-check",
+   "track": "agent-simulation",
+   "trackUrl": "https://stackassay.com/tracks/agent-simulation/"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+/*
+ * The classes the site's top menus draw with, for a lab's Tailwind build (a lab imports this after lab-kit's
+ * theme.css, beside `import '@stackassay/hub/site-menus'` in its main.tsx).
+ */
+@source "./src/site-menus.tsx";
+@source "../../packages/pages/src/site-menu-art.tsx";
+@source "../../packages/scenes/src";

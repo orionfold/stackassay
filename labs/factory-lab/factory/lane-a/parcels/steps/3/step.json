@@ -1,0 +1,4 @@
+{
+ "step": 3,
+ "ticket": "Add `Parcel.to_dict()` for the labelling service: a JSON-ready dict with the parcel's id, destination, creation time, weight, size and billable weight."
+}

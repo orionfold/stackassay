@@ -1,0 +1,81 @@
+{
+ "outcome": "A completed REACH, RoHS, PFAS and conflict minerals declaration set per part number, checked against the customer's template and the current substance lists.",
+ "check": "the customer's template and the current substance lists",
+ "from": {
+  "id": "material-compliance-declarations-for-component-makers",
+  "name": "Material compliance declarations for component makers"
+ },
+ "card": {
+  "rank": 26,
+  "buyer": "Quality or compliance lead at a 20-300 person component or electronics manufacturer",
+  "why": "OEM customer blocks the approved vendor listing or the next PO until declarations are on file",
+  "risk": "upstream suppliers do not answer data requests",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   },
+   {
+    "id": "engineering-hardware",
+    "name": "Hardware",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$40-120 per part number, $1,500-4,000 per customer campaign"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "RoHS compliance (EcoComply)",
+      "where": "https://ecocomply.ai/rohs-compliance"
+     },
+     {
+      "title": "7 Best RoHS Software of 2026 (Mitti (SafetyCulture))",
+      "where": "https://mitti.com/apps/rohs-software"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

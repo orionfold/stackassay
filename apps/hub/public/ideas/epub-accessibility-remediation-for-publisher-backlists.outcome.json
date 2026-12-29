@@ -1,0 +1,83 @@
+{
+ "outcome": "Each backlist title remediated to EPUB Accessibility 1.1 with alt text, structure and metadata, checked by an automated checker report with zero errors.",
+ "unit": "title",
+ "check": "an automated checker report with zero errors",
+ "from": {
+  "id": "epub-accessibility-remediation-for-publisher-backlists",
+  "name": "EPUB accessibility remediation for publisher backlists"
+ },
+ "card": {
+  "rank": 7,
+  "buyer": "Small and mid-size publishers selling ebooks in the European Union",
+  "why": "The European Accessibility Act and retailers delisting titles that fail",
+  "risk": "Conversion houses offshore compete on price",
+  "fields": [
+   {
+    "id": "writing-editorial-media",
+    "name": "Writing and media",
+    "face": "hop"
+   },
+   {
+    "id": "design-ux",
+    "name": "Design",
+    "face": "tally"
+   },
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "Someone from writing and media"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$40-150 per title",
+    "usd": {
+     "low": 40,
+     "high": 150
+    },
+    "per": "title"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Document Accessibility Services (Georgia Tech Center for Inclusive Design and Innovation)",
+      "where": "https://cidi.gatech.edu/services/DAS"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,6057 @@
+{
+ "total": 1000,
+ "parts": {
+  "worker-agent": {
+   "name": "An agent that does the work",
+   "from": "Agent harnesses Stack",
+   "path": "stacks/agent-harnesses/",
+   "what": "An agent loop with tools in a sandbox that does the work",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 391
+  },
+  "software-factory": {
+   "name": "A software factory",
+   "from": "Software factories Stack",
+   "path": "stacks/software-factories/",
+   "what": "The product builds or maintains software",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 71
+  },
+  "model-choice": {
+   "name": "Model choice with proof",
+   "from": "Model migration Stack",
+   "path": "stacks/model-migration/",
+   "what": "Choosing, swapping and upgrading models with proof; cost per task",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 62
+  },
+  "evals": {
+   "name": "Tests and a verdict on its work",
+   "from": "The tests in every Stack, and Platform",
+   "path": "stacks/",
+   "what": "Cases, graders and a verdict on the product's own work",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 954
+  },
+  "human-review": {
+   "name": "A person signs off",
+   "from": "Platform, Decisions",
+   "path": "platform/",
+   "what": "A person approves or signs before delivery",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 461
+  },
+  "trend-watch": {
+   "name": "A watch on rule changes",
+   "from": "Signal",
+   "path": "signal/",
+   "what": "Watching rules, markets or sources for changes and reading what they mean",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 175
+  },
+  "conversation-sim": {
+   "name": "Practice conversations",
+   "from": "Agent simulation Stack",
+   "path": "stacks/agent-simulation/",
+   "what": "Simulated customers to test a conversational agent",
+   "status": "live",
+   "word": "Ready today",
+   "neededBy": 62
+  },
+  "fast-small-models": {
+   "name": "Fast small models",
+   "from": "System One track",
+   "path": "tracks/system-one-models/",
+   "what": "High-volume classification, extraction or routing on small models",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 212
+  },
+  "long-running-agent": {
+   "name": "An agent that runs for weeks",
+   "from": "Agents and bots track",
+   "path": "tracks/agents-and-bots/",
+   "what": "An agent that runs for days with approvals and a heartbeat",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 88
+  },
+  "browser-use": {
+   "name": "Fills in the web forms",
+   "from": "Browser use track",
+   "path": "tracks/browser-use/",
+   "what": "Operating web portals that have no API",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 265
+  },
+  "voice": {
+   "name": "Voice",
+   "from": "Full-duplex voice track",
+   "path": "tracks/full-duplex-voice/",
+   "what": "Phone or voice conversations",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 98
+  },
+  "generative-ui": {
+   "name": "Screens made on the fly",
+   "from": "Generative UI track",
+   "path": "tracks/generative-ui/",
+   "what": "Screens generated for the user on the fly",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 69
+  },
+  "design-system": {
+   "name": "A design system",
+   "from": "Design systems track",
+   "path": "tracks/design-systems/",
+   "what": "Branded documents or UI at professional quality",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 153
+  },
+  "explorables": {
+   "name": "Interactive lessons",
+   "from": "Explorables track",
+   "path": "tracks/explorables/",
+   "what": "Interactive explainers or simulations in the product",
+   "status": "track",
+   "word": "Measured in the lab",
+   "neededBy": 39
+  },
+  "context-memory": {
+   "name": "Memory of each client",
+   "from": "Planned",
+   "what": "Knowledge of each customer, memory between runs, retrieval over their documents",
+   "status": "candidate",
+   "word": "Planned",
+   "neededBy": 257
+  },
+  "schedule": {
+   "name": "Deadlines and reminders",
+   "from": "Planned",
+   "what": "Durable schedules, deadline watching, monitors",
+   "status": "candidate",
+   "word": "Planned",
+   "neededBy": 476
+  },
+  "integrations": {
+   "name": "Links to other systems",
+   "from": "Planned",
+   "what": "Connections to systems of record with APIs",
+   "status": "candidate",
+   "word": "Planned",
+   "neededBy": 366
+  },
+  "document-intake": {
+   "name": "Reads the documents",
+   "from": "Nothing yet",
+   "what": "Reading messy PDFs, scans, forms and images into structured data",
+   "status": "missing",
+   "word": "Not started",
+   "neededBy": 608
+  },
+  "data-pipeline": {
+   "name": "A data pipeline",
+   "from": "Nothing yet",
+   "what": "Collecting, licensing or cleaning data at scale",
+   "status": "missing",
+   "word": "Not started",
+   "neededBy": 241
+  },
+  "payments-delivery": {
+   "name": "Taking payment",
+   "from": "Your own, Stripe or the like",
+   "what": "Checkout, a customer portal, delivery of the result",
+   "status": "yours",
+   "word": "Yours to bring",
+   "neededBy": 300
+  },
+  "media-generation": {
+   "name": "Media",
+   "from": "Your own media model",
+   "what": "Generated images, video or audio",
+   "status": "yours",
+   "word": "Yours to bring",
+   "neededBy": 37
+  },
+  "physical-ops": {
+   "name": "Work outside software",
+   "from": "Outside what we make",
+   "what": "Robots, hardware, on-site or field work",
+   "status": "outside",
+   "word": "Outside software",
+   "neededBy": 22
+  }
+ },
+ "rubric": [
+  {
+   "id": "D1",
+   "lens": "D",
+   "name": "Already paid for",
+   "five": "Buyers already pay an outside vendor for this exact outcome.",
+   "one": "Nobody pays for it today."
+  },
+  {
+   "id": "D2",
+   "lens": "D",
+   "name": "Forced or urgent",
+   "five": "A regulator, customer, platform, court or lender blocks them until it is done, with a date.",
+   "one": "Nice to have."
+  },
+  {
+   "id": "D3",
+   "lens": "D",
+   "name": "Named pain",
+   "five": "Buyers complain about this in public, often, in their own words.",
+   "one": "The problem has to be explained to them."
+  },
+  {
+   "id": "C1",
+   "lens": "D",
+   "name": "Fragmented, no dominant incumbent",
+   "five": "Many small vendors sell this outcome and none leads; buyers already pay, and no one owns the market.",
+   "one": "One entrenched leader owns the buyer: a suite they already use bundles it, or a funded rival sells it for less than the idea's price."
+  },
+  {
+   "id": "V1",
+   "lens": "V",
+   "name": "Priced against labour",
+   "five": "A per-unit or outcome price with a wide gap to the incumbent's labour cost.",
+   "one": "Price already driven down by software or freelancers."
+  },
+  {
+   "id": "V2",
+   "lens": "V",
+   "name": "Margin leverage",
+   "five": "Few human minutes per unit.",
+   "one": "Heavy phone, on-site or manual work per unit."
+  },
+  {
+   "id": "V4",
+   "lens": "V",
+   "name": "Repeat revenue",
+   "five": "The same buyer needs it monthly or per transaction for years.",
+   "one": "Once in a lifetime."
+  },
+  {
+   "id": "V5",
+   "lens": "V",
+   "name": "Compounding edge",
+   "five": "Each job yields data, coverage or a standard incumbents lack.",
+   "one": "Nothing carries over; anyone can copy it next month."
+  },
+  {
+   "id": "V6",
+   "lens": "V",
+   "name": "Improves with models",
+   "five": "Better models make the service stronger.",
+   "one": "Better models let the buyer do it directly in a chat window."
+  },
+  {
+   "id": "F1",
+   "lens": "F",
+   "name": "Low judgment per task",
+   "five": "Most steps follow rules, yet the whole job still needs models plus a check.",
+   "one": "Every unit needs expert judgment."
+  },
+  {
+   "id": "F2",
+   "lens": "F",
+   "name": "Checkable output",
+   "five": "An objective pass or fail at delivery.",
+   "one": "Quality cannot be verified at delivery."
+  },
+  {
+   "id": "F4",
+   "lens": "F",
+   "name": "One person with AI agents, or a small team",
+   "five": "One person with AI agents, or a small team, can sell and deliver.",
+   "one": "Needs client system access, on-site work, a department or capital."
+  }
+ ],
+ "ideas": [
+  {
+   "slug": "surprise-billing-dispute-packets-for-out-of-network-providers",
+   "published": "2026-12-02",
+   "rank": 1,
+   "name": "Surprise billing dispute packets for out-of-network providers",
+   "outcome": "For each underpaid out-of-network claim, the open negotiation notice sent on time and the arbitration offer with supporting rate evidence filed in the federal portal; checked by the award.",
+   "buyer": "Emergency, anaesthesia, radiology and air ambulance groups and their billing companies",
+   "sector": "Healthcare",
+   "price": "$75-150 per dispute plus 10-15% of the award above the first payment",
+   "trigger": "Strict 30 and 4 business day windows; underpayments on every out-of-network claim",
+   "risk": "The rules are in court and funded firms file at volume",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "legal-paralegal",
+    "insurance"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "data-pipeline",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 5,
+    "V2": 3,
+    "V4": 5,
+    "V5": 5,
+    "V6": 4,
+    "F1": 3,
+    "F2": 5,
+    "F4": 2,
+    "C1": 3
+   },
+   "d": 90,
+   "v": 87,
+   "f": 67
+  },
+  {
+   "slug": "multi-state-charitable-solicitation-registration-for-small-nonprofits",
+   "published": "2026-12-02",
+   "rank": 2,
+   "name": "Multi-state charitable solicitation registration for small nonprofits",
+   "outcome": "Registrations and renewals filed in every state where the nonprofit asks for donations, with each state's confirmation.",
+   "buyer": "Nonprofits raising money online with budgets under $5M",
+   "sector": "Other Services",
+   "price": "$150-300 per state per year",
+   "trigger": "State attorneys general fine unregistered fundraising and donation platforms ask for proof",
+   "risk": "established filing firms and thin budgets",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "pain": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "browser-use",
+    "schedule",
+    "document-intake",
+    "evals",
+    "trend-watch",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 85,
+   "v": 71,
+   "f": 85
+  },
+  {
+   "slug": "pirated-course-takedowns-for-course-creators",
+   "published": "2026-12-02",
+   "rank": 3,
+   "name": "Pirated course takedowns for course creators",
+   "outcome": "Stolen copies of a course found across file hosts, marketplaces and chat groups and removed, checked by each link returning gone.",
+   "buyer": "Creators selling courses above $200",
+   "sector": "Information",
+   "price": "$200-500 per month",
+   "trigger": "The creator finds their course on a resale site at a tenth of the price",
+   "risk": "Takedown services already exist and pirates repost",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "legal-paralegal",
+    "it-security",
+    "marketing-content"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "data-pipeline",
+    "schedule",
+    "evals",
+    "long-running-agent"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 2,
+    "V2": 4,
+    "V4": 4,
+    "V5": 3,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 5,
+    "C1": 4
+   },
+   "d": 85,
+   "v": 64,
+   "f": 90
+  },
+  {
+   "slug": "multi-state-contractor-licence-applications-and-renewals",
+   "published": "2026-12-02",
+   "rank": 4,
+   "name": "Multi-state contractor licence applications and renewals",
+   "outcome": "Licence applications, qualifier paperwork, bonds and renewals filed in each state and city the contractor works in; checked by the licence number issued.",
+   "buyer": "Specialty contractors expanding across state lines (solar, roofing, HVAC, low voltage)",
+   "sector": "Construction",
+   "price": "$500-1,500 per licence, $150-300 per renewal",
+   "trigger": "Cannot bid or pull permits without the licence; unlicensed work voids contracts",
+   "risk": "Exams and qualifier rules still need the client's own people",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 5,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "construction-trades-admin",
+    "compliance-risk"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "evals",
+    "long-running-agent",
+    "trend-watch"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 4,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 3
+   },
+   "d": 84,
+   "v": 75,
+   "f": 75
+  },
+  {
+   "slug": "state-payroll-tax-account-registration-for-remote-hires",
+   "published": "2026-12-02",
+   "rank": 5,
+   "name": "State payroll tax account registration for remote hires",
+   "outcome": "An employer gets withholding and unemployment accounts opened in the new state and the numbers entered in its payroll system before the first pay run.",
+   "buyer": "Founders and finance leads at small companies hiring their first employee in another state",
+   "sector": "Administrative and Support",
+   "price": "$250-500 per state",
+   "trigger": "Payroll cannot run legally in the state until the accounts exist",
+   "risk": "state portals demand officer identity checks and mailed PINs",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "hr-recruiting",
+    "accounting-finance",
+    "tax"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "schedule",
+    "evals",
+    "payments-delivery",
+    "context-memory",
+    "integrations",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 4,
+    "F1": 5,
+    "F2": 5,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 80,
+   "v": 69,
+   "f": 82
+  },
+  {
+   "slug": "multi-state-medical-licence-applications-for-telehealth-clinicians",
+   "published": "2026-12-02",
+   "rank": 6,
+   "name": "Multi-state medical licence applications for telehealth clinicians",
+   "outcome": "A complete licence application filed in each target state, with verifications chased to issue; checked by the licence number on the state board's lookup.",
+   "buyer": "Telehealth companies, locum physicians, nurse practitioners and therapists",
+   "sector": "Healthcare",
+   "price": "$400-700 per state licence plus renewals",
+   "trigger": "A clinician cannot see patients in a state without the licence",
+   "risk": "State boards are slow and each has its own forms and quirks",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "long-running-agent",
+    "schedule",
+    "evals",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 3
+   },
+   "d": 85,
+   "v": 71,
+   "f": 74
+  },
+  {
+   "slug": "epub-accessibility-remediation-for-publisher-backlists",
+   "published": "2026-12-02",
+   "rank": 7,
+   "name": "EPUB accessibility remediation for publisher backlists",
+   "outcome": "Each backlist title remediated to EPUB Accessibility 1.1 with alt text, structure and metadata, checked by an automated checker report with zero errors.",
+   "buyer": "Small and mid-size publishers selling ebooks in the European Union",
+   "sector": "Information",
+   "price": "$40-150 per title",
+   "trigger": "The European Accessibility Act and retailers delisting titles that fail",
+   "risk": "Conversion houses offshore compete on price",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 5,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 5,
+     "listed": 4
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "writing-editorial-media",
+    "design-ux",
+    "software-engineering"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "media-generation",
+    "fast-small-models",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 3,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 80,
+   "v": 64,
+   "f": 88
+  },
+  {
+   "slug": "epub-accessibility-remediation-for-the-european-accessibility-act",
+   "published": "2026-12-02",
+   "rank": 8,
+   "name": "EPUB accessibility remediation for the European Accessibility Act",
+   "outcome": "Each ebook file is fixed for structure, alt text, navigation and accessibility metadata, checked by a clean pass in the standard EPUB and accessibility checkers.",
+   "buyer": "Production managers at small and mid-size publishers selling ebooks in the European Union",
+   "sector": "Information",
+   "price": "$40-150 per title",
+   "trigger": "The Act applies to ebooks since June 2025 and retailers flag failing files",
+   "risk": "offshore conversion houses compete on price",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 5,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "writing-editorial-media",
+    "design-ux"
+   ],
+   "parts": [
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "media-generation",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 5,
+    "C1": 3
+   },
+   "d": 85,
+   "v": 57,
+   "f": 90
+  },
+  {
+   "slug": "lodging-tax-filings-for-short-term-rental-hosts",
+   "published": "2026-12-02",
+   "rank": 9,
+   "name": "Lodging tax filings for short-term rental hosts",
+   "outcome": "State, county and city occupancy tax returns filed each period from the host's booking data, checked by filing confirmations and zero notices.",
+   "buyer": "Short-term rental hosts and small managers with direct bookings or uncollected local taxes",
+   "sector": "Accommodation & Food",
+   "price": "$20-40 per property per month",
+   "trigger": "Monthly or quarterly filing deadlines with penalties and permit revocation",
+   "risk": "an established filing vendor and booking platforms collecting more taxes themselves",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "tax",
+    "accounting-finance"
+   ],
+   "parts": [
+    "integrations",
+    "browser-use",
+    "schedule",
+    "evals",
+    "trend-watch",
+    "worker-agent",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 4,
+    "V4": 5,
+    "V5": 4,
+    "V6": 2,
+    "F1": 5,
+    "F2": 5,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 75,
+   "v": 68,
+   "f": 84
+  },
+  {
+   "slug": "ecovadis-and-supplier-sustainability-assessments-completed",
+   "published": "2026-12-02",
+   "rank": 10,
+   "name": "EcoVadis and supplier sustainability assessments completed",
+   "outcome": "A supplier gets the questionnaire answered, the missing policies written and evidence uploaded, checked by the scorecard and medal the rating platform returns.",
+   "buyer": "Owners and quality managers at small manufacturers and logistics firms selling to large corporates",
+   "sector": "Manufacturing",
+   "price": "$2,000-6,000 per assessment",
+   "trigger": "The large customer sets a date and a minimum score to stay an approved supplier",
+   "risk": "the score depends on what the client truly does, which a writer cannot change",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "operations-supply-chain",
+    "consulting-strategy"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "evals",
+    "context-memory",
+    "human-review",
+    "browser-use"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 3,
+    "F1": 3,
+    "F2": 5,
+    "F4": 3,
+    "C1": 4
+   },
+   "d": 85,
+   "v": 69,
+   "f": 73
+  },
+  {
+   "slug": "retailer-item-setup-for-small-suppliers",
+   "published": "2026-12-02",
+   "rank": 11,
+   "name": "Retailer item setup for small suppliers",
+   "outcome": "New items accepted in the retailer's portal (Walmart Item 360, Target, Kroger, GDSN data pool) with every attribute, image spec and GTIN valid on first submission.",
+   "buyer": "Sales operations person at a consumer goods maker with a new retail listing",
+   "sector": "Wholesale Trade",
+   "price": "$40-120 per item per retailer",
+   "trigger": "The buyer's reset date; items not set up miss the shelf",
+   "risk": "retailer portals change fields without notice",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "notfound",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 5,
+     "listed": 4
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "sales-revops",
+    "operations-supply-chain",
+    "marketing-content"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "evals",
+    "worker-agent",
+    "context-memory",
+    "payments-delivery",
+    "trend-watch"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 4,
+    "V4": 4,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 2,
+    "C1": 3
+   },
+   "d": 80,
+   "v": 71,
+   "f": 73
+  },
+  {
+   "slug": "home-care-licence-application-and-policy-manuals",
+   "published": "2026-12-02",
+   "rank": 12,
+   "name": "Home care licence application and policy manuals",
+   "outcome": "A state-specific policy and procedure manual and the complete licence application for a new home care agency; checked by the state accepting it without deficiencies.",
+   "buyer": "People starting a non-medical home care or home health agency",
+   "sector": "Healthcare",
+   "price": "$1,500-4,500 per state licence",
+   "trigger": "The state will not issue a licence without the manuals and the application",
+   "risk": "Template sellers undercut on price",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "healthcare-admin"
+   ],
+   "parts": [
+    "context-memory",
+    "design-system",
+    "trend-watch",
+    "evals",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 3,
+    "V1": 3,
+    "V2": 4,
+    "V4": 2,
+    "V5": 4,
+    "V6": 2,
+    "F1": 4,
+    "F2": 4,
+    "F4": 5,
+    "C1": 3
+   },
+   "d": 80,
+   "v": 59,
+   "f": 86
+  },
+  {
+   "slug": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+   "published": "2026-12-02",
+   "rank": 13,
+   "name": "Chargeback dispute packets for subscription and travel merchants",
+   "outcome": "A merchant gets each dispute answered with the evidence the card network's reason code calls for before the deadline, paying a share of disputes won.",
+   "buyer": "Finance and support leads at subscription, ticketing and travel merchants",
+   "sector": "Retail Trade",
+   "price": "20-25% of recovered amounts",
+   "trigger": "A fixed response deadline per dispute and processor thresholds that can end the merchant account",
+   "risk": "well-funded dispute tools already work on contingency",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "customer-support",
+    "accounting-finance"
+   ],
+   "parts": [
+    "worker-agent",
+    "integrations",
+    "document-intake",
+    "evals",
+    "schedule",
+    "fast-small-models"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 2,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 85,
+   "v": 69,
+   "f": 70
+  },
+  {
+   "slug": "continuing-education-course-approval-applications-by-board",
+   "published": "2026-12-02",
+   "rank": 14,
+   "name": "Continuing-education course approval applications by board",
+   "outcome": "A submitted approval application per course per board (nursing, CPA, social work, real estate), checked by the board's approval number.",
+   "buyer": "Small continuing-education providers and associations selling courses across states",
+   "sector": "Educational Services",
+   "price": "$400-1,200 per course per board",
+   "trigger": "A course cannot be sold for credit in a state until the board approves it; approvals expire",
+   "risk": "Each board has its own form and portal, so coverage is slow to build",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "education-training",
+    "compliance-risk"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "evals",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 4,
+    "D3": 3,
+    "V1": 4,
+    "V2": 3,
+    "V4": 4,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 70,
+   "v": 72,
+   "f": 80
+  },
+  {
+   "slug": "safety-data-sheets-for-small-chemical-formulators",
+   "published": "2026-12-02",
+   "rank": 15,
+   "name": "Safety data sheets for small chemical formulators",
+   "outcome": "A 16-section GHS safety data sheet and label elements per formula, classified from the ingredients and checked against the HazCom 2024 update and target-country rules.",
+   "buyer": "Small makers of cleaners, coatings, adhesives, lubricants and cosmetics inputs",
+   "sector": "Manufacturing",
+   "price": "$120-350 per SDS, less for updates",
+   "trigger": "Distributors and retailers refuse products without a current SDS; OSHA's revised HazCom deadlines",
+   "risk": "a wrong hazard classification carries liability",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 9,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "research-science",
+    "compliance-risk"
+   ],
+   "parts": [
+    "document-intake",
+    "evals",
+    "trend-watch",
+    "design-system",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 3,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 3,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 80,
+   "v": 63,
+   "f": 80
+  },
+  {
+   "slug": "deduction-recovery-for-food-brands-selling-through-distributors",
+   "published": "2026-12-02",
+   "rank": 16,
+   "name": "Deduction recovery for food brands selling through distributors",
+   "outcome": "Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached; the brand sees recovered dollars per claim.",
+   "buyer": "Founder or finance lead at a $2-50M food or beverage brand",
+   "sector": "Wholesale Trade",
+   "price": "15-25% of recovered dollars",
+   "priceWas": "20-30% of recovered dollars",
+   "priceGap": "Published prices sit at or below it.",
+   "trigger": "Deductions take 5-15% of invoices and dispute windows close in 30 to 90 days",
+   "risk": "distributors slow-walk disputes and cash arrives months later",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "pain": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "accounting-finance",
+    "sales-revops",
+    "operations-supply-chain"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "integrations",
+    "long-running-agent",
+    "schedule"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 5,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 75,
+   "f": 70
+  },
+  {
+   "slug": "lobbying-disclosure-filings-for-small-lobbying-firms",
+   "published": "2026-12-02",
+   "rank": 17,
+   "name": "Lobbying disclosure filings for small lobbying firms",
+   "outcome": "Quarterly federal LD-2 and LD-203 reports and state lobbyist expense reports prepared from time and expense records and filed; checked by accepted filings.",
+   "buyer": "Small lobbying and public affairs firms registered in several states",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$150-500 per month per registrant",
+   "trigger": "Statutory filing dates with fines and public late lists",
+   "risk": "A small market of a few thousand firms",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "price": {
+     "status": "notfound",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 12,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "government-public-sector",
+    "compliance-risk",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "browser-use",
+    "schedule",
+    "document-intake",
+    "evals",
+    "integrations",
+    "trend-watch",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 2,
+    "V1": 3,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 3,
+    "C1": 3
+   },
+   "d": 69,
+   "v": 71,
+   "f": 81
+  },
+  {
+   "slug": "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts",
+   "published": "2026-12-02",
+   "rank": 18,
+   "name": "Simple permit packets for reroofs, water heaters and HVAC changeouts",
+   "outcome": "The contractor texts an address and job type and gets the permit applied for, paid and issued in the city's portal, with the inspection booked.",
+   "buyer": "Residential roofing, plumbing and HVAC replacement contractors",
+   "sector": "Construction",
+   "price": "$40-120 per permit plus fees",
+   "trigger": "Work without a permit risks stop-work orders and fails at resale, and office staff lose hours per portal",
+   "risk": "Thousands of jurisdictions with different portals, and thin revenue per permit",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "construction-trades-admin",
+    "government-public-sector",
+    "operations-supply-chain"
+   ],
+   "parts": [
+    "browser-use",
+    "worker-agent",
+    "schedule",
+    "payments-delivery",
+    "evals",
+    "context-memory"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 4,
+    "V5": 5,
+    "V6": 4,
+    "F1": 3,
+    "F2": 4,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 85,
+   "v": 75,
+   "f": 63
+  },
+  {
+   "slug": "amazon-vendor-shortage-and-chargeback-disputes",
+   "published": "2026-12-02",
+   "rank": 19,
+   "name": "Amazon vendor shortage and chargeback disputes",
+   "outcome": "Every Vendor Central shortage claim and chargeback disputed with the BOL, POD and ASN proof inside the window; recovered dollars shown per invoice.",
+   "buyer": "Finance or account manager at a brand selling wholesale to Amazon",
+   "sector": "Wholesale Trade",
+   "price": "15-25% of recovered dollars",
+   "trigger": "Shortage deductions of 1-5% of sales and a dispute window that closes",
+   "risk": "several recovery firms already compete on rate",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "accounting-finance",
+    "sales-revops"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "long-running-agent",
+    "integrations",
+    "schedule"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 3,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 2,
+    "C1": 4
+   },
+   "d": 85,
+   "v": 71,
+   "f": 66
+  },
+  {
+   "slug": "course-material-accessibility-remediation-for-public-colleges",
+   "published": "2026-12-02",
+   "rank": 20,
+   "name": "Course material accessibility remediation for public colleges",
+   "outcome": "Each course's PDFs, slides and documents remediated to WCAG 2.1 AA, checked by an automated checker report plus a screen reader spot check.",
+   "buyer": "Accessibility and online learning offices at public colleges and universities",
+   "sector": "Educational Services",
+   "price": "$3-8 per page or $150-400 per course",
+   "trigger": "The ADA Title II web rule's compliance dates and complaints to the Office for Civil Rights",
+   "risk": "Per-page prices are already falling and vendors are many",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 11,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "education-training",
+    "design-ux",
+    "software-engineering"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "fast-small-models",
+    "evals",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 4,
+    "V4": 4,
+    "V5": 2,
+    "V6": 2,
+    "F1": 5,
+    "F2": 5,
+    "F4": 4,
+    "C1": 2
+   },
+   "d": 80,
+   "v": 56,
+   "f": 88
+  },
+  {
+   "slug": "multi-state-charitable-solicitation-registration",
+   "published": "2026-12-02",
+   "rank": 21,
+   "name": "Multi-state charitable solicitation registration",
+   "outcome": "Initial registrations and annual renewals filed in every state that requires them before the charity fundraises there; checked by confirmation from each state.",
+   "buyer": "Development and finance directors at nonprofits raising money online nationwide",
+   "sector": "Other Services",
+   "price": "$4,950-6,900 per year for all states, or $175-240 per state",
+   "priceWas": "$1,500-5,000 per year for all states",
+   "priceGap": "Published prices are higher.",
+   "trigger": "State deadlines tied to the Form 990, fines, and grant makers asking for proof",
+   "risk": "Established filing firms and lawyers already serve the larger charities",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "legal-paralegal",
+    "compliance-risk",
+    "accounting-finance"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "evals",
+    "long-running-agent",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 3,
+    "V1": 3,
+    "V2": 3,
+    "V4": 5,
+    "V5": 3,
+    "V6": 4,
+    "F1": 5,
+    "F2": 5,
+    "F4": 4,
+    "C1": 1
+   },
+   "d": 64,
+   "v": 71,
+   "f": 85
+  },
+  {
+   "slug": "google-business-profile-suspension-appeals-and-reinstatement",
+   "published": "2026-12-02",
+   "rank": 22,
+   "name": "Google Business Profile suspension appeals and reinstatement",
+   "outcome": "A suspended profile back on the map, with the evidence pack and appeal filed; paid on reinstatement.",
+   "buyer": "Local service businesses whose map listing was suspended",
+   "sector": "Other Services",
+   "price": "$300-600 per reinstatement",
+   "trigger": "The listing is suspended and calls stop the same day",
+   "risk": "Google decides and some suspensions cannot be reversed",
+   "gates": [
+    {
+     "who": "Google",
+     "standing": "conditions"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "marketing-content",
+    "compliance-risk"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "evals",
+    "trend-watch",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 4,
+    "V2": 3,
+    "V4": 1,
+    "V5": 3,
+    "V6": 3,
+    "F1": 3,
+    "F2": 5,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 90,
+   "v": 56,
+   "f": 77
+  },
+  {
+   "slug": "student-data-privacy-agreement-desk-for-edtech-vendors",
+   "published": "2026-12-02",
+   "rank": 23,
+   "name": "Student data privacy agreement desk for edtech vendors",
+   "outcome": "Each district's data privacy agreement and security questionnaire completed and returned for signature, checked by the district's acceptance.",
+   "buyer": "Founders and sales leads at small edtech companies",
+   "sector": "Information",
+   "price": "$150-400 per agreement or $1,500 per month",
+   "trigger": "A district will not approve the product until its agreement is signed",
+   "risk": "Redlines are legal work and the buyer's lawyer may insist on owning them",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "price": {
+     "status": "notfound",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "legal-paralegal",
+    "compliance-risk",
+    "sales-revops"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "context-memory",
+    "browser-use",
+    "human-review",
+    "evals"
+   ],
+   "scores": {
+    "D1": 2,
+    "D2": 5,
+    "D3": 5,
+    "V1": 4,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 76,
+   "f": 72
+  },
+  {
+   "slug": "app-store-deadline-updates-for-apps-whose-developer-left",
+   "published": "2026-12-02",
+   "rank": 24,
+   "name": "App store deadline updates for apps whose developer left",
+   "outcome": "An app is rebuilt to meet the store's new requirement (target API level, privacy manifest, page size) and resubmitted, checked by store approval.",
+   "buyer": "Small businesses and associations that own an app but have no developer",
+   "sector": "Information",
+   "price": "$2,300-4,600 for an agency’s audit of an abandoned app",
+   "priceWas": "$500-2,500 per app per deadline",
+   "priceGap": "Published prices for taking over an app are higher, and we read no price per deadline.",
+   "priceBasis": "published prices for taking over an app",
+   "trigger": "The store's dated notice that updates will be blocked or the app removed",
+   "risk": "old codebases that no longer build",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "part",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "software-engineering"
+   ],
+   "parts": [
+    "software-factory",
+    "worker-agent",
+    "evals",
+    "browser-use",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 2,
+    "C1": 4
+   },
+   "d": 85,
+   "v": 57,
+   "f": 78
+  },
+  {
+   "slug": "provider-credentialing-and-payer-enrolment-for-small-groups",
+   "published": "2026-12-02",
+   "rank": 25,
+   "name": "Provider credentialing and payer enrolment for small groups",
+   "outcome": "Each new clinician is enrolled with the practice's payers and CAQH is kept current; checked by an effective date letter from every payer.",
+   "buyer": "Owners and managers of medical groups with 2 to 20 clinicians",
+   "sector": "Healthcare",
+   "price": "$99-199 per application",
+   "priceWas": "$250-450 per clinician per payer, $60 per clinician per month upkeep",
+   "priceGap": "Published prices are lower.",
+   "trigger": "A clinician cannot bill a payer until enrolment is effective; every new hire starts the clock",
+   "risk": "Payer portals and phone follow-ups eat the margin",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "insurance"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "long-running-agent",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 4,
+    "F4": 2,
+    "C1": 3
+   },
+   "d": 85,
+   "v": 64,
+   "f": 69
+  },
+  {
+   "slug": "material-compliance-declarations-for-component-makers",
+   "published": "2026-12-02",
+   "rank": 26,
+   "name": "Material compliance declarations for component makers",
+   "outcome": "A completed REACH, RoHS, PFAS and conflict minerals declaration set per part number, checked against the customer's template and the current substance lists.",
+   "buyer": "Quality or compliance lead at a 20-300 person component or electronics manufacturer",
+   "sector": "Manufacturing",
+   "price": "$40-120 per part number, $1,500-4,000 per customer campaign",
+   "trigger": "OEM customer blocks the approved vendor listing or the next PO until declarations are on file",
+   "risk": "upstream suppliers do not answer data requests",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "notfound",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "operations-supply-chain",
+    "engineering-hardware"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "evals",
+    "trend-watch",
+    "context-memory",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 3,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 71,
+   "f": 70
+  },
+  {
+   "slug": "county-specific-eviction-filing-packets-for-property-managers",
+   "published": "2026-12-02",
+   "rank": 27,
+   "name": "County-specific eviction filing packets for property managers",
+   "outcome": "A notice, complaint, summons and service instructions on the right county forms from the lease and ledger; checked by the clerk accepting the filing first time.",
+   "buyer": "Property managers and the landlord-side attorneys who file for them",
+   "sector": "Real Estate and Rental and Leasing",
+   "price": "$75-200 per packet",
+   "trigger": "Each unpaid month costs rent, and a defective notice restarts the clock",
+   "risk": "Unauthorized practice of law rules unless sold through attorneys",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "real-estate",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "trend-watch",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 4,
+    "D3": 3,
+    "V1": 3,
+    "V2": 4,
+    "V4": 4,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 2,
+    "C1": 3
+   },
+   "d": 69,
+   "v": 71,
+   "f": 75
+  },
+  {
+   "slug": "sign-permit-packets-for-sign-companies",
+   "published": "2026-12-02",
+   "rank": 28,
+   "name": "Sign permit packets for sign companies",
+   "outcome": "A permit application with code-compliant area calculations, site plan, elevations and landlord consent for the city in question; checked by the permit issued without a correction round.",
+   "buyer": "Sign shops and national sign programme managers",
+   "sector": "Construction",
+   "price": "under $100-250 per permit, which is what a sign shop bills its own customer",
+   "priceWas": "$200-600 per permit",
+   "priceGap": "What shops bill their own customers is lower.",
+   "priceBasis": "what sign shops say they charge",
+   "trigger": "No install without a permit, and the tenant's opening date is fixed",
+   "risk": "Some cities require stamped engineering we must subcontract",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "price": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4,
+     "noted": true,
+     "kind": "licence"
+    }
+   },
+   "fields": [
+    "construction-trades-admin",
+    "design-ux",
+    "real-estate"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "evals",
+    "design-system",
+    "trend-watch",
+    "context-memory",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 3,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 4,
+    "F1": 3,
+    "F2": 5,
+    "F4": 2,
+    "C1": 3
+   },
+   "d": 74,
+   "v": 75,
+   "f": 66
+  },
+  {
+   "slug": "google-business-profile-suspension-reinstatement",
+   "published": "2026-12-02",
+   "rank": 29,
+   "name": "Google Business Profile suspension reinstatement",
+   "outcome": "A suspended local business gets its evidence packet and appeal filed and the listing back on Maps; delivery is checked by the profile showing live.",
+   "buyer": "Owners of local service businesses (locksmiths, contractors, clinics, law offices)",
+   "sector": "Other Services",
+   "price": "$300-900 per reinstatement",
+   "trigger": "Google suspends the profile and calls stop the same day",
+   "risk": "Google decides, and repeat denials cannot be forced",
+   "gates": [
+    {
+     "who": "Google",
+     "standing": "conditions"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "marketing-content"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "browser-use",
+    "human-review",
+    "payments-delivery",
+    "evals"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 1,
+    "V5": 3,
+    "V6": 2,
+    "F1": 3,
+    "F2": 5,
+    "F4": 4,
+    "C1": 4
+   },
+   "d": 95,
+   "v": 49,
+   "f": 79
+  },
+  {
+   "slug": "nonresident-pharmacy-licences-across-states",
+   "published": "2026-12-02",
+   "rank": 30,
+   "name": "Nonresident pharmacy licences across states",
+   "outcome": "Applications, inspections evidence and pharmacist-in-charge filings for every state a mail-order pharmacy ships to, with renewals kept; checked by each licence on the board's lookup.",
+   "buyer": "Mail-order, specialty and telehealth-partner pharmacies",
+   "sector": "Retail Trade",
+   "price": "$600-1,200 per state, $100 per state per year for renewals",
+   "trigger": "Shipping into a state without the licence draws fines and payer network removal",
+   "risk": "Boards are slow and some want fingerprints and inspections",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "price": {
+     "status": "notfound",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "long-running-agent",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 3,
+    "D2": 5,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 4,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 4,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 75,
+   "f": 69
+  },
+  {
+   "slug": "dissertation-formatting-to-the-university-template",
+   "published": "2026-12-02",
+   "rank": 31,
+   "name": "Dissertation formatting to the university template",
+   "outcome": "A thesis reformatted to the graduate school's rules for margins, headings, lists and front matter, checked by the format reviewer's acceptance.",
+   "buyer": "Doctoral and master's students at deposit time",
+   "sector": "Educational Services",
+   "price": "$150-450 per thesis",
+   "trigger": "The graduate school's deposit deadline; a rejected format delays the degree",
+   "risk": "Once per customer and freelancers already sell it",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "pain": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "writing-editorial-media",
+    "research-science"
+   ],
+   "parts": [
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "design-system",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 5,
+    "V1": 2,
+    "V2": 4,
+    "V4": 1,
+    "V5": 3,
+    "V6": 1,
+    "F1": 5,
+    "F2": 5,
+    "F4": 5,
+    "C1": 4
+   },
+   "d": 90,
+   "v": 44,
+   "f": 91
+  },
+  {
+   "slug": "distributor-deduction-recovery-for-emerging-food-brands",
+   "published": "2026-12-02",
+   "rank": 32,
+   "name": "Distributor deduction recovery for emerging food brands",
+   "outcome": "Invalid UNFI and KeHE deductions are disputed with backup documents and the brand receives recovered credits, checked against remittance statements.",
+   "buyer": "Founders and finance leads of food and beverage brands with $1-30M revenue selling through natural distributors",
+   "sector": "Manufacturing",
+   "price": "20-25% of recovered deductions",
+   "trigger": "Deductions take 10-20% of distributor revenue and dispute windows close in 90 days",
+   "risk": "distributor portals change and recovery lags by months",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "accounting-finance",
+    "operations-supply-chain"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "browser-use",
+    "evals",
+    "schedule",
+    "context-memory",
+    "long-running-agent"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 4,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 4,
+    "F1": 3,
+    "F2": 4,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 80,
+   "f": 60
+  },
+  {
+   "slug": "state-nursing-licence-packets-for-foreign-trained-nurses",
+   "published": "2026-12-02",
+   "rank": 33,
+   "name": "State nursing licence packets for foreign-trained nurses",
+   "outcome": "Credential evaluation orders, verifications and the state board application assembled and filed, checked by the board's eligibility notice.",
+   "buyer": "Healthcare staffing agencies and foreign-trained nurses",
+   "sector": "Healthcare",
+   "price": "$300-700 per application",
+   "trigger": "The nurse cannot sit the exam or start work until the board clears the file",
+   "risk": "Foreign schools answer slowly and each state differs",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "hr-recruiting",
+    "clinical"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "document-intake",
+    "long-running-agent",
+    "schedule",
+    "evals"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 2,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 80,
+   "v": 60,
+   "f": 75
+  },
+  {
+   "slug": "delivery-platform-error-charge-disputes-for-restaurants",
+   "published": "2026-12-02",
+   "rank": 34,
+   "name": "Delivery-platform error charge disputes for restaurants",
+   "outcome": "Every disputable order adjustment on the delivery platforms prepared with its evidence for the restaurant to file itself inside the window, reported as dollars refunded.",
+   "buyer": "Independent restaurants and small groups selling through delivery apps",
+   "sector": "Accommodation & Food",
+   "price": "8% of money recovered, or $29 a month for a small restaurant",
+   "priceWas": "20-25% of money recovered",
+   "priceGap": "Published prices are lower.",
+   "trigger": "Delivery platforms deduct for errors and the dispute window closes in days",
+   "risk": "DoorDash bars third-party portal access and third-party dispute filing, and Uber Eats takes disputes only from the restaurant’s own admin and manager users. Other delivery platforms could set the same rule",
+   "gates": [
+    {
+     "who": "DoorDash",
+     "standing": "bars"
+    },
+    {
+     "who": "Uber Eats",
+     "standing": "bars"
+    },
+    {
+     "who": "Grubhub",
+     "standing": "silent"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "accounting-finance",
+    "operations-supply-chain"
+   ],
+   "parts": [
+    "fast-small-models",
+    "schedule",
+    "evals",
+    "integrations",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 1,
+    "V2": 4,
+    "V4": 5,
+    "V5": 4,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 1,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 67,
+   "f": 71
+  },
+  {
+   "slug": "short-term-rental-permit-applications-and-renewals",
+   "published": "2026-12-02",
+   "rank": 35,
+   "name": "Short-term rental permit applications and renewals",
+   "outcome": "A complete permit or registration application for the property's city (forms, floor plan, safety checklist, neighbour notices), checked by the permit number issued.",
+   "buyer": "Short-term rental hosts and property managers",
+   "sector": "Accommodation & Food",
+   "price": "$250-600 per application, $100 per renewal",
+   "trigger": "Booking platforms delist properties without a permit number; city fines",
+   "risk": "cities cap or ban permits",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "price": {
+     "status": "notfound",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "real-estate",
+    "government-public-sector"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "worker-agent",
+    "schedule",
+    "evals",
+    "trend-watch",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 2,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 2,
+    "V5": 5,
+    "V6": 3,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 64,
+   "f": 78
+  },
+  {
+   "slug": "lien-sale-and-abandoned-vehicle-notices-for-towing-companies",
+   "published": "2026-12-02",
+   "rank": 36,
+   "name": "Lien sale and abandoned-vehicle notices for towing companies",
+   "outcome": "Owner and lienholder notices, state forms and the sale file prepared for each stored vehicle inside the statutory dates.",
+   "buyer": "Small towing and storage operators",
+   "sector": "Other Services",
+   "price": "$30-40 per vehicle in searches and certified letters",
+   "priceWas": "$40-100 per vehicle",
+   "priceGap": "Published prices are lower.",
+   "trigger": "State law voids storage fees and the sale if a notice is late or wrong",
+   "risk": "owner lookups need permitted access to motor vehicle records",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "licence"
+    }
+   },
+   "fields": [
+    "legal-paralegal",
+    "compliance-risk"
+   ],
+   "parts": [
+    "document-intake",
+    "schedule",
+    "browser-use",
+    "evals",
+    "trend-watch"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 3,
+    "V1": 1,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 2,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 63,
+   "f": 74
+  },
+  {
+   "slug": "security-questionnaire-completion-for-software-vendors",
+   "published": "2026-12-02",
+   "rank": 37,
+   "name": "Security questionnaire completion for software vendors",
+   "outcome": "A vendor gets each customer security questionnaire answered from its evidence library within 48 hours, checked by every question answered with a cited source.",
+   "buyer": "Founders and sales engineers at software companies selling to enterprises",
+   "sector": "Information",
+   "price": "$300-600 per questionnaire, as one writer proposes it",
+   "priceWas": "$300-1,200 per questionnaire or $1,500 per month",
+   "priceGap": "We read no seller’s published price for the finished service, and the tools that do a first pass cost less.",
+   "priceBasis": "one proposed price",
+   "trigger": "The enterprise buyer's vendor review blocks the deal until it is returned",
+   "risk": "compliance platforms bundle questionnaire automation",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "pain": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "it-security",
+    "sales-revops"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "context-memory",
+    "evals",
+    "human-review",
+    "browser-use"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 2,
+    "V2": 4,
+    "V4": 4,
+    "V5": 3,
+    "V6": 2,
+    "F1": 3,
+    "F2": 4,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 85,
+   "v": 61,
+   "f": 68
+  },
+  {
+   "slug": "insurance-eligibility-checked-before-every-dental-appointment",
+   "published": "2026-12-02",
+   "rank": 38,
+   "name": "Insurance eligibility checked before every dental appointment",
+   "outcome": "A benefits breakdown per patient in the practice system two days before the visit, matching the payer portal.",
+   "buyer": "Independent dental practices with one to three dentists",
+   "sector": "Healthcare",
+   "price": "$2-4 per verification",
+   "trigger": "Claims denied and patients surprised by bills when coverage was not checked",
+   "risk": "payer portals block automation and patient data rules apply. Guardian, Aetna and UnitedHealthcare bar automated access to their sites without written permission, and other payers could set the same rule",
+   "gates": [
+    {
+     "who": "Guardian",
+     "standing": "bars"
+    },
+    {
+     "who": "UnitedHealthcare",
+     "standing": "bars"
+    },
+    {
+     "who": "Aetna",
+     "standing": "bars"
+    },
+    {
+     "who": "Cigna",
+     "standing": "conditions"
+    },
+    {
+     "who": "Delta Dental",
+     "standing": "silent"
+    },
+    {
+     "who": "Availity",
+     "standing": "silent"
+    },
+    {
+     "who": "MetLife",
+     "standing": "silent"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "pain": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "condition"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "insurance"
+   ],
+   "parts": [
+    "voice",
+    "integrations",
+    "evals",
+    "document-intake",
+    "schedule"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 4,
+    "V1": 4,
+    "V2": 3,
+    "V4": 5,
+    "V5": 4,
+    "V6": 4,
+    "F1": 4,
+    "F2": 5,
+    "F4": 1,
+    "C1": 1
+   },
+   "d": 70,
+   "v": 79,
+   "f": 62
+  },
+  {
+   "slug": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+   "published": "2026-12-02",
+   "rank": 39,
+   "name": "Form 5472 and pro forma 1120 for foreign-owned LLCs",
+   "outcome": "The filing prepared from bank activity and formation documents and sent with proof of delivery before the deadline.",
+   "buyer": "Non-US founders with a Delaware or Wyoming LLC",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$300-600 per filing",
+   "trigger": "$25,000 penalty per missed form",
+   "risk": "Formation agents bundle it",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "tax"
+   ],
+   "parts": [
+    "document-intake",
+    "worker-agent",
+    "evals",
+    "payments-delivery",
+    "schedule"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 2,
+    "V1": 3,
+    "V2": 3,
+    "V4": 3,
+    "V5": 2,
+    "V6": 2,
+    "F1": 5,
+    "F2": 4,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 76,
+   "v": 55,
+   "f": 82
+  },
+  {
+   "slug": "counterfeit-and-infringement-takedowns-on-marketplaces",
+   "published": "2026-12-02",
+   "rank": 40,
+   "name": "Counterfeit and infringement takedowns on marketplaces",
+   "outcome": "Infringing listings found and removed across Amazon, Temu, Etsy and social shops with the right notice per marketplace; checked by listings confirmed down.",
+   "buyer": "Consumer brands with $2M to $50M in sales and no in-house counsel",
+   "sector": "Retail Trade",
+   "price": "$500-2,500 per month",
+   "trigger": "Lost sales and bad reviews from fakes",
+   "risk": "Marketplaces throttle or reject bulk notices",
+   "gates": [
+    {
+     "who": "Meta",
+     "standing": "conditions"
+    },
+    {
+     "who": "Amazon",
+     "standing": "conditions"
+    },
+    {
+     "who": "Etsy",
+     "standing": "conditions"
+    },
+    {
+     "who": "Temu",
+     "standing": "conditions"
+    },
+    {
+     "who": "TikTok Shop",
+     "standing": "conditions"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "marketing-content",
+    "legal-paralegal",
+    "operations-supply-chain"
+   ],
+   "parts": [
+    "browser-use",
+    "fast-small-models",
+    "evals",
+    "schedule",
+    "long-running-agent",
+    "data-pipeline"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 3,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 69,
+   "v": 71,
+   "f": 69
+  },
+  {
+   "slug": "brief-cite-checking-and-court-rule-formatting-for-small-firms",
+   "published": "2026-12-02",
+   "rank": 41,
+   "name": "Brief cite-checking and court-rule formatting for small firms",
+   "outcome": "A brief returned with every citation verified against the source, quotes checked, a table of authorities and local-rule formatting; checked by the clerk accepting the filing and zero bad cites.",
+   "buyer": "Solo and small litigation firms filing in state and federal courts",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$150-400 per brief",
+   "trigger": "Filing deadline, clerk rejection, and sanctions for fabricated citations",
+   "risk": "A missed bad citation becomes the firm's sanction and our reputation",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "legal-paralegal",
+    "writing-editorial-media"
+   ],
+   "parts": [
+    "worker-agent",
+    "evals",
+    "document-intake",
+    "human-review",
+    "payments-delivery",
+    "design-system"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 4,
+    "D3": 4,
+    "V1": 4,
+    "V2": 4,
+    "V4": 4,
+    "V5": 3,
+    "V6": 2,
+    "F1": 4,
+    "F2": 4,
+    "F4": 4,
+    "C1": 1
+   },
+   "d": 64,
+   "v": 67,
+   "f": 78
+  },
+  {
+   "slug": "iep-review-and-meeting-preparation-report-for-parents",
+   "published": "2026-12-02",
+   "rank": 42,
+   "name": "IEP review and meeting preparation report for parents",
+   "outcome": "A child's IEP and evaluations read against state rules, with missing services, unmeasurable goals and questions to ask, checked by cited rule sections.",
+   "buyer": "Parents of children with an IEP or 504 plan",
+   "sector": "Households",
+   "price": "$49 once, or $19 a month inside a membership",
+   "priceWas": "$99-249 per review",
+   "priceGap": "Published prices for the written review are lower.",
+   "trigger": "The annual IEP meeting date",
+   "risk": "Reads like legal advice and parents may use a chat window",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "education-training",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "document-intake",
+    "context-memory",
+    "trend-watch",
+    "evals",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 5,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 3,
+    "V6": 2,
+    "F1": 3,
+    "F2": 2,
+    "F4": 4,
+    "C1": 4
+   },
+   "d": 90,
+   "v": 60,
+   "f": 62
+  },
+  {
+   "slug": "marketplace-seller-reinstatement-appeals",
+   "published": "2026-12-02",
+   "rank": 43,
+   "name": "Marketplace seller reinstatement appeals",
+   "outcome": "A plan of action and evidence file for a suspended Amazon, Walmart or Etsy account or listing, checked by the account being reinstated.",
+   "buyer": "Suspended marketplace sellers",
+   "sector": "Retail Trade",
+   "price": "$500-2,500 per appeal, part on reinstatement",
+   "trigger": "The marketplace blocks all sales and holds funds until the appeal is accepted",
+   "risk": "outcome depends on the marketplace's opaque reviewers",
+   "gates": [
+    {
+     "who": "Amazon",
+     "standing": "conditions"
+    },
+    {
+     "who": "Walmart Marketplace",
+     "standing": "silent"
+    },
+    {
+     "who": "Etsy",
+     "standing": "silent"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "customer-support",
+    "compliance-risk"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "context-memory",
+    "evals",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 5,
+    "V1": 4,
+    "V2": 3,
+    "V4": 1,
+    "V5": 3,
+    "V6": 3,
+    "F1": 2,
+    "F2": 3,
+    "F4": 4,
+    "C1": 4
+   },
+   "d": 95,
+   "v": 56,
+   "f": 63
+  },
+  {
+   "slug": "foreign-registration-and-annual-reports-for-remote-tiny-companies",
+   "published": "2026-12-02",
+   "rank": 44,
+   "name": "Foreign registration and annual reports for remote tiny companies",
+   "outcome": "State registrations, payroll accounts and annual reports filed in every state where the company has staff, with state confirmations.",
+   "buyer": "Companies under ten people with remote staff in several states",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$150-300 per filing",
+   "trigger": "State penalties, loss of good standing and payroll that cannot run in a new state",
+   "risk": "payroll providers and registered agents bundle it",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "browser-use",
+    "schedule",
+    "document-intake",
+    "evals",
+    "trend-watch",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 3,
+    "V1": 2,
+    "V2": 3,
+    "V4": 4,
+    "V5": 3,
+    "V6": 3,
+    "F1": 5,
+    "F2": 5,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 70,
+   "v": 59,
+   "f": 80
+  },
+  {
+   "slug": "children-s-product-certificates-and-test-plans-for-importers",
+   "published": "2026-12-02",
+   "rank": 45,
+   "name": "Children's product certificates and test plans for importers",
+   "outcome": "A Children's Product Certificate or General Certificate of Conformity per SKU citing each applicable rule, tied to the lab report, in the format CPSC eFiling accepts.",
+   "buyer": "Amazon sellers and small importers of toys, apparel, furniture and electronics",
+   "sector": "Wholesale Trade",
+   "price": "$90-250 per SKU",
+   "trigger": "Amazon delists the product without it; CPSC eFiling at entry begins in July 2026",
+   "risk": "sellers want it nearly free and may hand over fake lab reports",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "price": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 1,
+     "listed": 1
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "operations-supply-chain",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "document-intake",
+    "evals",
+    "trend-watch",
+    "payments-delivery",
+    "human-review",
+    "browser-use"
+   ],
+   "scores": {
+    "D1": 2,
+    "D2": 5,
+    "D3": 5,
+    "V1": 3,
+    "V2": 4,
+    "V4": 3,
+    "V5": 3,
+    "V6": 2,
+    "F1": 4,
+    "F2": 3,
+    "F4": 4,
+    "C1": 3
+   },
+   "d": 75,
+   "v": 59,
+   "f": 75
+  },
+  {
+   "slug": "water-and-wastewater-operator-exam-preparation-by-state",
+   "published": "2026-12-02",
+   "rank": 46,
+   "name": "Water and wastewater operator exam preparation by state",
+   "outcome": "State-specific practice exams and explained maths drills, checked by the candidate passing the state operator exam.",
+   "buyer": "Small water utilities and operator trainees",
+   "sector": "Utilities",
+   "price": "$25-349.99 per candidate at two published sellers, and nothing at one free site",
+   "priceWas": "$80-200 per candidate",
+   "priceGap": "A free site covers the same ground.",
+   "trigger": "A plant must have a certified operator at each grade; the workforce is retiring",
+   "risk": "Small niche with a few entrenched course sellers. A free site already offers practice tests for every state, with an AI tutor",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "education-training",
+    "engineering-hardware"
+   ],
+   "parts": [
+    "evals",
+    "explorables",
+    "context-memory",
+    "generative-ui",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 3,
+    "V1": 1,
+    "V2": 5,
+    "V4": 2,
+    "V5": 3,
+    "V6": 2,
+    "F1": 5,
+    "F2": 5,
+    "F4": 5,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 52,
+   "f": 90
+  },
+  {
+   "slug": "visa-sponsoring-employer-job-feed-for-international-graduates",
+   "published": "2026-12-02",
+   "rank": 47,
+   "name": "Visa-sponsoring employer job feed for international graduates",
+   "outcome": "A daily feed of open roles at employers with a recent record of sponsoring that job title, checked against public labour condition filings.",
+   "buyer": "International students and graduates on work authorisation",
+   "sector": "Information",
+   "price": "$15-30 per month",
+   "trigger": "The work authorisation clock after graduation",
+   "risk": "Rivals exist, policy can shrink the audience, and subscribers leave when hired",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "data-analytics",
+    "hr-recruiting"
+   ],
+   "parts": [
+    "data-pipeline",
+    "fast-small-models",
+    "schedule",
+    "evals",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 3,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 5,
+    "V4": 2,
+    "V5": 3,
+    "V6": 2,
+    "F1": 5,
+    "F2": 4,
+    "F4": 5,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 56,
+   "f": 83
+  },
+  {
+   "slug": "speed-to-lead-phone-and-text-responder-for-home-services",
+   "published": "2026-12-02",
+   "rank": 48,
+   "name": "Speed-to-lead phone and text responder for home services",
+   "outcome": "Every web form and missed call is answered within 60 seconds and booked into the schedule, checked by response time and booked jobs per lead.",
+   "buyer": "Owners of roofing, HVAC, plumbing and remodelling companies",
+   "sector": "Construction",
+   "price": "$50-800 a month, or from $2.75 per call",
+   "priceWas": "$300-700 per month or $20-40 per booked job",
+   "priceGap": "Most published prices are lower.",
+   "trigger": "Paid leads go to whichever contractor answers first",
+   "risk": "field-service software vendors bundle a voice agent",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "trigger": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "pain": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "sales-revops",
+    "customer-support"
+   ],
+   "parts": [
+    "voice",
+    "conversation-sim",
+    "integrations",
+    "evals",
+    "schedule",
+    "fast-small-models"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 2,
+    "V2": 4,
+    "V4": 5,
+    "V5": 2,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 70,
+   "v": 65,
+   "f": 72
+  },
+  {
+   "slug": "harassment-prevention-training-with-completion-records",
+   "published": "2026-12-02",
+   "rank": 49,
+   "name": "Harassment-prevention training with completion records",
+   "outcome": "An employer gets state-specific interactive training delivered to every employee and a dated completion record per person for inspection.",
+   "buyer": "Owners and HR leads at small employers in California, New York, Illinois and Connecticut",
+   "sector": "Educational Services",
+   "price": "$10-25 per employee per year",
+   "trigger": "State laws require training on a fixed cycle and within months of hire",
+   "risk": "price already driven to the floor by course vendors and payroll bundles",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "licence"
+    }
+   },
+   "fields": [
+    "hr-recruiting",
+    "education-training"
+   ],
+   "parts": [
+    "explorables",
+    "conversation-sim",
+    "schedule",
+    "payments-delivery",
+    "evals"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 2,
+    "V1": 1,
+    "V2": 5,
+    "V4": 4,
+    "V5": 1,
+    "V6": 2,
+    "F1": 5,
+    "F2": 5,
+    "F4": 5,
+    "C1": 1
+   },
+   "d": 65,
+   "v": 53,
+   "f": 94
+  },
+  {
+   "slug": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+   "published": "2026-12-02",
+   "rank": 50,
+   "name": "Catch-up bookkeeping for businesses behind on their books",
+   "outcome": "Twelve or more months of books brought current in QuickBooks or Xero, every bank and card account reconciled to statement to the cent.",
+   "buyer": "Owners of small businesses 1 to 3 years behind, often before a tax deadline or loan application",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$250-450 per month of books cleaned up",
+   "trigger": "Unfiled returns, an IRS notice, or a lender asking for financials",
+   "risk": "Messy source documents and missing statements stall jobs",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "accounting-finance"
+   ],
+   "parts": [
+    "worker-agent",
+    "document-intake",
+    "integrations",
+    "evals",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 3,
+    "D3": 5,
+    "V1": 4,
+    "V2": 4,
+    "V4": 3,
+    "V5": 3,
+    "V6": 2,
+    "F1": 4,
+    "F2": 3,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 70,
+   "v": 67,
+   "f": 69
+  },
+  {
+   "slug": "short-term-rental-permits-obtained-and-renewed-for-hosts",
+   "published": "2026-12-02",
+   "rank": 51,
+   "name": "Short-term rental permits obtained and renewed for hosts",
+   "outcome": "The host receives an issued city permit number to put on the listing, with the application, floor plan, safety affidavits and neighbour notices accepted by the city.",
+   "buyer": "Short-term rental hosts and small co-hosting companies",
+   "sector": "Real Estate and Rental and Leasing",
+   "price": "$250-600 per permit, $100 per renewal",
+   "trigger": "Booking platforms delist properties without a valid permit number, and cities fine per night",
+   "risk": "Cities cap or ban permits, which removes the market overnight",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "notfound",
+     "read": 1,
+     "listed": 1
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "real-estate",
+    "government-public-sector",
+    "legal-paralegal"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "trend-watch",
+    "payments-delivery",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 4,
+    "D3": 5,
+    "V1": 3,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 3,
+    "F1": 3,
+    "F2": 4,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 63,
+   "f": 68
+  },
+  {
+   "slug": "visa-application-checks-and-packets-for-travellers",
+   "published": "2026-12-02",
+   "rank": 52,
+   "name": "Visa application checks and packets for travellers",
+   "outcome": "A complete visa application with photos and supporting documents checked against the consulate's list, verified by acceptance at submission.",
+   "buyer": "Leisure and business travellers and small tour operators",
+   "sector": "Households",
+   "price": "$39-129 per application",
+   "trigger": "The trip date and consulate appointment",
+   "risk": "many visa agencies and governments moving to simple e-visas",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "government-public-sector",
+    "customer-support"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "evals",
+    "generative-ui",
+    "trend-watch",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 3,
+    "V4": 2,
+    "V5": 3,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 4,
+    "C1": 2
+   },
+   "d": 80,
+   "v": 48,
+   "f": 82
+  },
+  {
+   "slug": "coach-background-and-safety-training-checks-for-youth-leagues",
+   "published": "2026-12-02",
+   "rank": 53,
+   "name": "Coach background and safety training checks for youth leagues",
+   "outcome": "Every coach and volunteer cleared for background check, abuse-prevention training and concussion course before the season, with a roster showing who is not.",
+   "buyer": "Volunteer-run youth sports leagues and clubs",
+   "sector": "Arts, Entertainment, Recreation",
+   "price": "$1-3 per registered player per season",
+   "trigger": "The national governing body and the league's insurer require it before play",
+   "risk": "registration platforms add compliance tracking",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "price": {
+     "status": "notfound",
+     "read": 6,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "condition"
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "hr-recruiting"
+   ],
+   "parts": [
+    "schedule",
+    "integrations",
+    "document-intake",
+    "fast-small-models",
+    "evals"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 4,
+    "V4": 5,
+    "V5": 3,
+    "V6": 2,
+    "F1": 5,
+    "F2": 5,
+    "F4": 2,
+    "C1": 1
+   },
+   "d": 70,
+   "v": 63,
+   "f": 71
+  },
+  {
+   "slug": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+   "published": "2026-12-02",
+   "rank": 54,
+   "name": "Medicaid billing and visit verification clean-up for home care",
+   "outcome": "Each week's visits matched to authorizations, visit verification exceptions fixed and claims submitted; checked by the paid rate on first submission.",
+   "buyer": "Small Medicaid home care agencies",
+   "sector": "Healthcare",
+   "price": "$8 per client per week",
+   "priceWas": "3-5% of collections or $8 per client per week",
+   "priceGap": "A federal rule bars pay by share of collections where the service receives the Medicaid payment.",
+   "priceBasis": "our first estimate, without the share of collections",
+   "trigger": "Unverified visits are not paid; timely filing limits",
+   "risk": "Every state and managed care plan uses a different portal",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 5,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 1,
+     "listed": 1
+    },
+    "price": {
+     "status": "part",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "condition"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "accounting-finance"
+   ],
+   "parts": [
+    "browser-use",
+    "worker-agent",
+    "integrations",
+    "schedule",
+    "evals",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 3,
+    "D3": 5,
+    "V1": 3,
+    "V2": 2,
+    "V4": 5,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 1,
+    "C1": 2
+   },
+   "d": 70,
+   "v": 67,
+   "f": 65
+  },
+  {
+   "slug": "10dlc-brand-and-campaign-registration-approved-first-time",
+   "published": "2026-12-02",
+   "rank": 55,
+   "name": "10DLC brand and campaign registration approved first time",
+   "outcome": "A business's text-message brand and campaign are registered with compliant opt-in pages and samples, checked by carrier approval.",
+   "buyer": "Small businesses and SaaS companies that send text messages",
+   "sector": "Information",
+   "price": "$50-99 per business",
+   "priceWas": "$150-500 per campaign",
+   "priceGap": "Published prices are lower.",
+   "trigger": "Carriers block unregistered traffic and reject vague campaigns",
+   "risk": "a one-time job that messaging platforms try to automate",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "marketing-content",
+    "compliance-risk",
+    "customer-support"
+   ],
+   "parts": [
+    "browser-use",
+    "document-intake",
+    "evals",
+    "payments-delivery",
+    "trend-watch"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 5,
+    "V1": 1,
+    "V2": 4,
+    "V4": 2,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 3
+   },
+   "d": 85,
+   "v": 45,
+   "f": 78
+  },
+  {
+   "slug": "dmarc-enforcement-without-breaking-mail",
+   "published": "2026-12-02",
+   "rank": 56,
+   "name": "DMARC enforcement without breaking mail",
+   "outcome": "A domain reaches a reject policy with every legitimate sender aligned, checked by 30 days of aggregate reports showing no legitimate failures.",
+   "buyer": "Small businesses and marketing teams whose mail is landing in spam",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$600-2,500 per domain",
+   "trigger": "Bulk-sender rules at the big mailbox providers and cyber insurer questions",
+   "risk": "crowded with cheap monitoring tools",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "it-security",
+    "marketing-content"
+   ],
+   "parts": [
+    "worker-agent",
+    "schedule",
+    "evals",
+    "integrations",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 4,
+    "V1": 2,
+    "V2": 4,
+    "V4": 2,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 49,
+   "f": 78
+  },
+  {
+   "slug": "google-business-profile-reinstatement-and-upkeep-for-local-trades",
+   "published": "2026-12-02",
+   "rank": 57,
+   "name": "Google Business Profile reinstatement and upkeep for local trades",
+   "outcome": "A suspended listing is reinstated with the evidence pack the review asks for, then kept accurate each month across hours, services and photos.",
+   "buyer": "Plumbers, locksmiths, movers and other local trades whose listing was suspended",
+   "sector": "Other Services",
+   "price": "$300-600 per reinstatement, then $50 a month",
+   "trigger": "A suspended listing stops calls the same day",
+   "risk": "The outcome rests on Google's review; cheap freelancers",
+   "gates": [
+    {
+     "who": "Google",
+     "standing": "conditions"
+    }
+   ],
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "marketing-content",
+    "customer-support"
+   ],
+   "parts": [
+    "worker-agent",
+    "evals",
+    "browser-use",
+    "document-intake",
+    "schedule",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 4,
+    "V1": 3,
+    "V2": 3,
+    "V4": 3,
+    "V5": 2,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 55,
+   "f": 69
+  },
+  {
+   "slug": "pci-dss-self-assessment-completion-for-small-merchants",
+   "published": "2026-12-02",
+   "rank": 58,
+   "name": "PCI DSS self-assessment completion for small merchants",
+   "outcome": "A merchant receives the right self-assessment questionnaire completed with scan results and an attestation ready to sign, checked by the acquirer's portal marking it compliant.",
+   "buyer": "Owners of small online stores and restaurants",
+   "sector": "Retail Trade",
+   "price": "$400-1,200 per year",
+   "trigger": "Monthly non-compliance fees from the card processor and the 4.0.1 requirements",
+   "risk": "processors sell their own cheap compliance programme",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 7,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true,
+     "kind": "signer"
+    }
+   },
+   "fields": [
+    "it-security",
+    "compliance-risk"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "evals",
+    "schedule",
+    "payments-delivery",
+    "human-review"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 3,
+    "V1": 3,
+    "V2": 4,
+    "V4": 4,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 65,
+   "v": 61,
+   "f": 71
+  },
+  {
+   "slug": "written-information-security-plans-for-tax-preparers",
+   "published": "2026-12-02",
+   "rank": 59,
+   "name": "Written information security plans for tax preparers",
+   "outcome": "A WISP that meets the IRS and FTC Safeguards requirements, fitted to the firm's actual software and staff, with an annual refresh; checked against the IRS sample plan's required sections.",
+   "buyer": "Solo tax preparers and small accounting firms renewing a PTIN",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$99-399 per year",
+   "trigger": "PTIN renewal asks preparers to confirm they have a plan; insurers ask too",
+   "risk": "Free templates and chat windows do most of it",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 7,
+     "listed": 4,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 8,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "it-security",
+    "tax",
+    "accounting-finance"
+   ],
+   "parts": [
+    "generative-ui",
+    "evals",
+    "design-system",
+    "payments-delivery",
+    "schedule",
+    "context-memory"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 4,
+    "D3": 4,
+    "V1": 2,
+    "V2": 5,
+    "V4": 3,
+    "V5": 1,
+    "V6": 1,
+    "F1": 5,
+    "F2": 3,
+    "F4": 5,
+    "C1": 2
+   },
+   "d": 74,
+   "v": 47,
+   "f": 79
+  },
+  {
+   "slug": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+   "published": "2026-12-02",
+   "rank": 60,
+   "name": "Benefit manager audit response packets for independent pharmacies",
+   "outcome": "For each audit notice, the listed prescriptions, signature logs and invoices pulled, checked and submitted before the deadline; checked by the recoupment avoided.",
+   "buyer": "Independent pharmacy owners",
+   "sector": "Retail Trade",
+   "price": "$559 a year for one pharmacy",
+   "priceWas": "$400-1,500 per audit, or $150 per month cover",
+   "priceGap": "The published yearly price is lower than our monthly figure, and its two-year price sits inside our range per audit.",
+   "trigger": "An audit notice with a 2 to 4 week deadline and thousands of dollars at risk",
+   "risk": "Records sit in the pharmacy system and on paper",
+   "claims": {
+    "buyer": {
+     "status": "part",
+     "read": 1,
+     "listed": 1,
+     "noted": true
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "floor": {
+     "status": "part",
+     "read": 4,
+     "listed": 4
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "condition"
+    }
+   },
+   "fields": [
+    "healthcare-admin",
+    "compliance-risk",
+    "clinical"
+   ],
+   "parts": [
+    "document-intake",
+    "integrations",
+    "schedule",
+    "evals",
+    "human-review",
+    "context-memory"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 3,
+    "V4": 3,
+    "V5": 4,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 1,
+    "C1": 1
+   },
+   "d": 75,
+   "v": 60,
+   "f": 61
+  },
+  {
+   "slug": "new-entrant-safety-audit-preparation-for-new-carriers",
+   "published": "2026-12-02",
+   "rank": 61,
+   "name": "New-entrant safety audit preparation for new carriers",
+   "outcome": "A complete audit file (driver qualification, drug and alcohol programme, hours of service, maintenance, insurance) uploaded to the FMCSA portal before the audit date, with a pass as the check.",
+   "buyer": "Owner-operators and small fleets in their first 12 months of authority",
+   "sector": "Transportation and Warehousing",
+   "price": "$400-900 per carrier",
+   "trigger": "The FMCSA audit letter gives a date; failing revokes operating authority",
+   "risk": "price-sensitive buyers and many cheap local filing services",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "depth": {
+     "status": "notfound",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "compliance-risk",
+    "operations-supply-chain",
+    "government-public-sector"
+   ],
+   "parts": [
+    "document-intake",
+    "browser-use",
+    "evals",
+    "schedule",
+    "payments-delivery",
+    "voice"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 4,
+    "V1": 3,
+    "V2": 3,
+    "V4": 2,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 75,
+   "v": 47,
+   "f": 74
+  },
+  {
+   "slug": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+   "published": "2026-12-02",
+   "rank": 62,
+   "name": "Catch-up bookkeeping for sole proprietors years behind",
+   "outcome": "Closed books for each missed year, reconciled to bank statements and ready for a preparer to file.",
+   "buyer": "Self-employed people and small shops with unfiled years",
+   "sector": "Professional, Scientific, Technical Services",
+   "price": "$600-3,540 per year of books",
+   "priceWas": "$300-600 per year of books",
+   "priceGap": "Published prices are higher.",
+   "trigger": "An IRS notice, a loan application or a divorce",
+   "risk": "missing records make some jobs impossible to close",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "price": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 2,
+     "listed": 2
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "none"
+    }
+   },
+   "fields": [
+    "accounting-finance",
+    "tax"
+   ],
+   "parts": [
+    "document-intake",
+    "fast-small-models",
+    "evals",
+    "human-review",
+    "integrations"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 2,
+    "V2": 3,
+    "V4": 2,
+    "V5": 2,
+    "V6": 3,
+    "F1": 4,
+    "F2": 4,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 80,
+   "v": 47,
+   "f": 69
+  },
+  {
+   "slug": "10dlc-and-toll-free-messaging-registration-approvals",
+   "published": "2026-12-02",
+   "rank": 63,
+   "name": "10DLC and toll-free messaging registration approvals",
+   "outcome": "A business gets its brand and campaign registered with the carriers, opt-in flow fixed, and SMS sending unblocked, checked by the approved campaign status.",
+   "buyer": "Small businesses and software vendors that send texts to customers",
+   "sector": "Information",
+   "price": "$97 once at one published seller, or free with the texting provider",
+   "priceWas": "$250-600 per approved campaign",
+   "priceGap": "Published prices are far lower, and several providers do it free.",
+   "trigger": "Carriers block or filter unregistered text traffic",
+   "risk": "messaging providers bundle registration help for free. Texting providers file the registration for their own customers at no extra charge",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2
+    },
+    "price": {
+     "status": "sourced",
+     "read": 5,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "depth": {
+     "status": "sourced",
+     "read": 2,
+     "listed": 2,
+     "noted": true,
+     "kind": "registration"
+    }
+   },
+   "fields": [
+    "marketing-content",
+    "compliance-risk"
+   ],
+   "parts": [
+    "worker-agent",
+    "browser-use",
+    "evals",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 4,
+    "D2": 5,
+    "D3": 5,
+    "V1": 1,
+    "V2": 4,
+    "V4": 1,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 3,
+    "C1": 1
+   },
+   "d": 75,
+   "v": 41,
+   "f": 82
+  },
+  {
+   "slug": "hacked-wordpress-site-cleanup-and-hardening",
+   "published": "2026-12-02",
+   "rank": 64,
+   "name": "Hacked WordPress site cleanup and hardening",
+   "outcome": "A compromised site is cleaned, patched and removed from blocklists, checked by clean scans and the search engine's warning lifted.",
+   "buyer": "Small-business owners whose site shows a malware warning",
+   "sector": "Other Services",
+   "price": "$150-500 per site",
+   "trigger": "The browser warning that stops all traffic today",
+   "risk": "price driven down by established cleanup firms",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "price": {
+     "status": "sourced",
+     "read": 10,
+     "listed": 4
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 6,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "it-security",
+    "software-engineering"
+   ],
+   "parts": [
+    "worker-agent",
+    "evals",
+    "payments-delivery",
+    "schedule",
+    "software-factory"
+   ],
+   "scores": {
+    "D1": 5,
+    "D2": 5,
+    "D3": 4,
+    "V1": 1,
+    "V2": 3,
+    "V4": 2,
+    "V5": 1,
+    "V6": 2,
+    "F1": 4,
+    "F2": 4,
+    "F4": 4,
+    "C1": 1
+   },
+   "d": 75,
+   "v": 37,
+   "f": 82
+  },
+  {
+   "slug": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+   "published": "2026-12-02",
+   "rank": 65,
+   "name": "Supabase and Firebase access-rule audit with fixes shipped",
+   "outcome": "A solo builder receives corrected row-level security and storage rules, checked by a scripted probe that fails to read or write any other user's data.",
+   "buyer": "Solo founders who built on Supabase or Firebase through app builders such as Lovable or Bolt",
+   "sector": "Information",
+   "price": "$199 for an audit, up to $950 with fixes and a retest",
+   "priceWas": "$400-900 per project",
+   "priceGap": "Most published prices are lower, and the app builders’ own checks are free.",
+   "trigger": "Public reports of exposed tables in agent-built apps, or a launch date",
+   "risk": "the app builders ship the same check for free. The app builders now check access rules themselves and fix them free",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "price": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 9,
+     "listed": 4
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "software-engineering",
+    "it-security"
+   ],
+   "parts": [
+    "worker-agent",
+    "software-factory",
+    "evals",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 3,
+    "D2": 3,
+    "D3": 4,
+    "V1": 1,
+    "V2": 4,
+    "V4": 2,
+    "V5": 2,
+    "V6": 2,
+    "F1": 4,
+    "F2": 5,
+    "F4": 4,
+    "C1": 1
+   },
+   "d": 55,
+   "v": 45,
+   "f": 90
+  },
+  {
+   "slug": "production-readiness-audit-for-ai-built-apps",
+   "published": "2026-12-02",
+   "rank": 66,
+   "name": "Production-readiness audit for AI-built apps",
+   "outcome": "A founder receives a ranked findings report on security, data loss and scaling faults in an agent-built app plus merged fixes, checked by a retest that shows every critical finding closed.",
+   "buyer": "Non-technical founders and small agencies who shipped an app built with coding agents",
+   "sector": "Information",
+   "price": "$99-1,499 per audit",
+   "priceWas": "$1,500-4,000 per app",
+   "priceGap": "Published prices are lower.",
+   "trigger": "First enterprise customer, an investor's diligence or a breach scare before launch",
+   "risk": "liability if a missed flaw is later exploited",
+   "claims": {
+    "buyer": {
+     "status": "open",
+     "read": 0,
+     "listed": 0
+    },
+    "bought": {
+     "status": "seen",
+     "read": 0,
+     "listed": 0
+    },
+    "price": {
+     "status": "sourced",
+     "read": 4,
+     "listed": 4,
+     "noted": true
+    },
+    "trigger": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "pain": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    },
+    "rivals": {
+     "status": "sourced",
+     "read": 3,
+     "listed": 3
+    },
+    "floor": {
+     "status": "part",
+     "read": 3,
+     "listed": 3
+    },
+    "depth": {
+     "status": "judged",
+     "read": 0,
+     "listed": 0
+    }
+   },
+   "fields": [
+    "software-engineering",
+    "it-security"
+   ],
+   "parts": [
+    "worker-agent",
+    "software-factory",
+    "evals",
+    "human-review",
+    "payments-delivery"
+   ],
+   "scores": {
+    "D1": 3,
+    "D2": 3,
+    "D3": 4,
+    "V1": 2,
+    "V2": 3,
+    "V4": 2,
+    "V5": 3,
+    "V6": 3,
+    "F1": 3,
+    "F2": 3,
+    "F4": 3,
+    "C1": 2
+   },
+   "d": 60,
+   "v": 53,
+   "f": 70
+  }
+ ]
+}

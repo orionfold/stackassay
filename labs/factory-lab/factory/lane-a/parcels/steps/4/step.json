@@ -1,0 +1,4 @@
+{
+ "step": 4,
+ "ticket": "Add `manifest(parcels, day)` to `parcels` for the dispatch job: the parcels created on `day` (a `date`) and their combined billable weight, as `{\"parcels\": [ids], \"weight\": grams}`."
+}

@@ -1,0 +1,782 @@
+{
+ "about": {
+  "v": 3,
+  "title": "About",
+  "description": "An assay office for AI stacks: how the lab tests a stack, the independence rules every result follows, and how to read a verdict.",
+  "path": "about/"
+ },
+ "books": {
+  "v": 3,
+  "title": "Lab books",
+  "description": "Each Track to Stack story as a book to keep, with what our lab measured and what won, as an EPUB for Apple Books or Kindle and a PDF to print.",
+  "path": "books/"
+ },
+ "books-agent-harnesses": {
+  "v": 3,
+  "title": "The Agent Harnesses Lab Book",
+  "description": "The harness is the new product layer. We measured four of them, then built one. The book, free by email.",
+  "path": "books/agent-harnesses/"
+ },
+ "books-agent-simulation": {
+  "v": 3,
+  "title": "The Agent Simulation Lab Book",
+  "description": "Simulated customers disagree on the best agent. We measured five, then built a screen that says so. The book, free by email.",
+  "path": "books/agent-simulation/"
+ },
+ "books-assay-platform": {
+  "v": 3,
+  "title": "The Assay Platform Lab Book",
+  "description": "A benchmark is a photograph of someone else's stack. We built the lab you run on your own. The book, free by email.",
+  "path": "books/assay-platform/"
+ },
+ "books-model-migration": {
+  "v": 3,
+  "title": "The Model Migration Lab Book",
+  "description": "Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time. The book, free by email.",
+  "path": "books/model-migration/"
+ },
+ "books-software-factories": {
+  "v": 3,
+  "title": "The Software Factories Lab Book",
+  "description": "Software factories sell pipelines of agents. We measured what they add, then built one. The book, free by email.",
+  "path": "books/software-factories/"
+ },
+ "findings": {
+  "v": 3,
+  "title": "Findings across tracks",
+  "description": "What holds across every track: the shared stack, themes, capabilities, timeline and the claims ledger.",
+  "path": "findings/"
+ },
+ "home": {
+  "v": 3,
+  "title": "Stack Assay: test AI on real work before you trust it",
+  "description": "Stack Assay runs AI models and agents on real tasks and publishes what failed. The research, the Stacks and Assay Platform are free and open source.",
+  "path": ""
+ },
+ "ideas": {
+  "v": 3,
+  "title": "Ideas: a business that fits what you already know",
+  "description": "66 of 1,000 idea briefs published, ranked in the open. Each names who pays, what they pay and why now, and the machine it takes.",
+  "path": "ideas/"
+ },
+ "ideas-10dlc-and-toll-free-messaging-registration-approvals": {
+  "v": 3,
+  "title": "10DLC and toll-free messaging registration approvals",
+  "description": "A business gets its brand and campaign registered with the carriers, opt-in flow fixed, and SMS sending unblocked, checked by the approved campaign status.",
+  "path": "ideas/10dlc-and-toll-free-messaging-registration-approvals/"
+ },
+ "ideas-10dlc-brand-and-campaign-registration-approved-first-time": {
+  "v": 3,
+  "title": "10DLC brand and campaign registration approved first time",
+  "description": "A business's text-message brand and campaign are registered with compliant opt-in pages and samples, checked by carrier approval.",
+  "path": "ideas/10dlc-brand-and-campaign-registration-approved-first-time/"
+ },
+ "ideas-amazon-vendor-shortage-and-chargeback-disputes": {
+  "v": 3,
+  "title": "Amazon vendor shortage and chargeback disputes",
+  "description": "Every Vendor Central shortage claim and chargeback disputed with the BOL, POD and ASN proof inside the window; recovered dollars shown per invoice.",
+  "path": "ideas/amazon-vendor-shortage-and-chargeback-disputes/"
+ },
+ "ideas-app-store-deadline-updates-for-apps-whose-developer-left": {
+  "v": 3,
+  "title": "App store deadline updates for apps whose developer left",
+  "description": "An app is rebuilt to meet the store's new requirement (target API level, privacy manifest, page size) and resubmitted, checked by store approval.",
+  "path": "ideas/app-store-deadline-updates-for-apps-whose-developer-left/"
+ },
+ "ideas-benefit-manager-audit-response-packets-for-independent-pharmacies": {
+  "v": 3,
+  "title": "Benefit manager audit responses for independent pharmacies",
+  "description": "For each audit notice, the listed prescriptions, signature logs and invoices pulled, checked and submitted before the deadline; checked by the recoupment…",
+  "path": "ideas/benefit-manager-audit-response-packets-for-independent-pharmacies/"
+ },
+ "ideas-brief-cite-checking-and-court-rule-formatting-for-small-firms": {
+  "v": 3,
+  "title": "Cite-checking and court-rule formatting for small firms",
+  "description": "A brief returned with every citation verified against the source, quotes checked, a table of authorities and local-rule formatting; checked by the clerk…",
+  "path": "ideas/brief-cite-checking-and-court-rule-formatting-for-small-firms/"
+ },
+ "ideas-catch-up-bookkeeping-for-businesses-behind-on-their-books": {
+  "v": 3,
+  "title": "Catch-up bookkeeping for businesses behind on their books",
+  "description": "Twelve or more months of books brought current in QuickBooks or Xero, every bank and card account reconciled to statement to the cent.",
+  "path": "ideas/catch-up-bookkeeping-for-businesses-behind-on-their-books/"
+ },
+ "ideas-catch-up-bookkeeping-for-sole-proprietors-years-behind": {
+  "v": 3,
+  "title": "Catch-up bookkeeping for sole proprietors years behind",
+  "description": "Closed books for each missed year, reconciled to bank statements and ready for a preparer to file.",
+  "path": "ideas/catch-up-bookkeeping-for-sole-proprietors-years-behind/"
+ },
+ "ideas-chargeback-dispute-packets-for-subscription-and-travel-merchants": {
+  "v": 3,
+  "title": "Chargeback packets for subscription and travel merchants",
+  "description": "A merchant gets each dispute answered with the evidence the card network's reason code calls for before the deadline, paying a share of disputes won.",
+  "path": "ideas/chargeback-dispute-packets-for-subscription-and-travel-merchants/"
+ },
+ "ideas-children-s-product-certificates-and-test-plans-for-importers": {
+  "v": 3,
+  "title": "Children's product certificates and test plans for importers",
+  "description": "A Children's Product Certificate or General Certificate of Conformity per SKU citing each applicable rule, tied to the lab report, in the format CPSC eFiling…",
+  "path": "ideas/children-s-product-certificates-and-test-plans-for-importers/"
+ },
+ "ideas-coach-background-and-safety-training-checks-for-youth-leagues": {
+  "v": 3,
+  "title": "Coach background and safety checks for youth leagues",
+  "description": "Every coach and volunteer cleared for background check, abuse-prevention training and concussion course before the season, with a roster showing who is not.",
+  "path": "ideas/coach-background-and-safety-training-checks-for-youth-leagues/"
+ },
+ "ideas-continuing-education-course-approval-applications-by-board": {
+  "v": 3,
+  "title": "Continuing-education course approval applications by board",
+  "description": "A submitted approval application per course per board (nursing, CPA, social work, real estate), checked by the board's approval number.",
+  "path": "ideas/continuing-education-course-approval-applications-by-board/"
+ },
+ "ideas-counterfeit-and-infringement-takedowns-on-marketplaces": {
+  "v": 3,
+  "title": "Counterfeit and infringement takedowns on marketplaces",
+  "description": "Infringing listings found and removed across Amazon, Temu, Etsy and social shops with the right notice per marketplace; checked by listings confirmed down.",
+  "path": "ideas/counterfeit-and-infringement-takedowns-on-marketplaces/"
+ },
+ "ideas-county-specific-eviction-filing-packets-for-property-managers": {
+  "v": 3,
+  "title": "County eviction filing packets for property managers",
+  "description": "A notice, complaint, summons and service instructions on the right county forms from the lease and ledger; checked by the clerk accepting the filing first time.",
+  "path": "ideas/county-specific-eviction-filing-packets-for-property-managers/"
+ },
+ "ideas-course-material-accessibility-remediation-for-public-colleges": {
+  "v": 3,
+  "title": "Course material accessibility fixes for public colleges",
+  "description": "Each course's PDFs, slides and documents remediated to WCAG 2.1 AA, checked by an automated checker report plus a screen reader spot check.",
+  "path": "ideas/course-material-accessibility-remediation-for-public-colleges/"
+ },
+ "ideas-deduction-recovery-for-food-brands-selling-through-distributors": {
+  "v": 3,
+  "title": "Deduction recovery for food brands sold via distributors",
+  "description": "Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached; the brand sees recovered dollars per claim.",
+  "path": "ideas/deduction-recovery-for-food-brands-selling-through-distributors/"
+ },
+ "ideas-delivery-platform-error-charge-disputes-for-restaurants": {
+  "v": 3,
+  "title": "Delivery-platform error charge disputes for restaurants",
+  "description": "Every disputable order adjustment on the delivery platforms prepared with its evidence for the restaurant to file itself inside the window, reported as dollars…",
+  "path": "ideas/delivery-platform-error-charge-disputes-for-restaurants/"
+ },
+ "ideas-dissertation-formatting-to-the-university-template": {
+  "v": 3,
+  "title": "Dissertation formatting to the university template",
+  "description": "A thesis reformatted to the graduate school's rules for margins, headings, lists and front matter, checked by the format reviewer's acceptance.",
+  "path": "ideas/dissertation-formatting-to-the-university-template/"
+ },
+ "ideas-distributor-deduction-recovery-for-emerging-food-brands": {
+  "v": 3,
+  "title": "Distributor deduction recovery for emerging food brands",
+  "description": "Invalid UNFI and KeHE deductions are disputed with backup documents and the brand receives recovered credits, checked against remittance statements.",
+  "path": "ideas/distributor-deduction-recovery-for-emerging-food-brands/"
+ },
+ "ideas-dmarc-enforcement-without-breaking-mail": {
+  "v": 3,
+  "title": "DMARC enforcement without breaking mail",
+  "description": "A domain reaches a reject policy with every legitimate sender aligned, checked by 30 days of aggregate reports showing no legitimate failures.",
+  "path": "ideas/dmarc-enforcement-without-breaking-mail/"
+ },
+ "ideas-ecovadis-and-supplier-sustainability-assessments-completed": {
+  "v": 3,
+  "title": "EcoVadis and supplier sustainability assessments completed",
+  "description": "A supplier gets the questionnaire answered, the missing policies written and evidence uploaded, checked by the scorecard and medal the rating platform returns.",
+  "path": "ideas/ecovadis-and-supplier-sustainability-assessments-completed/"
+ },
+ "ideas-epub-accessibility-remediation-for-publisher-backlists": {
+  "v": 3,
+  "title": "EPUB accessibility remediation for publisher backlists",
+  "description": "Each backlist title remediated to EPUB Accessibility 1.1 with alt text, structure and metadata, checked by an automated checker report with zero errors.",
+  "path": "ideas/epub-accessibility-remediation-for-publisher-backlists/"
+ },
+ "ideas-epub-accessibility-remediation-for-the-european-accessibility-act": {
+  "v": 3,
+  "title": "EPUB accessibility fixes for the European Accessibility Act",
+  "description": "Each ebook file is fixed for structure, alt text, navigation and accessibility metadata, checked by a clean pass in the standard EPUB and accessibility…",
+  "path": "ideas/epub-accessibility-remediation-for-the-european-accessibility-act/"
+ },
+ "ideas-foreign-registration-and-annual-reports-for-remote-tiny-companies": {
+  "v": 3,
+  "title": "Foreign registration and annual reports for tiny companies",
+  "description": "State registrations, payroll accounts and annual reports filed in every state where the company has staff, with state confirmations.",
+  "path": "ideas/foreign-registration-and-annual-reports-for-remote-tiny-companies/"
+ },
+ "ideas-form-5472-and-pro-forma-1120-for-foreign-owned-llcs": {
+  "v": 3,
+  "title": "Form 5472 and pro forma 1120 for foreign-owned LLCs",
+  "description": "The filing prepared from bank activity and formation documents and sent with proof of delivery before the deadline.",
+  "path": "ideas/form-5472-and-pro-forma-1120-for-foreign-owned-llcs/"
+ },
+ "ideas-google-business-profile-reinstatement-and-upkeep-for-local-trades": {
+  "v": 3,
+  "title": "Google Business Profile reinstatement for local trades",
+  "description": "A suspended listing is reinstated with the evidence pack the review asks for, then kept accurate each month across hours, services and photos.",
+  "path": "ideas/google-business-profile-reinstatement-and-upkeep-for-local-trades/"
+ },
+ "ideas-google-business-profile-suspension-appeals-and-reinstatement": {
+  "v": 3,
+  "title": "Google Business Profile suspension appeals and reinstatement",
+  "description": "A suspended profile back on the map, with the evidence pack and appeal filed; paid on reinstatement.",
+  "path": "ideas/google-business-profile-suspension-appeals-and-reinstatement/"
+ },
+ "ideas-google-business-profile-suspension-reinstatement": {
+  "v": 3,
+  "title": "Google Business Profile suspension reinstatement",
+  "description": "A suspended local business gets its evidence packet and appeal filed and the listing back on Maps; delivery is checked by the profile showing live.",
+  "path": "ideas/google-business-profile-suspension-reinstatement/"
+ },
+ "ideas-hacked-wordpress-site-cleanup-and-hardening": {
+  "v": 3,
+  "title": "Hacked WordPress site cleanup and hardening",
+  "description": "A compromised site is cleaned, patched and removed from blocklists, checked by clean scans and the search engine's warning lifted.",
+  "path": "ideas/hacked-wordpress-site-cleanup-and-hardening/"
+ },
+ "ideas-harassment-prevention-training-with-completion-records": {
+  "v": 3,
+  "title": "Harassment-prevention training with completion records",
+  "description": "An employer gets state-specific interactive training delivered to every employee and a dated completion record per person for inspection.",
+  "path": "ideas/harassment-prevention-training-with-completion-records/"
+ },
+ "ideas-home-care-licence-application-and-policy-manuals": {
+  "v": 3,
+  "title": "Home care licence application and policy manuals",
+  "description": "A state-specific policy and procedure manual and the complete licence application for a new home care agency; checked by the state accepting it without…",
+  "path": "ideas/home-care-licence-application-and-policy-manuals/"
+ },
+ "ideas-iep-review-and-meeting-preparation-report-for-parents": {
+  "v": 3,
+  "title": "IEP review and meeting preparation report for parents",
+  "description": "A child's IEP and evaluations read against state rules, with missing services, unmeasurable goals and questions to ask, checked by cited rule sections.",
+  "path": "ideas/iep-review-and-meeting-preparation-report-for-parents/"
+ },
+ "ideas-insurance-eligibility-checked-before-every-dental-appointment": {
+  "v": 3,
+  "title": "Insurance eligibility checked before each dental visit",
+  "description": "A benefits breakdown per patient in the practice system two days before the visit, matching the payer portal.",
+  "path": "ideas/insurance-eligibility-checked-before-every-dental-appointment/"
+ },
+ "ideas-lien-sale-and-abandoned-vehicle-notices-for-towing-companies": {
+  "v": 3,
+  "title": "Lien sale and abandoned-vehicle notices for towing companies",
+  "description": "Owner and lienholder notices, state forms and the sale file prepared for each stored vehicle inside the statutory dates.",
+  "path": "ideas/lien-sale-and-abandoned-vehicle-notices-for-towing-companies/"
+ },
+ "ideas-lobbying-disclosure-filings-for-small-lobbying-firms": {
+  "v": 3,
+  "title": "Lobbying disclosure filings for small lobbying firms",
+  "description": "Quarterly federal LD-2 and LD-203 reports and state lobbyist expense reports prepared from time and expense records and filed; checked by accepted filings.",
+  "path": "ideas/lobbying-disclosure-filings-for-small-lobbying-firms/"
+ },
+ "ideas-lodging-tax-filings-for-short-term-rental-hosts": {
+  "v": 3,
+  "title": "Lodging tax filings for short-term rental hosts",
+  "description": "State, county and city occupancy tax returns filed each period from the host's booking data, checked by filing confirmations and zero notices.",
+  "path": "ideas/lodging-tax-filings-for-short-term-rental-hosts/"
+ },
+ "ideas-marketplace-seller-reinstatement-appeals": {
+  "v": 3,
+  "title": "Marketplace seller reinstatement appeals",
+  "description": "A plan of action and evidence file for a suspended Amazon, Walmart or Etsy account or listing, checked by the account being reinstated.",
+  "path": "ideas/marketplace-seller-reinstatement-appeals/"
+ },
+ "ideas-material-compliance-declarations-for-component-makers": {
+  "v": 3,
+  "title": "Material compliance declarations for component makers",
+  "description": "A completed REACH, RoHS, PFAS and conflict minerals declaration set per part number, checked against the customer's template and the current substance lists.",
+  "path": "ideas/material-compliance-declarations-for-component-makers/"
+ },
+ "ideas-medicaid-billing-and-visit-verification-clean-up-for-home-care": {
+  "v": 3,
+  "title": "Medicaid billing and visit verification fixes for home care",
+  "description": "Each week's visits matched to authorizations, visit verification exceptions fixed and claims submitted; checked by the paid rate on first submission.",
+  "path": "ideas/medicaid-billing-and-visit-verification-clean-up-for-home-care/"
+ },
+ "ideas-multi-state-charitable-solicitation-registration": {
+  "v": 3,
+  "title": "Multi-state charitable solicitation registration",
+  "description": "Initial registrations and annual renewals filed in every state that requires them before the charity fundraises there; checked by confirmation from each state.",
+  "path": "ideas/multi-state-charitable-solicitation-registration/"
+ },
+ "ideas-multi-state-charitable-solicitation-registration-for-small-nonprofits": {
+  "v": 3,
+  "title": "Charitable solicitation registration for small nonprofits",
+  "description": "Registrations and renewals filed in every state where the nonprofit asks for donations, with each state's confirmation.",
+  "path": "ideas/multi-state-charitable-solicitation-registration-for-small-nonprofits/"
+ },
+ "ideas-multi-state-contractor-licence-applications-and-renewals": {
+  "v": 3,
+  "title": "Multi-state contractor licence applications and renewals",
+  "description": "Licence applications, qualifier paperwork, bonds and renewals filed in each state and city the contractor works in; checked by the licence number issued.",
+  "path": "ideas/multi-state-contractor-licence-applications-and-renewals/"
+ },
+ "ideas-multi-state-medical-licence-applications-for-telehealth-clinicians": {
+  "v": 3,
+  "title": "Multi-state medical licences for telehealth clinicians",
+  "description": "A complete licence application filed in each target state, with verifications chased to issue; checked by the licence number on the state board's lookup.",
+  "path": "ideas/multi-state-medical-licence-applications-for-telehealth-clinicians/"
+ },
+ "ideas-new-entrant-safety-audit-preparation-for-new-carriers": {
+  "v": 3,
+  "title": "New-entrant safety audit preparation for new carriers",
+  "description": "A complete audit file (driver qualification, drug and alcohol programme, hours of service, maintenance, insurance) uploaded to the FMCSA portal before the…",
+  "path": "ideas/new-entrant-safety-audit-preparation-for-new-carriers/"
+ },
+ "ideas-nonresident-pharmacy-licences-across-states": {
+  "v": 3,
+  "title": "Nonresident pharmacy licences across states",
+  "description": "Applications, inspections evidence and pharmacist-in-charge filings for every state a mail-order pharmacy ships to, with renewals kept; checked by each licence…",
+  "path": "ideas/nonresident-pharmacy-licences-across-states/"
+ },
+ "ideas-pci-dss-self-assessment-completion-for-small-merchants": {
+  "v": 3,
+  "title": "PCI DSS self-assessment completion for small merchants",
+  "description": "A merchant receives the right self-assessment questionnaire completed with scan results and an attestation ready to sign, checked by the acquirer's portal…",
+  "path": "ideas/pci-dss-self-assessment-completion-for-small-merchants/"
+ },
+ "ideas-pirated-course-takedowns-for-course-creators": {
+  "v": 3,
+  "title": "Pirated course takedowns for course creators",
+  "description": "Stolen copies of a course found across file hosts, marketplaces and chat groups and removed, checked by each link returning gone.",
+  "path": "ideas/pirated-course-takedowns-for-course-creators/"
+ },
+ "ideas-production-readiness-audit-for-ai-built-apps": {
+  "v": 3,
+  "title": "Production-readiness audit for AI-built apps",
+  "description": "A founder receives a ranked findings report on security, data loss and scaling faults in an agent-built app plus merged fixes, checked by a retest that shows…",
+  "path": "ideas/production-readiness-audit-for-ai-built-apps/"
+ },
+ "ideas-provider-credentialing-and-payer-enrolment-for-small-groups": {
+  "v": 3,
+  "title": "Provider credentialing and payer enrolment for small groups",
+  "description": "Each new clinician is enrolled with the practice's payers and CAQH is kept current; checked by an effective date letter from every payer.",
+  "path": "ideas/provider-credentialing-and-payer-enrolment-for-small-groups/"
+ },
+ "ideas-retailer-item-setup-for-small-suppliers": {
+  "v": 3,
+  "title": "Retailer item setup for small suppliers",
+  "description": "New items accepted in the retailer's portal (Walmart Item 360, Target, Kroger, GDSN data pool) with every attribute, image spec and GTIN valid on first…",
+  "path": "ideas/retailer-item-setup-for-small-suppliers/"
+ },
+ "ideas-safety-data-sheets-for-small-chemical-formulators": {
+  "v": 3,
+  "title": "Safety data sheets for small chemical formulators",
+  "description": "A 16-section GHS safety data sheet and label elements per formula, classified from the ingredients and checked against the HazCom 2024 update and…",
+  "path": "ideas/safety-data-sheets-for-small-chemical-formulators/"
+ },
+ "ideas-security-questionnaire-completion-for-software-vendors": {
+  "v": 3,
+  "title": "Security questionnaire completion for software vendors",
+  "description": "A vendor gets each customer security questionnaire answered from its evidence library within 48 hours, checked by every question answered with a cited source.",
+  "path": "ideas/security-questionnaire-completion-for-software-vendors/"
+ },
+ "ideas-short-term-rental-permit-applications-and-renewals": {
+  "v": 3,
+  "title": "Short-term rental permit applications and renewals",
+  "description": "A complete permit or registration application for the property's city (forms, floor plan, safety checklist, neighbour notices), checked by the permit number…",
+  "path": "ideas/short-term-rental-permit-applications-and-renewals/"
+ },
+ "ideas-short-term-rental-permits-obtained-and-renewed-for-hosts": {
+  "v": 3,
+  "title": "Short-term rental permits obtained and renewed for hosts",
+  "description": "The host receives an issued city permit number to put on the listing, with the application, floor plan, safety affidavits and neighbour notices accepted by the…",
+  "path": "ideas/short-term-rental-permits-obtained-and-renewed-for-hosts/"
+ },
+ "ideas-sign-permit-packets-for-sign-companies": {
+  "v": 3,
+  "title": "Sign permit packets for sign companies",
+  "description": "A permit application with code-compliant area calculations, site plan, elevations and landlord consent for the city in question; checked by the permit issued…",
+  "path": "ideas/sign-permit-packets-for-sign-companies/"
+ },
+ "ideas-simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts": {
+  "v": 3,
+  "title": "Permit packets for reroofs, water heaters and HVAC swaps",
+  "description": "The contractor texts an address and job type and gets the permit applied for, paid and issued in the city's portal, with the inspection booked.",
+  "path": "ideas/simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts/"
+ },
+ "ideas-speed-to-lead-phone-and-text-responder-for-home-services": {
+  "v": 3,
+  "title": "Speed-to-lead phone and text responder for home services",
+  "description": "Every web form and missed call is answered within 60 seconds and booked into the schedule, checked by response time and booked jobs per lead.",
+  "path": "ideas/speed-to-lead-phone-and-text-responder-for-home-services/"
+ },
+ "ideas-state-nursing-licence-packets-for-foreign-trained-nurses": {
+  "v": 3,
+  "title": "State nursing licence packets for foreign-trained nurses",
+  "description": "Credential evaluation orders, verifications and the state board application assembled and filed, checked by the board's eligibility notice.",
+  "path": "ideas/state-nursing-licence-packets-for-foreign-trained-nurses/"
+ },
+ "ideas-state-payroll-tax-account-registration-for-remote-hires": {
+  "v": 3,
+  "title": "State payroll tax account registration for remote hires",
+  "description": "An employer gets withholding and unemployment accounts opened in the new state and the numbers entered in its payroll system before the first pay run.",
+  "path": "ideas/state-payroll-tax-account-registration-for-remote-hires/"
+ },
+ "ideas-student-data-privacy-agreement-desk-for-edtech-vendors": {
+  "v": 3,
+  "title": "Student data privacy agreement desk for edtech vendors",
+  "description": "Each district's data privacy agreement and security questionnaire completed and returned for signature, checked by the district's acceptance.",
+  "path": "ideas/student-data-privacy-agreement-desk-for-edtech-vendors/"
+ },
+ "ideas-supabase-and-firebase-access-rule-audit-with-fixes-shipped": {
+  "v": 3,
+  "title": "Supabase and Firebase access-rule audit with fixes shipped",
+  "description": "A solo builder receives corrected row-level security and storage rules, checked by a scripted probe that fails to read or write any other user's data.",
+  "path": "ideas/supabase-and-firebase-access-rule-audit-with-fixes-shipped/"
+ },
+ "ideas-surprise-billing-dispute-packets-for-out-of-network-providers": {
+  "v": 3,
+  "title": "Surprise billing dispute packets for out-of-network care",
+  "description": "For each underpaid out-of-network claim, the open negotiation notice sent on time and the arbitration offer with supporting rate evidence filed in the federal…",
+  "path": "ideas/surprise-billing-dispute-packets-for-out-of-network-providers/"
+ },
+ "ideas-visa-application-checks-and-packets-for-travellers": {
+  "v": 3,
+  "title": "Visa application checks and packets for travellers",
+  "description": "A complete visa application with photos and supporting documents checked against the consulate's list, verified by acceptance at submission.",
+  "path": "ideas/visa-application-checks-and-packets-for-travellers/"
+ },
+ "ideas-visa-sponsoring-employer-job-feed-for-international-graduates": {
+  "v": 3,
+  "title": "Visa-sponsoring employer job feed for foreign graduates",
+  "description": "A daily feed of open roles at employers with a recent record of sponsoring that job title, checked against public labour condition filings.",
+  "path": "ideas/visa-sponsoring-employer-job-feed-for-international-graduates/"
+ },
+ "ideas-water-and-wastewater-operator-exam-preparation-by-state": {
+  "v": 3,
+  "title": "Water and wastewater operator exam preparation by state",
+  "description": "State-specific practice exams and explained maths drills, checked by the candidate passing the state operator exam.",
+  "path": "ideas/water-and-wastewater-operator-exam-preparation-by-state/"
+ },
+ "ideas-written-information-security-plans-for-tax-preparers": {
+  "v": 3,
+  "title": "Written information security plans for tax preparers",
+  "description": "A WISP that meets the IRS and FTC Safeguards requirements, fitted to the firm's actual software and staff, with an annual refresh; checked against the IRS…",
+  "path": "ideas/written-information-security-plans-for-tax-preparers/"
+ },
+ "inform-my-stack": {
+  "v": 3,
+  "title": "Inform: your project in, a measured stack out",
+  "description": "A business and its project in, a stack out: every pick cites a result the lab measured. Recorded runs on worked examples.",
+  "path": "inform-my-stack/"
+ },
+ "platform": {
+  "v": 3,
+  "title": "Know by morning what got worse in your AI stack",
+  "description": "Assay Platform re-runs your own evals on your own machines on a schedule and names the task that got worse, with every Stack included.",
+  "path": "platform/"
+ },
+ "pricing": {
+  "v": 3,
+  "title": "Free and open source",
+  "description": "Stack Assay’s research, every Stack and Assay Platform are free and open source under the Apache 2.0 licence, published by Orionfold LLC.",
+  "path": "pricing/"
+ },
+ "privacy": {
+  "v": 3,
+  "title": "Privacy",
+  "description": "What Stack Assay collects, why, where it is kept and how to have it deleted. We do not sell personal data.",
+  "path": "privacy/"
+ },
+ "roles": {
+  "v": 3,
+  "title": "Roles: how your job is changing with AI",
+  "description": "22 roles, each a short list of jobs traced across eras in the words of the people who do them and the companies hiring for them, every line beside its source, with the idea briefs each role can build.",
+  "path": "roles/"
+ },
+ "roles-account-executive": {
+  "v": 3,
+  "title": "Account executive: the job with AI",
+  "description": "The account executive still carries a quota, closes deals and works with technical specialists to do it. What changed first was who finds the buyers. From…",
+  "path": "roles/account-executive/"
+ },
+ "roles-accountant": {
+  "v": 3,
+  "title": "Accountant: how the job is changing with AI",
+  "description": "The staff or senior accountant still closes the books, reconciles accounts, handles tax and payroll entries and supports the audit. Since 2023 software…",
+  "path": "roles/accountant/"
+ },
+ "roles-ai-engineer": {
+  "v": 3,
+  "title": "AI engineer: how the job is changing with AI",
+  "description": "An AI engineer builds products on language models that someone else trained. The job grew out of machine learning engineering and software engineering, and the…",
+  "path": "roles/ai-engineer/"
+ },
+ "roles-compliance-officer": {
+  "v": 3,
+  "title": "Compliance officer: the job with AI",
+  "description": "The compliance officer still writes the rules a company lives by, watches whether people follow them and reports to the board and to regulators. The job has…",
+  "path": "roles/compliance-officer/"
+ },
+ "roles-content-marketer": {
+  "v": 3,
+  "title": "Content marketer: the job with AI",
+  "description": "The content marketer still plans what a company publishes, writes to help the reader and judges the quality of what goes out. Since 2023 nearly every content…",
+  "path": "roles/content-marketer/"
+ },
+ "roles-customer-success-manager": {
+  "v": 3,
+  "title": "Customer success manager: the job with AI",
+  "description": "The customer success manager still takes a software customer from the signed contract to real use and keeps them renewing. Over the years the sources move the…",
+  "path": "roles/customer-success-manager/"
+ },
+ "roles-customer-support-lead": {
+  "v": 3,
+  "title": "Customer support lead: the job with AI",
+  "description": "The support lead still coaches and hires the team, takes the hardest cases and carries what customers say back to product and engineering. Since 2023 the…",
+  "path": "roles/customer-support-lead/"
+ },
+ "roles-data-analyst": {
+  "v": 3,
+  "title": "Data analyst: how the job is changing with AI",
+  "description": "The data analyst still answers a business's questions from its data and turns the answer into a recommendation. Reports, dashboards and SQL have been the core…",
+  "path": "roles/data-analyst/"
+ },
+ "roles-engineering-manager": {
+  "v": 3,
+  "title": "Engineering manager: the job with AI",
+  "description": "The engineering manager still hires and coaches people, and still answers for what the team ships. In 2026 the sources say much of the status work is done by…",
+  "path": "roles/engineering-manager/"
+ },
+ "roles-financial-analyst": {
+  "v": 3,
+  "title": "Financial analyst: the job with AI",
+  "description": "The financial analyst in a company still builds the budget, forecasts what comes next and explains the results against the plan. From about 2015 the sources…",
+  "path": "roles/financial-analyst/"
+ },
+ "roles-forward-deployed-engineer": {
+  "v": 3,
+  "title": "Forward deployed engineer: the job with AI",
+  "description": "A forward deployed engineer is a software engineer who works with one customer at a time and answers for whether the thing built solves that customer's…",
+  "path": "roles/forward-deployed-engineer/"
+ },
+ "roles-healthcare-administrator": {
+  "v": 3,
+  "title": "Healthcare administrator: the job with AI",
+  "description": "The healthcare administrator still runs the business side of a clinic or agency. That means the money, the rules and the people who do the office work. Since…",
+  "path": "roles/healthcare-administrator/"
+ },
+ "roles-management-consultant": {
+  "v": 3,
+  "title": "Management consultant: the job with AI",
+  "description": "The management consultant still defines the client's problem, recommends what to do and wins the next piece of work. Since 2023 the sources say AI does much of…",
+  "path": "roles/management-consultant/"
+ },
+ "roles-marketing-operations-lead": {
+  "v": 3,
+  "title": "Marketing operations lead: the job with AI",
+  "description": "The marketing operations lead still runs the systems marketers work in and keeps the customer data usable. The lead still sends leads to sales and measures…",
+  "path": "roles/marketing-operations-lead/"
+ },
+ "roles-paralegal": {
+  "v": 3,
+  "title": "Paralegal: how the job is changing with AI",
+  "description": "The paralegal still works under a lawyer and does research and drafting. Paralegals also keep the case file and meet each filing deadline. In the 2010s the job…",
+  "path": "roles/paralegal/"
+ },
+ "roles-product-designer": {
+  "v": 3,
+  "title": "Product designer: the job with AI",
+  "description": "The product designer still learns what users need, works out the screens in detail and works with engineers and product managers who do not report to them…",
+  "path": "roles/product-designer/"
+ },
+ "roles-product-manager-ai": {
+  "v": 3,
+  "title": "Product manager for AI products",
+  "description": "The product manager still decides what to build, answers for the result and leads people who do not report to them. Since 2023 the sources add three jobs that…",
+  "path": "roles/product-manager-ai/"
+ },
+ "roles-recruiter": {
+  "v": 3,
+  "title": "Recruiter: how the job is changing with AI",
+  "description": "The recruiter still finds people, wins over those who are not looking, and closes the offer. Searching for candidates moved from job fairs and Boolean strings…",
+  "path": "roles/recruiter/"
+ },
+ "roles-software-engineer": {
+  "v": 3,
+  "title": "Software engineer: the job with AI",
+  "description": "A software engineer works out what users need, designs the system and makes sure the code that ships is sound. Before 2022 the engineer wrote most of that code…",
+  "path": "roles/software-engineer/"
+ },
+ "roles-solo-founder": {
+  "v": 3,
+  "title": "Solo founder: how the job is changing with AI",
+  "description": "The solo founder still finds users and sells to them, and carries the company alone. The sources from 2006 to 2014 call a single founder a mistake, and since…",
+  "path": "roles/solo-founder/"
+ },
+ "roles-solutions-engineer": {
+  "v": 3,
+  "title": "Solutions engineer: the job with AI",
+  "description": "A solutions engineer is the technical person on a sales team who shows a buyer that the product fits their problem before they buy. Most of the work is as it…",
+  "path": "roles/solutions-engineer/"
+ },
+ "roles-supply-chain-manager": {
+  "v": 3,
+  "title": "Supply chain manager: the job with AI",
+  "description": "The supply chain manager still plans supply against demand and keeps goods and stock moving. Choosing and checking suppliers is still part of the job. The…",
+  "path": "roles/supply-chain-manager/"
+ },
+ "signal": {
+  "v": 3,
+  "title": "Signal: what the feed is arguing about, assayed",
+  "description": "A letter, a benchmark or a launch takes over the feed. We break it into claims you can test, each set beside runs our lab has recorded.",
+  "path": "signal/"
+ },
+ "signal-agentic-tax-preparation": {
+  "v": 3,
+  "title": "AI prepares the return. Ask what does the arithmetic.",
+  "description": "Tax software makers say AI agents now prepare the return. Each claim gets a call, with the public record for and against.",
+  "path": "signal/agentic-tax-preparation/"
+ },
+ "signal-ai-company-first-principles": {
+  "v": 3,
+  "title": "First principles start with who pays",
+  "description": "An investor says the place to be is building an AI company from first principles. Each claim gets a call, with the public record for and against.",
+  "path": "signal/ai-company-first-principles/"
+ },
+ "signal-coding-agent-attack-surface": {
+  "v": 3,
+  "title": "Your coding agent reads what an attacker writes",
+  "description": "Hidden instructions in issues, hooks and pull requests have leaked tokens from coding agents. Each claim gets a call from our recorded runs.",
+  "path": "signal/coding-agent-attack-surface/"
+ },
+ "signal-coding-agent-leaderboard": {
+  "v": 3,
+  "title": "One point on a leaderboard is not a reason to switch",
+  "description": "A new model leads a coding agent index, 59 to 58. Each claim behind the switch gets a call from our recorded runs.",
+  "path": "signal/coding-agent-leaderboard/"
+ },
+ "signal-situational-awareness-letter": {
+  "v": 3,
+  "title": "Build your own situational awareness",
+  "description": "A trending investor letter forecasts agent teams and soaring token bills. Each testable claim gets a call from our recorded runs.",
+  "path": "signal/situational-awareness-letter/"
+ },
+ "stacks": {
+  "v": 3,
+  "title": "Stacks",
+  "description": "The stack that won in a track’s lab, as code you own: it runs in your own CI on your own model key, and you pull an update when the lab finds better.",
+  "path": "stacks/"
+ },
+ "stacks-agent-harnesses": {
+  "v": 3,
+  "title": "Know what your AI stack costs per solved task",
+  "description": "Same model, same tasks, every task solved, and one harness cost 4.9× as much. The agent harnesses Stack runs that comparison on your own tasks.",
+  "path": "stacks/agent-harnesses/"
+ },
+ "stacks-agent-simulation": {
+  "v": 3,
+  "title": "Catch the change that makes your support agent worse",
+  "description": "The agent simulation Stack runs simulated customers through your own agent on your policy and tools, and fails the change that makes it worse.",
+  "path": "stacks/agent-simulation/"
+ },
+ "stacks-agent-simulation-station": {
+  "v": 3,
+  "title": "Agent simulation station, a recorded screening to play",
+  "description": "Three agents met five simulated users on the same 40 tasks. Each agent topped a leaderboard, and three of the five simulated users failed a check. Play the recording.",
+  "path": "stacks/agent-simulation/station/"
+ },
+ "stacks-model-migration": {
+  "v": 3,
+  "title": "Your model has a retirement date. Know what will break.",
+  "description": "The model migration Stack replays your own calls on the model you must move to, several times, and says go or no-go before the old one is retired.",
+  "path": "stacks/model-migration/"
+ },
+ "stacks-model-migration-station": {
+  "v": 3,
+  "title": "Model migration station, a recorded switch you can play",
+  "description": "A retiring model and its named successor answered the same 100 calls four times each. The pass rate held and eight calls were lost. Play the recording.",
+  "path": "stacks/model-migration/station/"
+ },
+ "stacks-software-factories": {
+  "v": 3,
+  "title": "Put AI agents on your tickets without merging wrong code",
+  "description": "Agents’ own tests were green in all 90 lab runs and 2 changes were still wrong. The software factories Stack gates each AI pull request on hidden checks.",
+  "path": "stacks/software-factories/"
+ },
+ "stories": {
+  "v": 3,
+  "title": "Lab stories",
+  "description": "Why an AI trend matters, who the players are, what our lab measured, and the Stack we built from what won, with PDF and Markdown copies.",
+  "path": "stories/"
+ },
+ "tracks": {
+  "v": 3,
+  "title": "Tracks",
+  "description": "Every area of AI the lab studies end to end: the trend, the players, a lab that runs the options on real tasks, and the stack we would build on.",
+  "path": "tracks/"
+ },
+ "tracks-agent-harnesses": {
+  "v": 3,
+  "title": "Agent harnesses: the assay",
+  "description": "The loop, tools and sandbox that turn a model into an agent. In this lab, the harness changed cost and speed, not capability.",
+  "path": "tracks/agent-harnesses/"
+ },
+ "tracks-agent-simulation": {
+  "v": 3,
+  "title": "Agent simulation: the assay",
+  "description": "Simulated users and mocked tools that screen an agent before customers meet it. Our Stack reproduced the lab and declined to call a close race.",
+  "path": "tracks/agent-simulation/"
+ },
+ "tracks-agents-and-bots": {
+  "v": 3,
+  "title": "Agents and bots: the assay",
+  "description": "Persistent agents that act for you, in your threads. In this lab, folding the subagents cost less and answered faster, at the same quality.",
+  "path": "tracks/agents-and-bots/"
+ },
+ "tracks-browser-use": {
+  "v": 3,
+  "title": "Browser use: the assay",
+  "description": "Agents that operate the web for you. Capability stopped being the bottleneck.",
+  "path": "tracks/browser-use/"
+ },
+ "tracks-design-systems": {
+  "v": 3,
+  "title": "Design systems: the assay",
+  "description": "The components and tokens AI builds with. The model’s default design system is out of date.",
+  "path": "tracks/design-systems/"
+ },
+ "tracks-explorables": {
+  "v": 3,
+  "title": "Explorables: the assay",
+  "description": "Interactive visual explanations made with models. A grammar makes explainers work and pass WCAG by default.",
+  "path": "tracks/explorables/"
+ },
+ "tracks-full-duplex-voice": {
+  "v": 3,
+  "title": "Full-duplex voice: the assay",
+  "description": "Agents that listen while they talk. In this lab, hearing beat reading for end of turn.",
+  "path": "tracks/full-duplex-voice/"
+ },
+ "tracks-generative-ui": {
+  "v": 3,
+  "title": "Generative UI: the assay",
+  "description": "Interface the model composes at runtime. Two decisions, not one.",
+  "path": "tracks/generative-ui/"
+ },
+ "tracks-model-migration": {
+  "v": 3,
+  "title": "Model migration: the assay",
+  "description": "What breaks when the model under your product is replaced. The same pass rate hid eight lost cases.",
+  "path": "tracks/model-migration/"
+ },
+ "tracks-software-factories": {
+  "v": 3,
+  "title": "Software factories: the assay",
+  "description": "Pipelines of coding agents that take a ticket to a merged change. In this lab, a pipeline cost about 4× as much as one agent and passed no more tasks.",
+  "path": "tracks/software-factories/"
+ },
+ "tracks-system-one-models": {
+  "v": 3,
+  "title": "System One models: the assay",
+  "description": "Fast typed decisions in front of slow models. The decision contract is converging.",
+  "path": "tracks/system-one-models/"
+ },
+ "what-ai-can-do": {
+  "v": 3,
+  "title": "Can today’s AI do the work? Twelve capabilities",
+  "description": "12 things a model does by itself: how well, where it stops, what gets built around it, and how much that changed the result. 128 citations from 8 sources, and an empty cell stays empty.",
+  "path": "what-ai-can-do/"
+ }
+}

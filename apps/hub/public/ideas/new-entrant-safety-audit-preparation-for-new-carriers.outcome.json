@@ -1,0 +1,94 @@
+{
+ "outcome": "A complete audit file (driver qualification, drug and alcohol programme, hours of service, maintenance, insurance) uploaded to the FMCSA portal before the audit date, with a pass as the check.",
+ "unit": "carrier",
+ "from": {
+  "id": "new-entrant-safety-audit-preparation-for-new-carriers",
+  "name": "New-entrant safety audit preparation for new carriers"
+ },
+ "card": {
+  "rank": 61,
+  "buyer": "Owner-operators and small fleets in their first 12 months of authority",
+  "why": "The FMCSA audit letter gives a date; failing revokes operating authority",
+  "risk": "price-sensitive buyers and many cheap local filing services",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   },
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$400-900 per carrier",
+    "usd": {
+     "low": 400,
+     "high": 900
+    },
+    "per": "carrier"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "DOT New Entrant Safety Audit (Motor Carrier HQ)",
+      "where": "https://www.motorcarrierhq.com/dot-new-entrant-safety-audit"
+     },
+     {
+      "title": "DAT Authority (DAT)",
+      "where": "https://www.dat.com/authority"
+     },
+     {
+      "title": "OOIDA program takes guesswork out of DOT compliance (Land Line (OOIDA))",
+      "where": "https://landline.media/?p=54739"
+     },
+     {
+      "title": "Safety Audit Prep listing (SourceForge)",
+      "where": "https://www.sourceforge.net/software/product/Safety-Audit-Prep"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

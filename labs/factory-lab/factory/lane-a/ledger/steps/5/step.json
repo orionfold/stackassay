@@ -1,0 +1,4 @@
+{
+ "step": 5,
+ "ticket": "Add `csv_rows(invoices)` to `ledger` for the finance export: one row per invoice, `[id, customer, issued_at, total]`."
+}

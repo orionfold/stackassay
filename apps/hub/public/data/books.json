@@ -1,0 +1,47 @@
+[
+ {
+  "slug": "agent-harnesses",
+  "title": "Agent harnesses",
+  "name": "The Agent Harnesses Lab Book",
+  "subtitle": "The harness is the new product layer. We measured four of them, then built one.",
+  "story": "harness-bench-to-stack",
+  "landing": "https://stackassay.com/books/agent-harnesses/",
+  "cover3d": "https://stackassay.com/books/agent-harnesses/cover-3d.png"
+ },
+ {
+  "slug": "software-factories",
+  "title": "Software factories",
+  "name": "The Software Factories Lab Book",
+  "subtitle": "Software factories sell pipelines of agents. We measured what they add, then built one.",
+  "story": "factory-lab-to-stack",
+  "landing": "https://stackassay.com/books/software-factories/",
+  "cover3d": "https://stackassay.com/books/software-factories/cover-3d.png"
+ },
+ {
+  "slug": "agent-simulation",
+  "title": "Agent simulation",
+  "name": "The Agent Simulation Lab Book",
+  "subtitle": "Simulated customers disagree on the best agent. We measured five, then built a screen that says so.",
+  "story": "simulated-customers-to-stack",
+  "landing": "https://stackassay.com/books/agent-simulation/",
+  "cover3d": "https://stackassay.com/books/agent-simulation/cover-3d.png"
+ },
+ {
+  "slug": "assay-platform",
+  "title": "Assay Platform",
+  "name": "The Assay Platform Lab Book",
+  "subtitle": "A benchmark is a photograph of someone else's stack. We built the lab you run on your own.",
+  "story": "lab-to-platform",
+  "landing": "https://stackassay.com/books/assay-platform/",
+  "cover3d": "https://stackassay.com/books/assay-platform/cover-3d.png"
+ },
+ {
+  "slug": "model-migration",
+  "title": "Model migration",
+  "name": "The Model Migration Lab Book",
+  "subtitle": "Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time.",
+  "story": "model-migration-to-stack",
+  "landing": "https://stackassay.com/books/model-migration/",
+  "cover3d": "https://stackassay.com/books/model-migration/cover-3d.png"
+ }
+]

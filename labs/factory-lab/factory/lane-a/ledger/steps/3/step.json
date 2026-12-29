@@ -1,0 +1,4 @@
+{
+ "step": 3,
+ "ticket": "Add `Invoice.to_dict()` for the API: a JSON-ready dict with `id`, `customer`, `issued_at`, `lines` (each with `description` and `amount`) and `total`."
+}

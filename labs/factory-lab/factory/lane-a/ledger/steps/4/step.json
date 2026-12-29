@@ -1,0 +1,4 @@
+{
+ "step": 4,
+ "ticket": "Add `statement(invoices, start, end)` to `ledger` for the reporting job: the invoices issued in the period and their combined total, as `{\"invoices\": [ids], \"total\": amount}`."
+}

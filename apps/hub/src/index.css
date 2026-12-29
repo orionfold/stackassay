@@ -1,0 +1,32 @@
+@import "tailwindcss";
+@import "@stackassay/lab-kit/theme.css";
+@import "@stackassay/pages/story.css";
+/* The 3D explainer view (@stackassay/scenes/3d) styles its DOM labels with Tailwind classes. */
+@source "../../../packages/scenes/src";
+/* The shared research pages (ADR 0039) style themselves with Tailwind classes. */
+@source "../../../packages/pages/src";
+/* A Stack's station (packages/station) styles itself with Tailwind classes too. */
+@source "../../../packages/station/src";
+
+/* The hero map caption's crossfade CSS lives in @stackassay/scenes/track-map. */
+
+/* Printing a story page from the browser: no site chrome, A4, figures kept whole. (The PDF edition is the lab book, ADR 0040.) */
+@media print {
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  html, body { background: #fff; }
+  #root > div > .sticky, nav[aria-label="Breadcrumb"], #signup, #root > div > footer { display: none !important; }
+  #root main { padding: 0; max-width: none; }
+  .story { max-width: none; font-size: 11pt; line-height: 1.5; }
+  .story h1 { font-size: 24pt; }
+  .story h2 { font-size: 15pt; margin-top: 1.6rem; break-after: avoid; }
+  .story figure, .story table, .story pre, .story .key-findings { break-inside: avoid; }
+  .story h2.part { break-before: page; border-top: 0; margin-top: 0; padding-top: 0; font-size: 20pt; }
+  .story-toc { break-after: page; }
+  .story-toc > ol { columns: 2; column-gap: 8mm; font-size: 9.5pt; line-height: 1.35; }
+  .story-toc > ol > li { margin-top: 2.5mm; }
+  .story-toc li + li { margin-top: .5mm; }
+  .story-toc a { text-decoration: none; }
+  .story-box, .story-experiment { break-inside: avoid; }
+  .story a { color: var(--ink); }
+  .story pre { white-space: pre-wrap; background: var(--surface-2); color: var(--ink); }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "f-envconfig",
+  "title": "Environment overrides for config",
+  "area": "config",
+  "tickets": {
+    "thin": "Let environment variables override settings: `load(ini_path, env)` should read them.",
+    "normal": "Ops wants to override any setting from the environment in containers. Extend `app.config.load(ini_path, env=os.environ)` so environment variables override `settings.ini`, which keeps working. Follow docs/config.md.",
+    "detailed": "Ops wants to override any setting from the environment in containers. Extend `app.config.load(ini_path, env=os.environ)` so environment variables override `settings.ini`. Rules, from docs/config.md:\n- Every setting in `DEFAULTS` can come from the variable `APP_<SECTION>_<KEY>` in upper case (`[db] pool_size` is `APP_DB_POOL_SIZE`).\n- Precedence: environment, then the ini file, then the default.\n- Values from the environment or the ini file are converted to the default's type: `int` with `int()`, `bool` from `true/false/yes/no/on/off/1/0` in any case, `str` as is. A value that cannot be converted raises `ConfigError` naming the setting as `section.key`.\n- A setting whose default is `None` is required. If any required settings are missing after all sources, raise one `ConfigError` whose message lists all of them as `section.key`, sorted, separated by `, `."
+  }
+}

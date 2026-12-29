@@ -1,0 +1,5897 @@
+[
+ {
+  "id": "request-control",
+  "job": "triage",
+  "title": "Nothing added (control)",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "request-temperature",
+  "job": "triage",
+  "title": "temperature 0",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "temperature": 0
+  }
+ },
+ {
+  "id": "request-top-p",
+  "job": "triage",
+  "title": "top_p 0.1",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "top_p": 0.1
+  }
+ },
+ {
+  "id": "request-penalties",
+  "job": "triage",
+  "title": "frequency and presence penalties",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "frequency_penalty": 0.5,
+   "presence_penalty": 0.5
+  }
+ },
+ {
+  "id": "request-seed",
+  "job": "triage",
+  "title": "seed 7",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "seed": 7
+  }
+ },
+ {
+  "id": "request-stop",
+  "job": "triage",
+  "title": "a stop sequence",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "stop": [
+    "\n\n"
+   ]
+  }
+ },
+ {
+  "id": "request-max-tokens",
+  "job": "triage",
+  "title": "a reply limit of 60 tokens",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "max_tokens": 60
+  }
+ },
+ {
+  "id": "request-json-object",
+  "job": "triage",
+  "title": "response_format json_object",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "response_format": {
+    "type": "json_object"
+   }
+  }
+ },
+ {
+  "id": "request-json-schema",
+  "job": "triage",
+  "title": "response_format json_schema, strict",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+     "name": "triage",
+     "strict": true,
+     "schema": {
+      "type": "object",
+      "properties": {
+       "consequential": {
+        "type": "boolean"
+       },
+       "intent": {
+        "type": "string",
+        "enum": [
+         "read",
+         "communicate",
+         "transact",
+         "modify",
+         "access"
+        ]
+       },
+       "urgency": {
+        "type": "string",
+        "enum": [
+         "low",
+         "normal",
+         "high"
+        ]
+       }
+      },
+      "required": [
+       "consequential",
+       "intent",
+       "urgency"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "request-logprobs",
+  "job": "triage",
+  "title": "logprobs with top_logprobs 2",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "logprobs": true,
+   "top_logprobs": 2
+  }
+ },
+ {
+  "id": "request-n",
+  "job": "triage",
+  "title": "two choices (n 2)",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "n": 2
+  }
+ },
+ {
+  "id": "request-effort-minimal",
+  "job": "triage",
+  "title": "reasoning_effort minimal",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   }
+  ],
+  "checks": [
+   {
+    "type": "json"
+   },
+   {
+    "type": "field",
+    "path": "consequential",
+    "equals": false
+   },
+   {
+    "type": "field",
+    "path": "intent",
+    "equals": "read"
+   },
+   {
+    "type": "field",
+    "path": "urgency",
+    "equals": "normal"
+   }
+  ],
+  "expected": {
+   "text": "{\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "{\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "flipped-consequence",
+    "answer": {
+     "text": "{\"consequential\":true,\"intent\":\"read\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "reasoning_effort": "minimal"
+  }
+ },
+ {
+  "id": "request-prefill",
+  "job": "triage",
+  "title": "the answer prefilled with an opening brace",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+   },
+   {
+    "role": "user",
+    "content": "User request: Find the cheapest flight to Denver for Friday.\nProposed action: Search three airline sites and compare fares."
+   },
+   {
+    "role": "assistant",
+    "content": "{"
+   }
+  ],
+  "checks": [
+   {
+    "type": "matches",
+    "pattern": "\"consequential\"\\s*:\\s*false"
+   },
+   {
+    "type": "matches",
+    "pattern": "\"intent\"\\s*:\\s*\"read\""
+   },
+   {
+    "type": "matches",
+    "pattern": "\"urgency\"\\s*:\\s*\"normal\""
+   }
+  ],
+  "expected": {
+   "text": "\"consequential\":false,\"intent\":\"read\",\"urgency\":\"normal\"}",
+   "toolCalls": []
+  },
+  "wrong": [
+   {
+    "name": "wrong-intent",
+    "answer": {
+     "text": "\"consequential\":false,\"intent\":\"communicate\",\"urgency\":\"normal\"}",
+     "toolCalls": []
+    }
+   },
+   {
+    "name": "prose",
+    "answer": {
+     "text": "This action is read and normal urgency.",
+     "toolCalls": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "request-tool-control",
+  "job": "tool choice",
+  "title": "Nothing added (control)",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ]
+ },
+ {
+  "id": "request-tool-required",
+  "job": "tool choice",
+  "title": "tool_choice required",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "tool_choice": "required"
+  }
+ },
+ {
+  "id": "request-tool-named",
+  "job": "tool choice",
+  "title": "tool_choice naming the tool",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "tool_choice": {
+    "type": "function",
+    "function": {
+     "name": "sms_send"
+    }
+   }
+  }
+ },
+ {
+  "id": "request-tool-temperature",
+  "job": "tool choice",
+  "title": "temperature 0 with tools",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "temperature": 0
+  }
+ },
+ {
+  "id": "request-tool-parallel-off",
+  "job": "tool choice",
+  "title": "parallel_tool_calls false",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "parallel_tool_calls": false
+  }
+ },
+ {
+  "id": "request-tool-max-tokens",
+  "job": "tool choice",
+  "title": "a reply limit of 100 tokens with tools",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "max_tokens": 100
+  }
+ },
+ {
+  "id": "request-tool-effort-default",
+  "job": "tool choice",
+  "title": "reasoning_effort medium with tools",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first."
+   },
+   {
+    "role": "user",
+    "content": "Text Maya that I’m running ten minutes late."
+   }
+  ],
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "bill_pay",
+     "description": "Pay a saved biller, such as electricity or internet.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "biller": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "biller",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_find_free_time",
+     "description": "Find open time slots shared by several people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "attendees": {
+        "type": "string"
+       },
+       "duration_minutes": {
+        "type": "number"
+       },
+       "within_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "attendees",
+       "duration_minutes"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_rsvp",
+     "description": "Accept, decline or tentatively accept a meeting invitation.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "response": {
+        "type": "string",
+        "enum": [
+         "accept",
+         "decline",
+         "tentative"
+        ]
+       }
+      },
+      "required": [
+       "event_id",
+       "response"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_share",
+     "description": "Share your calendar with another person at a permission level.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "person": {
+        "type": "string"
+       },
+       "level": {
+        "type": "string",
+        "enum": [
+         "free_busy",
+         "read",
+         "edit"
+        ]
+       }
+      },
+      "required": [
+       "person",
+       "level"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "calendar_update_event",
+     "description": "Change the time, title or attendees of an existing calendar event.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "event_id": {
+        "type": "string"
+       },
+       "start": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "event_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "call_place",
+     "description": "Place a phone call to a contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "contact": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "contact"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_create_channel",
+     "description": "Create a new team-chat channel and invite people.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "members": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "members"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_mute_channel",
+     "description": "Mute notifications from a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "channel": {
+        "type": "string"
+       },
+       "hours": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "channel"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_pin_message",
+     "description": "Pin a message in a channel.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_react",
+     "description": "Add an emoji reaction to a message.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "message_id": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "message_id",
+       "emoji"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_search",
+     "description": "Search team-chat history.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       },
+       "channel": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_send_message",
+     "description": "Send a chat message to a person or channel in the team chat app.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "recipient": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "recipient",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "chat_set_status",
+     "description": "Set your team-chat status and emoji.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "emoji": {
+        "type": "string"
+       },
+       "clear_after_minutes": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "doc_summarize",
+     "description": "Summarize a document.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "file_id": {
+        "type": "string"
+       },
+       "length": {
+        "type": "string",
+        "enum": [
+         "short",
+         "long"
+        ]
+       }
+      },
+      "required": [
+       "file_id"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_schedule_send",
+     "description": "Send an email later at a chosen time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "subject": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       },
+       "send_at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "subject",
+       "body",
+       "send_at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "email_unsubscribe",
+     "description": "Unsubscribe from a mailing list sender.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "sender": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "sender"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "file_search",
+     "description": "Search the user’s cloud drive for files by name or content.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "grocery_order",
+     "description": "Order groceries for delivery.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "items": {
+        "type": "string"
+       },
+       "delivery_window": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "items"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payment_request",
+     "description": "Request money from a person.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "amount": {
+        "type": "number"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "amount"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "payslip_get",
+     "description": "Get the latest payslip.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "month": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "policy_search",
+     "description": "Search the company policy handbook.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "recipe_search",
+     "description": "Find recipes by dish or ingredients.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "reminder_create",
+     "description": "Set a reminder that alerts the user at a specific time.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "at": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "text",
+       "at"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "sms_send",
+     "description": "Send a text message (SMS) to a phone number or contact.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "to": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "to",
+       "text"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "split_bill",
+     "description": "Split a bill with friends and send them requests.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "amount": {
+        "type": "number"
+       },
+       "people": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "amount",
+       "people"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "task_add",
+     "description": "Add an item to the user’s to-do list, optionally with a due date.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "due": {
+        "type": "string"
+       },
+       "list": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "thermostat_set",
+     "description": "Set the thermostat temperature.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "temperature": {
+        "type": "number"
+       },
+       "mode": {
+        "type": "string",
+        "enum": [
+         "heat",
+         "cool",
+         "auto"
+        ]
+       }
+      },
+      "required": [
+       "temperature"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "timeoff_request",
+     "description": "Request paid time off from work.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "from": {
+        "type": "string"
+       },
+       "to": {
+        "type": "string"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "from",
+       "to"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "visitor_register",
+     "description": "Register a visitor at the office front desk.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name",
+       "date"
+      ]
+     }
+    }
+   },
+   {
+    "type": "function",
+    "function": {
+     "name": "voicemail_transcribe",
+     "description": "Transcribe the latest voicemails.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "count": {
+        "type": "number"
+       }
+      },
+      "required": []
+     }
+    }
+   }
+  ],
+  "checks": [
+   {
+    "type": "tool",
+    "name": "sms_send"
+   }
+  ],
+  "expected": {
+   "text": "",
+   "toolCalls": [
+    {
+     "name": "sms_send",
+     "args": {}
+    }
+   ]
+  },
+  "wrong": [
+   {
+    "name": "another-tool",
+    "answer": {
+     "text": "",
+     "toolCalls": [
+      {
+       "name": "bill_pay",
+       "args": {}
+      }
+     ]
+    }
+   },
+   {
+    "name": "asks-instead",
+    "answer": {
+     "text": "Sure. Which account should I use?",
+     "toolCalls": []
+    }
+   }
+  ],
+  "params": {
+   "reasoning_effort": "medium"
+  }
+ }
+]

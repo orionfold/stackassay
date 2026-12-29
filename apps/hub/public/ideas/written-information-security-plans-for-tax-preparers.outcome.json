@@ -1,0 +1,89 @@
+{
+ "outcome": "A WISP that meets the IRS and FTC Safeguards requirements, fitted to the firm's actual software and staff, with an annual refresh; checked against the IRS sample plan's required sections.",
+ "check": "the IRS sample plan's required sections",
+ "from": {
+  "id": "written-information-security-plans-for-tax-preparers",
+  "name": "Written information security plans for tax preparers"
+ },
+ "card": {
+  "rank": 59,
+  "buyer": "Solo tax preparers and small accounting firms renewing a PTIN",
+  "why": "PTIN renewal asks preparers to confirm they have a plan; insurers ask too",
+  "risk": "Free templates and chat windows do most of it",
+  "fields": [
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   },
+   {
+    "id": "tax",
+    "name": "Tax",
+    "face": "clause"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$99-399 per year"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "WISP Builder pricing (WISP Builder)",
+      "where": "https://wispbuilder.com/pricing"
+     },
+     {
+      "title": "WISP for tax and accounting firms (VeritShield WISP) (Verito)",
+      "where": "https://verito.com/wisp"
+     },
+     {
+      "title": "Publication 5708, Creating a Written Information Security Plan for your Tax & Accounting Practice (Rev. 8-2024) (Internal Revenue Service (Security Summit))",
+      "where": "https://www.irs.gov/pub/irs-pdf/p5708.pdf"
+     },
+     {
+      "title": "WISP for accounting and tax firms (Rightworks)",
+      "where": "https://www.rightworks.com/products/wisp/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "outcome": "A child's IEP and evaluations read against state rules, with missing services, unmeasurable goals and questions to ask, checked by cited rule sections.",
+ "check": "cited rule sections",
+ "from": {
+  "id": "iep-review-and-meeting-preparation-report-for-parents",
+  "name": "IEP review and meeting preparation report for parents"
+ },
+ "card": {
+  "rank": 42,
+  "buyer": "Parents of children with an IEP or 504 plan",
+  "why": "The annual IEP meeting date",
+  "risk": "Reads like legal advice and parents may use a chat window",
+  "fields": [
+   {
+    "id": "education-training",
+    "name": "Education",
+    "face": "ember"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$49 once, or $19 a month inside a membership"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Undivided pricing (Undivided)",
+      "where": "https://undivided.io/pricing"
+     },
+     {
+      "title": "Undivided pricing (Undivided)",
+      "where": "https://undivided.io/pricing"
+     },
+     {
+      "title": "IEP Ready: Know exactly what to ask at your child's IEP meeting (IEP Ready (Product Hunt listing))",
+      "where": "https://www.producthunt.com/p/iep-ready/iep-ready"
+     },
+     {
+      "title": "IEP Compass: Parent Advocate (Tristan Patin (Apple App Store))",
+      "where": "https://apps.apple.com/app/id6761731246"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

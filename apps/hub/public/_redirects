@@ -1,0 +1,28 @@
+# Cloudflare Pages redirects (copied to the site root by the hub build). Short product paths people may type or share,
+# each to the page that covers it; 302 so a path can become its own page later. A test checks every target exists
+# (apps/hub/scripts/redirects.test.ts).
+/platform/evaluation /platform/ 302
+/platform/evaluation/ /platform/ 302
+/platform/regressions /platform/ 302
+/platform/regressions/ /platform/ 302
+/platform/benchmark /platform/ 302
+/platform/benchmark/ /platform/ 302
+/stacks/benchmark /stacks/agent-harnesses/ 302
+/stacks/benchmark/ /stacks/agent-harnesses/ 302
+/stacks/agent-sandbox /stacks/agent-harnesses/ 302
+/stacks/agent-sandbox/ /stacks/agent-harnesses/ 302
+/stacks/chatbot-testing /stacks/agent-simulation/ 302
+/stacks/chatbot-testing/ /stacks/agent-simulation/ 302
+# Stack Assay stopped selling on 2026-12-28 and is free and open source. The selling pages are gone; each old address
+# goes to the page that says how to get the software. 301: these do not come back.
+/checkout /pricing/ 301
+/checkout/ /pricing/ 301
+/proposal /pricing/ 301
+/proposal/ /pricing/ 301
+/terms /pricing/ 301
+/terms/ /pricing/ 301
+/refunds /pricing/ 301
+/refunds/ /pricing/ 301
+# The founder's profile moved to manavsehgal.com on 2026-12-28, the one home for it.
+/manav-sehgal https://manavsehgal.com/ 301
+/manav-sehgal/* https://manavsehgal.com/ 301

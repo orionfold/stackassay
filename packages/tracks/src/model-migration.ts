@@ -1,0 +1,240 @@
+import type { Track } from '@stackassay/lab-kit'
+import { modelMigrationPlayers } from './players/model-migration'
+
+/**
+ * Research compiled 2026-11-29 (docs/research/model-migration.md); measured the same day on six retiring models and
+ * the successors their vendors name (ADR 0041; lab: labs/migration-lab). Vendor-published
+ * numbers are flagged in benchmark metadata and prose.
+ */
+export const modelMigration: Track = {
+  id: 'model-migration',
+  title: 'Model migration',
+  tagline: 'What breaks when the model under your product is replaced',
+  asOf: '2026-11-29',
+  status: 'built',
+  appUrl: 'http://localhost:5183/',
+  accent: '#6b5ca5',
+  framing:
+    'Model vendors now retire models on dates. Anthropic gives at least 60 days’ notice and its Claude 4 models lasted 12 to 15 months; six widely used models from three vendors stop answering between 30 November 2026 and 14 January 2027. Each vendor names a successor and publishes a guide to what changes, and each guide says to test before switching. This track asks what that test has to do. It sends the same calls to a retiring model and its named successor, several times each, and asks which losses are real and which are noise.',
+  findings: [
+    {
+      title: 'The same pass rate hid eight lost cases',
+      body: 'Gemini 2.5 Flash passed 79.5% of its trials on the lab’s 100 calls and its named successor, Gemini 3.5 Flash-Lite, passed 80.0%. Under that average, 8 cases the old model passed on all four trials failed on all four with the new one, 7 others were fixed and 4 became unsteady. Six of the eight were triage answers where one typed field changed, such as urgency read as normal where the old model said low. A team that compared one pass rate would have switched.',
+    },
+    {
+      title: 'One run of each model blamed the successor for the old model’s noise',
+      body: 'GPT-5 nano and Gemini 2.5 Pro each passed only some of their four trials on 16 of the 100 cases. One run of GPT-5 nano beside one run of GPT-6 Luna showed 5 to 9 cases apparently lost, depending on which two runs were paired. Four trials a side left 2. For Gemini 2.5 Flash the one-run count was 9 or 10 and the real count 8, so the same method that overstates one switch is about right for another, and a single run cannot say which.',
+    },
+    {
+      title: 'A better model overall still broke two calls',
+      body: 'GPT-6 Luna passed 90.8% of trials against GPT-4o mini’s 72.3% and fixed 20 cases. It still lost two on every trial, the same two it lost against GPT-5 nano. Asked to summarise or send a file it was given by id, it called the file search tool first. Both older models called the right tool every time. The loss is a habit of the new model, the report names both cases, and the fix belongs in the tool descriptions before the switch.',
+    },
+    {
+      title: 'A rewritten prompt won back every lost case and lost a new one',
+      body: 'A model rewrote the system prompt for each of the two successors that got a no-go, and each successor answered the same calls four more times. Shown the lost cases, the rewrite won back all 10 on every trial. Shown only the prompt, the tools and the new model’s name, it won back 6. GPT-6 Luna lost nothing after either rewrite. Gemini 3.5 Flash-Lite passed 89.0% of its trials, up from 80.0%, and still got a no-go. The rewrite that won back its 8 lost cases failed another on every trial, one the old model always passed. A rewritten prompt is a change like the model swap, so the whole suite is replayed before it is accepted.',
+    },
+    {
+      title: 'Three current models passed within a point of each other, and no switch between them was clean',
+      body: 'Claude Sonnet 5.5, Gemini 3.8 Flash and GPT-6.1 Terra passed 96.3%, 97.0% and 96.3% of their trials on the same 100 calls. Of the six switches between them, five got a no-go, each losing one or two cases the other model passed every time. The sixth got a go and still sends a prefilled answer the new model rejects. A tie on pass rate is made of different cases, so a switch between vendors is replayed like any other.',
+    },
+    {
+      title: 'Two of the three pairs that got a go send a request the new model rejects',
+      body: 'A case every model passed was sent again with one request feature added, 20 features, four trials, eleven models. Three successors rejected a prefilled answer with an error on every trial, and Claude Sonnet 5.5 also rejected a forced tool. Two of the three pairs that got a go on behaviour carry one of these. A reply limit of 60 tokens returned nothing usable on five models, because thinking used the limit. Raising the limit fixed every one of those. Asking for less thinking fixed some. Three request rules, each replayed on the models that broke, fixed all 8 breaks they answer on every trial. A go on answers says nothing about a request the new model refuses, so the requests a product sends belong in the cases.',
+    },
+    {
+      title: 'A gateway accepted settings the vendor’s own API rejects',
+      body: 'One gateway accepted six sampling settings on every call to all eleven models. They were temperature, top_p, the two penalties, a seed, a stop sequence, and temperature with tools. Sent to two vendors’ own APIs, Claude Haiku 5.5 and Sonnet 5.5 rejected temperature and top_p with an error, with tools and without, and rejected a stop sequence of two line breaks. Anthropic’s API has no seed or penalty setting to send. Gemini 3.8 Flash and 3.5 Flash-Lite on Google Cloud’s Vertex AI took every setting but the penalties, which they rejected. A team that tests through a gateway and ships on the vendor’s API meets these errors in production. Two trials a case, 56 calls.',
+    },
+    {
+      title: 'Three of six named successors got a go',
+      body: 'Gemini 3.8 Flash (from 2.5 Pro), GPT-6.1 Terra (from GPT-5 mini) and Claude Sonnet 5.5 (from Sonnet 4.5) lost nothing on every trial, fixed 5 to 8 cases and were steadier than the models they replace. Gemini 3.5 Flash-Lite and GPT-6 Luna, from two older models, got a no-go. All eleven models, 4,400 calls, cost $8.60 by the provider’s records.',
+    },
+    {
+      title: 'Our Stack’s grading held under a second grader',
+      body: 'The lab’s records were made and graded by the Model migration Stack, the product built from this track. A grader written for the lab from the suite’s checks alone, sharing no code with the Stack, graded all 4,400 stored answers again. The two agreed on every answer, sorted all 600 case comparisons the same way and reached the same six verdicts. The second grader was first checked on the suite’s own answers, passing all 100 expected answers and failing all 240 planted wrong ones. This checks the Stack’s reading of each answer, not the suite’s labels.',
+    },
+    {
+      title: 'The answer’s shape, cost and speed moved where the checks still passed',
+      body: 'Claude Sonnet 4.5 and Gemini 2.5 Pro wrapped all 160 JSON answers in a code fence although the prompt asked for no other text. Sonnet 5.5 sent 142 bare and 18 inside prose, and Gemini 3.8 Flash fenced 12. A parser written around the fence breaks on the better model. The median cost of a call rose 56% from GPT-5 mini to GPT-6.1 Terra and 89% from Gemini 2.5 Flash to 3.5 Flash-Lite, fell 73% from Gemini 2.5 Pro to 3.8 Flash, and the median reply took twice as long from GPT-4o mini to GPT-6 Luna.',
+    },
+    {
+      title: 'Recent models were retired 12 to 18 months after release',
+      body: 'On Anthropic’s deprecations page, Claude Sonnet 4, Opus 4, Opus 4.1 and Sonnet 4.5 each lasted 12 to 14 months from the date in their model id, on 60 to 62 days’ notice. Google lists Gemini 2.5 Pro and 2.5 Flash for shutdown 17.5 months after release and routes their requests to the successor from that day. OpenAI’s policy is at least six months’ notice for generally available models, and its GPT-4o snapshots lasted about 29 months.',
+    },
+    {
+      title: 'Most teams migrate after the model is gone',
+      body: 'A September 2026 study of 22,555 commits in 17,703 open-source repositories found that 82% of migrations away from a retired model were committed after its shutdown date, and 89% under Anthropic’s 60 to 114 day notices against 13% under OpenAI’s one-year notice for the Assistants API. After the date the old model’s answers cannot be recorded, so there is nothing left to compare the new model with.',
+    },
+    {
+      title: 'The neutral test tools now have owners, and vendor tools port to the vendor’s own model',
+      body: 'OpenAI announced it would buy Promptfoo in March 2026 and names it as the replacement for its own Evals product, which shuts on 30 November 2026. Humanloop closed when its team joined Anthropic. Langfuse, Arize Phoenix and W&B Weave belong to ClickHouse, Dynatrace and CoreWeave. The migration tools from Google, Amazon and Anthropic rewrite prompts for their own next model. No product we read sorts each case into noise or a real loss.',
+    },
+  ],
+  layers: [
+    { name: 'Prompt porting to the successor', eg: 'Google data-driven optimizer, Amazon Bedrock migration tool, Anthropic migrate command, DSPy', maturity: 'frontier', experiment: 'Experiment 4' },
+    { name: 'Noise told apart from a real loss', eg: 'Repeats exist (Promptfoo, Braintrust, LangSmith, Inspect AI); no tool sorts cases by them', maturity: 'frontier', experiment: 'Experiment 2' },
+    { name: 'A baseline kept past the retirement date', eg: 'EvalShift source baseline; stored experiments in eval platforms', maturity: 'emerging', experiment: 'Experiment 1' },
+    { name: 'Replay of recorded calls', eg: 'LangSmith backtesting, Braintrust logs to datasets, PromptLayer backtests', maturity: 'emerging' },
+    { name: 'Retirement tracking', eg: 'Vendor deprecation pages, OpenAI shutdown_date field, LiteLLM alerts', maturity: 'converging' },
+    { name: 'Typed checks and CI gates', eg: 'Promptfoo assertions and exit codes, DeepEval metrics', maturity: 'converging', experiment: 'Experiment 1' },
+    { name: 'Vendor migration guides', eg: 'Anthropic, OpenAI and Google each list what changes in the next model', maturity: 'standardized' },
+  ],
+  choices: [
+    {
+      title: 'What the new model is compared with',
+      items: [
+        { key: 'side-by-side', name: 'The old model, run again side by side', what: 'Both models answer the same inputs in one session', who: 'Google’s optimizer with a source model, Amazon Bedrock, vendor consoles', strengths: 'No stored data to manage', costs: 'Works only while the old model still answers' },
+        { key: 'kept', name: 'The old model’s kept answers', what: 'Its answers recorded before the date, graded again whenever a check changes', who: 'EvalShift; this lab', strengths: 'Still works after the retirement, and a check written later grades it', costs: 'Has to be recorded in time, several trials a case' },
+        { key: 'golden', name: 'Expected answers only', what: 'Each case has a right answer and the new model is graded alone', who: 'Promptfoo, DeepEval, most test suites', strengths: 'Simple, and no old model needed', costs: 'Cannot tell a new loss from a case the old model also failed' },
+      ],
+    },
+    {
+      title: 'How a loss is called',
+      items: [
+        { key: 'one-run', name: 'One run of each model', what: 'A case that passed before and fails now is a regression', who: 'A model id swap and one test run', strengths: 'Cheapest', costs: 'Here it showed 5 to 9 losses where 2 were real' },
+        { key: 'every-trial', name: 'Several trials, lost on every one', what: 'A case is lost only when the old model passed every trial and the new one failed every trial', who: 'This lab', strengths: 'Names the old model’s noise; readable per case', costs: 'Four times the calls, and a case failing three of four is unsteady, not lost' },
+        { key: 'interval', name: 'A confidence interval on the difference', what: 'Standard errors over repeated runs and a test on the gap', who: 'Inspect AI, Adding Error Bars to Evals', strengths: 'A stated error rate on the total', costs: 'Speaks about the average, which here hid 8 lost cases' },
+      ],
+    },
+  ],
+  comparison: modelMigrationPlayers,
+  players: [
+    { name: 'Promptfoo', who: 'OpenAI', category: 'Open-source test runner', url: 'https://github.com/promptfoo/promptfoo', note: 'Typed assertions, repeats and CI exit codes; OpenAI announced the acquisition on 9 Mar 2026.' },
+    { name: 'EvalShift', who: 'EvalShift', category: 'Migration testing', url: 'https://www.evalshift.dev/', note: 'Captures traces as a baseline, replays on the target and prints a migration verdict; from $49 a month.' },
+    { name: 'Braintrust', who: 'Braintrust Data', category: 'Eval platform', url: 'https://www.braintrust.dev/', note: 'Logs to datasets, stored experiments, regression comments on pull requests; Pro $249 a month.' },
+    { name: 'LangSmith', who: 'LangChain', category: 'Eval platform', url: 'https://docs.langchain.com/langsmith/evaluation-concepts', note: 'Backtesting on historical traces; repetitions with a standard deviation.' },
+    { name: 'DeepEval', who: 'Confident AI', category: 'Open-source test framework', url: 'https://github.com/confident-ai/deepeval', note: 'JSON and tool metrics, a CI command and prompt optimizers.' },
+    { name: 'Inspect AI', who: 'UK AI Security Institute and Meridian Labs', category: 'Open-source eval framework', url: 'https://inspect.aisi.org.uk/', note: 'Epochs, reducers and standard errors across more than 20 providers.' },
+    { name: 'Data-driven prompt optimizer', who: 'Google', category: 'Vendor prompt porting', url: 'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/prompts/data-driven-optimizer', note: 'A source model option “should only be used for model upgrade or migration”; the target is a Google model.' },
+    { name: 'Advanced Prompt Optimization', who: 'Amazon Bedrock', category: 'Vendor prompt porting', url: 'https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-bedrock-advanced-prompt-optimization-migration-tool/', note: 'Launched 14 May 2026 for “migrating to a new model”, up to five Bedrock models at once.' },
+    { name: 'LiteLLM', who: 'BerriAI', category: 'Gateway', url: 'https://docs.litellm.ai/docs/proxy/alerts/model-deprecations', note: 'Alerts 30 days and 1 day before a model with traffic retires; “does not switch models for you”.' },
+    { name: 'Claude Sonnet 5.5 migration guide', who: 'Anthropic', category: 'Vendor guide', url: 'https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide', note: 'Lists the breaks: sampling parameters and prefill return errors, more refusals, about 30 percent more tokens.' },
+  ],
+  benchmarks: [
+    {
+      title: 'Migrations committed after the model’s shutdown date',
+      source: 'When the Model Retires, Kim (independent), September 2026',
+      sourceUrl: 'https://arxiv.org/abs/2609.31288',
+      vendor: false,
+      note: '22,555 commits in 17,703 open-source repositories.',
+      metrics: [{ key: 'late', label: 'Migrated after shutdown', unit: '%', better: 'lower' }],
+      rows: [
+        { label: 'All migrations off retired models', values: { late: 82 } },
+        { label: 'Under Anthropic’s 60 to 114 day notices', values: { late: 89 } },
+        { label: 'Under OpenAI’s one-year Assistants notice', values: { late: 13 } },
+      ],
+    },
+    {
+      title: 'The same model name, three months apart',
+      source: 'How is ChatGPT’s behavior changing over time?, Chen, Zaharia and Zou (independent), July 2023',
+      sourceUrl: 'https://arxiv.org/abs/2307.09009',
+      vendor: false,
+      note: 'GPT-4 on identifying prime and composite numbers.',
+      metrics: [{ key: 'acc', label: 'Accuracy', unit: '%', better: 'higher' }],
+      rows: [
+        { label: 'GPT-4, March 2023 snapshot', values: { acc: 84 } },
+        { label: 'GPT-4, June 2023 snapshot', values: { acc: 51 } },
+      ],
+    },
+    {
+      title: 'Months from release to retirement',
+      source: 'Anthropic, OpenAI and Google deprecation pages, read 2026-11-29',
+      sourceUrl: 'https://platform.claude.com/docs/en/about-claude/model-deprecations',
+      vendor: true,
+      note: 'Release taken from the date in the model id (Anthropic, OpenAI) or the page’s release column (Google).',
+      metrics: [{ key: 'life', label: 'Life', unit: 'mo', better: 'higher' }],
+      rows: [
+        { label: 'GPT-4o mini (2024-07-18)', values: { life: 29.9 } },
+        { label: 'GPT-4.1 (2025-04-14)', values: { life: 21.0 } },
+        { label: 'Gemini 2.5 Pro and 2.5 Flash', values: { life: 17.5 } },
+        { label: 'Gemini 2.0 Flash', values: { life: 15.8 } },
+        { label: 'Claude Sonnet 4.5', values: { life: 14.0 } },
+        { label: 'Claude Sonnet 4 and Opus 4', values: { life: 13.0 } },
+        { label: 'Claude Opus 4.1', values: { life: 12.0 } },
+      ],
+    },
+    {
+      title: 'Run-to-run variation at settings meant to be deterministic',
+      source: 'Non-Determinism of “Deterministic” LLM Settings, Atil et al. (independent), 2024–25',
+      sourceUrl: 'https://arxiv.org/abs/2408.04667',
+      vendor: false,
+      note: 'Five models, eight tasks, ten runs each.',
+      metrics: [{ key: 'var', label: 'Largest accuracy variation across runs', unit: '%', better: 'lower' }],
+      rows: [{ label: 'Across ten identical runs', values: { var: 15 } }],
+    },
+  ],
+  timeline: [
+    { date: '2023-07-18', label: 'Chen, Zaharia and Zou show GPT-4 changing between its March and June snapshots' },
+    { date: '2024-01-04', label: 'OpenAI’s older completion models stop answering, its first large forced retirement' },
+    { date: '2024-11-06', label: 'Anthropic retires Claude 1 and Claude Instant, its first retirements' },
+    { date: '2025-08', label: 'GPT-5’s launch removes GPT-4o from ChatGPT; after a backlash OpenAI restores it' },
+    { date: '2025-10-28', label: 'Claude Sonnet 3.5 is retired on 76 days’ notice' },
+    { date: '2026-01-16', label: 'ClickHouse acquires Langfuse' },
+    { date: '2026-03-09', label: 'OpenAI announces it will acquire Promptfoo' },
+    { date: '2026-05-14', label: 'Amazon Bedrock ships a prompt optimization and migration tool' },
+    { date: '2026-06-03', label: 'OpenAI gives notice that its Evals product shuts on 30 November, naming Promptfoo' },
+    { date: '2026-06-15', label: 'Claude Sonnet 4 and Opus 4 are retired, 13 months after release' },
+    { date: '2026-08-13', label: 'Dynatrace agrees to acquire Arize, maker of Phoenix' },
+    { date: '2026-09-25', label: 'A study of 17,703 repositories finds 82% of migrations land after the shutdown date' },
+    { date: '2026-11-29', label: 'This lab records six retiring models and their named successors on the same 100 calls' },
+    { date: '2026-11-30', label: 'Claude Sonnet 4.5 is retired; Gemini 2.5 Pro and Flash follow on 1 December, GPT-5 on 11 December' },
+  ],
+  sources: [
+    { id: 'anthropic-deprecations', title: 'Model deprecations', who: 'Anthropic', url: 'https://platform.claude.com/docs/en/about-claude/model-deprecations', kind: 'docs', takeaway: 'At least 60 days’ notice; Sonnet 4.5 retires 30 Nov 2026 and Opus 4.5 on 22 Jan 2027.' },
+    { id: 'openai-deprecations', title: 'Deprecations', who: 'OpenAI', url: 'https://developers.openai.com/api/docs/deprecations', kind: 'docs', takeaway: 'At least six months’ notice for generally available models; GPT-5, mini and nano shut on 11 Dec 2026, GPT-4o mini on 14 Jan 2027.' },
+    { id: 'gemini-deprecations', title: 'Gemini deprecations', who: 'Google', url: 'https://ai.google.dev/gemini-api/docs/deprecations', kind: 'docs', takeaway: 'Gemini 2.5 Pro and Flash shut on 1 Dec 2026 and their requests route to the successor.' },
+    { id: 'kim', title: 'When the Model Retires: An Empirical Study of LLM Migration in Open-Source Applications', who: 'Kim', url: 'https://arxiv.org/abs/2609.31288', kind: 'research', takeaway: '82% of migrations off retired models were committed after the shutdown date.' },
+    { id: 'chen', title: 'How is ChatGPT’s behavior changing over time?', who: 'Chen, Zaharia and Zou', url: 'https://arxiv.org/abs/2307.09009', kind: 'research', takeaway: 'GPT-4 went from 84% to 51% on one task between two snapshots.' },
+    { id: 'ma', title: '(Why) Is My Prompt Getting Worse? Rethinking Regression Testing for Evolving LLM APIs', who: 'Ma, Yang and Kästner', url: 'https://arxiv.org/abs/2311.11123', kind: 'research', takeaway: 'Regression testing an LLM API needs new notions of correctness, brittleness and non-determinism.' },
+    { id: 'atil', title: 'Non-Determinism of “Deterministic” LLM Settings', who: 'Atil et al.', url: 'https://arxiv.org/abs/2408.04667', kind: 'research', takeaway: 'Accuracy varied by up to 15% across ten identical runs.' },
+    { id: 'miller', title: 'Adding Error Bars to Evals', who: 'Miller', url: 'https://arxiv.org/abs/2411.00640', kind: 'research', takeaway: 'How to put standard errors on an eval and compare two models.' },
+    { id: 'retain', title: 'RETAIN: Interactive Tool for Regression Testing Guided LLM Migration', who: 'Dixit et al.', url: 'https://arxiv.org/abs/2409.03928', kind: 'research', takeaway: 'With a regression-testing tool, users found twice as many errors as by hand (paper).' },
+    { id: 'prompt-migration', title: 'Prompt Migration: Stabilizing GenAI Applications with Evolving LLMs', who: 'Tripathi et al.', url: 'https://arxiv.org/abs/2507.05573', kind: 'research', takeaway: 'A structured prompt migration recovered the reliability lost to a model change (paper).' },
+    { id: 'sonnet-guide', title: 'Claude Sonnet 5.5 migration guide', who: 'Anthropic (vendor)', url: 'https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide', kind: 'docs', takeaway: 'Sampling parameters and prefill return errors, more refusals, about 30 percent more tokens.' },
+    { id: 'openai-guide', title: 'Upgrading to GPT-5.6 Sol', who: 'OpenAI (vendor)', url: 'https://developers.openai.com/api/docs/guides/upgrading-to-gpt-5p6-sol.md', kind: 'docs', takeaway: '“Do not perform a blind model-string replacement.”' },
+    { id: 'google-guide', title: 'Migrate to the latest Gemini models', who: 'Google (vendor)', url: 'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/migrate', kind: 'docs', takeaway: '“This type of regression testing is always required.”' },
+    { id: 'promptfoo-deal', title: 'OpenAI to acquire Promptfoo', who: 'OpenAI', url: 'https://openai.com/index/openai-to-acquire-promptfoo/', kind: 'post', takeaway: 'The leading open-source test runner joins a model vendor; it stays MIT licensed.' },
+  ],
+  capabilities: [
+    { name: 'Typed checks on structured answers and tool calls', maturity: 'converging', evidence: 'Promptfoo, DeepEval and Google ship them; every case here is graded this way.' },
+    { name: 'Replaying recorded calls on another model', maturity: 'emerging', evidence: 'LangSmith, Braintrust, PromptLayer and EvalShift; researched here, not measured.' },
+    { name: 'A baseline that survives the old model’s retirement', maturity: 'emerging', evidence: 'EvalShift frames it; platforms keep outputs as a by-product. Measured here on six retiring models (Experiment 1).' },
+    { name: 'Telling noise from a real loss, case by case', maturity: 'frontier', evidence: 'No product we read does it. Here one run showed 5 to 9 losses where four trials showed 2 (Experiment 2).' },
+    { name: 'Porting prompts to the successor', maturity: 'frontier', evidence: 'Vendor tools port to their own next model. Here a rewrite shown the lost cases won back 10 of 10 and one shown none won back 6, and each broke a case that held (Experiment 4).' },
+  ],
+  stack: [
+    { dimension: 'runtime', layer: 'Replay runner', pick: 'A small runner that sends recorded requests to a model endpoint and stores the answers. No sandbox, since it runs no code but its own', why: 'The whole lab was 4,400 plain requests; nothing in a migration check needs an agent or a container.', confidence: 'high' },
+    { dimension: 'contract', layer: 'Case format', pick: 'A case is the request as the product sends it (messages, tools, parameters) plus typed checks on the answer: fields, the tool called and its arguments, a refusal', why: 'Typed checks need no judge model, so the grade cannot drift with a judge between the old run and the new.', confidence: 'medium' },
+    { dimension: 'execution', layer: 'The baseline', pick: 'The retiring model’s answers stored as text beside the code, several trials a case, and graded again at report time', why: 'After the date they cannot be recorded, and 82% of migrations land after it. A check written later still grades them.', confidence: 'high' },
+    { dimension: 'protocol', layer: 'Model access', pick: 'Chat Completions, with an endpoint, key and price list per model, so the old model can sit on its vendor’s API and the candidate anywhere', why: 'All eleven models answered through it. OpenAI’s newest guides move tool calling to its Responses API, so this pick may age.', confidence: 'medium' },
+    { dimension: 'safety', layer: 'Calling a loss', pick: 'Four trials a side. A case is lost only when the old model passed every trial and the new one failed every trial; no verdict under three trials', why: 'One run showed 5 to 9 losses where 2 were real, and both GPT-5 nano and Gemini 2.5 Pro were unsteady on 16 of 100 cases.', confidence: 'medium' },
+    { dimension: 'model', layer: 'The candidate', pick: 'Treat the vendor’s named successor as a candidate to test, with one alternative beside it, never as the default', why: 'Three of six named successors got a no-go here, and two of the retiring models are routed to their successor automatically.', confidence: 'medium' },
+    { dimension: 'differentiator', layer: 'Differentiator', pick: 'A go or no-go that names each lost case, names the old model’s own noise, and reports shape, cost and speed beside the pass rate', why: 'No product we read does the first two, and the pass rate alone hid 8 lost cases.', confidence: 'bet' },
+  ],
+  risks: [
+    'One suite of 100 single-turn calls in two shapes (a typed JSON answer, one tool among 30). Multi-turn agents, long documents and free-text quality are not measured.',
+    'Four trials a side. A case that fails three of four is reported as unsteady, and more trials could move a few cases between unsteady and lost.',
+    'The six verdicts are for a plain swap, with prompts and tool descriptions as written for the old model. Experiment 4 rewrote only the system prompt, once for each successor and each way, and the rewrite shown the lost cases is scored on the cases it saw.',
+    'All models were called through one gateway (OpenRouter), not each vendor’s own API, with each model’s default reasoning settings. Only eight request cases of Experiment 7 were also sent to two vendors’ own APIs.',
+    'The suite’s labels are ours. Ten triage cases failed on both models of one pair, which points at the label or the check as much as the models.',
+    'The lab’s records were made and graded with the engine of the Stack built from this track. A second grader, written separately, agrees on every answer (Experiment 6), but the runs themselves were not repeated with other tooling.',
+  ],
+  openQuestions: [
+    'Does a rewritten tool description win back the tool cases a rewritten system prompt could not? How much do two rewrites of the same prompt differ?',
+    'Which cheap signal (a diff against kept answers, schema checks, a judge model) flags the real losses with the fewest false alarms?',
+    'How many trials are enough? Would eight a side move any verdict here?',
+    'Do the same pairs behave differently on each vendor’s own API, or on multi-turn agent tasks?',
+    'When a vendor routes a retired id to its successor, can a team detect the change from the answers alone?',
+  ],
+  experiments: [
+    { id: 'named-successor', title: 'Is the named successor safe?', kicker: 'Experiment 1, Verdicts', question: 'On the same 100 calls, does the successor a vendor names lose any case the retiring model passed every time?', status: 'built' },
+    { id: 'one-run', title: 'One run or four?', kicker: 'Experiment 2, Noise', question: 'How many of the losses that one run of each model shows are still there after four trials a side?', status: 'built' },
+    { id: 'shape-cost', title: 'What else moves?', kicker: 'Experiment 3, Shape, cost and speed', question: 'Where the checks still pass, how do the answer’s shape, the cost of a call and the time to answer change?', status: 'built' },
+    { id: 'prompt-port', title: 'Does a prompt port fix it?', kicker: 'Experiment 4, Porting', question: 'How many lost cases does a rewritten system prompt win back, and does it break cases that held?', status: 'built' },
+    { id: 'cheap-signal', title: 'Which cheap signal predicts a loss?', kicker: 'Experiment 5, Signals', question: 'Of a diff against kept answers, schema checks and a judge model, which flags the real losses with the fewest false alarms?', status: 'planned' },
+    { id: 'stack-arm', title: 'Our Stack as an arm', kicker: 'Experiment 6, Independence', question: 'Graded again by the lab’s own grader, written separately, do the Stack’s 4,400 grades and six verdicts hold?', status: 'built' },
+    { id: 'request-breaks', title: 'Does the request still run?', kicker: 'Experiment 7, Requests', question: 'One case every model passed, sent again with one request feature added: is it accepted, and does the answer still pass?', status: 'built' },
+    { id: 'switch-vendor', title: 'What does switching vendor cost?', kicker: 'Experiment 8, Switching vendor', question: 'Between current models of different vendors, on the same 100 calls, how many cases does the switch lose and which requests stop running?', status: 'built' },
+    { id: 'run-plan', title: 'How few calls settle a switch?', kicker: 'Experiment 9, Run plan', question: 'Replayed on the 4,400 answers on file, how many of a candidate’s 400 calls does a verdict need, and what does one trial of every case already tell?', status: 'built' },
+  ],
+}

@@ -1,0 +1,37 @@
+{
+ "builtAt": "2026-11-17",
+ "systems": [
+  {
+   "system": "primer",
+   "files": 5,
+   "js": 1588307,
+   "css": 231450,
+   "jsGzip": 411464,
+   "cssGzip": 34769
+  },
+  {
+   "system": "fluent",
+   "files": 3,
+   "js": 1356221,
+   "css": 0,
+   "jsGzip": 379779,
+   "cssGzip": 0
+  },
+  {
+   "system": "carbon",
+   "files": 5,
+   "js": 1158679,
+   "css": 1239932,
+   "jsGzip": 334720,
+   "cssGzip": 111134
+  },
+  {
+   "system": "baseline",
+   "files": 5,
+   "js": 1045923,
+   "css": 15114,
+   "jsGzip": 302438,
+   "cssGzip": 3974
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "outcome": "A business gets its brand and campaign registered with the carriers, opt-in flow fixed, and SMS sending unblocked, checked by the approved campaign status.",
+ "check": "the approved campaign status",
+ "from": {
+  "id": "10dlc-and-toll-free-messaging-registration-approvals",
+  "name": "10DLC and toll-free messaging registration approvals"
+ },
+ "card": {
+  "rank": 63,
+  "buyer": "Small businesses and software vendors that send texts to customers",
+  "why": "Carriers block or filter unregistered text traffic",
+  "risk": "messaging providers bundle registration help for free. Texting providers file the registration for their own customers at no extra charge",
+  "fields": [
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$97 once at one published seller, or free with the texting provider"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "10DLC Fees and Charges (Telnyx)",
+      "where": "https://support.telnyx.com/en/articles/5634625-10dlc-fees-and-charges"
+     },
+     {
+      "title": "10DLC registration: How to get a local number to text from your business (SimpleTexting)",
+      "where": "https://simpletexting.com/sms-compliance/10dlc-registration/"
+     },
+     {
+      "title": "A2P Wizard home page (A2P Wizard)",
+      "where": "https://a2pwizard.com"
+     },
+     {
+      "title": "Get help setting up your A2P 10DLC registration (smrtPhone)",
+      "where": "https://help.smrtphone.io/get-help-setting-up-your-a2p-10dlc-registration-smrtphone-help-center"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

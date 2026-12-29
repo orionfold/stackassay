@@ -1,0 +1,91 @@
+{
+ "outcome": "Credential evaluation orders, verifications and the state board application assembled and filed, checked by the board's eligibility notice.",
+ "unit": "application",
+ "check": "the board's eligibility notice",
+ "from": {
+  "id": "state-nursing-licence-packets-for-foreign-trained-nurses",
+  "name": "State nursing licence packets for foreign-trained nurses"
+ },
+ "card": {
+  "rank": 33,
+  "buyer": "Healthcare staffing agencies and foreign-trained nurses",
+  "why": "The nurse cannot sit the exam or start work until the board clears the file",
+  "risk": "Foreign schools answer slowly and each state differs",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "hr-recruiting",
+    "name": "HR and recruiting",
+    "face": "sprout"
+   },
+   {
+    "id": "clinical",
+    "name": "Clinical",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "A home health administrator"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$300-700 per application",
+    "usd": {
+     "low": 300,
+     "high": 700
+    },
+    "per": "application"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Fee schedule and policies (TruMerit (formerly CGFNS))",
+      "where": "https://www.trumerit.org/support/fee-schedule/"
+     },
+     {
+      "title": "Clinician licensing services (DirectShifts)",
+      "where": "https://www.directshifts.com/clinician-licensing-services"
+     },
+     {
+      "title": "NCLEX Pro Solutions Registration (KLB Media (on Selar))",
+      "where": "https://selar.com/bs59676016"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

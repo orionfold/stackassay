@@ -1,0 +1,46 @@
+# --- Secrets & local env ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Claude Code personal settings ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# --- Assay Platform instance data (model keys, selection; ADR 0028) ---
+.platform/
+
+# --- Logs & temp ---
+*.log
+tmp/
+.cache/
+
+# --- Node / Vite (labs and apps) ---
+node_modules/
+dist/
+site/
+.wrangler/
+*.tsbuildinfo
+.vite/
+
+# --- Harness lab sandbox runs (workspaces, transcripts) ---
+labs/harness-lab/.runs/
+# --- Spend ledger for model runs (docs/patterns/run-budget.md) ---
+.spend/
+.stories/
+apps/hub/.figures-3d/
+
+# --- Lab story books (EPUB, PDF): given behind the form and to licensed Platforms, never committed ---
+.books/
+dist-ssr/

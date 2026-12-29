@@ -1,0 +1,252 @@
+{
+  "$description": "Stack Assay lab kit tokens (DTCG 2025.10). Light mode only. Edit here, then run pnpm --filter @stackassay/lab-kit build:tokens; tokens.css is generated.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9765,
+          0.9804,
+          0.9843
+        ],
+        "hex": "#f9fafb"
+      },
+      "$description": "Page background and grey bands: the lightest grey that still reads apart from white. Was #f5f6f7."
+    },
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "hex": "#ffffff"
+      },
+      "$description": "Panels and cards"
+    },
+    "surface-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9255,
+          0.9333,
+          0.9451
+        ],
+        "hex": "#eceef1"
+      },
+      "$description": "Inset areas and hovers"
+    },
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0863,
+          0.0941,
+          0.1059
+        ],
+        "hex": "#16181b"
+      },
+      "$description": "Primary text"
+    },
+    "ink-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.2784,
+          0.298,
+          0.3294
+        ],
+        "hex": "#474c54"
+      },
+      "$description": "Secondary text"
+    },
+    "ink-3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3569,
+          0.3804,
+          0.4157
+        ],
+        "hex": "#5b616a"
+      },
+      "$description": "Tertiary text: 4.6:1 on surface-2. Was #8a867e (3.1:1) until audit:site failed it."
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8549,
+          0.8706,
+          0.8902
+        ],
+        "hex": "#dadee3"
+      },
+      "$description": "Borders and rules (not text)"
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.3882,
+          0.7137
+        ],
+        "hex": "#0b63b6"
+      },
+      "$description": "Links and focus"
+    },
+    "highlight": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.9059,
+          0.9373,
+          0.9765
+        ],
+        "hex": "#e7eff9"
+      },
+      "$description": "Selected and current-step tint (not text)"
+    },
+    "you": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0824,
+          0.3686,
+          0.6196
+        ],
+        "hex": "#155e9e"
+      },
+      "$description": "The person's turns and series: 4.7:1 on its own tints. Was #2f6fed."
+    },
+    "ai": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0471,
+          0.4314,
+          0.3373
+        ],
+        "hex": "#0c6e56"
+      },
+      "$description": "The model's turns and series: 4.7:1 on its own tints. Was #12a37f."
+    },
+    "warn": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.6392,
+          0.2157,
+          0.0392
+        ],
+        "hex": "#a3370a"
+      },
+      "$description": "Warnings and failures: 4.7:1 on its own tints. Was #c2410c."
+    },
+    "code-bg": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.1059,
+          0.1216
+        ],
+        "hex": "#1b1b1f"
+      },
+      "$description": "Code block background"
+    },
+    "code-ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.902,
+          0.8941,
+          0.8745
+        ],
+        "hex": "#e6e4df"
+      },
+      "$description": "Code block text"
+    },
+    "brand-plate-1": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.3882,
+          0.7137
+        ],
+        "hex": "#0b63b6"
+      },
+      "$description": "Mark: top plate (the accent). Brand mark only (ADR 0036): not for text, fills or charts"
+    },
+    "brand-plate-2": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0745,
+          0.5294,
+          0.4275
+        ],
+        "hex": "#13876d"
+      },
+      "$description": "Mark: second plate (ai, lightened). Brand mark only (ADR 0036): not for text, fills or charts"
+    },
+    "brand-plate-3": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.8314,
+          0.5882,
+          0.1216
+        ],
+        "hex": "#d4961f"
+      },
+      "$description": "Mark: third plate (ochre); never text. Brand mark only (ADR 0036): not for text, fills or charts"
+    },
+    "brand-plate-4": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7216,
+          0.2588,
+          0.0588
+        ],
+        "hex": "#b8420f"
+      },
+      "$description": "Mark: bottom plate (warn, brightened). Brand mark only (ADR 0036): not for text, fills or charts"
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "sans": {
+      "$value": [
+        "Source Sans 3 Variable",
+        "ui-sans-serif",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "UI and body text (DESIGN.md). Self-hosted, OFL."
+    },
+    "display": {
+      "$value": [
+        "Source Serif 4 Variable",
+        "Georgia",
+        "serif"
+      ],
+      "$description": "Headlines and big numbers only, never body text (DESIGN.md). Self-hosted, OFL."
+    },
+    "mono": {
+      "$value": [
+        "JetBrains Mono Variable",
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "monospace"
+      ],
+      "$description": "Data, code, ids and receipts (DESIGN.md). Self-hosted, OFL."
+    }
+  }
+}

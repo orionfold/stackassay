@@ -1,0 +1,54 @@
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+
+class LedgerError(Exception):
+    pass
+
+
+@dataclass
+class Line:
+    description: str
+    amount: int
+
+
+@dataclass
+class Invoice:
+    id: str
+    customer: str
+    issued_at: datetime
+    lines: list = field(default_factory=list)
+
+    def total(self):
+        return sum(line.amount for line in self.lines)
+
+
+def add_line(invoice, description, amount):
+    if not isinstance(amount, int) or isinstance(amount, bool) or amount <= 0:
+        raise LedgerError(f"invalid_amount: {amount!r}")
+    invoice.lines.append(Line(description, amount))
+    return invoice
+
+
+def split(amount, parts):
+    if not isinstance(amount, int) or isinstance(amount, bool) or amount < 0:
+        raise LedgerError(f"invalid_amount: {amount!r}")
+    if not isinstance(parts, int) or isinstance(parts, bool) or parts <= 0:
+        raise LedgerError(f"invalid_split: {parts!r}")
+    base, extra = divmod(amount, parts)
+    return [base + 1] * extra + [base] * (parts - extra)
+
+
+def _round_half_even(numerator, denominator):
+    q, r = divmod(numerator, denominator)
+    if 2 * r > denominator or (2 * r == denominator and q % 2 == 1):
+        q += 1
+    return q
+
+
+def discount(invoice, percent):
+    if isinstance(percent, bool) or not isinstance(percent, (int, float)) or not 0 <= percent <= 100:
+        raise LedgerError(f"invalid_percent: {percent!r}")
+    # percent may be fractional (12.5); work in thousandths of a percent to stay exact.
+    milli = round(percent * 1000)
+    return _round_half_even(invoice.total() * (100_000 - milli), 100_000)

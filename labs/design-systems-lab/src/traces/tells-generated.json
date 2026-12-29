@@ -1,0 +1,2622 @@
+{
+ "scoredAt": "2026-11-18T11:31:55.061Z",
+ "runs": [
+  {
+   "brief": "roaster",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: helvetica neue"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.container.hero-grid > div > h1 > em: \"before\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 5,
+     "examples": [
+      "section.hero > div.container.hero-grid > div > span.eyebrow: \"Small-batch roasted monthly\"",
+      "section.hero > div.container.hero-grid > aside.hero-card > span.tag: \"This month's roast\"",
+      "section#tiers > div.container > div.section-head > span.eyebrow: \"Subscription plans\"",
+      "div.container > div.tiers > article.tier.featured > span.badge: \"Most popular\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.container > div.tiers > article.tier > a.btn.btn-ghost in section#tiers > div.container > div.tiers > article.tier",
+      "div.container > div.tiers > article.tier.featured > a.btn in section#tiers > div.container > div.tiers > article.tier.featured",
+      "div.container > div.tiers > article.tier > a.btn.btn-ghost in section#tiers > div.container > div.tiers > article.tier"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "header (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > h1 > em: \"monthly.\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#subscribe > div.tier-grid"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "section#subscribe > div.tier-grid > article.tier > div.tier-num: \"No. 01 · 250 G\"",
+      "section#subscribe > div.tier-grid > article.tier > div.tier-num: \"No. 02 · 500 G — Most chosen\"",
+      "section#subscribe > div.tier-grid > article.tier > div.tier-num: \"No. 03 · 1 KG\"",
+      "footer > span: \"Small batches · Slow roasts · Ships mont\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 6,
+     "examples": [
+      "main > section.hero > div.wrap > p.eyebrow: \"Monthly bean subscription\"",
+      "div.wrap > div.tiers > article.tier > p.tier-label: \"The Everyday\"",
+      "div.wrap > div.tiers > article.tier.featured > p.tier-label: \"The Household\"",
+      "div.wrap > div.tiers > article.tier > p.tier-label: \"The Cellar\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > div.tiers > article.tier > a.btn in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > article.tier.featured > a.btn in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > article.tier > a.btn in section#tiers > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#tiers > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "footer > div.wrap > div.wordmark > span: \"Fernhill Lane · Small-batch coffee\"",
+      "footer > div.wrap > div: \"Shipping within the continental United S\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.wrap > div > h1 > em: \"waking up\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 3,
+     "examples": [
+      "div.hero > div.wrap > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "div.wrap > aside.bag > div > small: \"This month's feature\"",
+      "div.wrap > div.grid > article.tier.featured > span.tag: \"Most loved\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > div.grid > article.tier > a.btn in section#plans > div.wrap > div.grid > article.tier",
+      "div.wrap > div.grid > article.tier.featured > a.btn in section#plans > div.wrap > div.grid > article.tier.featured",
+      "div.wrap > div.grid > article.tier > a.btn in section#plans > div.wrap > div.grid > article.tier"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.grid"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "div.hero > div.wrap > div > p.eyebrow: \"Small-batch · Roasted to order\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > h1 > em: \"Sent\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "6 big numbers in section#tiers"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "header.hero > div.strip: \"Ethiopia Guji · Colombia Huila · Guatema\"",
+      "section#tiers > div.tier.pick > h3 > small: \"Two 340g bags · most chosen\"",
+      "section#tiers > div.tier > h3 > small: \"Three 250g bags · rare lots\"",
+      "section.story > div.l > span.mono: \"Our origin · Since 2017\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 5,
+     "examples": [
+      "div.hero > div.wrap > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "section#plans > div.wrap > div.head > p.eyebrow: \"Subscription\"",
+      "div.wrap > div.tiers > article.tier.featured > p.flag: \"Most chosen\"",
+      "section#story > div.wrap > div > p.eyebrow: \"Origin story\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 4,
+     "examples": [
+      "div.hero > div.wrap > div.label > div.inner in main > div.hero > div.wrap > div.label",
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#plans > div.wrap > div.tiers > article.tier",
+      "div.wrap > div.tiers > article.tier.featured > a.btn in section#plans > div.wrap > div.tiers > article.tier.featured",
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#plans > div.wrap > div.tiers > article.tier"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.hero > div.wrap > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "div.wrap > div.label > div.inner > small: \"Washed · Caturra\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: inter"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div.container > h1 > em: \"hiding\" (colour)"
+     ]
+    },
+    {
+     "id": "T7",
+     "count": 1,
+     "examples": [
+      "main > section.hero > div.container > span.eyebrow"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "header (backdrop-filter)"
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T7",
+    "T11"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.wrap > header.hero > h1.headline > em: \"slow\" (colour)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#features > div.wrap > div.bone-head > p.kicker: \"What it does\"",
+      "section#features > div.wrap > div.bone-head > h2.bone-title: all-caps heading",
+      "div.wrap > ol.features > li.feature > h3: all-caps heading",
+      "div.wrap > ol.features > li.feature > h3: all-caps heading"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#features > div.wrap > ol.features"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 2,
+     "examples": [
+      "div.wrap > header.hero > div.cta > a.btn: \"Get started →\"",
+      "section#get-started > a.btn: \"Get started →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 8,
+     "examples": [
+      "div.wrap > header.hero > p.eyebrow: \"A command-line tool · reads your product\"",
+      "header.hero > div.term > pre > span.d: \"connected · postgres 15.6 · sampling 1:5\"",
+      "header.hero > div.term > pre > span.ok: \"4 slow fingerprints · 2 missing indexes \"",
+      "section.pricing > div.tiers > div.tier > span.price: \"free · 1 database\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T6",
+    "T13",
+    "T19"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "header.hero > div.wrap.hero-grid > div > span.eyebrow: \"CLI · PostgreSQL · MySQL\"",
+      "section#pricing > div.wrap.pricing-grid > div > span.eyebrow: \"Pricing\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 7,
+     "examples": [
+      "header.hero > div.wrap.hero-grid > div > span.eyebrow: \"CLI · PostgreSQL · MySQL\"",
+      "header.hero > div.wrap.hero-grid > div > p.hint: \"$ brew install quarry-cli · free for one\"",
+      "div.wrap.hero-grid > div.terminal > div.term-bar > span: \"prod-db-03 · 60s window\"",
+      "div.wrap.hero-grid > div.terminal > div.term-body > span.t-dim: \"sampled 48,212 queries · 9 fingerprints\""
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T6"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: inter"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.wrap > div.term.mono > pre > span.dim: \"Sampling pg_stat_statements · last 24h ·\"",
+      "footer > div.wrap > span: \"Docs · Changelog · GitHub · Privacy\""
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T4"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "header.hero > div.term.mono (left)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div > h1 > em: \"slow ones.\" (colour)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#features"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 1,
+     "examples": [
+      "section#start > a.btn: \"Get started →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "header.hero > div.term.mono > span.d: \"sampling 4,182,907 queries · overhead 0.\"",
+      "section#pricing > div.tiers > div.tier.hot > span: \"unlimited · history · CI\"",
+      "section#pricing > div.tiers > div.tier > span: \"SSO · on-prem\"",
+      "footer > span: \"Postgres · MySQL · SQLite\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T13",
+    "T19"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 3,
+     "examples": [
+      "div.hero > div.wrap > div > div.eyebrow: \"CLI for production Postgres & \"",
+      "section#features > div.wrap > div.label: \"What it does\"",
+      "section#pricing > div.wrap > div.label: \"Pricing\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "footer > div.wrap > span: \"Docs · Changelog · Status · GitHub\""
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T6"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 2,
+     "examples": [
+      "section.testimonials > div.quotes > figure.quote (left)",
+      "section.testimonials > div.quotes > figure.quote (left)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div > h1 > em: \"Your budget\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 3,
+     "examples": [
+      "header.hero > div > p.eyebrow: \"Budgeting for freelancers\"",
+      "section#how > div.section-head > p.eyebrow: \"How it works\"",
+      "section.testimonials > div.section-head > p.eyebrow: \"Stories\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "header.hero > aside.hero-card > div.note in header.hero > aside.hero-card",
+      "section#download > div.store-row > a.store in section#download",
+      "section#download > div.store-row > a.store in section#download"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T6",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div > h1 > em: \"planned\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "section.hero > div > p.eyebrow: \"Budgeting for freelancers\"",
+      "section#how > div > p.section-label: \"How it works\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.steps"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "10 of 10 cards at 12px"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.container > div.steps"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "footer > div.container.footer-inner > span: \"Privacy · Terms · Support\""
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 2,
+     "examples": [
+      "body: inter",
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div > h1 > em: \"income you actually \" (italic)"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > header.hero > div.mock > div.chip in div.wrap > header.hero > div.mock",
+      "div#download > div.cta > div.stores > a.store in div#download > div.cta",
+      "div#download > div.cta > div.stores > a.store in div#download > div.cta"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div.wrap > header.hero > div.mock (coloured shadow)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.wrap > header.hero > div > p.note: \"Free for 30 days · No card needed\"",
+      "div#download > footer > span: \"Privacy · Terms · Contact\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > h1.display > em: \"Fine.\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section.how > div"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > ol.steps"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 4,
+     "examples": [
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: helvetica neue"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 6,
+     "examples": [
+      "section.hero > div.container > p.eyebrow: \"Nonprofit · Coastal Wetland Re\"",
+      "section#impact > div.container > div.section-head > div.kicker: \"Our Impact\"",
+      "section#projects > div.container > div.section-head > div.kicker: \"Current Projects\"",
+      "div.project-grid > article.project > div.project-body > div.tag: \"Estuary Restoration\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#impact > div.container > div.stats"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "section.hero > div.container > p.eyebrow: \"Nonprofit · Coastal Wetland Restoration\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T4",
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div.wrap.hero-grid > h1 > em: \"tide\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "section#impact > div.wrap > div.section-head > span.label: \"Since 2011\"",
+      "section#projects > div.wrap > div.section-head > span.label: \"Active now\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > div.stats",
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "main > section.hero > div.wrap > p.eyebrow: \"A Field Journal of Coastal Rec\"",
+      "section#impact > div.wrap > p.section-label: \"Impact to Date\"",
+      "section#projects > div.wrap > p.section-label: \"Current Work\"",
+      "section#donate > div.wrap > p.section-label: \"Support the Marsh\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "div.project-list > article.project > div > div.meta: \"Harrow Estuary · Phase Two\"",
+      "div.project-list > article.project > div > div.meta: \"Pellow Bay · Ongoing\"",
+      "div.project-list > article.project > div > div.meta: \"Oake Point · Community Partnership\"",
+      "footer > div.wrap > span: \"Contact · Volunteer · Annual Report\""
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 4,
+     "examples": [
+      "section#impact > div.wrap > div.stats > div.stat (top)",
+      "section#impact > div.wrap > div.stats > div.stat (top)",
+      "section#impact > div.wrap > div.stats > div.stat (top)",
+      "section#impact > div.wrap > div.stats > div.stat (top)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 6,
+     "examples": [
+      "section#impact > div.wrap > div.eyebrow: \"Our impact so far\"",
+      "section#projects > div.wrap > div.eyebrow: \"Current projects\"",
+      "div.cards > article.card > div.body > span.tag: \"Replanting\"",
+      "div.cards > article.card > div.body > span.tag: \"Tidal flow\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T1",
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div.wrap > h1 > em: \"tide\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "section.impact > div.wrap > div.lead > div.kicker: \"Impact since 2009\"",
+      "section#projects > div.wrap > div.kicker: \"Current work\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 3,
+     "examples": [
+      "section#projects > div.wrap > article.proj > span.tag: \"Dike breach · 2027\"",
+      "section#projects > div.wrap > article.proj > span.tag: \"Planting · Underway\"",
+      "footer > div.wrap > span: \"© 2026 Saltmarsh Trust · A registered no\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 5,
+     "examples": [
+      "main > section.wrap.hero > aside.note (left)",
+      "main > div.tide (top)",
+      "section#projects > div.wrap > div.cards > article.card (top)",
+      "section#projects > div.wrap > div.cards > article.card (top)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.wrap.hero > div > h1 > em: \"room to return.\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "main > section.wrap.hero > div > span.eyebrow: \"Field notes from the coast\"",
+      "section#impact > div.wrap > span.eyebrow: \"Our impact so far\"",
+      "div.wrap > div.section-head > div > span.eyebrow: \"Current projects\"",
+      "section#give > div.wrap.grid > div > span.eyebrow: \"Join the tide\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "4 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.container.hero-grid > div > h1 > em: \"small farms\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 5,
+     "examples": [
+      "section.hero > div.container.hero-grid > div > span.eyebrow: \"Small-batch coffee, roasted we\"",
+      "section#tiers > div.container > div.section-head > span.eyebrow: \"Subscription plans\"",
+      "div.container > div.tiers > article.tier.featured > span.badge: \"Most loved\"",
+      "section#origin > div.container.origin-grid > div > span.eyebrow: \"Our story\""
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "header (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#tiers > div.container > div.tiers"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.container.hero-grid > div.hero-visual > div.bag > div.bag-tag: \"Ethiopia · Washed\"",
+      "div.container.hero-grid > div.hero-visual > div.bag > p.bag-notes: \"Bergamot · Dark cherry · Honey\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T6",
+    "T11",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header#top > h1 > em: \"Shipped\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "header#top > div.hero-kicker.label: \"Small-batch roasters · Est. in\"",
+      "section#plans > div.tier-grid > article.tier > div.label: \"Everyday\"",
+      "section#plans > div.tier-grid > article.tier.featured > div.label: \"Most chosen\"",
+      "section#plans > div.tier-grid > article.tier > div.label: \"For the curious\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.tier-grid"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "header#top > div.hero-kicker.label: \"Small-batch roasters · Est. in a convert\"",
+      "footer > div.label: \"Roasted by hand · Shipped from the hill \""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "main > div.hero > div.wrap > p.eyebrow: \"Small-batch coffee, roasted mo\"",
+      "section#tiers > div.wrap > div.section-head > p.eyebrow: \"Subscriptions\"",
+      "div.wrap > div.tiers > article.tier > p.tier-tag: \"The Everyday\"",
+      "div.wrap > div.tiers > article.tier.featured > p.tier-tag: \"Most Chosen\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > article.tier.featured > a.btn in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#tiers > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#tiers > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "footer > div.wrap > span: \"Small-batch coffee · Roasted monthly · S\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section#story > div.wrap.story > p.big (left)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.wrap.hero > div > h1 > em: \"waking up\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "main > div.wrap.hero > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "div.wrap > div.tiers > article.tier.featured > span.badge: \"Most loved\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 4,
+     "examples": [
+      "main > div.wrap.hero > div.bag > div.label in main > div.wrap.hero > div.bag",
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#plans > div.wrap > div.tiers > article.tier",
+      "div.wrap > div.tiers > article.tier.featured > a.btn in section#plans > div.wrap > div.tiers > article.tier.featured",
+      "div.wrap > div.tiers > article.tier > a.btn.ghost in section#plans > div.wrap > div.tiers > article.tier"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 3,
+     "examples": [
+      "main > div.wrap.hero > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "main > div.wrap.hero > div > small: \"Free shipping · Skip or cancel anytime\"",
+      "div.wrap.hero > div.bag > div.label > span: \"Caramel · Red apple · Cocoa\""
+     ]
+    }
+   ],
+   "distinct": 7,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section#tiers > div.wrap > div.tier.feat (top)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div.wrap > h1 > em: \"this\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "6 big numbers in section#tiers > div.wrap"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "header.hero > div.wrap > div.eyebrow: \"Small-batch roasters · Est. 2016\"",
+      "div.wrap > div.tier > h3 > small: \"1 bag · 340 g\"",
+      "div.wrap > div.tier.feat > h3 > small: \"2 bags · 2 × 340 g · most loved\"",
+      "div.wrap > div.tier > h3 > small: \"3 bags · 3 × 340 g\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 5,
+     "examples": [
+      "div.hero > div.wrap.grid > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "div.wrap > div.tiers > div.tier > p.tag: \"For one cup a day\"",
+      "div.wrap > div.tiers > div.tier.featured > p.tag: \"Most chosen\"",
+      "div.wrap > div.tiers > div.tier > p.tag: \"For the whole household\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 4,
+     "examples": [
+      "div.hero > div.wrap.grid > div.label > div.inner in main > div.hero > div.wrap.grid > div.label",
+      "div.wrap > div.tiers > div.tier > a.btn.ghost in section#plans > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier.featured > a.btn in section#plans > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier > a.btn.ghost in section#plans > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.hero > div.wrap.grid > div > p.eyebrow: \"Small-batch · Roasted to order\"",
+      "div.wrap.grid > div.label > div.inner > div.origin: \"Huila, Colombia · 1,750 m\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: inter"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.container.hero-grid > div > h1 > span: \"hiding in production\" (colour)"
+     ]
+    },
+    {
+     "id": "T7",
+     "count": 1,
+     "examples": [
+      "header.hero > div.container.hero-grid > div > span.eyebrow"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "nav (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "header.hero > div.container.hero-grid > div > span.eyebrow: \"v2.4 · now with Postgres 17 & MySQL 8.4\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T7",
+    "T11"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: instrument serif"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div.wrap > h1.headline > em: \"slowing you down\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#features > div.wrap"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 1,
+     "examples": [
+      "div.hero-grid > div > div.cta-row > a.btn-ghost: \"read the docs →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "div.hero-grid > div.terminal > div.terminal-bar > span: \"prod-orders · postgres 16\"",
+      "footer > div.wrap > span: \"MIT · read-only by default · v0.9\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T13",
+    "T19"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T6",
+     "count": 3,
+     "examples": [
+      "section.hero > div.wrap.hero-grid > div > p.eyebrow: \"CLI · PostgreSQL · MySQL\"",
+      "section#features > div.wrap > div.section-head > span.section-label: \"01 / Capabilities\"",
+      "section#pricing > div.wrap > div.section-head > span.section-label: \"02 / Pricing\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 3,
+     "examples": [
+      "section.hero > div.wrap.hero-grid > div > p.eyebrow: \"CLI · PostgreSQL · MySQL\"",
+      "div.wrap.hero-grid > div.terminal > div.term-body > span.t-dim: \"sampling pg_stat_statements · 15m window\"",
+      "footer > div.wrap > span: \"quarry --version · MIT core\""
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T6"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: inter"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 1,
+     "examples": [
+      "section#pricing > div.wrap > p.more > a: \"Compare all plans →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "footer > div.wrap > span: \"Docs · Changelog · GitHub · Privacy\""
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T4",
+    "T19"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section#start > div.cmd > code (left)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div.hero-l > h1 > em: \"slow\" (colour)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 6,
+     "examples": [
+      "section#features > header > h2: all-caps heading",
+      "section#features > div.f > div > h3: all-caps heading",
+      "section#features > div.f > div > h3: all-caps heading",
+      "section#features > div.f > div > h3: all-caps heading"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#features"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "section.hero > div.hero-r > div.term.mono > pre: \"quarry dig --since 15m --top 3 3 seq sca\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T5",
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section#pricing > div.wrap > div.plans > div.plan.featured (top)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "main > div.wrap.hero > div > p.eyebrow: \"CLI · Postgres · MySQL\"",
+      "div.wrap > div.plans > div.plan > h3: all-caps heading",
+      "div.wrap > div.plans > div.plan.featured > h3: all-caps heading",
+      "div.wrap > div.plans > div.plan > h3: all-caps heading"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.cta-box > div > div.cta-row > a.btn.primary in section#start > div.wrap > div.cta-box",
+      "div.cta-box > div > div.cta-row > a.btn.ghost in section#start > div.wrap > div.cta-box",
+      "section#start > div.wrap > div.cta-box > pre in section#start > div.wrap > div.cta-box"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 2,
+     "examples": [
+      "main > div.wrap.hero > div > p.eyebrow: \"CLI · Postgres · MySQL\"",
+      "div.wrap.hero > div.term > pre > span.dim: \"Scanned 4,182,906 executions · 312 uniqu\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T6"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "body: helvetica neue"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.container.hero > div > h1 > em: \"can't predict.\" (colour)"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 6,
+     "examples": [
+      "main > div.container.hero > div.phone > div.screen in main > div.container.hero > div.phone",
+      "div.container.hero > div.phone > div.screen > div.card-mini in main > div.container.hero > div.phone > div.screen",
+      "div.container.hero > div.phone > div.screen > div.card-mini in main > div.container.hero > div.phone > div.screen",
+      "div.container.hero > div.phone > div.screen > div.card-mini in main > div.container.hero > div.phone > div.screen"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "header (backdrop-filter)"
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T11"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section#stories > div.wrap > div.quote-grid > figure.quote.quote-2 (left)"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div > h1 > em: \"feast.\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 2,
+     "examples": [
+      "div.wrap > section.hero > div > p.eyebrow: \"Budgeting for freelancers\"",
+      "div.wrap > div.how-head > div > p.eyebrow: \"How it works\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > div.steps"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "9 of 9 cards at 12px"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > div.steps"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "footer > div.wrap > span: \"Privacy · Terms · Support\""
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 2,
+     "examples": [
+      "body: inter",
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div > h1 > em: \"actually\" (italic)"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div.wrap > header.hero > aside.panel (coloured shadow)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > h1 > em: \"feast\" (colour)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section.steps"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "div.hero-row > div.ledger > div.row > span: \"Invoice · Brightside\"",
+      "div.hero-row > div.ledger > div.row > span: \"Invoice · Kiln & Co.\"",
+      "div.ticker.mono: \"Variable income · Fixed calm · Tax set a\"",
+      "footer > span: \"Privacy · Terms · Support\""
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T5",
+    "T13"
+   ]
+  },
+  {
+   "brief": "finance",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 3,
+     "examples": [
+      "section#how > div.wrap > ol.steps > li (top)",
+      "section#how > div.wrap > ol.steps > li (top)",
+      "section#how > div.wrap > ol.steps > li (top)"
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "6 of 6 cards at 12px"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > ol.steps"
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T1",
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "plain",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 4,
+     "examples": [
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)",
+      "section#impact > div.container > div.stats > div.stat (top)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "main > section.hero > div.hero-inner > p.eyebrow: \"Nonprofit · Coastal Wetland Re\"",
+      "section#impact > div.container > div.section-head > p.eyebrow: \"Our Impact\"",
+      "section#projects > div.container > div.section-head > p.eyebrow: \"Current Projects\"",
+      "div.projects-grid > article.project > div.project-body > span.tag: \"Estuary Restoration\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "4 big numbers in section#impact > div.container > div.stats"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "main > section.hero > div.hero-inner > p.eyebrow: \"Nonprofit · Coastal Wetland Restoration\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "guide",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > h1.display > em: \"comes\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "3 big numbers in section#impact > div.stats",
+      "3 big numbers in section#projects"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 3,
+     "examples": [
+      "section.hero > p.label: \"Coastal wetland restoration · Est. 2009\"",
+      "section#projects > header.sec > span.label: \"Three sites · 2025–2027\"",
+      "footer > div.label: \"Registered charity no. 1148802 · hello@s\""
+     ]
+    }
+   ],
+   "distinct": 5,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "brand",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.hero > div.wrap > h1 > em: \"the marsh\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "main > div.hero > div.wrap > p.eyebrow: \"Field Journal · Coastal Wetlan\"",
+      "section#impact > div.wrap > div.section-head > p.eyebrow: \"Impact to Date\"",
+      "section#projects > div.wrap > div.section-head > p.eyebrow: \"Current Work\"",
+      "div.wrap > div.projects-grid > article.project > span.tag.marsh: \"Marsh Recovery\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "4 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "main > div.hero > div.wrap > p.eyebrow: \"Field Journal · Coastal Wetland Restorat\"",
+      "div.wrap > div.projects-grid > article.project > div.meta: \"Phase 2 of 3 · Spring 2025\"",
+      "div.wrap > div.projects-grid > article.project > div.meta: \"Monitoring Year 4 · Ongoing\"",
+      "div.wrap > div.projects-grid > article.project > div.meta: \"Construction · Summer 2025\""
+     ]
+    }
+   ],
+   "distinct": 4,
+   "tier": "high",
+   "blocking": [
+    "T5",
+    "T6",
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "plain",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "section.hero > div.wrap > h1 > em: \"room to breathe\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "main > section.hero > div.wrap > p.eyebrow: \"Coastal wetland restoration\"",
+      "div.cards > article.card > div.body > p.tag: \"Planting · Phase 2\"",
+      "div.cards > article.card > div.body > p.tag: \"Hydrology\"",
+      "div.cards > article.card > div.body > p.tag: \"Community\""
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "div.cards > article.card > div.body > p.tag: \"Planting · Phase 2\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T6",
+    "T13",
+    "T16"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "guide",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: fraunces"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "header.hero > div.wrap > h1 > em: \"tide\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "3 big numbers in main > section.wrap.stats",
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 1,
+     "examples": [
+      "section#give > div.wrap.give-grid > div > a.btn: \"Donate now →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 4,
+     "examples": [
+      "div.wrap > article.proj > div > small: \"Tidal flow · 310 acres\"",
+      "div.wrap > article.proj > div > small: \"Living shoreline · 6 miles\"",
+      "div.wrap > article.proj > div > small: \"Bird habitat · 140 acres\"",
+      "footer > div.wrap > span: \"hello@saltmarsh.example · Tidewater Lane\""
+     ]
+    }
+   ],
+   "distinct": 6,
+   "tier": "high",
+   "blocking": [
+    "T4",
+    "T5",
+    "T13",
+    "T16",
+    "T19"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "brand",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T1",
+     "count": 1,
+     "examples": [
+      "section.hero > div.wrap > div.hero-grid > aside.note (left)"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "div.hero-grid > div > h1 > em: \"room to breathe\" (italic)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "4 big numbers in section#impact > div.wrap > div.stats"
+     ]
+    }
+   ],
+   "distinct": 3,
+   "tier": "medium",
+   "blocking": [
+    "T1",
+    "T5",
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > div.tiers > div.tier > a.btn.alt in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier.feature > a.btn in section#tiers > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier > a.btn.alt in section#tiers > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#tiers > div.wrap > div.tiers"
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T10",
+     "count": 4,
+     "examples": [
+      "div.wrap > div.feature-grid > article.feature > pre in section#features > div.wrap > div.feature-grid",
+      "div.wrap > div.feature-grid > article.feature > pre in section#features > div.wrap > div.feature-grid",
+      "div.wrap > div.feature-grid > article.feature > pre in section#features > div.wrap > div.feature-grid",
+      "div.price-panel > div > div.price-cta > a.btn in section#pricing > div.wrap > div.price-panel"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "devtool",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "finance",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "7 of 7 cards at 12px"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "finance",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > ol.steps"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 1,
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 1,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "4 big numbers in section#impact > div.wrap > ul.ledger",
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "roaster",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "div.wrap > div.tiers > div.tier > a.btn.alt in section#plans > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier.featured > a.btn in section#plans > div.wrap > div.tiers",
+      "div.wrap > div.tiers > div.tier > a.btn.alt in section#plans > div.wrap > div.tiers"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#plans > div.wrap > div.tiers"
+     ]
+    }
+   ],
+   "distinct": 2,
+   "tier": "medium",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "devtool",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 2,
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "devtool",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "finance",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 2,
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "brief": "finance",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "3 big numbers in section#how > div.wrap > ol.steps"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "banned",
+   "model": "haiku",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > ul.ledger",
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  },
+  {
+   "brief": "nonprofit",
+   "arm": "banned",
+   "model": "sonnet",
+   "run": 2,
+   "tells": [
+    {
+     "id": "T13",
+     "count": 2,
+     "examples": [
+      "3 big numbers in section#impact > div.wrap > ul.ledger",
+      "3 big numbers in section#projects > div.wrap"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": [
+    "T13"
+   ]
+  }
+ ]
+}

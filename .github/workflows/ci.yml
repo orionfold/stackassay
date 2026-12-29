@@ -1,0 +1,171 @@
+# CI for Stack Assay (ADR 0016) and deploys to Cloudflare Pages (ADR 0017).
+# Every push and pull request: typecheck, tests, the public site build, the SEO gate (ADR 0035) and the WCAG 2.2 A/AA
+# gate (ADR 0014). Pushes to main also send changed URLs to IndexNow after the deploy.
+# Pushes to main deploy to production; pull requests from this repo get a preview URL.
+#
+# Repository settings the founder creates (names only; values never live in the repo):
+#   secrets.CLOUDFLARE_API_TOKEN   API token with "Cloudflare Pages: Edit" on the account
+#   secrets.CLOUDFLARE_ACCOUNT_ID  Cloudflare account id
+#   vars.VITE_NEWSLETTER_URL       The newsletter Worker's origin (ADR 0033): sign-up and the ask forms; public
+#   vars.VITE_ANALYTICS_TOKEN      Cloudflare Web Analytics site token (ADR 0018); public, it is in the page
+#   vars.VITE_GA_ID                Google Analytics 4 measurement id (G-…); public, it is in the page
+#   vars.VITE_CONTACT_EMAIL        Public contact address, the fallback when the newsletter Worker is not set (ADR 0030)
+#   vars.VITE_ACCOUNT_URL          Optional: the Worker behind /account/ (a reader's saved read, by emailed link);
+#                                  `off` builds the site without accounts (default in apps/hub/src/account-worker.ts); public
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Carbon's postinstall and OpenUI phone home otherwise (CLAUDE.md).
+  OPENUI_TELEMETRY_DISABLED: '1'
+  IBM_TELEMETRY_DISABLED: 'true'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # Full history: the sitemap's <lastmod> is each page's last commit (ADR 0035).
+          fetch-depth: 0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm typecheck
+      - run: pnpm test
+
+      # The voice lab's Smart Turn model is gitignored; the script checks its SHA-256.
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: labs/voice-lab/.cache
+          key: smart-turn-${{ hashFiles('labs/voice-lab/scripts/fetch-model.ts') }}
+      - run: pnpm --filter voice-lab fetch:model
+
+      - run: pnpm build:site
+        env:
+          VITE_NEWSLETTER_URL: ${{ vars.VITE_NEWSLETTER_URL }}
+          VITE_ANALYTICS_TOKEN: ${{ vars.VITE_ANALYTICS_TOKEN }}
+          VITE_GA_ID: ${{ vars.VITE_GA_ID }}
+          VITE_CONTACT_EMAIL: ${{ vars.VITE_CONTACT_EMAIL }}
+          VITE_ACCOUNT_URL: ${{ vars.VITE_ACCOUNT_URL }}
+      - run: pnpm check:site
+      - run: pnpm check:seo
+      # The URLs that changed since the live sitemap, for IndexNow after the deploy (ADR 0035).
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: node scripts/indexnow.mjs --out site/indexnow.json
+
+      # The built site goes to the deploy job through a cache keyed to this run, not an artifact: a 23 MB artifact per
+      # push filled the account's artifact storage and the upload then failed the job, so nothing deployed (2026-11-30).
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            site/dist
+            site/indexnow.json
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+      # The check reports are for people to read; a full artifact store must not fail the run.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        continue-on-error: true
+        with:
+          name: checks
+          path: |
+            site/seo.json
+            site/indexnow.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  # The signal lane: the browser audit (axe WCAG 2.2 A/AA and the design tells), on the exact site the deploy job
+  # ships, beside the deploy and not ahead of it. The audit already passed on this tree before the push: `pnpm
+  # preflight` stamps it and the pre-push hook refuses main without the stamp (scripts/preflight.mjs). A red audit
+  # here fails the run and marks the commit.
+  audit:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            site/dist
+            site/indexnow.json
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-${{ github.run_id }}-
+          fail-on-cache-miss: true
+      # audit:site needs full Chromium (the headless shell crashes on the voice lab's WASM).
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm audit:site
+      # The audit report is for people to read; a full artifact store must not fail the run.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        continue-on-error: true
+        with:
+          name: audit
+          path: site/audit.json
+          if-no-files-found: ignore
+          retention-days: 3
+
+  deploy:
+    needs: check
+    # Production from main; previews only for branches in this repo (forks get no secrets).
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: ${{ github.event_name == 'push' && 'production' || 'preview' }}
+    # No checkout: the job needs only the built site, and without the pnpm workspace in the working directory
+    # wrangler-action installs Wrangler with npm instead of looking for pnpm.
+    steps:
+      # A re-run of this job alone has a new attempt number, so it falls back to the run's earlier build.
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: |
+            site/dist
+            site/indexnow.json
+          key: site-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: site-${{ github.run_id }}-
+          fail-on-cache-miss: true
+      - uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3.15.0
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.164.0'
+          packageManager: npm
+          command: pages deploy site/dist --project-name=stackassay --branch=${{ github.head_ref || github.ref_name }}
+      # Tell IndexNow engines (Bing, Yandex, Seznam, Naver…) which URLs changed. Best effort: a failure here does not
+      # fail the deploy. Google reads the sitemap's <lastmod> instead.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          test -f site/indexnow.json || { echo "no IndexNow plan"; exit 0; }
+          n=$(jq '.urlList | length' site/indexnow.json)
+          if [ "$n" -eq 0 ]; then echo "IndexNow: nothing changed"; exit 0; fi
+          sleep 30  # let the new key file and pages reach the edge
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @site/indexnow.json)
+          echo "IndexNow: submitted $n URLs, HTTP $code"
+          case "$code" in 200|202) ;; *) exit 1 ;; esac

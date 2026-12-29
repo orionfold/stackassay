@@ -1,0 +1,76 @@
+{
+ "outcome": "A merchant gets each dispute answered with the evidence the card network's reason code calls for before the deadline, paying a share of disputes won.",
+ "from": {
+  "id": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+  "name": "Chargeback dispute packets for subscription and travel merchants"
+ },
+ "card": {
+  "rank": 13,
+  "buyer": "Finance and support leads at subscription, ticketing and travel merchants",
+  "why": "A fixed response deadline per dispute and processor thresholds that can end the merchant account",
+  "risk": "well-funded dispute tools already work on contingency",
+  "fields": [
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "atlas",
+   "who": "A support lead",
+   "said": "I answer chargebacks. Each reason code wants different evidence, and the deadline does not move."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "20-25% of recovered amounts"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Pricing (Chargeflow)",
+      "where": "https://www.chargeflow.io/pricing"
+     },
+     {
+      "title": "Smart Disputes (Stripe)",
+      "where": "https://docs.stripe.com/disputes/smart-disputes"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

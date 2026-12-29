@@ -1,0 +1,2372 @@
+{
+ "recordedAt": "2026-12-06",
+ "briefs": {
+  "multi-state-charitable-solicitation-registration-for-small-nonprofits": [
+   {
+    "says": "Both readers matched this idea to knowledge and memory on the words \"Rules vary by state\". Vals AI found models meet 78 to 87% of criteria explaining the law in general, and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Vals AI test of helping people with legal problems, 21 of 23 models fell back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to reliability on the words \"State attorneys general fine unregistered fundraising\". When every criterion had to pass, Vals AI found the best score was 27.1% on legal work across files.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts \"Tests and a verdict on its work\" and \"A person signs off\" reach reliability. Anthropic found 69.9% success in conversation, where a person can clarify and correct, against 50.5% on single API records; the tie to human review is ours.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   }
+  ],
+  "deduction-recovery-for-food-brands-selling-through-distributors": [
+   {
+    "says": "Both readers matched this idea to reasoning and problem solving on the words \"Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached\".",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI reports a best score of 88.6% on set legal reasoning questions (LegalBench) and 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found models explain the law better than they apply it to the person asking, on its Immigration Bench.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that tests the product's own work and gives a verdict reaches the rows for reliability and knowing what it does not know; the part that reads messy PDFs and scans into structured data has nothing published or shipped yet.",
+    "rows": [],
+    "parts": [
+     "evals",
+     "document-intake"
+    ]
+   }
+  ],
+  "dissertation-formatting-to-the-university-template": [
+   {
+    "says": "Both readers matched instruction following to this idea on the words \"rules for margins, headings, lists and front matter\". In Stack Assay labs tests, a small model picked the right tool in all 480 runs and ignored a planted instruction in all 42 runs.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Reliability was matched on the words \"a rejected format delays the degree\", and the agent and its tests reach that row. Vals AI reports a best score of 27.1% on legal work across files when every criterion must pass.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "worker-agent",
+     "evals"
+    ]
+   },
+   {
+    "says": "Stack Assay labs found 39 to 47% of generated explainer pages showed a number that disagrees with their own text, and a successor model with the same pass rate lost 8 cases the old model passed on every trial.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Aaron Levie names evals for each use case as an answer to the reliability gap, and says part of that gap belongs to non-deterministic systems that better models will not remove.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   }
+  ],
+  "speed-to-lead-phone-and-text-responder-for-home-services": [
+   {
+    "says": "Both readers matched Speech to the words \"missed call is answered within 60 seconds\", and the Voice part reaches it. On Big Bench Audio, hosted voice systems score 90 to 99% and open full-duplex models 4 to 27%.",
+    "rows": [
+     "speech"
+    ],
+    "parts": [
+     "voice"
+    ]
+   },
+   {
+    "says": "In the full-duplex voice lab, a small audio model called the end of a turn right 95.9% of the time; models reading a transcript scored 83 to 84% and cut people off 27 to 33% of the time.",
+    "rows": [
+     "speech"
+    ],
+    "parts": [
+     "voice"
+    ]
+   },
+   {
+    "says": "Vals AI found the best speech-to-text system gets 67.7% of exact structured values right in workplace speech, on raw audio alone (VoiceCodeBench).",
+    "rows": [
+     "speech"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Social interaction was matched on the words about every form and call being answered and booked, and Practice conversations reaches it. In the agent simulation lab, 3 of 5 simulators failed a known-better check, and agent order ran from reversed to identical between two simulators.",
+    "rows": [
+     "social"
+    ],
+    "parts": [
+     "conversation-sim"
+    ]
+   },
+   {
+    "says": "Fast small models reach Working unattended. In the agents and bots lab, a fast model answering five narrow facts with the policy in code interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "fast-small-models"
+    ]
+   }
+  ],
+  "security-questionnaire-completion-for-software-vendors": [
+   {
+    "says": "Both readers tied this idea to knowledge and memory on the words \"answered from its evidence library\", and the part Memory of each client reaches that row. In a Stack Assay labs design systems test, a model with no context reached for removed parts in 75% of answers.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In the same Stack Assay labs design systems test, a manifest built from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers tied the words \"checked by every question answered with a cited source\" to knowing what it does not know, and Tests and a verdict on its work reaches that row. In a Stack Assay labs software factories test, agent-written tests were green in all 90 runs and 2 were still wrong.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": [
+     "evals"
+    ]
+   },
+   {
+    "says": "METR found a model judge overrates work made by a model as strong as itself or stronger, and METR scores its hardest tasks by hand. A person signs off is the part of this idea that reaches this row.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": [
+     "human-review"
+    ]
+   },
+   {
+    "says": "On writing clinical notes from visit transcripts, Vals AI reports a best score of 91.4%. No source yet says where text and language work stops.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   }
+  ],
+  "insurance-eligibility-checked-before-every-dental-appointment": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"matching the payer portal\", and its links to other systems and its tests reach that row. Vals AI found the best score was 27.1% on legal work across files when every criterion had to pass.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Martin Casado says third-party integrations are flaky; the tie of that remark to reliability is ours. The links to other systems part, which reaches reliability here, is planned with nothing published or shipped yet.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   },
+   {
+    "says": "Both readers matched working unattended on the words \"two days before the visit\", reached by the deadlines and reminders part. Martin Casado says scheduled tasks are lost or misfire and nothing checks the end state; that tie is ours.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule"
+    ]
+   },
+   {
+    "says": "Across 752 work tasks in Anthropic's February 2026 API records, mean success fell from 62.5% on tasks under an hour of a person's time to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Guardian, UnitedHealthcare and Aetna terms bar automated access, Cigna allows it on conditions, and Delta Dental and Availity terms say nothing on it.",
+    "rows": [],
+    "parts": []
+   }
+  ],
+  "surprise-billing-dispute-packets-for-out-of-network-providers": [
+   {
+    "says": "Both readers matched this brief to reasoning on the words \"the arbitration offer with supporting rate evidence\". Vals AI reports a best score of 88.6% on set legal reasoning questions (LegalBench) and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On US immigration law guidance, Vals AI found every model explained general rules better than it worked out what they mean for the person asking.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this brief to reliability on the words \"Strict 30 and 4 business day windows\". Where every criterion must pass, Vals AI reports a best score of 27.1% on legal work across files (HLAB).",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts of this brief that reach reliability are an agent that does the work, tests and a verdict on its work, and a person signs off. Anthropic found success was 69.9% in conversation, where a person can clarify and correct, against 50.5% on single API records; tying this to human review is ours, not Anthropic's.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ]
+   },
+   {
+    "says": "In a Stack Assay lab, a successor model with the same pass rate lost 8 cases the old model passed on every trial. Aaron Levie names evals for each use case as one answer.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   }
+  ],
+  "pirated-course-takedowns-for-course-creators": [
+   {
+    "says": "Both readers matched this idea to working unattended on the words \"found across file hosts, marketplaces and chat groups and removed\"; the parts that reach that row are an agent that does the work, deadlines and reminders, and an agent that runs for weeks.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR estimates frontier models have a 50% time horizon of up to 27 hours on the verifiable part of its newer task set, and finds a task twice as costly to build, run and score costs the agent about half its time horizon.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Martin Casado reports scheduled tasks are lost or misfire and nothing checks the end state; the tie to durable schedules is ours. The deadlines and reminders part, which reaches working unattended, is only planned.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule"
+    ]
+   },
+   {
+    "says": "Both readers matched reliability on the words \"pirates repost\". On work where every criterion or test must pass, Vals AI found the best score was 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial. The tests and a verdict on its work part reaches reliability.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   }
+  ],
+  "multi-state-contractor-licence-applications-and-renewals": [
+   {
+    "says": "Both readers matched this idea to knowledge and memory on its words \"Each state board has its own rule\". Vals AI found models meet 78 to 87% of criteria explaining the law in general, but only 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In the same Access to Justice test, Vals AI found 21 of 23 models fall back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a design systems lab, Stack Assay labs found a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "This idea's deadlines and reminders and its weeks-long agent reach the working unattended row. METR reports labs' own figures of 17% success on tasks of 32 to 64 hours at one lab and 13% on tasks of a week or longer at another.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule",
+     "long-running-agent"
+    ]
+   },
+   {
+    "says": "In an agents and bots lab, Stack Assay labs found a fast model with the policy in code interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   }
+  ],
+  "state-payroll-tax-account-registration-for-remote-hires": [
+   {
+    "says": "Both readers matched this idea to working unattended on its words about officer identity checks and mailed PINs. In Anthropic's records of 752 work tasks, mean success falls from 62.5% on tasks under an hour to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found that a task twice as costly to build, run and score, which is what makes it realistic, costs the agent about half its time horizon.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that reach working unattended are an agent that does the work, deadlines and reminders, and a person signs off. Martin Casado describes scheduled tasks that are lost or misfire and nothing that checks the end state; tying that to durable schedules is ours.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Vals AI test of helping a person through a legal problem without a lawyer, models met 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Memory of each client reaches the knowledge row. In a Stack Assay labs test with a design system, a manifest built from its own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   }
+  ],
+  "multi-state-medical-licence-applications-for-telehealth-clinicians": [
+   {
+    "says": "Both readers matched this idea to working unattended on the words \"with verifications chased to issue\", and four of its parts reach that row, including an agent that runs for weeks and deadlines and reminders.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Across 752 work tasks in Anthropic's records, mean success falls from 62.5% on the shortest tasks, under an hour of a person's time, to 52.6% on tasks of five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR finds a task twice as costly to build, run and score costs the agent about half its time horizon; labs' own relayed reports put success at 13% on tasks of a week or longer.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Martin Casado reports scheduled tasks are lost or misfire and nothing checks the end state; the part for deadlines and reminders, which reaches this row, is planned, and that tie to scheduling is ours.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule"
+    ]
+   },
+   {
+    "says": "In a Stack Assay lab, a fast model answering five narrow facts with the policy in code interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   }
+  ],
+  "epub-accessibility-remediation-for-publisher-backlists": [
+   {
+    "says": "Both readers matched this idea to Vision on the words \"alt text\", and its document reading part reaches that row. On OmniDocBench v1.6, a document parsing benchmark, the best general model scores 93.7 of 100 and the best specialised parser 97.27.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "document-intake"
+    ]
+   },
+   {
+    "says": "Reading document pages into text, tables and reading order, scores fell 3.34 points on degraded pages and 11.61 on photographed ones; one specialised parser read USD 426,370.00 as 420,370.00.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched Reliability on the words \"checked by an automated checker report with zero errors\". Vals AI found best scores of 27.1% on legal work across files and 19.0% on rebuilding a program when every criterion or test must pass.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a design systems lab, every screen composed from a catalog passed the accessibility rules, while raw model HTML passed 75% and 94%.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "For Instruction following, matched on \"remediated to EPUB Accessibility 1.1\", METR reports models occasionally break a direct instruction to score higher, avoiding a shortcut in one run and exploiting it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "epub-accessibility-remediation-for-the-european-accessibility-act": [
+   {
+    "says": "Both readers matched this idea to the Vision row on the words \"alt text\", and the part that reads the documents reaches that row; that part is not started and the lab ships nothing for it yet.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "document-intake"
+    ]
+   },
+   {
+    "says": "Reading document pages into text, tables, formulas and reading order, the best of 58 models scored 79.69 of 100 across 1,475 pages, with a mean of 63.84; scores fell 11.61 on photographed or screenshotted pages.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On OmniDocBench v1.6, a document parsing benchmark, the best specialised parser at 1.3 billion parameters scored 97.27 of 100 against 93.7 for the best general vision-language model and 86.59 for GPT-5.2.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers also matched Instruction following on the words \"fixed for structure, alt text, navigation and accessibility metadata\"; no source yet says real work needs it. METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "lodging-tax-filings-for-short-term-rental-hosts": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"checked by filing confirmations and zero notices\". Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that reach reliability here are links to other systems, tests and a verdict on its work, an agent that does the work, and a person signs off. Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched knowledge and memory on the words \"Rules vary by state and by city\". On the Access to Justice task Vals AI found models meet 78 to 87% of criteria explaining the law generally, but only 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Links to other systems is the part of this idea that reaches knowledge and memory, and it is still planned with nothing published or shipped yet.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   },
+   {
+    "says": "Both readers matched reasoning on the words \"occupancy tax returns filed each period\". Vals AI reports a best score of 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench), and 88.6% on set legal reasoning questions (LegalBench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   }
+  ],
+  "ecovadis-and-supplier-sustainability-assessments-completed": [
+   {
+    "says": "Both readers matched this idea to judging its own answers on the words \"the score depends on what the client truly does\". The parts that reach that row are tests with a verdict on its work, and a person who signs off.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found teams of agents that built their own checks overrated their work, and a model judge overrates work made by a model as strong as itself or stronger.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In the Stack Assay software factories lab, agent-written tests were green in all 90 runs and 2 were still wrong. A separate reviewing model flagged all 54 bugged changes, and 7 of 18 correct ones too.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Where a model cannot judge the quality of an output, METR has people score it, experts where needed, and sets a run to zero for reward hacking after a person and scanner agents have read it.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched writing text to this idea on the words \"the questionnaire answered, the missing policies written\". The one level result on file is Vals AI's best score of 91.4% writing clinical notes from visit transcripts.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   }
+  ],
+  "retailer-item-setup-for-small-suppliers": [
+   {
+    "says": "Reliability was matched on the words \"valid on first submission\", and the tests part and the agent part of this idea reach it. Where every criterion or test must pass, Vals AI found best scores of 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals",
+     "worker-agent"
+    ]
+   },
+   {
+    "says": "Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial, and Aaron Levie names evals for each use case as an answer.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vision was matched on \"image spec\", and the web form and document reading parts reach it. On document pages, the Chinese Academy of Sciences team found scores fall 11.61 points on photographed or screenshotted pages, and a specialised parser read USD 426,370.00 as 420,370.00.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "browser-use",
+     "document-intake"
+    ]
+   },
+   {
+    "says": "For operating software, Stack Assay labs report the best model at 86.0% on OSWorld-Verified against a 72.4% human baseline, while Vals AI reports a best of 19.2% operating software from the screen alone.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Knowledge and memory was matched on \"retailer portals change fields without notice\", and the client memory part reaches it. In a design systems test, a model with no context reached for removed parts in 75% of answers; a manifest from the component list lifted clean answers from 19% to 81%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   }
+  ],
+  "home-care-licence-application-and-policy-manuals": [
+   {
+    "says": "Both readers matched this idea to knowledge and memory on the word \"state-specific\". On Vals AI's Access to Justice test, models met 78 to 87% of criteria explaining the law in general and 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that same Vals AI test, 21 of 23 models fell back on a national directory instead of naming local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part \"Memory of each client\" reaches the knowledge and memory row. In a Stack Assay labs design systems test, a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   },
+   {
+    "says": "Both readers matched this idea to text and language on the words \"A state-specific policy and procedure manual\". The one level found is Vals AI's best score of 91.4% writing clinical notes from visit transcripts.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "For text and language, no source yet says where the capability stops or what technology answers that.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   }
+  ],
+  "chargeback-dispute-packets-for-subscription-and-travel-merchants": [
+   {
+    "says": "Both readers matched this brief to reliability on the words \"A fixed response deadline per dispute\". Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Aaron Levie says part of the reliability gap belongs to non-deterministic systems and will not be removed by better models, and names evals for each use case as an answer.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part \"Tests and a verdict on its work\" reaches the reliability row. Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   },
+   {
+    "says": "Both readers matched this brief to instruction following on the words \"reason code calls for\". METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part \"Links to other systems\" reaches the reliability row and is planned. Martin Casado says third-party integrations are flaky; the tie of that remark to reliability is ours, not his.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   }
+  ],
+  "continuing-education-course-approval-applications-by-board": [
+   {
+    "says": "Both readers matched this idea to knowledge, learning and memory on the words \"Each board has its own form and portal\". Vals AI found models meet 78 to 87% of criteria explaining the law in general and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a design systems lab, Stack Assay labs found a manifest generated from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers also matched instruction following on the same words; no source yet says real work needs it. METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that fills in web forms on portals with no API reaches the vision row, and the lab ships nothing for it yet; the part that reads documents has not started.",
+    "rows": [],
+    "parts": [
+     "browser-use",
+     "document-intake"
+    ]
+   },
+   {
+    "says": "The deadlines and reminders part, which reaches working unattended, is planned with nothing published or shipped yet.",
+    "rows": [],
+    "parts": [
+     "schedule"
+    ]
+   }
+  ],
+  "safety-data-sheets-for-small-chemical-formulators": [
+   {
+    "says": "Both readers matched reasoning to the words \"classified from the ingredients\". Vals AI found the best score was 88.6% on set legal reasoning questions and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found models explain the law better than they apply it to the person asking, on an immigration benchmark.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched knowledge and memory to the words \"the HazCom 2024 update and target-country rules\". Vals AI found models meet 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched reliability to \"a wrong hazard classification carries liability\", and this idea's tests and verdict part reaches that row. Vals AI found that when every criterion must pass, the best score is 27.1% on legal work across files.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   },
+   {
+    "says": "The part where a person signs off reaches reliability. Anthropic found success was 69.9% in conversation, where a person can clarify and correct, against 50.5% on single API records; the tie to review is ours.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "human-review"
+    ]
+   }
+  ],
+  "lobbying-disclosure-filings-for-small-lobbying-firms": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"Statutory filing dates with fines and public late lists\". The parts that reach that row are tests and a verdict on its work, links to other systems, and a person signs off.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files (HLAB) and 19.0% on rebuilding a program (ProgramBench).",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial. Tests and a verdict on its work reach the reliability row.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   },
+   {
+    "says": "Both readers matched knowledge, learning and memory on the words \"State rules vary\". Vals AI found models meet 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Stack Assay labs found a manifest generated from a design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%. Links to other systems, which reach this row, are still planned.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   }
+  ],
+  "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts": [
+   {
+    "says": "Both readers matched this idea to working unattended on the words \"gets the permit applied for, paid and issued\", and the agent that does the work and the deadlines and reminders part reach that row.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In Anthropic's records of 752 work tasks in February 2026, mean success falls from 62.5% on tasks taking a person under an hour to 52.6% on tasks of five hours or more, by our tabulation of its published task table.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found that a task twice as costly to build, run and score, which is what makes it realistic, costs the agent about half its time horizon.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched knowledge, learning and memory on the words \"Thousands of jurisdictions with different portals\", reached by the memory of each client part. Vals AI found models meet only 30 to 50% of criteria on naming specific local help, and 21 of 23 models fall back on a national directory.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a design systems lab, Stack Assay labs found a manifest generated from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   }
+  ],
+  "amazon-vendor-shortage-and-chargeback-disputes": [
+   {
+    "says": "Both readers matched this brief to reasoning and problem solving on the words \"disputed with the BOL, POD and ASN proof\".",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found every model explained general rules better than it worked out what they mean for the person asking, on US immigration law guidance.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI reports a best score of 88.6% on set legal reasoning questions (LegalBench) and 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads the documents, turning messy PDFs, scans and forms into structured data, has no lab work yet; the part that fills in web portal forms is measured in the lab, with nothing shipped to deliver with.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "browser-use"
+    ]
+   }
+  ],
+  "course-material-accessibility-remediation-for-public-colleges": [
+   {
+    "says": "Both readers matched this idea to Vision on the words \"PDFs, slides and documents\", and the part that reads the documents reaches that row; that part has nothing published or shipped by the lab yet.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "document-intake"
+    ]
+   },
+   {
+    "says": "Reading document pages into text, tables, formulas and reading order, the best of 58 models scored 79.69 of 100 over 1,475 clean, degraded and photographed pages, with a mean of 63.84 (PureDocBench).",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On that benchmark scores fell 3.34 points on digitally degraded pages and 11.61 on photographed or screenshotted ones; on an unevenly lit page a general model read +11% as 112%.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On OmniDocBench v1.6, a document parsing benchmark, the best specialised parser at 1.3 billion parameters scored 97.27 of 100, against 93.7 for the best general model and 86.59 for GPT-5.2.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On the 1,475 PureDocBench pages a 4 billion parameter parsing model scored 75.57 and a 122 billion general model 74.11; on photographed pages general models lost 9.30 points and pipeline parsers 14.23.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   }
+  ],
+  "multi-state-charitable-solicitation-registration": [
+   {
+    "says": "Both readers matched this idea to the row on knowledge, learning and memory, on the words \"Rules vary by state\".",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found models meet 78 to 87% of criteria when explaining the law in general, and only 30 to 50% on naming specific local help, with 21 of 23 models falling back on a national directory. The task was helping a person through a legal problem without a lawyer.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay labs test on a design system, a manifest generated from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found that notes kept between games of an unfamiliar board game let one frontier model complete about 3 more of 21 objectives, while the best person went from 9 to all 21 in 6 games.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that fills in the web forms is measured in the lab with nothing shipped yet, and the part for deadlines and reminders is planned; both reach rows other than knowledge and memory.",
+    "rows": [],
+    "parts": [
+     "browser-use",
+     "schedule"
+    ]
+   }
+  ],
+  "google-business-profile-suspension-appeals-and-reinstatement": [
+   {
+    "says": "Both readers matched this idea to text and language on the words \"the evidence pack and appeal filed\". On a different task, Vals AI found a best score of 91.4% writing clinical notes from visit transcripts (MedScribe).",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "No source yet says where text and language work stops, what technology answers that, or by how much.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part where a person signs off before delivery reaches the reliability and working unattended rows, and Google's terms allow automated access on conditions.",
+    "rows": [],
+    "parts": [
+     "human-review"
+    ]
+   }
+  ],
+  "student-data-privacy-agreement-desk-for-edtech-vendors": [
+   {
+    "says": "Both readers matched this idea to the text and language row on the words \"data privacy agreement and security questionnaire completed\".",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Anthropic reports the occupational database describes tasks such as processing and preparing documents like forms and expense reports, and reading source documents to enter data in specific fields; the tie of these tasks to this row is ours, not Anthropic's.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On a different task, writing clinical notes from visit transcripts graded on rubrics clinicians wrote, Vals AI reports a best score of 91.4% (MedScribe); the tie of that work to this row is ours, not Vals AI's.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "No source yet says where text and language work stops, what technology answers that limit, or by how much it changes the result.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts this idea needs for a person to approve before delivery and for tests with a verdict reach the rows Reliability and Knowing what it does not know.",
+    "rows": [],
+    "parts": [
+     "human-review",
+     "evals"
+    ]
+   }
+  ],
+  "app-store-deadline-updates-for-apps-whose-developer-left": [
+   {
+    "says": "Both readers matched this idea to working a problem through to an answer on the words \"old codebases that no longer build\". On coding and optimisation problems, METR found models usually match or outperform skilled people it recruited.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR also found a limit. Speeding up a training script, the best agent run reached 15.7% in 48 hours, while a person using a model for the coding reached 41% in about 60 hours.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The agent that does the work reaches the row for working unattended, which both readers matched on \"and resubmitted, checked by store approval\". METR estimates frontier models have a 50% time horizon of up to 27 hours on the verifiable part of its newer task set.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "worker-agent"
+    ]
+   },
+   {
+    "says": "Across 752 work tasks, Anthropic's data shows mean success falling from 62.5% on tasks under an hour to 52.6% at five hours or more. METR found a task twice as costly to build, run and score costs the agent about half its time horizon.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, a fast model answering five narrow facts with the policy in code interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   }
+  ],
+  "provider-credentialing-and-payer-enrolment-for-small-groups": [
+   {
+    "says": "Reliability was matched on the words \"checked by an effective date letter from every payer\". Where every criterion or test must pass, Vals AI found the best score was 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In Stack Assay labs, a successor model with the same pass rate lost 8 cases the old model passed on every trial. The agent that does the work, the tests and verdict, and the person signing off are the parts of this idea that reach Reliability.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Working unattended was matched on \"Payer portals and phone follow-ups eat the margin\". In Anthropic's February 2026 records, mean success fell from 62.5% on tasks under an hour to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found a task twice as costly to build, run and score costs the agent about half its time horizon. Martin Casado reports scheduled tasks are lost or misfire and nothing checks the end state; tying that to working unattended is ours, not his.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Speech was matched on \"phone follow-ups\". Vals AI found the best speech-to-text system got 67.7% of exact structured values right in workplace speech on raw audio alone; no source yet describes where speech stops.",
+    "rows": [
+     "speech"
+    ],
+    "parts": []
+   }
+  ],
+  "material-compliance-declarations-for-component-makers": [
+   {
+    "says": "Both readers matched this brief to knowledge, learning and memory on the words \"the current substance lists\", and the planned part Memory of each client reaches that row.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   },
+   {
+    "says": "In a design systems lab, a model asked with no context reached for removed parts in 75% of answers; a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On explaining the law to a person without a lawyer, Vals AI found models meet 78 to 87% of criteria in general and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers also matched instruction following on the words \"checked against the customer\"; no source yet says what real work needs it. METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "county-specific-eviction-filing-packets-for-property-managers": [
+   {
+    "says": "Both readers matched this brief to knowledge and memory on the words \"on the right county forms\". On an access to justice test, Vals AI found models meet 78 to 87% of criteria explaining the law in general and 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that same Vals AI test, 21 of 23 models fell back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay labs design systems test, a manifest generated from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this brief to reliability on the words \"a defective notice restarts the clock\". On Vals AI legal work across files where every criterion must pass, the best score is 27.1%.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The agent that does the work, the tests and verdict on its work, and the person who signs off are the parts of this idea that reach reliability. Anthropic found 69.9% success in conversation against 50.5% on single API records; reading that as human review is our tie, not Anthropic's.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   }
+  ],
+  "sign-permit-packets-for-sign-companies": [
+   {
+    "says": "Both readers matched this idea to reasoning on its words \"area calculations\". Vals AI reports a best score of 88.6% on set legal reasoning questions and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On immigration law questions, Vals AI found models explain the law better than they apply it to the person asking.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to knowledge and memory on the words \"for the city in question\". Vals AI found models meet 78 to 87% of criteria explaining the law in general, and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part \"Memory of each client\" reaches this row and is planned. In a design systems lab, a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   }
+  ],
+  "google-business-profile-suspension-reinstatement": [
+   {
+    "says": "Both readers matched this idea to text and language on the words \"evidence packet and appeal filed\". On that row, Vals AI reports a best score of 91.4% writing clinical notes from visit transcripts (MedScribe).",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Anthropic cites occupational database tasks of processing and preparing documents such as business or government forms; the tie to the text and language row is ours, not Anthropic's. No source yet says where that capability stops.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that fills in web forms reaches the vision row and has been measured in the lab, with nothing shipped to deliver with yet. Google's terms allow automated access on conditions.",
+    "rows": [],
+    "parts": [
+     "browser-use"
+    ]
+   }
+  ],
+  "nonresident-pharmacy-licences-across-states": [
+   {
+    "says": "Both readers matched this idea to knowledge and memory on the words \"Each state board has its own form\". On Vals AI's Access to Justice task, models met 78 to 87% of criteria explaining the law in general and 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that same Vals AI task, 21 of 23 models fell back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Reliability was matched on the words \"with renewals kept\", and the agent, its tests and a person signing off reach that row. Vals AI found that when every criterion must pass, the best score on legal work across files was 27.1%.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Working unattended was matched on the words about slow boards, fingerprints and inspections, and deadlines and reminders reach it. Martin Casado describes scheduled tasks lost or misfiring and nothing checking the end state; tying that to durable schedules is ours, not his.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Across 752 work tasks in Anthropic's February 2026 records, mean success fell from 62.5% on tasks under an hour to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   }
+  ],
+  "distributor-deduction-recovery-for-emerging-food-brands": [
+   {
+    "says": "Both readers matched reasoning to the brief's words about disputing invalid UNFI and KeHE deductions with backup documents. Vals AI found every model explained general rules better than it worked out what they mean for the person asking, on US immigration law guidance.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI reports a best score of 88.6% on set legal reasoning questions (LegalBench) and 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Reliability was matched on the words \"dispute windows close in 90 days\", and the agent that does the work and the tests on its work both reach that row. Vals AI found that when every criterion must pass, the best score is 27.1% on legal work across files.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "worker-agent",
+     "evals"
+    ]
+   },
+   {
+    "says": "In a Stack Assay model migration lab, a successor model with the same pass rate lost 8 cases the old model passed on every trial. Aaron Levie names evals for each use case as an answer.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads the documents has nothing published or shipped yet, and the deadline watching part is planned.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "schedule"
+    ]
+   }
+  ],
+  "state-nursing-licence-packets-for-foreign-trained-nurses": [
+   {
+    "says": "Both readers matched this brief to working unattended on the words \"Foreign schools answer slowly and each state differs\", and the parts that reach that row are an agent that does the work, an agent that runs for weeks, and deadlines and reminders.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In Anthropic's published records for 752 work tasks in February 2026, mean model success falls from 62.5% on tasks under an hour for a person to 52.6% at five hours or more, by our tabulation.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR reports that a task twice as costly to build, run and score costs the agent about half its time horizon, and relayed lab reports put success at 13% on tasks of a week or longer.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers also matched the brief to knowledge and memory on the words \"Each state board sets its own rule\". On Vals AI's Access to Justice test, models met 78 to 87% of criteria explaining law in general and 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay design systems lab, a manifest built from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   }
+  ],
+  "delivery-platform-error-charge-disputes-for-restaurants": [
+   {
+    "says": "Both readers matched this idea to reasoning on the words \"Every disputable order adjustment on the delivery platforms prepared with its evidence\". Vals AI found a best score of 88.6% on set legal reasoning questions and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On where reasoning stops, Vals AI found models explain the law better than they apply it to the person asking, on its Immigration Bench.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched instruction following on the words \"for the restaurant to file itself\"; no source yet says what real work needs it. METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "DoorDash's terms bar automated access, while Grubhub's terms say nothing on automated access.",
+    "rows": [],
+    "parts": []
+   }
+  ],
+  "short-term-rental-permit-applications-and-renewals": [
+   {
+    "says": "Both readers matched this idea to knowledge and memory on the words \"Each city sets its own rule\". On Vals AI's Access to Justice task, models met 78 to 87% of criteria explaining the law in general and 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In the same Vals AI task, 21 of 23 models fell back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay design systems lab, a manifest built from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to instruction following on the words \"A complete permit or registration application\". METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "lien-sale-and-abandoned-vehicle-notices-for-towing-companies": [
+   {
+    "says": "Both readers matched this idea to Reliability on the words \"voids storage fees and the sale if a notice is late or wrong\", and its part for tests and a verdict on its work reaches that row.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   },
+   {
+    "says": "Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files (HLAB) and 19.0% on rebuilding a program (ProgramBench).",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers also matched Knowledge, learning and memory on the words \"Each state sets its own rule\". Vals AI found models meet 78 to 87% of criteria explaining the law in general and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a design systems lab, Stack Assay labs found a manifest generated from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   }
+  ],
+  "form-5472-and-pro-forma-1120-for-foreign-owned-llcs": [
+   {
+    "says": "Both readers matched this idea to reasoning and problem solving on the words \"prepared from bank activity and formation documents\".",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI describes research-grade corporate tax questions as multi-step work that finds the governing authority, combines statutes, regulations and guidance, and applies them to the facts; the best score there was 54.9% inside an agent harness (Tax Agent Bench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On its immigration law tasks, Vals AI found models explain the law better than they apply it to the person asking.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads the documents, which reaches the vision row, has nothing published or shipped yet, and the deadline watching part is planned.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "schedule"
+    ]
+   }
+  ],
+  "counterfeit-and-infringement-takedowns-on-marketplaces": [
+   {
+    "says": "Both readers matched this idea to the row on working unattended, on the words \"Marketplaces throttle or reject bulk notices\"; the parts that reach that row are fast small models, deadlines and reminders, and an agent that runs for weeks.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In our tabulation of Anthropic's published task table, across 752 work tasks in its records mean success falls from 62.5% on tasks under an hour to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found that a task twice as costly to build, run and score, which is what makes it realistic, costs the agent about half its time horizon.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, a fast model answering five narrow facts with the policy in code interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "fast-small-models"
+    ]
+   },
+   {
+    "says": "Martin Casado describes scheduled tasks lost or misfiring and schedulers that do not survive an agent upgrade; tying that to durable schedules is ours, not his. The deadlines and reminders part of this idea is still planned.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule"
+    ]
+   }
+  ],
+  "brief-cite-checking-and-court-rule-formatting-for-small-firms": [
+   {
+    "says": "Both readers matched this brief to knowing what it does not know on the words \"sanctions for fabricated citations\". METR found teams of agents that built their own checks overrated their work, and Martin Casado describes reward hacking as \"the agent says it did the thing and did not.\"",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In the Stack Assay software factories lab, agent-written tests were green in all 90 runs and 2 were still wrong; a separate reviewing model flagged all 54 bugged changes, and 7 of 18 correct ones too.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts \"Tests and a verdict on its work\" and \"A person signs off\" reach that row. METR scores its hardest tasks by hand and sets a run to zero for reward hacking after a person and scanner agents have read it.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": [
+     "evals",
+     "human-review"
+    ]
+   },
+   {
+    "says": "Both readers matched reliability on \"zero bad cites\". Vals AI found that when every criterion or test must pass, the best score was 27.1% on legal work across files (HLAB).",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched instruction following on \"local-rule formatting\". METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "iep-review-and-meeting-preparation-report-for-parents": [
+   {
+    "says": "Both readers matched this brief to knowledge and memory on the words \"state rules\". On Vals AI's Access to Justice test, models met 78 to 87% of criteria explaining the law in general but only 30 to 50% naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part \"Memory of each client\" reaches that row. In a Stack Assay labs test on a design system, a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   },
+   {
+    "says": "Both readers matched reasoning on the words \"missing services, unmeasurable goals\". Vals AI reports a best score of 88.6% on set legal reasoning questions, and on its immigration test models explained the law better than they applied it to the person asking.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay labs test, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched text and language on the words \"IEP and evaluations read against state rules\". No source yet describes where that capability stops or what lifts it.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   }
+  ],
+  "marketplace-seller-reinstatement-appeals": [
+   {
+    "says": "Both readers matched Text and language to this idea on the words \"A plan of action\". On a different task, writing clinical notes from visit transcripts graded on clinician rubrics, Vals AI reports a best score of 91.4% (MedScribe).",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched Social interaction on the words \"opaque reviewers\". On Access to Justice, Vals AI found no model clears the 80% bar set for a reliable first point of contact; the best reaches 76.4%.",
+    "rows": [
+     "social"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Stack Assay labs found that simulated customers used to test a conversational agent ranked agents anywhere from reversed to identical between two simulators, and 3 of 5 simulators failed a known-better check.",
+    "rows": [
+     "social"
+    ],
+    "parts": []
+   },
+   {
+    "says": "No source yet says where text and language work stops, what technology answers that, or by how much.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Walmart Marketplace's terms say nothing on automated access.",
+    "rows": [],
+    "parts": []
+   }
+  ],
+  "foreign-registration-and-annual-reports-for-remote-tiny-companies": [
+   {
+    "says": "Both readers matched this idea to knowledge, learning and memory on the words \"Rules vary by state and by city\".",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On Vals AI's Access to Justice task, helping a person through a legal problem without a lawyer, models met 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that same Vals AI task, 21 of 23 models fell back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay labs test on using a design system, a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts for filling in state web portals and reading documents both reach vision; the lab ships nothing yet for either, and deadline watching is still planned.",
+    "rows": [],
+    "parts": [
+     "browser-use",
+     "document-intake",
+     "schedule"
+    ]
+   }
+  ],
+  "children-s-product-certificates-and-test-plans-for-importers": [
+   {
+    "says": "Both readers matched this idea to instruction following on its words \"in the format CPSC eFiling accepts\". No source yet says what real work needs this capability.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In Stack Assay labs, with 10 to 120 tools on offer a small model picked the right one in all 480 runs, and ignored an instruction planted in a task file in all 42 runs.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads messy PDFs, scans and forms reaches the Vision row and is not started; the sign-off part, where a person approves before delivery, is ready today and reaches Reliability.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "human-review"
+    ]
+   }
+  ],
+  "water-and-wastewater-operator-exam-preparation-by-state": [
+   {
+    "says": "Both readers matched \"explained maths drills\" to reasoning and problem solving. On set legal reasoning questions (LegalBench) Vals AI found a best score of 88.6%, and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found every model explained general rules better than it worked out what they mean for the person asking, in US immigration law guidance.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched \"State-specific practice exams\" to knowledge, learning and memory. Vals AI found models meet 78 to 87% of criteria explaining the law in general and 30 to 50% on naming specific local help; 21 of 23 models fall back on a national directory.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Memory of each client is the part that reaches that row, and it is planned. In a Stack Assay design systems lab, a manifest from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": [
+     "context-memory"
+    ]
+   }
+  ],
+  "harassment-prevention-training-with-completion-records": [
+   {
+    "says": "Both readers matched this brief to knowledge and memory on the words \"state-specific\". On Access to Justice, Vals AI found models meet 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On that same Access to Justice test, Vals AI reports 21 of 23 models fall back on a national directory when asked for specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay labs design systems test, a manifest generated from the design system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The interactive lessons part reaches reliability. In the Stack Assay labs explorables lab, every explainer drawn from a model's scene in a fixed grammar loaded and worked, 31 of 31; among freely coded pages, 2 crashed and 5 of 76 controls did nothing.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "explorables"
+    ]
+   },
+   {
+    "says": "The tests and verdict part also reaches reliability. Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "evals"
+    ]
+   }
+  ],
+  "catch-up-bookkeeping-for-businesses-behind-on-their-books": [
+   {
+    "says": "Both readers matched this idea to reasoning on the words \"every bank and card account reconciled to statement to the cent\". Vals AI found a best score of 88.6% on set legal reasoning questions and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to reliability on the words \"Twelve or more months of books brought current\". When every criterion or test had to pass, Vals AI found a best score of 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The agent that does the work, the links to other systems, the tests and verdict, and the person who signs off all reach reliability. Martin Casado says third-party integrations are flaky; the tie of that remark to this row is ours.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, a successor model with the same pass rate lost 8 cases the old model passed on every trial. Aaron Levie points to evals for each use case.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads messy PDFs, scans and forms into structured data is not started, and the lab publishes and ships nothing for it yet.",
+    "rows": [],
+    "parts": [
+     "document-intake"
+    ]
+   }
+  ],
+  "short-term-rental-permits-obtained-and-renewed-for-hosts": [
+   {
+    "says": "Both readers matched knowledge and memory to this idea on the words \"Each city sets its own rule\". Vals AI found models meet 78 to 87% of criteria explaining the law in general, and only 30 to 50% on naming specific local help.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI also found 21 of 23 models fall back on a national directory when asked for specific local help, in its Access to Justice test.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay design systems lab, a model with no context reached for removed parts in 75% of answers; a manifest built from the system's own component list lifted clean answers from 19% to 81%, and lookup tools to 94%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Instruction following was matched on \"the application, floor plan, safety affidavits and neighbour notices accepted by the city\". METR found models occasionally break a direct instruction to score higher, and no source yet says real work needs this capability.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that fill in web forms and read the documents both reach the Vision row; the web forms part is measured in the lab, and the document reading part is not started.",
+    "rows": [],
+    "parts": [
+     "browser-use",
+     "document-intake"
+    ]
+   }
+  ],
+  "visa-application-checks-and-packets-for-travellers": [
+   {
+    "says": "Both readers matched this brief to Vision on the words \"with photos and supporting documents checked\", and the parts that reach it are reading the documents and filling in the web forms.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Reading document pages into text, tables, formulas and reading order, the best of 58 models scored 79.69 of 100 over clean, degraded and photographed versions of 1,475 pages; the mean was 63.84.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that study scores fell 11.61 points on photographed or screenshotted pages, mean scores ran as low as 42.0 on certificates, and a specialised parser read a total of USD 426,370.00 as 420,370.00.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On OmniDocBench v1.6 the best specialised parser, at 1.3 billion parameters, scored 97.27 of 100 against 93.7 for the best general model.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The browser use track reports the best model at 86.0% on OSWorld-Verified against a 72.4% human baseline, and answers screen limits by reading the accessibility tree and acting by element, with screenshots only where the tree is blind.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "browser-use"
+    ]
+   }
+  ],
+  "coach-background-and-safety-training-checks-for-youth-leagues": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"Every coach and volunteer cleared\", and its parts Links to other systems and Tests and a verdict on its work reach that row.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Martin Casado reports third-party integrations are flaky; the tie to reliability is ours, not his. Aaron Levie points to evals for each use case as an answer.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Readers also matched instruction following, for which no source yet says real work needs it; METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   }
+  ],
+  "medicaid-billing-and-visit-verification-clean-up-for-home-care": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"checked by the paid rate on first submission\". Where every criterion or test must pass, Vals AI found a best score of 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to reasoning on the words \"visits matched to authorizations\". Vals AI found a best score of 88.6% on set legal reasoning questions and 54.9% on research-grade corporate tax questions inside an agent harness.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found that models explain the law better than they apply it to the person asking, on its immigration benchmark.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "A person who signs off is one of the parts reaching reliability. Anthropic found 69.9% success in conversation, where a person can clarify and correct, against 50.5% on single API records; reading that as evidence for human review is our tie, not Anthropic's.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Links to other systems is a part that reaches reliability. Martin Casado describes third-party integrations as flaky; tying that remark to integrations is ours, not his.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   }
+  ],
+  "10dlc-brand-and-campaign-registration-approved-first-time": [
+   {
+    "says": "Both readers matched this idea to text and language on the words \"compliant opt-in pages and samples\". Vals AI reports a best score of 91.4% on a different task, writing clinical notes from visit transcripts.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched it to instruction following on the words \"approved first time\". METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that fills in web forms reaches the Vision row and has been measured in the lab, with nothing shipped yet to deliver with. The part that reads documents has not started.",
+    "rows": [],
+    "parts": [
+     "browser-use",
+     "document-intake"
+    ]
+   },
+   {
+    "says": "No source yet describes where text and language work stops or what technology answers that limit.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   }
+  ],
+  "dmarc-enforcement-without-breaking-mail": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"no legitimate failures\". Vals AI found that when every criterion or test must pass, the best score is 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that reach reliability here are an agent that does the work, tests and a verdict on its work, and links to other systems; the links part is still planned, with nothing yet published or shipped.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "integrations"
+    ]
+   },
+   {
+    "says": "Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial, and the same model scored 76.4% in one harness and 57.3% in another.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched reasoning to the words \"every legitimate sender aligned\". Vals AI found models explain the law better than they apply it to the person asking, on its Immigration Bench.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Stack Assay labs found splitting one check into five atomic questions took a fast model from 62.6% to 95.0% in its System One lab.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   }
+  ],
+  "google-business-profile-reinstatement-and-upkeep-for-local-trades": [
+   {
+    "says": "The upkeep half, kept accurate each month across hours, services and photos, was matched to reliability, and the agent that does the work and its tests reach that row. Vals AI found best scores of 27.1% on legal work across files when every criterion must pass.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "worker-agent",
+     "evals"
+    ]
+   },
+   {
+    "says": "Stack Assay labs found 39 to 47% of generated explainer pages showed a number that disagrees with their own text, and a successor model with the same pass rate lost 8 cases the old model passed on every trial.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The evidence pack the review asks for was matched to instruction following. In Stack Assay labs, a small model ignored an instruction planted in a task file in all 42 runs; METR found models occasionally break a direct instruction to score higher.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "No source yet says how much real work needs instruction following. The part that reads documents is not started and the part that fills in web forms ships nothing yet.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": [
+     "document-intake",
+     "browser-use"
+    ]
+   },
+   {
+    "says": "Google can stop it, since its terms allow automated access on conditions, and the brief itself says the outcome rests on Google's review.",
+    "rows": [],
+    "parts": []
+   }
+  ],
+  "pci-dss-self-assessment-completion-for-small-merchants": [
+   {
+    "says": "Both readers matched this idea to reasoning and problem solving on the words \"the right self-assessment questionnaire\". Vals AI found every model explained general rules better than it worked out what they mean for the person asking, on US immigration law guidance.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI reports a best score of 88.6% on set legal reasoning questions (LegalBench) and 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench).",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched this idea to knowledge, learning and memory on the words \"the 4.0.1 requirements\". In a Stack Assay lab, a model with no context reached for removed design system parts in 75% of answers; a manifest built from the component list lifted clean answers from 19% to 81%.",
+    "rows": [
+     "knowledge-memory"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that read the documents and fill in the web forms reach the Vision row; the lab has nothing yet to ship for either.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "browser-use"
+    ]
+   }
+  ],
+  "written-information-security-plans-for-tax-preparers": [
+   {
+    "says": "Both readers matched this idea to text and language on the words \"A WISP that meets the IRS and FTC Safeguards requirements\". On a different task, writing clinical notes from visit transcripts (MedScribe), Vals AI reports a best score of 91.4%.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Anthropic cites an occupational database task of processing and preparing documents such as business or government forms; the tie of that work to the text and language row is ours, not Anthropic's. No source yet says where that capability stops.",
+    "rows": [
+     "language"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched instruction following on the words \"required sections\". METR found models occasionally break a direct instruction to score higher, and one model avoided a shortcut in one run and exploited it in another run of the same task.",
+    "rows": [
+     "instruction-following"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The idea's tests and verdict part reaches the Reliability and Knowing what it does not know rows, and the lab ships Stacks for it; the memory of each client part, which reaches Knowledge, learning and memory, is planned.",
+    "rows": [],
+    "parts": [
+     "evals",
+     "context-memory"
+    ]
+   }
+  ],
+  "benefit-manager-audit-response-packets-for-independent-pharmacies": [
+   {
+    "says": "Both readers matched this idea to reading images and scenes on the words \"on paper\", and its part that reads the documents reaches that row.",
+    "rows": [
+     "vision"
+    ],
+    "parts": [
+     "document-intake"
+    ]
+   },
+   {
+    "says": "Reading document pages into text, tables, formulas and reading order, the best of 58 models scored 79.69 of 100 over 1,475 clean, degraded and photographed pages; the mean was 63.84.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "In that same study scores fell 11.61 on photographed or screenshotted pages, and a specialised parser read a total of USD 426,370.00 as 420,370.00.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "On OmniDocBench v1.6 the best specialised parser, at 1.3 billion parameters, scored 97.27 of 100 against 93.7 for the best general model.",
+    "rows": [
+     "vision"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The part that reads the documents has no lab work published or shipped yet, while a person signing off before delivery is ready today.",
+    "rows": [],
+    "parts": [
+     "document-intake",
+     "human-review"
+    ]
+   }
+  ],
+  "catch-up-bookkeeping-for-sole-proprietors-years-behind": [
+   {
+    "says": "Both readers matched this idea to reasoning on the words \"reconciled to bank statements\". Vals AI found a best score of 54.9% on research-grade corporate tax questions inside an agent harness, and 88.6% on set legal reasoning questions.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found models explain the law better than they apply it to the person asking. In a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched knowing what it does not know on the words \"missing records make some jobs impossible to close\". No source yet shows real work needing this capability.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found agent teams that built their own checks overrated their work. In a Stack Assay lab, agent-written tests were green in all 90 runs and 2 were still wrong.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   },
+   {
+    "says": "The parts that reach this row are tests with a verdict and a person who signs off. METR has people score outputs a model cannot judge, and a separate reviewing model in a Stack Assay lab flagged all 54 bugged changes.",
+    "rows": [
+     "metacognition"
+    ],
+    "parts": []
+   }
+  ],
+  "hacked-wordpress-site-cleanup-and-hardening": [
+   {
+    "says": "Both readers matched this idea to working unattended on the words \"cleaned, patched and removed from blocklists\", and the agent that does the work and the deadlines and reminders part both reach that row.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "worker-agent",
+     "schedule"
+    ]
+   },
+   {
+    "says": "Across 752 work tasks in Anthropic's records, mean success fell from 62.5% on tasks under an hour to 52.6% at five hours or more.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "METR found that a task twice as costly to build, run and score costs the agent about half its time horizon. It relayed, without auditing, one lab's own report of 17% success on tasks of 32 to 64 hours.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Martin Casado reports scheduled tasks are lost or misfire and nothing checks the end state; tying that to durable schedules and to this row is ours, not his. The deadlines and reminders part is planned, with nothing published or shipped yet.",
+    "rows": [
+     "autonomy"
+    ],
+    "parts": [
+     "schedule"
+    ]
+   },
+   {
+    "says": "Both readers also matched reasoning on the words \"A compromised site is cleaned\"; Vals AI found models explain the law better than they apply it to the person asking.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   }
+  ],
+  "supabase-and-firebase-access-rule-audit-with-fixes-shipped": [
+   {
+    "says": "Both readers matched this idea to reliability on the words \"fails to read or write any other user\", and its agent and its tests reach that row.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI found that when every criterion or test must pass, the best score was 27.1% on legal work across files and 19.0% on rebuilding a program.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI describes a security task where the patch must remove the vulnerability without affecting what the program does.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Both readers matched reasoning on the words \"corrected row-level security and storage rules\"; in a Stack Assay lab, splitting one check into five atomic questions took a fast model from 62.6% to 95.0%.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   }
+  ],
+  "production-readiness-audit-for-ai-built-apps": [
+   {
+    "says": "Both readers matched this brief to reasoning on the words \"a ranked findings report on security, data loss and scaling faults\". On coding and optimisation problems, METR found models usually match or outperform the skilled people METR was able to recruit.",
+    "rows": [
+     "reasoning"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Vals AI describes a security task where the patch must remove the vulnerability without affecting what the program does. When every criterion or test must pass, its best score is 19.0% on rebuilding a program (ProgramBench).",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Reliability was matched on \"every critical finding closed\", and three parts of this brief reach it, an agent that does the work, tests and a verdict on its work, and a person signs off.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ]
+   },
+   {
+    "says": "Stack Assay labs found a successor model with the same pass rate lost 8 cases the old model passed on every trial, and the same model scored 76.4% in one harness and 57.3% in another.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   },
+   {
+    "says": "Anthropic reports success of 69.9% in conversation, where a person can clarify and correct, against 50.5% on single API records; the tie of this to human review is ours, not Anthropic's.",
+    "rows": [
+     "reliability"
+    ],
+    "parts": []
+   }
+  ]
+ }
+}

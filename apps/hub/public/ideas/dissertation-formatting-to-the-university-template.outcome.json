@@ -1,0 +1,82 @@
+{
+ "outcome": "A thesis reformatted to the graduate school's rules for margins, headings, lists and front matter, checked by the format reviewer's acceptance.",
+ "unit": "thesis",
+ "check": "the format reviewer's acceptance",
+ "from": {
+  "id": "dissertation-formatting-to-the-university-template",
+  "name": "Dissertation formatting to the university template"
+ },
+ "card": {
+  "rank": 31,
+  "buyer": "Doctoral and master's students at deposit time",
+  "why": "The graduate school's deposit deadline; a rejected format delays the degree",
+  "risk": "Once per customer and freelancers already sell it",
+  "fields": [
+   {
+    "id": "writing-editorial-media",
+    "name": "Writing and media",
+    "face": "hop"
+   },
+   {
+    "id": "research-science",
+    "name": "Research",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "hop",
+   "who": "Someone from writing and media"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-450 per thesis",
+    "usd": {
+     "low": 150,
+     "high": 450
+    },
+    "per": "thesis"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Bridge Formatting (home) (Bridge Formatting)",
+      "where": "https://sites.google.com/view/bridge-formatting/home"
+     },
+     {
+      "title": "Thesis Submission Rejection: Stats & Reasons [2026 Data] (Document Formatting Services)",
+      "where": "https://www.documentformattingservices.com/thesis-submission-rejection-rates/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

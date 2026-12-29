@@ -1,0 +1,76 @@
+{
+ "outcome": "A submitted approval application per course per board (nursing, CPA, social work, real estate), checked by the board's approval number.",
+ "check": "the board's approval number",
+ "from": {
+  "id": "continuing-education-course-approval-applications-by-board",
+  "name": "Continuing-education course approval applications by board"
+ },
+ "card": {
+  "rank": 14,
+  "buyer": "Small continuing-education providers and associations selling courses across states",
+  "why": "A course cannot be sold for credit in a state until the board approves it; approvals expire",
+  "risk": "Each board has its own form and portal, so coverage is slow to build",
+  "fields": [
+   {
+    "id": "education-training",
+    "name": "Education",
+    "face": "ember"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$400-1,200 per course per board"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Accreditation and Service Fees (University of Colorado Skaggs School of Pharmacy)",
+      "where": "https://pharmacy.cuanschutz.edu/degreesandprograms/continuing-education/accreditation-service-fees"
+     },
+     {
+      "title": "ACE provider approval (ASWB)",
+      "where": "https://www.aswb.org/licenses/ace-approved-continuing-education/ace-approval-types/provider-approval/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

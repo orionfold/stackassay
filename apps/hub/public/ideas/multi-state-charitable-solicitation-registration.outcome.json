@@ -1,0 +1,85 @@
+{
+ "outcome": "Initial registrations and annual renewals filed in every state that requires them before the charity fundraises there; checked by confirmation from each state.",
+ "check": "confirmation from each state",
+ "from": {
+  "id": "multi-state-charitable-solicitation-registration",
+  "name": "Multi-state charitable solicitation registration"
+ },
+ "card": {
+  "rank": 21,
+  "buyer": "Development and finance directors at nonprofits raising money online nationwide",
+  "why": "State deadlines tied to the Form 990, fines, and grant makers asking for proof",
+  "risk": "Established filing firms and lawyers already serve the larger charities",
+  "fields": [
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$4,950-6,900 per year for all states, or $175-240 per state"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Comparison of Charitable Solicitation Compliance Companies, as of August 7, 2020 (Pro Bono Partnership of Atlanta)",
+      "where": "https://pbpatl.org/wp-content/uploads/2020/08/Comparison-of-Charitable-Solicitation-Compliance-Companies-Aug-2020.pdf"
+     },
+     {
+      "title": "Charitable Registration, Renewal, and Compliance (Labyrinth, Inc.)",
+      "where": "https://labyrinthinc.com/?p=29535"
+     },
+     {
+      "title": "CSC public price page (c7-01d) (CSC)",
+      "where": "https://incspot.cscglobal.com/public/c7-01d.html"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

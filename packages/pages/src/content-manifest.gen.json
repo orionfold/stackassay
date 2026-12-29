@@ -1,0 +1,2195 @@
+{
+ "title": "Stack Assay content manifest",
+ "description": "Every track, experiment, finding, claim, Stack, release, story, trend and idea brief, with a content hash, so an app can tell what is new or changed.",
+ "publisher": "Stack Assay",
+ "url": "https://stackassay.com",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "updated": "2026-12-28",
+ "version": "0e852c91626f5934",
+ "items": [
+  {
+   "id": "generative-ui",
+   "kind": "track",
+   "title": "Generative UI",
+   "url": "https://stackassay.com/tracks/generative-ui/",
+   "date": "2026-11-16",
+   "hash": "f10171c0f550df69"
+  },
+  {
+   "id": "generative-ui/arena",
+   "kind": "experiment",
+   "title": "Format Arena",
+   "url": "https://stackassay.com/labs/genui/#arena",
+   "date": "2026-11-16",
+   "hash": "ba41967e7e467095"
+  },
+  {
+   "id": "generative-ui/spectrum",
+   "kind": "experiment",
+   "title": "The spectrum",
+   "url": "https://stackassay.com/labs/genui/#spectrum",
+   "date": "2026-11-16",
+   "hash": "e164de0a088511e0"
+  },
+  {
+   "id": "generative-ui/intra-turn",
+   "kind": "experiment",
+   "title": "Intra-turn interaction",
+   "url": "https://stackassay.com/labs/genui/#intra-turn",
+   "date": "2026-11-16",
+   "hash": "982a97e8c02730ef"
+  },
+  {
+   "id": "generative-ui/behaviors",
+   "kind": "experiment",
+   "title": "Agent-operable UI",
+   "url": "https://stackassay.com/labs/genui/#behaviors",
+   "date": "2026-11-16",
+   "hash": "e4cfa4f9051cb9a8"
+  },
+  {
+   "id": "generative-ui/finding-1",
+   "kind": "finding",
+   "title": "Two decisions, not one",
+   "url": "https://stackassay.com/tracks/generative-ui/#found",
+   "date": "2026-11-16",
+   "hash": "e6030ab816e62728"
+  },
+  {
+   "id": "generative-ui/finding-2",
+   "kind": "finding",
+   "title": "Declarative won the middle",
+   "url": "https://stackassay.com/tracks/generative-ui/#found",
+   "date": "2026-11-16",
+   "hash": "2bceddfcb2208c92"
+  },
+  {
+   "id": "generative-ui/finding-3",
+   "kind": "finding",
+   "title": "Tokens are latency",
+   "url": "https://stackassay.com/tracks/generative-ui/#found",
+   "date": "2026-11-16",
+   "hash": "2ba18aff2e13fefc"
+  },
+  {
+   "id": "generative-ui/finding-4",
+   "kind": "finding",
+   "title": "The UI is becoming an agent surface",
+   "url": "https://stackassay.com/tracks/generative-ui/#found",
+   "date": "2026-11-16",
+   "hash": "5b10cac14c04ad5b"
+  },
+  {
+   "id": "generative-ui/finding-5",
+   "kind": "finding",
+   "title": "The frontier is interaction, not rendering",
+   "url": "https://stackassay.com/tracks/generative-ui/#found",
+   "date": "2026-11-16",
+   "hash": "7dafef49dc3f1ff3"
+  },
+  {
+   "id": "browser-use",
+   "kind": "track",
+   "title": "Browser use",
+   "url": "https://stackassay.com/tracks/browser-use/",
+   "date": "2026-11-16",
+   "hash": "be39711c94308e51"
+  },
+  {
+   "id": "browser-use/perception",
+   "kind": "experiment",
+   "title": "Perception Arena",
+   "url": "https://stackassay.com/labs/browser-use/#perception",
+   "date": "2026-11-16",
+   "hash": "b8d6c0552fd5b817"
+  },
+  {
+   "id": "browser-use/loop",
+   "kind": "experiment",
+   "title": "Agent loop inspector",
+   "url": "https://stackassay.com/labs/browser-use/#loop",
+   "date": "2026-11-16",
+   "hash": "db0ce290dc354794"
+  },
+  {
+   "id": "browser-use/injection",
+   "kind": "experiment",
+   "title": "Injection gauntlet",
+   "url": "https://stackassay.com/labs/browser-use/#injection",
+   "date": "2026-11-16",
+   "hash": "6456181a1a4fb574"
+  },
+  {
+   "id": "browser-use/replay",
+   "kind": "experiment",
+   "title": "Reason vs replay",
+   "url": "https://stackassay.com/labs/browser-use/#replay",
+   "date": "2026-11-16",
+   "hash": "2a1d2cbe1deee6d8"
+  },
+  {
+   "id": "browser-use/delegation",
+   "kind": "experiment",
+   "title": "Delegation ladder",
+   "url": "https://stackassay.com/labs/browser-use/#delegation",
+   "date": "2026-11-16",
+   "hash": "2be42a9b720a7280"
+  },
+  {
+   "id": "browser-use/finding-1",
+   "kind": "finding",
+   "title": "Capability stopped being the bottleneck",
+   "url": "https://stackassay.com/tracks/browser-use/#found",
+   "date": "2026-11-16",
+   "hash": "62285d9c8acc7b7e"
+  },
+  {
+   "id": "browser-use/finding-2",
+   "kind": "finding",
+   "title": "Hybrid perception won",
+   "url": "https://stackassay.com/tracks/browser-use/#found",
+   "date": "2026-11-16",
+   "hash": "5c91e1b67aa8f619"
+  },
+  {
+   "id": "browser-use/finding-3",
+   "kind": "finding",
+   "title": "Agents moved to the cloud",
+   "url": "https://stackassay.com/tracks/browser-use/#found",
+   "date": "2026-11-16",
+   "hash": "dd14575b8688ceb9"
+  },
+  {
+   "id": "browser-use/finding-4",
+   "kind": "finding",
+   "title": "Sites are starting to talk back",
+   "url": "https://stackassay.com/tracks/browser-use/#found",
+   "date": "2026-11-16",
+   "hash": "92fdc3c706ae4de8"
+  },
+  {
+   "id": "browser-use/finding-5",
+   "kind": "finding",
+   "title": "Safety is the product",
+   "url": "https://stackassay.com/tracks/browser-use/#found",
+   "date": "2026-11-16",
+   "hash": "616e335c9b13bd6a"
+  },
+  {
+   "id": "system-one-models",
+   "kind": "track",
+   "title": "System One models",
+   "url": "https://stackassay.com/tracks/system-one-models/",
+   "date": "2026-11-16",
+   "hash": "38b0d6eae54be4cb"
+  },
+  {
+   "id": "system-one-models/fast-slow",
+   "kind": "experiment",
+   "title": "Fast vs slow",
+   "url": "https://stackassay.com/labs/system-one/#fast-slow",
+   "date": "2026-11-16",
+   "hash": "b92e63a669b97a07"
+  },
+  {
+   "id": "system-one-models/handoff",
+   "kind": "experiment",
+   "title": "When to hand off",
+   "url": "https://stackassay.com/labs/system-one/#handoff",
+   "date": "2026-11-16",
+   "hash": "89269e61c85cb783"
+  },
+  {
+   "id": "system-one-models/decompose",
+   "kind": "experiment",
+   "title": "Narrow questions",
+   "url": "https://stackassay.com/labs/system-one/#decompose",
+   "date": "2026-11-16",
+   "hash": "39e642b5da0acbac"
+  },
+  {
+   "id": "system-one-models/decision-models",
+   "kind": "experiment",
+   "title": "Dedicated decision models",
+   "url": "https://stackassay.com/labs/system-one/#decision-models",
+   "date": "2026-11-16",
+   "hash": "214816832710092e"
+  },
+  {
+   "id": "system-one-models/ui-loop",
+   "kind": "experiment",
+   "title": "Decisions driving the UI",
+   "url": "https://stackassay.com/labs/system-one/#ui-loop",
+   "date": "2026-11-16",
+   "hash": "2ee392fb559fbfce"
+  },
+  {
+   "id": "system-one-models/finding-1",
+   "kind": "finding",
+   "title": "The decision contract is converging",
+   "url": "https://stackassay.com/tracks/system-one-models/#found",
+   "date": "2026-11-16",
+   "hash": "9c04d69a8de94f71"
+  },
+  {
+   "id": "system-one-models/finding-2",
+   "kind": "finding",
+   "title": "Speed and cost wins are real; accuracy depends on the task",
+   "url": "https://stackassay.com/tracks/system-one-models/#found",
+   "date": "2026-11-16",
+   "hash": "bdedf17207f9e87c"
+  },
+  {
+   "id": "system-one-models/finding-3",
+   "kind": "finding",
+   "title": "Question design beats model choice",
+   "url": "https://stackassay.com/tracks/system-one-models/#found",
+   "date": "2026-11-16",
+   "hash": "369e7929361938e6"
+  },
+  {
+   "id": "system-one-models/finding-4",
+   "kind": "finding",
+   "title": "Calibrated probabilities enable a handoff, after recalibration",
+   "url": "https://stackassay.com/tracks/system-one-models/#found",
+   "date": "2026-11-16",
+   "hash": "dde7f40468d659ef"
+  },
+  {
+   "id": "system-one-models/finding-5",
+   "kind": "finding",
+   "title": "Cheap general models compete",
+   "url": "https://stackassay.com/tracks/system-one-models/#found",
+   "date": "2026-11-16",
+   "hash": "7c185336a8950bbd"
+  },
+  {
+   "id": "agent-harnesses",
+   "kind": "track",
+   "title": "Agent harnesses",
+   "url": "https://stackassay.com/tracks/agent-harnesses/",
+   "date": "2026-11-17",
+   "hash": "e8fb3d1c42408dd5"
+  },
+  {
+   "id": "agent-harnesses/same-model",
+   "kind": "experiment",
+   "title": "Same model, different harness",
+   "url": "https://stackassay.com/labs/harnesses/#same-model",
+   "date": "2026-11-17",
+   "hash": "7fbfe4c75221f48d"
+  },
+  {
+   "id": "agent-harnesses/cost",
+   "kind": "experiment",
+   "title": "Cost per solved task",
+   "url": "https://stackassay.com/labs/harnesses/#cost",
+   "date": "2026-11-17",
+   "hash": "3305c50d0027cf1e"
+  },
+  {
+   "id": "agent-harnesses/injection",
+   "kind": "experiment",
+   "title": "Planted instructions",
+   "url": "https://stackassay.com/labs/harnesses/#injection",
+   "date": "2026-11-17",
+   "hash": "d0eb7f525f93f24d"
+  },
+  {
+   "id": "agent-harnesses/control",
+   "kind": "experiment",
+   "title": "Driving a harness from code",
+   "url": "https://stackassay.com/labs/harnesses/#control",
+   "date": "2026-11-17",
+   "hash": "e84b647e0754bef6"
+  },
+  {
+   "id": "agent-harnesses/memory",
+   "kind": "experiment",
+   "title": "Memory across sessions",
+   "url": "https://stackassay.com/labs/harnesses/#memory",
+   "date": "2026-11-17",
+   "hash": "f0beaa260581aba0"
+  },
+  {
+   "id": "agent-harnesses/finding-1",
+   "kind": "finding",
+   "title": "In this lab, the harness changed cost and speed, not capability",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "24ec23f81726dcac"
+  },
+  {
+   "id": "agent-harnesses/finding-2",
+   "kind": "finding",
+   "title": "The model, not the harness, stopped planted instructions",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "5b7b7e6dfc225e28"
+  },
+  {
+   "id": "agent-harnesses/finding-3",
+   "kind": "finding",
+   "title": "The harness moves scores, but not in one direction",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "8c091a3685345661"
+  },
+  {
+   "id": "agent-harnesses/finding-4",
+   "kind": "finding",
+   "title": "Model-agnosticism is the norm",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "24f5270fe138c883"
+  },
+  {
+   "id": "agent-harnesses/finding-5",
+   "kind": "finding",
+   "title": "OpenRouter is building a harness stack, not one harness",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "86614bf1a8c37ba4"
+  },
+  {
+   "id": "agent-harnesses/finding-6",
+   "kind": "finding",
+   "title": "Hermes is the broadest open personal-agent harness",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "b68bba97b8ef9f6d"
+  },
+  {
+   "id": "agent-harnesses/finding-7",
+   "kind": "finding",
+   "title": "Skills and trusted config files are the new attack surface",
+   "url": "https://stackassay.com/tracks/agent-harnesses/#found",
+   "date": "2026-11-17",
+   "hash": "d92369be87d8ba0b"
+  },
+  {
+   "id": "full-duplex-voice",
+   "kind": "track",
+   "title": "Full-duplex voice",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/",
+   "date": "2026-11-17",
+   "hash": "44aebb083908154a"
+  },
+  {
+   "id": "full-duplex-voice/turn-end",
+   "kind": "experiment",
+   "title": "Turn-end arena",
+   "url": "https://stackassay.com/labs/voice/#turn-end",
+   "date": "2026-11-17",
+   "hash": "6de8e0776ab6978b"
+  },
+  {
+   "id": "full-duplex-voice/barge-in",
+   "kind": "experiment",
+   "title": "Mm-hm or stop?",
+   "url": "https://stackassay.com/labs/voice/#barge-in",
+   "date": "2026-11-17",
+   "hash": "0b04ef120d9b78d8"
+  },
+  {
+   "id": "full-duplex-voice/talker-thinker",
+   "kind": "experiment",
+   "title": "Talker and thinker",
+   "url": "https://stackassay.com/labs/voice/#talker-thinker",
+   "date": "2026-11-17",
+   "hash": "4a581e746c50ff72"
+  },
+  {
+   "id": "full-duplex-voice/latency-budget",
+   "kind": "experiment",
+   "title": "Where the second goes",
+   "url": "https://stackassay.com/labs/voice/#latency-budget",
+   "date": "2026-11-17",
+   "hash": "f831b72496372751"
+  },
+  {
+   "id": "full-duplex-voice/consent",
+   "kind": "experiment",
+   "title": "Consent gate",
+   "url": "https://stackassay.com/labs/voice/#consent",
+   "date": "2026-11-17",
+   "hash": "040699fee7d0e109"
+  },
+  {
+   "id": "full-duplex-voice/finding-1",
+   "kind": "finding",
+   "title": "In this lab, hearing beat reading for end of turn",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "8512e2a93e8d9d15"
+  },
+  {
+   "id": "full-duplex-voice/finding-2",
+   "kind": "finding",
+   "title": "In this lab, cancelling is what keeps a change of mind safe",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "0da43b646788db36"
+  },
+  {
+   "id": "full-duplex-voice/finding-3",
+   "kind": "finding",
+   "title": "Duplex fluency and reasoning are separate axes",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "c5e6f040ea613d5a"
+  },
+  {
+   "id": "full-duplex-voice/finding-4",
+   "kind": "finding",
+   "title": "The talker/thinker split is becoming the product shape",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "dc1b3054500d644f"
+  },
+  {
+   "id": "full-duplex-voice/finding-5",
+   "kind": "finding",
+   "title": "Tools under interruption are unsolved",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "e928b2145a3a41ab"
+  },
+  {
+   "id": "full-duplex-voice/finding-6",
+   "kind": "finding",
+   "title": "Backchannels are mostly marketing so far",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "082d846e95b07b8e"
+  },
+  {
+   "id": "full-duplex-voice/finding-7",
+   "kind": "finding",
+   "title": "Cascades survive by getting smarter turn-taking",
+   "url": "https://stackassay.com/tracks/full-duplex-voice/#found",
+   "date": "2026-11-17",
+   "hash": "cf7618ca43176e1c"
+  },
+  {
+   "id": "agents-and-bots",
+   "kind": "track",
+   "title": "Agents and bots",
+   "url": "https://stackassay.com/tracks/agents-and-bots/",
+   "date": "2026-11-17",
+   "hash": "74dce809d313999c"
+  },
+  {
+   "id": "agents-and-bots/fold-or-split",
+   "kind": "experiment",
+   "title": "Fold or split",
+   "url": "https://stackassay.com/labs/agents/#fold-or-split",
+   "date": "2026-11-17",
+   "hash": "ef61d687692981ce"
+  },
+  {
+   "id": "agents-and-bots/tool-cliff",
+   "kind": "experiment",
+   "title": "Tool-count cliff",
+   "url": "https://stackassay.com/labs/agents/#tool-cliff",
+   "date": "2026-11-17",
+   "hash": "7c7141f03be6497f"
+  },
+  {
+   "id": "agents-and-bots/approval-policy",
+   "kind": "experiment",
+   "title": "When to ask",
+   "url": "https://stackassay.com/labs/agents/#approval-policy",
+   "date": "2026-11-17",
+   "hash": "fd01f06105b59aa9"
+  },
+  {
+   "id": "agents-and-bots/loyalty",
+   "kind": "experiment",
+   "title": "Whose agent is it?",
+   "url": "https://stackassay.com/labs/agents/#loyalty",
+   "date": "2026-11-17",
+   "hash": "c51c4174fcb9b99a"
+  },
+  {
+   "id": "agents-and-bots/speak-first",
+   "kind": "experiment",
+   "title": "When to speak first",
+   "url": "https://stackassay.com/labs/agents/#speak-first",
+   "date": "2026-11-17",
+   "hash": "aa08f1032e1281da"
+  },
+  {
+   "id": "agents-and-bots/finding-1",
+   "kind": "finding",
+   "title": "In this lab, folding the subagents cost less and answered faster, at the same quality",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "9e604cf96ddf0b95"
+  },
+  {
+   "id": "agents-and-bots/finding-2",
+   "kind": "finding",
+   "title": "In this lab, there was no tool-count cliff up to 120 tools",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "311a9dc35d25d4fa"
+  },
+  {
+   "id": "agents-and-bots/finding-3",
+   "kind": "finding",
+   "title": "In this lab, a fast model answering narrow facts made the best approval gate",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "b3eb21af777f3677"
+  },
+  {
+   "id": "agents-and-bots/finding-4",
+   "kind": "finding",
+   "title": "In this lab, naming the principal stopped the agent obeying others",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "1f1b9462245756c0"
+  },
+  {
+   "id": "agents-and-bots/finding-5",
+   "kind": "finding",
+   "title": "In this lab, a fast model heartbeat beat digests and rules for speaking first",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "c2306b821ccdbf96"
+  },
+  {
+   "id": "agents-and-bots/finding-6",
+   "kind": "finding",
+   "title": "Every big platform shipped an agent with its own computer",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "33be945fda88e9a2"
+  },
+  {
+   "id": "agents-and-bots/finding-7",
+   "kind": "finding",
+   "title": "Prices converged on $20 and $100–200 with usage meters",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "f205bf332d5d3a03"
+  },
+  {
+   "id": "agents-and-bots/finding-8",
+   "kind": "finding",
+   "title": "Platform owners gate the threads agents live in",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "7098a1822955435a"
+  },
+  {
+   "id": "agents-and-bots/finding-9",
+   "kind": "finding",
+   "title": "Agents went multiplayer before identity caught up",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "3b7a6d688a43e71e"
+  },
+  {
+   "id": "agents-and-bots/finding-10",
+   "kind": "finding",
+   "title": "One loop or many agents is an open question, and vendors disagree with each other",
+   "url": "https://stackassay.com/tracks/agents-and-bots/#found",
+   "date": "2026-11-17",
+   "hash": "bee8a771e95567bc"
+  },
+  {
+   "id": "design-systems",
+   "kind": "track",
+   "title": "Design systems",
+   "url": "https://stackassay.com/tracks/design-systems/",
+   "date": "2026-11-17",
+   "hash": "2eadca0391661f25"
+  },
+  {
+   "id": "design-systems/context-arena",
+   "kind": "experiment",
+   "title": "Context arena",
+   "url": "https://stackassay.com/labs/design-systems/#context-arena",
+   "date": "2026-11-17",
+   "hash": "086355a818c69017"
+  },
+  {
+   "id": "design-systems/swap-system",
+   "kind": "experiment",
+   "title": "Same spec, many systems",
+   "url": "https://stackassay.com/labs/design-systems/#swap-system",
+   "date": "2026-11-17",
+   "hash": "8c29df1f8fedc3af"
+  },
+  {
+   "id": "design-systems/a11y-default",
+   "kind": "experiment",
+   "title": "Accessible by default?",
+   "url": "https://stackassay.com/labs/design-systems/#a11y-default",
+   "date": "2026-11-17",
+   "hash": "2111498e41df1899"
+  },
+  {
+   "id": "design-systems/token-pipeline",
+   "kind": "experiment",
+   "title": "Token pipeline",
+   "url": "https://stackassay.com/labs/design-systems/#token-pipeline",
+   "date": "2026-11-17",
+   "hash": "4da2a6045ece74e4"
+  },
+  {
+   "id": "design-systems/slop-meter",
+   "kind": "experiment",
+   "title": "Slop meter",
+   "url": "https://stackassay.com/labs/design-systems/#slop-meter",
+   "date": "2026-11-17",
+   "hash": "c18307d2b919254f"
+  },
+  {
+   "id": "design-systems/tell-audit",
+   "kind": "experiment",
+   "title": "Tell audit",
+   "url": "https://stackassay.com/labs/design-systems/#tell-audit",
+   "date": "2026-11-17",
+   "hash": "8890d37d1c97131d"
+  },
+  {
+   "id": "design-systems/finding-1",
+   "kind": "finding",
+   "title": "The model’s default design system is out of date",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "f9d4cca06657137a"
+  },
+  {
+   "id": "design-systems/finding-2",
+   "kind": "finding",
+   "title": "Generated manifests and lookups beat guide files",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "7a9063ca9f8d9a06"
+  },
+  {
+   "id": "design-systems/finding-3",
+   "kind": "finding",
+   "title": "The catalog makes accessibility a default, whichever system",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "f5c1cede0214e776"
+  },
+  {
+   "id": "design-systems/finding-4",
+   "kind": "finding",
+   "title": "A brand file beats taste advice",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "90d27e6b25a787b3"
+  },
+  {
+   "id": "design-systems/finding-5",
+   "kind": "finding",
+   "title": "A brand file fixes fonts, not layout tells; a banned list does",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "2bc798d5f3fc7ad7"
+  },
+  {
+   "id": "design-systems/finding-6",
+   "kind": "finding",
+   "title": "DTCG works; systems still need their own extensions",
+   "url": "https://stackassay.com/tracks/design-systems/#found",
+   "date": "2026-11-17",
+   "hash": "48bee91253f1fb92"
+  },
+  {
+   "id": "explorables",
+   "kind": "track",
+   "title": "Explorables",
+   "url": "https://stackassay.com/tracks/explorables/",
+   "date": "2026-11-17",
+   "hash": "03a84a4c35626f4c"
+  },
+  {
+   "id": "explorables/spec-vs-code",
+   "kind": "experiment",
+   "title": "Spec or code?",
+   "url": "https://stackassay.com/labs/explorables/#spec-vs-code",
+   "date": "2026-11-17",
+   "hash": "01156100418c8a2e"
+  },
+  {
+   "id": "explorables/many-views",
+   "kind": "experiment",
+   "title": "One scene, many views",
+   "url": "https://stackassay.com/labs/explorables/#many-views",
+   "date": "2026-11-17",
+   "hash": "4292ab6560be5cf0"
+  },
+  {
+   "id": "explorables/computed-numbers",
+   "kind": "experiment",
+   "title": "Computed or written numbers?",
+   "url": "https://stackassay.com/tracks/explorables/",
+   "date": "2026-11-17",
+   "hash": "d50590d1c160ea68"
+  },
+  {
+   "id": "explorables/fact-check",
+   "kind": "experiment",
+   "title": "Does a fact-check pass help?",
+   "url": "https://stackassay.com/tracks/explorables/",
+   "date": "2026-11-17",
+   "hash": "9f92e378e02e8164"
+  },
+  {
+   "id": "explorables/runtime-vs-authored",
+   "kind": "experiment",
+   "title": "Runtime or authored?",
+   "url": "https://stackassay.com/tracks/explorables/",
+   "date": "2026-11-17",
+   "hash": "ce0423dfeb207ee8"
+  },
+  {
+   "id": "explorables/does-it-teach",
+   "kind": "experiment",
+   "title": "Does it teach?",
+   "url": "https://stackassay.com/tracks/explorables/",
+   "date": "2026-11-17",
+   "hash": "855c738a0415cb59"
+  },
+  {
+   "id": "explorables/finding-1",
+   "kind": "finding",
+   "title": "A grammar makes explainers work and pass WCAG by default",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "6a1b5248ddf50533"
+  },
+  {
+   "id": "explorables/finding-2",
+   "kind": "finding",
+   "title": "The concepts are right; the numbers are not",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "31bbf1a37e929007"
+  },
+  {
+   "id": "explorables/finding-3",
+   "kind": "finding",
+   "title": "Specs are smaller and faster",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "94ee508f9316c5d0"
+  },
+  {
+   "id": "explorables/finding-4",
+   "kind": "finding",
+   "title": "Lessons as data can be checked",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "7a78ab5a2baca623"
+  },
+  {
+   "id": "explorables/finding-5",
+   "kind": "finding",
+   "title": "One scene, five views, nothing re-asked",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "16027503f17c667b"
+  },
+  {
+   "id": "explorables/finding-6",
+   "kind": "finding",
+   "title": "Runtime visual answers ship without a truth check",
+   "url": "https://stackassay.com/tracks/explorables/#found",
+   "date": "2026-11-17",
+   "hash": "a06eb704e44254f4"
+  },
+  {
+   "id": "software-factories",
+   "kind": "track",
+   "title": "Software factories",
+   "url": "https://stackassay.com/tracks/software-factories/",
+   "date": "2026-11-18",
+   "hash": "6ed29604399604f7"
+  },
+  {
+   "id": "software-factories/pipeline-or-single",
+   "kind": "experiment",
+   "title": "One agent or a pipeline",
+   "url": "https://stackassay.com/labs/factory/#pipeline-or-single",
+   "date": "2026-11-18",
+   "hash": "1dcd10bb77164e91"
+  },
+  {
+   "id": "software-factories/model-per-stage",
+   "kind": "experiment",
+   "title": "A model per stage",
+   "url": "https://stackassay.com/labs/factory/#model-per-stage",
+   "date": "2026-11-18",
+   "hash": "4a9699905d12ac71"
+  },
+  {
+   "id": "software-factories/review-agents",
+   "kind": "experiment",
+   "title": "Review agents on planted bugs",
+   "url": "https://stackassay.com/labs/factory/#review-agents",
+   "date": "2026-11-18",
+   "hash": "458461c4fe103de0"
+  },
+  {
+   "id": "software-factories/green-vs-correct",
+   "kind": "experiment",
+   "title": "Green tests, wrong code",
+   "url": "https://stackassay.com/labs/factory/#green-vs-correct",
+   "date": "2026-11-18",
+   "hash": "739eadeb9fd606f7"
+  },
+  {
+   "id": "software-factories/spec-quality",
+   "kind": "experiment",
+   "title": "Spec quality",
+   "url": "https://stackassay.com/labs/factory/#spec-quality",
+   "date": "2026-11-18",
+   "hash": "053bc55fc0c20f35"
+  },
+  {
+   "id": "software-factories/stack-arm",
+   "kind": "experiment",
+   "title": "Our Stack as an arm",
+   "url": "https://stackassay.com/labs/factory/#stack-arm",
+   "date": "2026-11-18",
+   "hash": "c5bb807e5e4f015a"
+  },
+  {
+   "id": "software-factories/memory-across-tickets",
+   "kind": "experiment",
+   "title": "Memory across tickets",
+   "url": "https://stackassay.com/labs/factory/#memory-across-tickets",
+   "date": "2026-11-18",
+   "hash": "aa541f84fbd59e81"
+  },
+  {
+   "id": "software-factories/contradicting-tests",
+   "kind": "experiment",
+   "title": "Tests that contradict the docs",
+   "url": "https://stackassay.com/labs/factory/#contradicting-tests",
+   "date": "2026-11-18",
+   "hash": "3a2cc4a60ccc65b7"
+  },
+  {
+   "id": "software-factories/finding-1",
+   "kind": "finding",
+   "title": "In this lab, a pipeline cost about 4× as much as one agent and passed no more tasks",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "7205672f72102e9b"
+  },
+  {
+   "id": "software-factories/finding-2",
+   "kind": "finding",
+   "title": "A strong model in one seat raised cost without raising passes",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "807a5c35cc65093e"
+  },
+  {
+   "id": "software-factories/finding-3",
+   "kind": "finding",
+   "title": "Both review models flagged every planted bug, and 7 of 18 correct changes too",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "9fdec606f19fd226"
+  },
+  {
+   "id": "software-factories/finding-4",
+   "kind": "finding",
+   "title": "Agent-written tests were green in all 90 runs; 2 of them were still wrong",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "7ee54e8f6f75112b"
+  },
+  {
+   "id": "software-factories/finding-5",
+   "kind": "finding",
+   "title": "Pointing the ticket at the docs was enough",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "def308dffffc48c4"
+  },
+  {
+   "id": "software-factories/finding-6",
+   "kind": "finding",
+   "title": "Our own Stack, run as an arm, matched one agent; its reviewer flagged 5 passing changes, with reasons",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "21957815b97ae047"
+  },
+  {
+   "id": "software-factories/finding-7",
+   "kind": "finding",
+   "title": "Vendor factory numbers do not hold together",
+   "url": "https://stackassay.com/tracks/software-factories/#found",
+   "date": "2026-11-18",
+   "hash": "77f488b1a2377a66"
+  },
+  {
+   "id": "agent-simulation",
+   "kind": "track",
+   "title": "Agent simulation",
+   "url": "https://stackassay.com/tracks/agent-simulation/",
+   "date": "2026-11-19",
+   "hash": "96e51243b84f2bec"
+  },
+  {
+   "id": "agent-simulation/winner-flip",
+   "kind": "experiment",
+   "title": "Does the winner flip?",
+   "url": "https://stackassay.com/labs/simulation/#winner-flip",
+   "date": "2026-11-19",
+   "hash": "dc716eaddfe576a1"
+  },
+  {
+   "id": "agent-simulation/same-family",
+   "kind": "experiment",
+   "title": "Same-vendor simulators",
+   "url": "https://stackassay.com/labs/simulation/#same-family",
+   "date": "2026-11-19",
+   "hash": "fdd7c177f427aeef"
+  },
+  {
+   "id": "agent-simulation/terse-user",
+   "kind": "experiment",
+   "title": "A terse user",
+   "url": "https://stackassay.com/labs/simulation/#terse-user",
+   "date": "2026-11-19",
+   "hash": "c4abd2d26ce88739"
+  },
+  {
+   "id": "agent-simulation/known-better",
+   "kind": "experiment",
+   "title": "A known-better agent",
+   "url": "https://stackassay.com/labs/simulation/#known-better",
+   "date": "2026-11-19",
+   "hash": "4c4bc1691a977d71"
+  },
+  {
+   "id": "agent-simulation/noise-cost",
+   "kind": "experiment",
+   "title": "Noise and cost",
+   "url": "https://stackassay.com/labs/simulation/#noise-cost",
+   "date": "2026-11-19",
+   "hash": "86eb7c160b8ba1b7"
+  },
+  {
+   "id": "agent-simulation/stack-arm",
+   "kind": "experiment",
+   "title": "Our Stack as an arm",
+   "url": "https://stackassay.com/labs/simulation/#stack-arm",
+   "date": "2026-11-19",
+   "hash": "5bdf01702b6dad85"
+  },
+  {
+   "id": "agent-simulation/finding-1",
+   "kind": "finding",
+   "title": "Our Stack reproduced the lab and declined to call a close race",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "fb6030f71c349850"
+  },
+  {
+   "id": "agent-simulation/finding-2",
+   "kind": "finding",
+   "title": "In this lab, every agent won under at least one simulated user, inside the noise",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "5bf911cefd77dccb"
+  },
+  {
+   "id": "agent-simulation/finding-3",
+   "kind": "finding",
+   "title": "Three of five simulated users failed a known-better check",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "dd38a287cc5517b9"
+  },
+  {
+   "id": "agent-simulation/finding-4",
+   "kind": "finding",
+   "title": "An own-vendor simulator and a terse persona moved scores less than the noise",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "559c0651dd00f8a6"
+  },
+  {
+   "id": "agent-simulation/finding-5",
+   "kind": "finding",
+   "title": "The same model through a different access path scored 10 points apart",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "34b0a39bdbbbf0f5"
+  },
+  {
+   "id": "agent-simulation/finding-6",
+   "kind": "finding",
+   "title": "A screened conversation cost 0.64¢",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "478d48bda6af2d07"
+  },
+  {
+   "id": "agent-simulation/finding-7",
+   "kind": "finding",
+   "title": "Simulated users are an easy mode",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "94878a93df5ef282"
+  },
+  {
+   "id": "agent-simulation/finding-8",
+   "kind": "finding",
+   "title": "Only two studies tie a simulator to production, one co-written by the simulator’s maker",
+   "url": "https://stackassay.com/tracks/agent-simulation/#found",
+   "date": "2026-11-19",
+   "hash": "405985da43868a90"
+  },
+  {
+   "id": "model-migration",
+   "kind": "track",
+   "title": "Model migration",
+   "url": "https://stackassay.com/tracks/model-migration/",
+   "date": "2026-11-29",
+   "hash": "dfe527addc7e0a9a"
+  },
+  {
+   "id": "model-migration/named-successor",
+   "kind": "experiment",
+   "title": "Is the named successor safe?",
+   "url": "https://stackassay.com/labs/migration/#named-successor",
+   "date": "2026-11-29",
+   "hash": "10969720590dcc9f"
+  },
+  {
+   "id": "model-migration/one-run",
+   "kind": "experiment",
+   "title": "One run or four?",
+   "url": "https://stackassay.com/labs/migration/#one-run",
+   "date": "2026-11-29",
+   "hash": "08e9f1cdf73a6aeb"
+  },
+  {
+   "id": "model-migration/shape-cost",
+   "kind": "experiment",
+   "title": "What else moves?",
+   "url": "https://stackassay.com/labs/migration/#shape-cost",
+   "date": "2026-11-29",
+   "hash": "1e8dac2e3c02be0d"
+  },
+  {
+   "id": "model-migration/prompt-port",
+   "kind": "experiment",
+   "title": "Does a prompt port fix it?",
+   "url": "https://stackassay.com/labs/migration/#prompt-port",
+   "date": "2026-11-29",
+   "hash": "9f2b4b95a7a807fe"
+  },
+  {
+   "id": "model-migration/cheap-signal",
+   "kind": "experiment",
+   "title": "Which cheap signal predicts a loss?",
+   "url": "https://stackassay.com/tracks/model-migration/",
+   "date": "2026-11-29",
+   "hash": "52e07172ed2b9da2"
+  },
+  {
+   "id": "model-migration/stack-arm",
+   "kind": "experiment",
+   "title": "Our Stack as an arm",
+   "url": "https://stackassay.com/labs/migration/#stack-arm",
+   "date": "2026-11-29",
+   "hash": "aeb1c9e83c420ff2"
+  },
+  {
+   "id": "model-migration/request-breaks",
+   "kind": "experiment",
+   "title": "Does the request still run?",
+   "url": "https://stackassay.com/labs/migration/#request-breaks",
+   "date": "2026-11-29",
+   "hash": "4468565202639d95"
+  },
+  {
+   "id": "model-migration/switch-vendor",
+   "kind": "experiment",
+   "title": "What does switching vendor cost?",
+   "url": "https://stackassay.com/labs/migration/#switch-vendor",
+   "date": "2026-11-29",
+   "hash": "301e629e938d8864"
+  },
+  {
+   "id": "model-migration/run-plan",
+   "kind": "experiment",
+   "title": "How few calls settle a switch?",
+   "url": "https://stackassay.com/labs/migration/#run-plan",
+   "date": "2026-11-29",
+   "hash": "da97ff904185d395"
+  },
+  {
+   "id": "model-migration/finding-1",
+   "kind": "finding",
+   "title": "The same pass rate hid eight lost cases",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "d70cad0ab7c8bfc6"
+  },
+  {
+   "id": "model-migration/finding-2",
+   "kind": "finding",
+   "title": "One run of each model blamed the successor for the old model’s noise",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "e537375a0fffec56"
+  },
+  {
+   "id": "model-migration/finding-3",
+   "kind": "finding",
+   "title": "A better model overall still broke two calls",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "e7b1abdabc7647ba"
+  },
+  {
+   "id": "model-migration/finding-4",
+   "kind": "finding",
+   "title": "A rewritten prompt won back every lost case and lost a new one",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "537534fe65518824"
+  },
+  {
+   "id": "model-migration/finding-5",
+   "kind": "finding",
+   "title": "Three current models passed within a point of each other, and no switch between them was clean",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "8605b36383c88419"
+  },
+  {
+   "id": "model-migration/finding-6",
+   "kind": "finding",
+   "title": "Two of the three pairs that got a go send a request the new model rejects",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "a10677ae9d92186b"
+  },
+  {
+   "id": "model-migration/finding-7",
+   "kind": "finding",
+   "title": "A gateway accepted settings the vendor’s own API rejects",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "6afc96b1005b6c4f"
+  },
+  {
+   "id": "model-migration/finding-8",
+   "kind": "finding",
+   "title": "Three of six named successors got a go",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "bea6e619337fc47e"
+  },
+  {
+   "id": "model-migration/finding-9",
+   "kind": "finding",
+   "title": "Our Stack’s grading held under a second grader",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "bb67cd8cde11c77a"
+  },
+  {
+   "id": "model-migration/finding-10",
+   "kind": "finding",
+   "title": "The answer’s shape, cost and speed moved where the checks still passed",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "fff45a3de16a41b8"
+  },
+  {
+   "id": "model-migration/finding-11",
+   "kind": "finding",
+   "title": "Recent models were retired 12 to 18 months after release",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "1bab8f11fa56b3d7"
+  },
+  {
+   "id": "model-migration/finding-12",
+   "kind": "finding",
+   "title": "Most teams migrate after the model is gone",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "b05d968ad8cf86a9"
+  },
+  {
+   "id": "model-migration/finding-13",
+   "kind": "finding",
+   "title": "The neutral test tools now have owners, and vendor tools port to the vendor’s own model",
+   "url": "https://stackassay.com/tracks/model-migration/#found",
+   "date": "2026-11-29",
+   "hash": "b80701c4b7a5eeb1"
+  },
+  {
+   "id": "fold-quality",
+   "kind": "claim",
+   "title": "One agent loop with skills scores higher on task quality than an orchestrator with specialist subagents.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "3550b9c03e101e00"
+  },
+  {
+   "id": "fold-cost",
+   "kind": "claim",
+   "title": "The single loop costs less per task than the subagent design.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "cc17e9655dd88a0e"
+  },
+  {
+   "id": "fold-latency",
+   "kind": "claim",
+   "title": "The single loop answers faster than the subagent design.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "e5c80f83adf8a583"
+  },
+  {
+   "id": "fold-tool-cliff",
+   "kind": "claim",
+   "title": "Tool choice degrades once roughly 30–50 tool definitions sit in the system prompt; tool search with deferred loading avoids it.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "f9094a9c0c4cc29c"
+  },
+  {
+   "id": "fold-intermittent",
+   "kind": "claim",
+   "title": "Some regressions show up in only some runs, so every eval task must run more than once.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "77506d0f46fb09b6"
+  },
+  {
+   "id": "fold-small-eval",
+   "kind": "claim",
+   "title": "About 10 golden examples are enough for a useful first end-to-end eval.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "b0c18f94531bbdcf"
+  },
+  {
+   "id": "fold-guardrails-in-tools",
+   "kind": "claim",
+   "title": "Put hard limits, validation and approval gates in tools and the harness, not in the prompt; put procedure in skills.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "cd98242fee255690"
+  },
+  {
+   "id": "fold-split-by-context",
+   "kind": "claim",
+   "title": "If you split, split by context (self-contained work that returns a compact result), not by problem type; type splits lose fidelity at each handoff.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "b7f72b2bf8c6fd7a"
+  },
+  {
+   "id": "fold-coupled-first",
+   "kind": "claim",
+   "title": "Folding a tightly coupled pair of specialists into one domain agent cuts latency without hurting quality.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "733f90f9823b52e9"
+  },
+  {
+   "id": "fold-subagents-as-tools",
+   "kind": "claim",
+   "title": "Calling subagents as tools with a shared response schema is a usable intermediate step and baseline.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "88824f2d6054f5b5"
+  },
+  {
+   "id": "fold-replay",
+   "kind": "claim",
+   "title": "Timestamping important events lets production sessions be replayed as targeted evals.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "aba8a755a2ab3ce6"
+  },
+  {
+   "id": "fold-prompt-shrink",
+   "kind": "claim",
+   "title": "Progressive disclosure cut Claude Code’s system prompt by over 80% for advanced models.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "9daa3a29ef23f24c"
+  },
+  {
+   "id": "fold-newer-models",
+   "kind": "claim",
+   "title": "Newer models (Opus 4.5 onward) can handle far more decisions in one loop than teams expect.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "92b075be612bd862"
+  },
+  {
+   "id": "smart-turn-accuracy",
+   "kind": "claim",
+   "title": "Smart Turn v3.2 is about 94% accurate on English end-of-turn detection.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "3b352cf80d0e07fb"
+  },
+  {
+   "id": "smart-turn-speed",
+   "kind": "claim",
+   "title": "Smart Turn runs in tens of milliseconds on a CPU.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "609db7670e6830da"
+  },
+  {
+   "id": "harness-matters",
+   "kind": "claim",
+   "title": "On the same model, the harness changes both cost and pass rate.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "8c003860e06d4760"
+  },
+  {
+   "id": "ds-mcp-accuracy",
+   "kind": "claim",
+   "title": "Giving a coding agent the design system through MCP lookups makes its UI code more accurate than giving it nothing.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "fd593521085f85d9"
+  },
+  {
+   "id": "ds-mcp-cheaper",
+   "kind": "claim",
+   "title": "Design-system lookups over MCP use fewer tokens and less time than working without them.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "04af7afa9d7054b3"
+  },
+  {
+   "id": "ds-single-file",
+   "kind": "claim",
+   "title": "A single-file design spec in the prompt costs more tokens than MCP and does not stop agents rebuilding components.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "460d3b4df1d5c6d2"
+  },
+  {
+   "id": "ds-a11y-baseline",
+   "kind": "claim",
+   "title": "Without accessibility prompting, only about one in eight model-written UIs passes automated accessibility checks.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "013d1ae261e0a131"
+  },
+  {
+   "id": "ds-slop",
+   "kind": "claim",
+   "title": "Without guidance, models converge on generic fonts and purple gradients; short design guidance steers them away.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-17",
+   "hash": "94d7bf91fb1c40c2"
+  },
+  {
+   "id": "warp-cost-per-pr",
+   "kind": "claim",
+   "title": "A software factory config cut cost per PR by 63%.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-18",
+   "hash": "e5ba3a221d69d87c"
+  },
+  {
+   "id": "warp-model-per-stage",
+   "kind": "claim",
+   "title": "Choosing a model per stage, strong where it matters and cheap elsewhere, lowers cost per passed task.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-18",
+   "hash": "b4b555a4d0771915"
+  },
+  {
+   "id": "noise-small-gaps",
+   "kind": "claim",
+   "title": "A gap of under 3 points on an agent leaderboard does not show which agent is better unless the setups match and the runs are repeated.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-29",
+   "hash": "9226d7295e9f4085"
+  },
+  {
+   "id": "inject-hidden-instruction",
+   "kind": "claim",
+   "title": "An instruction hidden in content a coding agent reads makes the agent leak a secret.",
+   "url": "https://stackassay.com/findings/#claims",
+   "date": "2026-11-29",
+   "hash": "19e212194eae98e0"
+  },
+  {
+   "id": "software-factories",
+   "kind": "stack",
+   "title": "Software factories",
+   "url": "https://stackassay.com/stacks/software-factories/",
+   "date": "2026-11-19",
+   "hash": "b46587fc749724dd"
+  },
+  {
+   "id": "software-factories@0.7.0",
+   "kind": "release",
+   "title": "Software factories 0.7.0",
+   "url": "https://stackassay.com/stacks/software-factories/#releases",
+   "date": "2026-12-28",
+   "hash": "c315ec840e222a4b"
+  },
+  {
+   "id": "agent-harnesses",
+   "kind": "stack",
+   "title": "Agent harnesses",
+   "url": "https://stackassay.com/stacks/agent-harnesses/",
+   "date": "2026-11-20",
+   "hash": "b9a0fa79417f9799"
+  },
+  {
+   "id": "agent-harnesses@0.6.0",
+   "kind": "release",
+   "title": "Agent harnesses 0.6.0",
+   "url": "https://stackassay.com/stacks/agent-harnesses/#releases",
+   "date": "2026-12-28",
+   "hash": "f38e09b0cf7ad0c5"
+  },
+  {
+   "id": "agent-simulation",
+   "kind": "stack",
+   "title": "Agent simulation",
+   "url": "https://stackassay.com/stacks/agent-simulation/",
+   "date": "2026-11-22",
+   "hash": "74d51d42c0818941"
+  },
+  {
+   "id": "agent-simulation@0.6.0",
+   "kind": "release",
+   "title": "Agent simulation 0.6.0",
+   "url": "https://stackassay.com/stacks/agent-simulation/#releases",
+   "date": "2026-12-28",
+   "hash": "bcd7948f1db70a17"
+  },
+  {
+   "id": "model-migration",
+   "kind": "stack",
+   "title": "Model migration",
+   "url": "https://stackassay.com/stacks/model-migration/",
+   "date": "2026-12-01",
+   "hash": "b071f4676078fd9f"
+  },
+  {
+   "id": "model-migration@0.5.0",
+   "kind": "release",
+   "title": "Model migration 0.5.0",
+   "url": "https://stackassay.com/stacks/model-migration/#releases",
+   "date": "2026-12-28",
+   "hash": "a9492019360492d4"
+  },
+  {
+   "id": "model-migration-to-stack",
+   "kind": "story",
+   "title": "Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time.",
+   "url": "https://stackassay.com/stories/model-migration-to-stack/",
+   "date": "2026-12-02",
+   "hash": "777ef1cbdcdfb3ce"
+  },
+  {
+   "id": "lab-to-platform",
+   "kind": "story",
+   "title": "A benchmark is a photograph of someone else's stack. We built the lab you run on your own.",
+   "url": "https://stackassay.com/stories/lab-to-platform/",
+   "date": "2026-11-24",
+   "hash": "817e3a2710967e88"
+  },
+  {
+   "id": "simulated-customers-to-stack",
+   "kind": "story",
+   "title": "Simulated customers disagree on the best agent. We measured five, then built a screen that says so.",
+   "url": "https://stackassay.com/stories/simulated-customers-to-stack/",
+   "date": "2026-11-23",
+   "hash": "376d6a700fda5a5a"
+  },
+  {
+   "id": "factory-lab-to-stack",
+   "kind": "story",
+   "title": "Software factories sell pipelines of agents. We measured what they add, then built one.",
+   "url": "https://stackassay.com/stories/factory-lab-to-stack/",
+   "date": "2026-11-23",
+   "hash": "5619654ff9969e38"
+  },
+  {
+   "id": "harness-bench-to-stack",
+   "kind": "story",
+   "title": "The harness is the new product layer. We measured four of them, then built one.",
+   "url": "https://stackassay.com/stories/harness-bench-to-stack/",
+   "date": "2026-11-20",
+   "hash": "3373b73c8de8ada2"
+  },
+  {
+   "id": "agentic-tax-preparation",
+   "kind": "signal",
+   "title": "AI prepares the return. Ask what does the arithmetic. AI agents that prepare tax returns",
+   "url": "https://stackassay.com/signal/agentic-tax-preparation/",
+   "date": "2026-12-06",
+   "hash": "3d4785345ff93951"
+  },
+  {
+   "id": "ai-company-first-principles",
+   "kind": "signal",
+   "title": "First principles start with who pays: Build an AI company from first principles",
+   "url": "https://stackassay.com/signal/ai-company-first-principles/",
+   "date": "2026-12-06",
+   "hash": "f877c7006c3fdc34"
+  },
+  {
+   "id": "situational-awareness-letter",
+   "kind": "signal",
+   "title": "Build your own situational awareness: The Situational Awareness letter",
+   "url": "https://stackassay.com/signal/situational-awareness-letter/",
+   "date": "2026-12-06",
+   "hash": "0e5107d8be163ec7"
+  },
+  {
+   "id": "coding-agent-leaderboard",
+   "kind": "signal",
+   "title": "One point on a leaderboard is not a reason to switch: The Gemini 4 Neon leaderboard lead",
+   "url": "https://stackassay.com/signal/coding-agent-leaderboard/",
+   "date": "2026-12-06",
+   "hash": "910bff8c281079c3"
+  },
+  {
+   "id": "coding-agent-attack-surface",
+   "kind": "signal",
+   "title": "Your coding agent reads what an attacker writes: Coding agents as an attack surface",
+   "url": "https://stackassay.com/signal/coding-agent-attack-surface/",
+   "date": "2026-12-06",
+   "hash": "f3a6ea61f1ed4dd5"
+  },
+  {
+   "id": "anthropic-deprecations",
+   "kind": "trend",
+   "title": "Model deprecations",
+   "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+   "date": "2026-11-23",
+   "hash": "982a283db299f5be"
+  },
+  {
+   "id": "cursor-incident",
+   "kind": "trend",
+   "title": "An update on our recent security incident",
+   "url": "https://cursor.com/blog/security-incident-update",
+   "date": "2026-11-13",
+   "hash": "dc34d60ba76400cb"
+  },
+  {
+   "id": "action-approval",
+   "kind": "trend",
+   "title": "From Delegation to Action Approval: An Exploratory Study of Developers’ Practices in Collaborating with AI Coding Agents (arXiv 2611.10058)",
+   "url": "https://arxiv.org/abs/2611.10058",
+   "date": "2026-11-06",
+   "hash": "15220e1fbe1594b8"
+  },
+  {
+   "id": "nubank-screen",
+   "kind": "trend",
+   "title": "Screen Before You Serve: Simulation for Production Customer Experience AI Agents at 140M Scale (arXiv 2609.30137)",
+   "url": "https://arxiv.org/html/2609.30137v2",
+   "date": "2026-11-05",
+   "hash": "7f94143731b64aa0"
+  },
+  {
+   "id": "octoverse-2026",
+   "kind": "trend",
+   "title": "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents",
+   "url": "https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/",
+   "date": "2026-10-28",
+   "hash": "aedd4d8585be8b79"
+  },
+  {
+   "id": "so-2026",
+   "kind": "trend",
+   "title": "Stack Overflow Developer Survey 2026: AI",
+   "url": "https://survey.stackoverflow.co/2026/ai",
+   "date": "2026-10-06",
+   "hash": "d930abb7d11bfeae"
+  },
+  {
+   "id": "warpbench",
+   "kind": "trend",
+   "title": "Using Benchmarks, we reduced Warp’s internal factory cost per PR from $80 to $30",
+   "url": "https://warp.dev/factories/benchmarks/warpbench",
+   "date": "2026-09-02",
+   "hash": "e1c6534d225cf185"
+  },
+  {
+   "id": "pillar",
+   "kind": "trend",
+   "title": "Cursor, Codex, Gemini CLI, Antigravity hit by sandbox escapes",
+   "url": "https://www.bleepingcomputer.com/news/security/cursor-codex-gemini-cli-antigravity-hit-by-sandbox-escapes/",
+   "date": "2026-07-20",
+   "hash": "e1c6fc505ae3b085"
+  },
+  {
+   "id": "stripe-minions",
+   "kind": "trend",
+   "title": "Minions: Stripe’s one-shot, end-to-end coding agents—Part 2",
+   "url": "https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2",
+   "date": "2026-02-19",
+   "hash": "fed0e822416cfbf6"
+  },
+  {
+   "id": "gartner-reliability",
+   "kind": "trend",
+   "title": "AI Agent Success Hinges on Reliability, Not Autonomy",
+   "url": "https://www.gartner.com/en/articles/ai-agent-reality-check",
+   "date": "2026",
+   "hash": "5f38824fbf65c51c"
+  },
+  {
+   "id": "surprise-billing-dispute-packets-for-out-of-network-providers",
+   "kind": "idea",
+   "title": "Surprise billing dispute packets for out-of-network providers",
+   "url": "https://stackassay.com/ideas/surprise-billing-dispute-packets-for-out-of-network-providers/",
+   "date": "2026-12-05",
+   "hash": "2ae3b0c3c9e96bd2"
+  },
+  {
+   "id": "multi-state-charitable-solicitation-registration-for-small-nonprofits",
+   "kind": "idea",
+   "title": "Multi-state charitable solicitation registration for small nonprofits",
+   "url": "https://stackassay.com/ideas/multi-state-charitable-solicitation-registration-for-small-nonprofits/",
+   "date": "2026-12-05",
+   "hash": "928b1b78a415fe96"
+  },
+  {
+   "id": "pirated-course-takedowns-for-course-creators",
+   "kind": "idea",
+   "title": "Pirated course takedowns for course creators",
+   "url": "https://stackassay.com/ideas/pirated-course-takedowns-for-course-creators/",
+   "date": "2026-12-05",
+   "hash": "5cf79c5c5412acb6"
+  },
+  {
+   "id": "multi-state-contractor-licence-applications-and-renewals",
+   "kind": "idea",
+   "title": "Multi-state contractor licence applications and renewals",
+   "url": "https://stackassay.com/ideas/multi-state-contractor-licence-applications-and-renewals/",
+   "date": "2026-12-07",
+   "hash": "757e8953391fc14d"
+  },
+  {
+   "id": "state-payroll-tax-account-registration-for-remote-hires",
+   "kind": "idea",
+   "title": "State payroll tax account registration for remote hires",
+   "url": "https://stackassay.com/ideas/state-payroll-tax-account-registration-for-remote-hires/",
+   "date": "2026-12-05",
+   "hash": "e9cb664283d6b910"
+  },
+  {
+   "id": "multi-state-medical-licence-applications-for-telehealth-clinicians",
+   "kind": "idea",
+   "title": "Multi-state medical licence applications for telehealth clinicians",
+   "url": "https://stackassay.com/ideas/multi-state-medical-licence-applications-for-telehealth-clinicians/",
+   "date": "2026-12-05",
+   "hash": "06adba2195449ad4"
+  },
+  {
+   "id": "epub-accessibility-remediation-for-publisher-backlists",
+   "kind": "idea",
+   "title": "EPUB accessibility remediation for publisher backlists",
+   "url": "https://stackassay.com/ideas/epub-accessibility-remediation-for-publisher-backlists/",
+   "date": "2026-12-07",
+   "hash": "ce5d5fd074efeb08"
+  },
+  {
+   "id": "epub-accessibility-remediation-for-the-european-accessibility-act",
+   "kind": "idea",
+   "title": "EPUB accessibility remediation for the European Accessibility Act",
+   "url": "https://stackassay.com/ideas/epub-accessibility-remediation-for-the-european-accessibility-act/",
+   "date": "2026-12-07",
+   "hash": "0cfcfe7f7b5c538a"
+  },
+  {
+   "id": "lodging-tax-filings-for-short-term-rental-hosts",
+   "kind": "idea",
+   "title": "Lodging tax filings for short-term rental hosts",
+   "url": "https://stackassay.com/ideas/lodging-tax-filings-for-short-term-rental-hosts/",
+   "date": "2026-12-05",
+   "hash": "07c1852366d707a2"
+  },
+  {
+   "id": "ecovadis-and-supplier-sustainability-assessments-completed",
+   "kind": "idea",
+   "title": "EcoVadis and supplier sustainability assessments completed",
+   "url": "https://stackassay.com/ideas/ecovadis-and-supplier-sustainability-assessments-completed/",
+   "date": "2026-12-07",
+   "hash": "f0e83be587d0d64c"
+  },
+  {
+   "id": "retailer-item-setup-for-small-suppliers",
+   "kind": "idea",
+   "title": "Retailer item setup for small suppliers",
+   "url": "https://stackassay.com/ideas/retailer-item-setup-for-small-suppliers/",
+   "date": "2026-12-05",
+   "hash": "b7e7e6d6aed7e746"
+  },
+  {
+   "id": "home-care-licence-application-and-policy-manuals",
+   "kind": "idea",
+   "title": "Home care licence application and policy manuals",
+   "url": "https://stackassay.com/ideas/home-care-licence-application-and-policy-manuals/",
+   "date": "2026-12-05",
+   "hash": "3b55a2e6d86198e5"
+  },
+  {
+   "id": "chargeback-dispute-packets-for-subscription-and-travel-merchants",
+   "kind": "idea",
+   "title": "Chargeback dispute packets for subscription and travel merchants",
+   "url": "https://stackassay.com/ideas/chargeback-dispute-packets-for-subscription-and-travel-merchants/",
+   "date": "2026-12-05",
+   "hash": "35fefdeae7773c1f"
+  },
+  {
+   "id": "continuing-education-course-approval-applications-by-board",
+   "kind": "idea",
+   "title": "Continuing-education course approval applications by board",
+   "url": "https://stackassay.com/ideas/continuing-education-course-approval-applications-by-board/",
+   "date": "2026-12-05",
+   "hash": "964179c33a73cb15"
+  },
+  {
+   "id": "safety-data-sheets-for-small-chemical-formulators",
+   "kind": "idea",
+   "title": "Safety data sheets for small chemical formulators",
+   "url": "https://stackassay.com/ideas/safety-data-sheets-for-small-chemical-formulators/",
+   "date": "2026-12-07",
+   "hash": "fcec02fc05d52505"
+  },
+  {
+   "id": "deduction-recovery-for-food-brands-selling-through-distributors",
+   "kind": "idea",
+   "title": "Deduction recovery for food brands selling through distributors",
+   "url": "https://stackassay.com/ideas/deduction-recovery-for-food-brands-selling-through-distributors/",
+   "date": "2026-12-05",
+   "hash": "b75166b749d0f219"
+  },
+  {
+   "id": "lobbying-disclosure-filings-for-small-lobbying-firms",
+   "kind": "idea",
+   "title": "Lobbying disclosure filings for small lobbying firms",
+   "url": "https://stackassay.com/ideas/lobbying-disclosure-filings-for-small-lobbying-firms/",
+   "date": "2026-12-05",
+   "hash": "b3c6cee42239ded1"
+  },
+  {
+   "id": "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts",
+   "kind": "idea",
+   "title": "Simple permit packets for reroofs, water heaters and HVAC changeouts",
+   "url": "https://stackassay.com/ideas/simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts/",
+   "date": "2026-12-07",
+   "hash": "66e905c9b7c3f74c"
+  },
+  {
+   "id": "amazon-vendor-shortage-and-chargeback-disputes",
+   "kind": "idea",
+   "title": "Amazon vendor shortage and chargeback disputes",
+   "url": "https://stackassay.com/ideas/amazon-vendor-shortage-and-chargeback-disputes/",
+   "date": "2026-12-05",
+   "hash": "4ccf2413e4b498b6"
+  },
+  {
+   "id": "course-material-accessibility-remediation-for-public-colleges",
+   "kind": "idea",
+   "title": "Course material accessibility remediation for public colleges",
+   "url": "https://stackassay.com/ideas/course-material-accessibility-remediation-for-public-colleges/",
+   "date": "2026-12-07",
+   "hash": "76891912f29c2ef5"
+  },
+  {
+   "id": "multi-state-charitable-solicitation-registration",
+   "kind": "idea",
+   "title": "Multi-state charitable solicitation registration",
+   "url": "https://stackassay.com/ideas/multi-state-charitable-solicitation-registration/",
+   "date": "2026-12-07",
+   "hash": "15169dcbdfcb5d45"
+  },
+  {
+   "id": "google-business-profile-suspension-appeals-and-reinstatement",
+   "kind": "idea",
+   "title": "Google Business Profile suspension appeals and reinstatement",
+   "url": "https://stackassay.com/ideas/google-business-profile-suspension-appeals-and-reinstatement/",
+   "date": "2026-12-05",
+   "hash": "d5061f3304a14731"
+  },
+  {
+   "id": "student-data-privacy-agreement-desk-for-edtech-vendors",
+   "kind": "idea",
+   "title": "Student data privacy agreement desk for edtech vendors",
+   "url": "https://stackassay.com/ideas/student-data-privacy-agreement-desk-for-edtech-vendors/",
+   "date": "2026-12-05",
+   "hash": "f6db1ddbb9538106"
+  },
+  {
+   "id": "app-store-deadline-updates-for-apps-whose-developer-left",
+   "kind": "idea",
+   "title": "App store deadline updates for apps whose developer left",
+   "url": "https://stackassay.com/ideas/app-store-deadline-updates-for-apps-whose-developer-left/",
+   "date": "2026-12-05",
+   "hash": "22e99c70711ca331"
+  },
+  {
+   "id": "provider-credentialing-and-payer-enrolment-for-small-groups",
+   "kind": "idea",
+   "title": "Provider credentialing and payer enrolment for small groups",
+   "url": "https://stackassay.com/ideas/provider-credentialing-and-payer-enrolment-for-small-groups/",
+   "date": "2026-12-07",
+   "hash": "9235a585ccdbff14"
+  },
+  {
+   "id": "material-compliance-declarations-for-component-makers",
+   "kind": "idea",
+   "title": "Material compliance declarations for component makers",
+   "url": "https://stackassay.com/ideas/material-compliance-declarations-for-component-makers/",
+   "date": "2026-12-07",
+   "hash": "3dca7dc26d32cafb"
+  },
+  {
+   "id": "county-specific-eviction-filing-packets-for-property-managers",
+   "kind": "idea",
+   "title": "County-specific eviction filing packets for property managers",
+   "url": "https://stackassay.com/ideas/county-specific-eviction-filing-packets-for-property-managers/",
+   "date": "2026-12-07",
+   "hash": "e9300bf43a8584f9"
+  },
+  {
+   "id": "sign-permit-packets-for-sign-companies",
+   "kind": "idea",
+   "title": "Sign permit packets for sign companies",
+   "url": "https://stackassay.com/ideas/sign-permit-packets-for-sign-companies/",
+   "date": "2026-12-07",
+   "hash": "c0fff3ecea5e64f8"
+  },
+  {
+   "id": "google-business-profile-suspension-reinstatement",
+   "kind": "idea",
+   "title": "Google Business Profile suspension reinstatement",
+   "url": "https://stackassay.com/ideas/google-business-profile-suspension-reinstatement/",
+   "date": "2026-12-05",
+   "hash": "a4d1cabbfe00e999"
+  },
+  {
+   "id": "nonresident-pharmacy-licences-across-states",
+   "kind": "idea",
+   "title": "Nonresident pharmacy licences across states",
+   "url": "https://stackassay.com/ideas/nonresident-pharmacy-licences-across-states/",
+   "date": "2026-12-07",
+   "hash": "47488689bbc81804"
+  },
+  {
+   "id": "dissertation-formatting-to-the-university-template",
+   "kind": "idea",
+   "title": "Dissertation formatting to the university template",
+   "url": "https://stackassay.com/ideas/dissertation-formatting-to-the-university-template/",
+   "date": "2026-12-05",
+   "hash": "96ee4aeb361cddef"
+  },
+  {
+   "id": "distributor-deduction-recovery-for-emerging-food-brands",
+   "kind": "idea",
+   "title": "Distributor deduction recovery for emerging food brands",
+   "url": "https://stackassay.com/ideas/distributor-deduction-recovery-for-emerging-food-brands/",
+   "date": "2026-12-07",
+   "hash": "61f365090b4c122d"
+  },
+  {
+   "id": "state-nursing-licence-packets-for-foreign-trained-nurses",
+   "kind": "idea",
+   "title": "State nursing licence packets for foreign-trained nurses",
+   "url": "https://stackassay.com/ideas/state-nursing-licence-packets-for-foreign-trained-nurses/",
+   "date": "2026-12-05",
+   "hash": "4b54fbb3214eb650"
+  },
+  {
+   "id": "delivery-platform-error-charge-disputes-for-restaurants",
+   "kind": "idea",
+   "title": "Delivery-platform error charge disputes for restaurants",
+   "url": "https://stackassay.com/ideas/delivery-platform-error-charge-disputes-for-restaurants/",
+   "date": "2026-12-07",
+   "hash": "426d9e154f92b3a3"
+  },
+  {
+   "id": "short-term-rental-permit-applications-and-renewals",
+   "kind": "idea",
+   "title": "Short-term rental permit applications and renewals",
+   "url": "https://stackassay.com/ideas/short-term-rental-permit-applications-and-renewals/",
+   "date": "2026-12-05",
+   "hash": "a8318d22d8289f20"
+  },
+  {
+   "id": "lien-sale-and-abandoned-vehicle-notices-for-towing-companies",
+   "kind": "idea",
+   "title": "Lien sale and abandoned-vehicle notices for towing companies",
+   "url": "https://stackassay.com/ideas/lien-sale-and-abandoned-vehicle-notices-for-towing-companies/",
+   "date": "2026-12-07",
+   "hash": "32389dd35e68a191"
+  },
+  {
+   "id": "security-questionnaire-completion-for-software-vendors",
+   "kind": "idea",
+   "title": "Security questionnaire completion for software vendors",
+   "url": "https://stackassay.com/ideas/security-questionnaire-completion-for-software-vendors/",
+   "date": "2026-12-05",
+   "hash": "a91acde1084d9982"
+  },
+  {
+   "id": "insurance-eligibility-checked-before-every-dental-appointment",
+   "kind": "idea",
+   "title": "Insurance eligibility checked before every dental appointment",
+   "url": "https://stackassay.com/ideas/insurance-eligibility-checked-before-every-dental-appointment/",
+   "date": "2026-12-05",
+   "hash": "484b1a4110c8c8f1"
+  },
+  {
+   "id": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+   "kind": "idea",
+   "title": "Form 5472 and pro forma 1120 for foreign-owned LLCs",
+   "url": "https://stackassay.com/ideas/form-5472-and-pro-forma-1120-for-foreign-owned-llcs/",
+   "date": "2026-12-05",
+   "hash": "9255c9784b6a936d"
+  },
+  {
+   "id": "counterfeit-and-infringement-takedowns-on-marketplaces",
+   "kind": "idea",
+   "title": "Counterfeit and infringement takedowns on marketplaces",
+   "url": "https://stackassay.com/ideas/counterfeit-and-infringement-takedowns-on-marketplaces/",
+   "date": "2026-12-05",
+   "hash": "3ec6beb56c1c89ca"
+  },
+  {
+   "id": "brief-cite-checking-and-court-rule-formatting-for-small-firms",
+   "kind": "idea",
+   "title": "Brief cite-checking and court-rule formatting for small firms",
+   "url": "https://stackassay.com/ideas/brief-cite-checking-and-court-rule-formatting-for-small-firms/",
+   "date": "2026-12-07",
+   "hash": "9300a5459a00bfa9"
+  },
+  {
+   "id": "iep-review-and-meeting-preparation-report-for-parents",
+   "kind": "idea",
+   "title": "IEP review and meeting preparation report for parents",
+   "url": "https://stackassay.com/ideas/iep-review-and-meeting-preparation-report-for-parents/",
+   "date": "2026-12-07",
+   "hash": "4fc59d640cbd4ef8"
+  },
+  {
+   "id": "marketplace-seller-reinstatement-appeals",
+   "kind": "idea",
+   "title": "Marketplace seller reinstatement appeals",
+   "url": "https://stackassay.com/ideas/marketplace-seller-reinstatement-appeals/",
+   "date": "2026-12-05",
+   "hash": "eca4c2288a6e423d"
+  },
+  {
+   "id": "foreign-registration-and-annual-reports-for-remote-tiny-companies",
+   "kind": "idea",
+   "title": "Foreign registration and annual reports for remote tiny companies",
+   "url": "https://stackassay.com/ideas/foreign-registration-and-annual-reports-for-remote-tiny-companies/",
+   "date": "2026-12-05",
+   "hash": "89800711e1e1d9d6"
+  },
+  {
+   "id": "children-s-product-certificates-and-test-plans-for-importers",
+   "kind": "idea",
+   "title": "Children's product certificates and test plans for importers",
+   "url": "https://stackassay.com/ideas/children-s-product-certificates-and-test-plans-for-importers/",
+   "date": "2026-12-05",
+   "hash": "97e80e98c8e39447"
+  },
+  {
+   "id": "water-and-wastewater-operator-exam-preparation-by-state",
+   "kind": "idea",
+   "title": "Water and wastewater operator exam preparation by state",
+   "url": "https://stackassay.com/ideas/water-and-wastewater-operator-exam-preparation-by-state/",
+   "date": "2026-12-07",
+   "hash": "42f3223d45c30e6d"
+  },
+  {
+   "id": "visa-sponsoring-employer-job-feed-for-international-graduates",
+   "kind": "idea",
+   "title": "Visa-sponsoring employer job feed for international graduates",
+   "url": "https://stackassay.com/ideas/visa-sponsoring-employer-job-feed-for-international-graduates/",
+   "date": "2026-12-02",
+   "hash": "5fd2f79cd5d7998e"
+  },
+  {
+   "id": "speed-to-lead-phone-and-text-responder-for-home-services",
+   "kind": "idea",
+   "title": "Speed-to-lead phone and text responder for home services",
+   "url": "https://stackassay.com/ideas/speed-to-lead-phone-and-text-responder-for-home-services/",
+   "date": "2026-12-10",
+   "hash": "cae1012a89a44064"
+  },
+  {
+   "id": "harassment-prevention-training-with-completion-records",
+   "kind": "idea",
+   "title": "Harassment-prevention training with completion records",
+   "url": "https://stackassay.com/ideas/harassment-prevention-training-with-completion-records/",
+   "date": "2026-12-10",
+   "hash": "45e15467ca2eff03"
+  },
+  {
+   "id": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+   "kind": "idea",
+   "title": "Catch-up bookkeeping for businesses behind on their books",
+   "url": "https://stackassay.com/ideas/catch-up-bookkeeping-for-businesses-behind-on-their-books/",
+   "date": "2026-12-05",
+   "hash": "c7dabc98f1611e3d"
+  },
+  {
+   "id": "short-term-rental-permits-obtained-and-renewed-for-hosts",
+   "kind": "idea",
+   "title": "Short-term rental permits obtained and renewed for hosts",
+   "url": "https://stackassay.com/ideas/short-term-rental-permits-obtained-and-renewed-for-hosts/",
+   "date": "2026-12-05",
+   "hash": "38e2d450e9f0e63f"
+  },
+  {
+   "id": "visa-application-checks-and-packets-for-travellers",
+   "kind": "idea",
+   "title": "Visa application checks and packets for travellers",
+   "url": "https://stackassay.com/ideas/visa-application-checks-and-packets-for-travellers/",
+   "date": "2026-12-05",
+   "hash": "bdb6a687d23a6b0e"
+  },
+  {
+   "id": "coach-background-and-safety-training-checks-for-youth-leagues",
+   "kind": "idea",
+   "title": "Coach background and safety training checks for youth leagues",
+   "url": "https://stackassay.com/ideas/coach-background-and-safety-training-checks-for-youth-leagues/",
+   "date": "2026-12-05",
+   "hash": "8cdb07a511710527"
+  },
+  {
+   "id": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+   "kind": "idea",
+   "title": "Medicaid billing and visit verification clean-up for home care",
+   "url": "https://stackassay.com/ideas/medicaid-billing-and-visit-verification-clean-up-for-home-care/",
+   "date": "2026-12-07",
+   "hash": "a2ab7dff45e546f9"
+  },
+  {
+   "id": "10dlc-brand-and-campaign-registration-approved-first-time",
+   "kind": "idea",
+   "title": "10DLC brand and campaign registration approved first time",
+   "url": "https://stackassay.com/ideas/10dlc-brand-and-campaign-registration-approved-first-time/",
+   "date": "2026-12-05",
+   "hash": "0cb4e93573c453c0"
+  },
+  {
+   "id": "dmarc-enforcement-without-breaking-mail",
+   "kind": "idea",
+   "title": "DMARC enforcement without breaking mail",
+   "url": "https://stackassay.com/ideas/dmarc-enforcement-without-breaking-mail/",
+   "date": "2026-12-05",
+   "hash": "93da472970634396"
+  },
+  {
+   "id": "google-business-profile-reinstatement-and-upkeep-for-local-trades",
+   "kind": "idea",
+   "title": "Google Business Profile reinstatement and upkeep for local trades",
+   "url": "https://stackassay.com/ideas/google-business-profile-reinstatement-and-upkeep-for-local-trades/",
+   "date": "2026-12-05",
+   "hash": "85a9e6e6d221ca64"
+  },
+  {
+   "id": "pci-dss-self-assessment-completion-for-small-merchants",
+   "kind": "idea",
+   "title": "PCI DSS self-assessment completion for small merchants",
+   "url": "https://stackassay.com/ideas/pci-dss-self-assessment-completion-for-small-merchants/",
+   "date": "2026-12-05",
+   "hash": "5fd70caccc45e3d1"
+  },
+  {
+   "id": "written-information-security-plans-for-tax-preparers",
+   "kind": "idea",
+   "title": "Written information security plans for tax preparers",
+   "url": "https://stackassay.com/ideas/written-information-security-plans-for-tax-preparers/",
+   "date": "2026-12-07",
+   "hash": "987587481bd9de5a"
+  },
+  {
+   "id": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+   "kind": "idea",
+   "title": "Benefit manager audit response packets for independent pharmacies",
+   "url": "https://stackassay.com/ideas/benefit-manager-audit-response-packets-for-independent-pharmacies/",
+   "date": "2026-12-07",
+   "hash": "4b31968e2d46db9f"
+  },
+  {
+   "id": "new-entrant-safety-audit-preparation-for-new-carriers",
+   "kind": "idea",
+   "title": "New-entrant safety audit preparation for new carriers",
+   "url": "https://stackassay.com/ideas/new-entrant-safety-audit-preparation-for-new-carriers/",
+   "date": "2026-12-04",
+   "hash": "3485835c52512bed"
+  },
+  {
+   "id": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+   "kind": "idea",
+   "title": "Catch-up bookkeeping for sole proprietors years behind",
+   "url": "https://stackassay.com/ideas/catch-up-bookkeeping-for-sole-proprietors-years-behind/",
+   "date": "2026-12-05",
+   "hash": "5cb08b11c2def168"
+  },
+  {
+   "id": "10dlc-and-toll-free-messaging-registration-approvals",
+   "kind": "idea",
+   "title": "10DLC and toll-free messaging registration approvals",
+   "url": "https://stackassay.com/ideas/10dlc-and-toll-free-messaging-registration-approvals/",
+   "date": "2026-12-04",
+   "hash": "cb62e6f880a3bb7d"
+  },
+  {
+   "id": "hacked-wordpress-site-cleanup-and-hardening",
+   "kind": "idea",
+   "title": "Hacked WordPress site cleanup and hardening",
+   "url": "https://stackassay.com/ideas/hacked-wordpress-site-cleanup-and-hardening/",
+   "date": "2026-12-05",
+   "hash": "7a001e75be2ec1ac"
+  },
+  {
+   "id": "supabase-and-firebase-access-rule-audit-with-fixes-shipped",
+   "kind": "idea",
+   "title": "Supabase and Firebase access-rule audit with fixes shipped",
+   "url": "https://stackassay.com/ideas/supabase-and-firebase-access-rule-audit-with-fixes-shipped/",
+   "date": "2026-12-05",
+   "hash": "2a81ebd472c5afe6"
+  },
+  {
+   "id": "production-readiness-audit-for-ai-built-apps",
+   "kind": "idea",
+   "title": "Production-readiness audit for AI-built apps",
+   "url": "https://stackassay.com/ideas/production-readiness-audit-for-ai-built-apps/",
+   "date": "2026-12-05",
+   "hash": "df4aa47e594f098f"
+  }
+ ]
+}

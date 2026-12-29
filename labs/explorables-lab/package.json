@@ -1,0 +1,42 @@
+{
+  "name": "explorables-lab",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n web,bridge -c magenta,green \"vite\" \"pnpm --filter @stackassay/lab-kit bridge\"",
+    "dev:web": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "record:spec-vs-code": "tsx scripts/record-spec-vs-code.ts",
+    "smoke:probe": "tsx scripts/smoke-probe.ts",
+    "measure:views": "tsx scripts/measure-views.ts"
+  },
+  "dependencies": {
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/scenes": "workspace:*",
+    "@stackassay/hub": "workspace:*",
+    "@stackassay/tracks": "workspace:*",
+    "axe-core": "4.14.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "concurrently": "^10.0.7",
+    "oxlint": "^1.90.0",
+    "playwright": "1.63.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.21.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  }
+}

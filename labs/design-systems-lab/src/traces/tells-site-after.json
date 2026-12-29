@@ -1,0 +1,182 @@
+{
+ "auditedAt": "2026-11-18T12:13:05.053Z",
+ "pages": [
+  {
+   "path": "/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/about/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/ask/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/findings/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/inform/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/agents/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/browser-use/",
+   "tells": [
+    {
+     "id": "T10",
+     "count": 8,
+     "examples": [
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-md.border",
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-md.border",
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-md.border",
+      "div.grid.gap-4 > div.rounded-md.border > div > div.relative.w-full in section#loop > div.grid.gap-4 > div.rounded-md.border"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/design-systems/",
+   "tells": [
+    {
+     "id": "T20",
+     "count": 1,
+     "examples": [
+      "ul.mt-3.max-w-4xl > li.grid.gap-x-4 > span > span.font-medium.text-ink: \"Middle-dot meta strings (\"A · B · C\")\""
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/explorables/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/genui/",
+   "tells": [
+    {
+     "id": "T10",
+     "count": 6,
+     "examples": [
+      "div.rounded-md.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-md.border",
+      "div.rounded-md.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-md.border",
+      "div.rounded-md.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-md.border",
+      "div > div > div.openui-scrollable-table-wrapper > div.openui-table-container.openui-scrollable-table-scroll-container in section#spectrum > div.grid.gap-4 > div.rounded-md.border"
+     ]
+    }
+   ],
+   "distinct": 1,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/harnesses/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/system-one/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/labs/voice/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/agent-harnesses/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/agents-and-bots/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/browser-use/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/design-systems/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/explorables/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/full-duplex-voice/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/generative-ui/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  },
+  {
+   "path": "/tracks/system-one-models/",
+   "tells": [],
+   "distinct": 0,
+   "tier": "low",
+   "blocking": []
+  }
+ ]
+}

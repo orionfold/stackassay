@@ -1,0 +1,82 @@
+{
+ "outcome": "A Children's Product Certificate or General Certificate of Conformity per SKU citing each applicable rule, tied to the lab report, in the format CPSC eFiling accepts.",
+ "unit": "SKU",
+ "from": {
+  "id": "children-s-product-certificates-and-test-plans-for-importers",
+  "name": "Children's product certificates and test plans for importers"
+ },
+ "card": {
+  "rank": 45,
+  "buyer": "Amazon sellers and small importers of toys, apparel, furniture and electronics",
+  "why": "Amazon delists the product without it; CPSC eFiling at entry begins in July 2026",
+  "risk": "sellers want it nearly free and may hand over fake lab reports",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$90-250 per SKU",
+    "usd": {
+     "low": 90,
+     "high": 250
+    },
+    "per": "SKU"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Children product certificate (Amazon Seller Central forums)",
+      "where": "https://sellercentral.amazon.com/forums/t/children-product-certificate/1265690"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

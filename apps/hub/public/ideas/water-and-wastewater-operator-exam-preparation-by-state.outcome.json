@@ -1,0 +1,76 @@
+{
+ "outcome": "State-specific practice exams and explained maths drills, checked by the candidate passing the state operator exam.",
+ "check": "the candidate passing the state operator exam",
+ "from": {
+  "id": "water-and-wastewater-operator-exam-preparation-by-state",
+  "name": "Water and wastewater operator exam preparation by state"
+ },
+ "card": {
+  "rank": 46,
+  "buyer": "Small water utilities and operator trainees",
+  "why": "A plant must have a certified operator at each grade; the workforce is retiring",
+  "risk": "Small niche with a few entrenched course sellers. A free site already offers practice tests for every state, with an AI tutor",
+  "fields": [
+   {
+    "id": "education-training",
+    "name": "Education",
+    "face": "ember"
+   },
+   {
+    "id": "engineering-hardware",
+    "name": "Hardware",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "Someone from education"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$25-349.99 per candidate at two published sellers, and nothing at one free site"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Course catalog (American Water College)",
+      "where": "https://studentlogin.americanwatercollege.org/catalog"
+     },
+     {
+      "title": "Wastewater Operator Test Preparation (Online), WWW340 (Texas A&M Engineering Extension Service (TEEX))",
+      "where": "https://teex.org/class/WWW340"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

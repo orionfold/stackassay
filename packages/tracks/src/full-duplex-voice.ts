@@ -1,0 +1,212 @@
+import type { Track } from '@stackassay/lab-kit'
+import { fullDuplexVoicePlayers } from './players/full-duplex-voice'
+
+/**
+ * Research compiled 2026-11-16 and verified against primary sources 2026-11-17
+ * (docs/research/full-duplex-voice.md). Vendor-published numbers are flagged in benchmark metadata and prose.
+ * Stack picks revised from the lab's measurements on 2026-11-17 (ADR 0007).
+ */
+export const fullDuplexVoice: Track = {
+  id: 'full-duplex-voice',
+  title: 'Full-duplex voice',
+  tagline: 'Agents that listen while they talk',
+  asOf: '2026-11-17',
+  status: 'built',
+  appUrl: 'http://localhost:5177/',
+  accent: '#d6336c',
+  framing:
+    'Full-duplex voice means the agent listens while it speaks. It can be interrupted, can tell “mm-hm” from “stop”, and knows when a person has finished rather than merely paused. In 2026 the field split into a fast talker that owns timing and a slower thinker that owns reasoning and tools. Hosted speech-to-speech models reason well at 0.6–1.3 s to first audio, open full-duplex models answer in about 200 ms but reason poorly, and cascades survive by adding audio turn-detection models. Timing is now the frontier, more than the voice.',
+  findings: [
+    {
+      title: 'In this lab, hearing beat reading for end of turn',
+      body: 'On 538 real English recordings, Pipecat’s 8M-parameter Smart Turn v3.2 was right 95.9% of the time and answered only 5.4% of mid-thought pauses, in about 0.1 s on a CPU, for free. Jev, Luna and Haiku reading a Whisper transcript of the same clips scored 83–84% and cut people off 27–33% of the time.',
+    },
+    {
+      title: 'In this lab, cancelling is what keeps a change of mind safe',
+      body: 'When the user’s change waited for the agent to finish its turn, 15 of 18 runs executed a stale action first (a table for four, then six; the wrong text sent). Cancelling the running call removed every stale action, and a fast talker answered in 0–0.7 s instead of 6.5–7.7 s of silence. Telling “mm-hm” from “wait” took a model, because a phrase list stopped for 43% of backchannels.',
+    },
+    {
+      title: 'Duplex fluency and reasoning are separate axes',
+      body: 'On Artificial Analysis’ Big Bench Audio, hosted systems score 90–99% at 0.57–1.34 s to first audio (Eleven Realtime v1 Max 98.8%, Grok Voice 3.0 98.5%, GPT-Live-1 90.1%), while open full-duplex models score 4–27% (Moshi 4.4%, PersonaPlex 19.1%, Nemotron 27.0%) despite ~200 ms vendor-reported responses.',
+    },
+    {
+      title: 'The talker/thinker split is becoming the product shape',
+      body: 'GPT-Live 1 ($0.05 per session minute) delegates reasoning and tools to a backend Responses agent billed separately; Nemotron VoiceChat fills tool waits with on-hold lines; MoshiRAG adds async retrieval behind Moshi.',
+    },
+    {
+      title: 'Tools under interruption are unsolved',
+      body: 'Best Full-Duplex-Bench v3 tool-use Pass@1 is 0.600 (GPT-Realtime). In Joi-Bench-Task, 4 of 5 hosted agents average at least 23% information omission after an interruption, interruption latency runs 1.07–2.53 s, and announcing a multi-tool result can take up to 51 s.',
+    },
+    {
+      title: 'Backchannels are mostly marketing so far',
+      body: 'DuplexAct measures how often a model gives a brief “mm-hm” when one is due. GPT-Realtime-2.1 does 0.2% of the time, Gemini 3.1 Flash Live 1.0% and Moshi 6.2%; only Raon, which has a dedicated backchannel token, reaches 31.0%. Fish Live 3 advertises backchannels with no independent score.',
+    },
+    {
+      title: 'Cascades survive by getting smarter turn-taking',
+      body: 'Audio turn-detection models replaced silence timeouts. They include Pipecat Smart Turn v3.2 (8M parameters, BSD-2, 23 languages, ONNX), LiveKit’s audio detector, Twilio Smart Turn (GA 13 Nov 2026) and ElevenLabs turn prediction. A cascade, Eleven Realtime, tops Big Bench Audio.',
+    },
+  ],
+  layers: [
+    { name: 'Backchannels and multi-party turn-taking', eg: 'DuplexAct, near zero except Raon', maturity: 'frontier', experiment: 'Experiment 2' },
+    { name: 'Interruption-aware tool execution', eg: 'FDB-v3, Joi-Bench-Task', maturity: 'frontier', experiment: 'Experiment 3' },
+    { name: 'Native full-duplex models', eg: 'GPT-Live 1, Gemini Live, Moshi, PersonaPlex, Sophon-Realtime', maturity: 'emerging' },
+    { name: 'Voice consent and disclosure', eg: 'TCPA AI-voice ruling, ELVIS Act, EU AI Act Art. 50', maturity: 'emerging', experiment: 'Experiment 5' },
+    { name: 'Turn detection and barge-in models', eg: 'Smart Turn v3.2, LiveKit, Twilio, ElevenLabs', maturity: 'converging', experiment: 'Experiment 1' },
+    { name: 'Voice agent frameworks', eg: 'LiveKit Agents, Pipecat, Vapi, Retell', maturity: 'converging', experiment: 'Experiment 4' },
+    { name: 'Transports', eg: 'WebRTC, WebSocket, SIP', maturity: 'standardized' },
+    { name: 'Streaming STT/TTS and VAD', eg: 'Web Speech (on-device since Chrome 139), Whisper, many vendors', maturity: 'commodity' },
+  ],
+  choices: [
+    {
+      title: 'Conversation architecture',
+      items: [
+        { key: 'cascade', name: 'Cascade + turn model', what: 'Speech-to-text, a text model, text-to-speech, with an audio turn detector deciding when to answer', who: 'Pipecat, LiveKit, Vapi, Retell, Eleven Realtime', strengths: 'Swappable parts, debuggable text, any LLM', costs: 'Loses tone of voice; about 0.5–1 s per turn' },
+        { key: 'talker-thinker', name: 'Talker + thinker', what: 'A fast layer owns timing and fillers; a slower model reasons and runs tools behind it', who: 'GPT-Live + Responses, Nemotron VoiceChat, MoshiRAG', strengths: 'Fast timing with a strong backend', costs: 'Keeping the two in sync, especially on interruption' },
+        { key: 'end-to-end', name: 'End-to-end full-duplex', what: 'One model hears and speaks continuously on two streams', who: 'Moshi, PersonaPlex, Haru-4B, Sophon-Realtime', strengths: 'Lowest latency; hears tone and overlap', costs: 'Weak reasoning; swap only the whole model' },
+        { key: 'turn-based', name: 'Turn-based speech-to-speech', what: 'One audio model with voice activity detection', who: 'OpenAI Realtime, Gemini Live', strengths: 'One API, good reasoning', costs: 'Half-duplex in practice' },
+      ],
+    },
+    {
+      title: 'Where audio runs',
+      items: [
+        { key: 'hosted', name: 'Hosted model over WebRTC', what: 'The browser streams audio to a vendor’s realtime model', who: 'OpenAI, Google, xAI', strengths: 'Best quality, least ops', costs: 'Per-minute price, keys, lock-in' },
+        { key: 'self-hosted', name: 'Self-hosted framework + GPU', what: 'Our server runs the pipeline with open models', who: 'LiveKit Agents, Pipecat', strengths: 'Control and privacy', costs: 'Ops and GPU cost' },
+        { key: 'in-browser', name: 'In the browser', what: 'Speech recognition, turn detection and synthesis on the device', who: 'Web Speech, Transformers.js, Smart Turn ONNX', strengths: 'Free, private, no audio leaves the device', costs: 'Small models, uneven WebGPU' },
+        { key: 'phone', name: 'Phone / SIP', what: 'Calls bridged into the voice agent', who: 'OpenAI SIP, Twilio', strengths: 'Reaches callers', costs: 'Telephony audio and consent rules' },
+      ],
+    },
+  ],
+  comparison: fullDuplexVoicePlayers,
+  players: [
+    { name: 'GPT-Live 1', who: 'OpenAI', category: 'Hosted full-duplex', url: 'https://developers.openai.com/api/docs/models/gpt-live-1', note: '$0.05 per session minute; reasoning and tools delegated to a backend agent.' },
+    { name: 'Gemini Live', who: 'Google', category: 'Hosted speech-to-speech', url: 'https://ai.google.dev/gemini-api/docs/live-api/get-started-websocket', note: 'Stateful WebSocket with tool calls; 91.7% Big Bench Audio (3.8 Live).' },
+    { name: 'Grok Voice 3.0', who: 'xAI', category: 'Hosted speech-to-speech', url: 'https://x.ai/news/grok-voice-3', note: '$0.08 per minute; 98.5% Big Bench Audio at 0.81 s.' },
+    { name: 'Moshi', who: 'Kyutai', category: 'Open full-duplex', url: 'https://github.com/kyutai-labs/moshi', note: 'The first open full-duplex model (2024); CC-BY weights.' },
+    { name: 'PersonaPlex', who: 'NVIDIA', category: 'Open full-duplex', url: 'https://research.nvidia.com/labs/adlr/personaplex/', note: '7B, fine-tuned from Moshi; NVIDIA Open Model License.' },
+    { name: 'Sophon-Realtime', who: 'adventists-ai', category: 'Open full-duplex', url: 'https://github.com/adventists-ai/sophon-realtime', note: 'Apache-2.0; speaks the OpenAI Realtime protocol; MLX Mac build (Nov 2026).' },
+    { name: 'Smart Turn', who: 'Pipecat', category: 'Turn detection', url: 'https://github.com/pipecat-ai/smart-turn', note: 'v3.2, 8M parameters, BSD-2, ONNX; CC BY 4.0 test set.' },
+    { name: 'LiveKit Agents', who: 'LiveKit', category: 'Framework', url: 'https://livekit.com/blog/turn-detection-and-interruption-handling', note: 'WebRTC; audio turn detector, adaptive interruption handling.' },
+    { name: 'Pipecat', who: 'Daily', category: 'Framework', url: 'https://docs.pipecat.ai/client/concepts/choosing-a-transport', note: 'Open-source pipeline; WebRTC or WebSocket transports.' },
+    { name: 'Vapi / Retell', who: 'Vapi, Retell', category: 'Platform', url: 'https://www.morphllm.com/comparisons/vapi-vs-retell-vs-bland-vs-synthflow', note: 'Hosted cascades with bring-your-own model; latency claims unaudited.' },
+  ],
+  benchmarks: [
+    {
+      title: 'Reasoning vs time to first audio: Big Bench Audio',
+      source: 'Artificial Analysis (independent)',
+      sourceUrl: 'https://artificialanalysis.ai/speech-to-speech',
+      vendor: false,
+      note: 'Open full-duplex models have no time-to-first-audio listed. Page undated; checked 2026-11-17.',
+      metrics: [
+        { key: 'bba', label: 'Big Bench Audio', unit: '%', better: 'higher' },
+        { key: 'ttfa', label: 'Time to first audio', unit: 's', better: 'lower' },
+      ],
+      rows: [
+        { label: 'Eleven Realtime v1 Max', values: { bba: 98.8, ttfa: 0.57 } },
+        { label: 'Grok Voice 3.0', values: { bba: 98.5, ttfa: 0.81 } },
+        { label: 'Gemini 3.8 Live', values: { bba: 91.7, ttfa: 1.18 } },
+        { label: 'GPT-Live-1', values: { bba: 90.1, ttfa: 1.34 } },
+        { label: 'Nemotron VoiceChat', values: { bba: 27.0 } },
+        { label: 'PersonaPlex', values: { bba: 19.1 } },
+        { label: 'Moshi', values: { bba: 4.4 } },
+      ],
+    },
+    {
+      title: 'Backchannel when one is due: DuplexAct',
+      source: 'DuplexAct, arXiv 2610.17738, Table 4 (independent)',
+      sourceUrl: 'https://arxiv.org/html/2610.17738',
+      vendor: false,
+      note: 'Immediate backchannel rate, a brief feedback signal while the user keeps the floor.',
+      metrics: [{ key: 'rate', label: 'Backchannel given', unit: '%', better: 'higher' }],
+      rows: [
+        { label: 'Raon', values: { rate: 31.0 } },
+        { label: 'Moshi', values: { rate: 6.2 } },
+        { label: 'Qwen3.5-Omni-Flash-RT', values: { rate: 3.8 } },
+        { label: 'Gemini 3.1 Flash Live', values: { rate: 1.0 } },
+        { label: 'Grok Voice', values: { rate: 0.8 } },
+        { label: 'GPT-Realtime-2.1', values: { rate: 0.2 } },
+      ],
+    },
+    {
+      title: 'Tool use in spoken conversation: Full-Duplex-Bench v3',
+      source: 'FDB-v3, arXiv 2604.04847 (independent)',
+      sourceUrl: 'https://arxiv.org/abs/2604.04847',
+      vendor: false,
+      note: 'Best Pass@1 and the fastest and slowest systems reported in the abstract.',
+      metrics: [{ key: 'lat', label: 'Response latency', unit: 's', better: 'lower' }],
+      rows: [
+        { label: 'Gemini Live 3.1 (fastest)', values: { lat: 4.25 } },
+        { label: 'Whisper → GPT-4o → TTS cascade (slowest)', values: { lat: 10.12 } },
+      ],
+    },
+  ],
+  timeline: [
+    { date: '2024-09-18', label: 'Kyutai releases Moshi, the first open full-duplex model' },
+    { date: '2025-03-06', label: 'Full-Duplex-Bench v1' },
+    { date: '2025-07-03', label: 'Kyutai open-sources the Unmute cascade' },
+    { date: '2025-08', label: 'gpt-realtime adds SIP and remote MCP tools' },
+    { date: '2026-01', label: 'NVIDIA PersonaPlex' },
+    { date: '2026-04-06', label: 'Full-Duplex-Bench v3 (tool use)' },
+    { date: '2026-06-30', label: 'LiveKit audio turn detector; text detector slated for removal' },
+    { date: '2026-07-08', label: 'GPT-Live in ChatGPT Voice' },
+    { date: '2026-10-13', label: 'DuplexAct finds backchannels near zero' },
+    { date: '2026-10-14', label: 'Grok Voice 3.0' },
+    { date: '2026-11-08', label: 'Sophon-Realtime v1.0 (Apache-2.0)' },
+    { date: '2026-11-09', label: 'Joi-Bench-Task tests tools under interruption' },
+    { date: '2026-11-10', label: 'Fish Audio Live 3' },
+    { date: '2026-11-13', label: 'Twilio Smart Turn GA' },
+  ],
+  sources: [
+    { id: 'aa-s2s', title: 'Speech-to-speech leaderboard', who: 'Artificial Analysis', url: 'https://artificialanalysis.ai/speech-to-speech', kind: 'benchmark', takeaway: 'Big Bench Audio and time to first audio for ~45 systems.' },
+    { id: 'gpt-live', title: 'GPT-Live 1', who: 'OpenAI', url: 'https://developers.openai.com/api/docs/models/gpt-live-1', kind: 'docs', takeaway: 'Full-duplex sessions; reasoning and tools in a separately billed backend.' },
+    { id: 'fdb3', title: 'Full-Duplex-Bench v3', who: 'arXiv 2604.04847', url: 'https://arxiv.org/abs/2604.04847', kind: 'research', takeaway: 'Tool use under disfluent speech; best Pass@1 0.600.' },
+    { id: 'duplexact', title: 'DuplexAct', who: 'arXiv 2610.17738', url: 'https://arxiv.org/html/2610.17738', kind: 'research', takeaway: 'Backchannels when due are near zero for most systems.' },
+    { id: 'joi', title: 'Joi-Bench-Task', who: 'arXiv 2611.12118', url: 'https://arxiv.org/html/2611.12118', kind: 'research', takeaway: 'Hosted agents lose information and stall on tools after interruptions.' },
+    { id: 'smart-turn', title: 'Smart Turn', who: 'Pipecat', url: 'https://github.com/pipecat-ai/smart-turn', kind: 'product', takeaway: 'Open audio turn detector, v3.2, ONNX; ~65 ms on a cloud CPU (vendor).' },
+    { id: 'smart-turn-test', title: 'Smart Turn v3.2 test set', who: 'Pipecat', url: 'https://huggingface.co/datasets/pipecat-ai/smart-turn-data-v3.2-test', kind: 'benchmark', takeaway: '31.5k labelled clips in 23 languages, CC BY 4.0.' },
+    { id: 'livekit-turn', title: 'Turn detection and interruption handling', who: 'LiveKit', url: 'https://livekit.com/blog/turn-detection-and-interruption-handling', kind: 'post', takeaway: 'Audio turn detector (hosted v1, local v1-mini) replaces the text one.' },
+    { id: 'web-speech', title: 'SpeechRecognition.processLocally', who: 'MDN', url: 'https://developer.mozilla.org/docs/Web/API/SpeechRecognition/processLocally', kind: 'docs', takeaway: 'On-device recognition in Chrome 139+; the default sends audio to a server.' },
+    { id: 'fish-live3', title: 'Introducing Live 3', who: 'Fish Audio (vendor)', url: 'https://fish.audio/blog/introducing-live-3', kind: 'post', takeaway: 'Claims backchannels and responses in as little as 186 ms.' },
+    { id: 'tcpa', title: 'TCPA applies to AI-generated voice calls', who: 'Hunton', url: 'https://www.hunton.com/privacy-and-cybersecurity-law-blog/fcc-issues-declaratory-ruling-that-tcpa-applies-to-ai-generated-voice-calls', kind: 'report', takeaway: 'AI voices count as “artificial”; calls need prior consent.' },
+    { id: 'fullduplex', title: 'Fullduplex reference database', who: 'fullduplex.ai', url: 'https://www.fullduplex.ai/', kind: 'report', takeaway: 'Catalog of 204 models; weekly notes are AI-drafted, so verify.' },
+  ],
+  capabilities: [
+    { name: 'Stop speaking on barge-in', maturity: 'converging', evidence: 'Adaptive interruption in LiveKit; audio turn models in Pipecat and Twilio.' },
+    { name: 'Semantic end-of-turn', maturity: 'converging', evidence: 'Smart Turn v3.2, LiveKit, Twilio, ElevenLabs.' },
+    { name: 'Mid-conversation tool calls', maturity: 'emerging', evidence: 'FDB-v3 best Pass@1 0.600; Joi-Bench omission ≥23% for 4 of 5 agents.' },
+    { name: 'Backchannel generation', maturity: 'frontier', evidence: 'DuplexAct scores 0.2–6.2% except Raon’s 31.0%.' },
+    { name: 'Multilingual duplex', maturity: 'emerging', evidence: 'Hosted models cover many languages; open full-duplex models are mostly English.' },
+    { name: 'On-device conversational speech recognition', maturity: 'emerging', evidence: 'Web Speech processLocally (Chrome 139) and its quality setting “conversation” (Chrome 150).' },
+  ],
+  stack: [
+    { dimension: 'runtime', layer: 'Client', pick: 'A browser tab with getUserMedia, echo cancellation and the turn detector on the device; LiveKit Agents or Pipecat server for production', why: 'Smart Turn runs in the tab at about 0.2 s per check (WASM, one thread) and on a server CPU at about 0.1 s; both frameworks ship audio turn detection.', confidence: 'medium' },
+    { dimension: 'contract', layer: 'Conversation events', pick: 'An event stream with explicit turn_end and interrupted events, and every tool call cancellable', why: 'Cancelling the running call on a change of mind removed all stale actions; waiting for the turn executed one in 15 of 18 runs.', confidence: 'high' },
+    { dimension: 'execution', layer: 'Architecture', pick: 'Talker/thinker, where a talker answers within a second and the thinker runs tools behind it and cancels on interruption', why: 'Without a talker the user heard nothing for 6.5–7.7 s while tools ran; a template line answers at once, a Haiku talker in about 0.7 s.', confidence: 'medium' },
+    { dimension: 'protocol', layer: 'Transport', pick: 'WebRTC client to server, WebSocket server to model, SIP for phone, MCP for tools', why: 'Standardized across vendors.', confidence: 'medium' },
+    { dimension: 'safety', layer: 'Consent and confirmation', pick: 'AI disclosure, consent for any cloned voice and for outbound AI-voice calls, and spoken read-back before consequential tools; never commit on a request the user has since changed', why: 'TCPA, voice-likeness and disclosure rules; the stale bookings and texts in Experiment 3 happened only when changes waited.', confidence: 'medium' },
+    { dimension: 'model', layer: 'Models', pick: 'An audio turn detector (Smart Turn) for end of turn; a model on the transcript only for barge-in; Claude as the thinker', why: 'Transcript judges cut people off five times as often as the audio model. For barge-in, Haiku reached 95% and Jev 92% in 0.18 s, against a phrase list’s 78%.', confidence: 'medium' },
+    { dimension: 'differentiator', layer: 'Differentiator', pick: 'Interruption-aware task sync, with nothing lost and no orphaned tool calls', why: 'The measured weak spot of every hosted agent in Joi-Bench-Task, and the one this lab could remove with cancellation.', confidence: 'bet' },
+  ],
+  risks: [
+    'Voice cloning and consent are a legal risk. AI voices fall under the TCPA; the ELVIS Act protects voice; the federal NO FAKES Act had not passed.',
+    'Disclosure duties under EU AI Act Art. 50 (reported enforcement from 2 Aug 2026, secondary source).',
+    'Always-on microphones; Chrome’s default Web Speech recognition sends audio to a server unless processLocally is set.',
+    'End-to-end models can only be swapped whole.',
+    'Measurement is fragile. The same model’s Full-Duplex-Bench latency varies about 15x across re-runs.',
+  ],
+  openQuestions: [
+    'GPT-Live latency is 798 ms (vendor) vs 1.34 s time to first audio (Artificial Analysis).',
+    'Joi-Bench’s headline 55% conflicts with its own Table 6 (75–85% for the same agent).',
+    'Licences are unsettled for Nemotron VoiceChat (NGC pages disagree), MOSS-Live (none stated) and Sesame (unconfirmed).',
+    'Which Gemini Live model is current is unclear. Docs show 3.1 Flash Live preview and leaderboards list 3.8 Live.',
+    'Barge-in was measured on synthesised voices; how do the classifiers do on real overlapping speech?',
+    'Whisper base.en misheard many one- and two-word utterances (“no” → “low”, “yeah” → “See ya!”); does a streaming recogniser do better?',
+    'Does the live loop hold up with real users, headphones off, and echo from the agent’s own voice?',
+  ],
+  experiments: [
+    { id: 'turn-end', title: 'Turn-end arena', kicker: 'Experiment 1, Turn-taking', question: 'On real recordings, which end-of-turn signal cuts people off least, and how long does it take to decide?', status: 'built' },
+    { id: 'barge-in', title: 'Mm-hm or stop?', kicker: 'Experiment 2, Barge-in', question: 'Can a fast classifier tell a backchannel from a real interruption before the agent talks over the user?', status: 'built' },
+    { id: 'talker-thinker', title: 'Talker and thinker', kicker: 'Experiment 3, Architecture', question: 'Does a fast talker over a slow thinker keep first response under a second, and does the task survive a mid-task change?', status: 'built' },
+    { id: 'latency-budget', title: 'Where the second goes', kicker: 'Experiment 4, Latency', question: 'In a cascaded voice turn, how is time split between waiting, hearing, thinking and speaking?', status: 'built' },
+    { id: 'consent', title: 'Consent gate', kicker: 'Experiment 5, Safety', question: 'What must happen before a custom or cloned voice speaks for someone?', status: 'built' },
+  ],
+}

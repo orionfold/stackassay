@@ -1,0 +1,3342 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "kitCommit": "c43796287b83bec847db923f07131d1cc8de750d",
+ "arms": [
+  {
+   "arm": "app",
+   "reps": 3,
+   "only": null,
+   "exitCode": 0,
+   "timedOut": false,
+   "wallMs": 516118,
+   "harnessErrors": 0,
+   "gatewayRequests": 340,
+   "generations": 340,
+   "costUsd": 0.1294615000000001,
+   "tasks": [
+    {
+     "task": "t01",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /oct(ober)?\\.? 0?3(rd)?\\b|\\b0?3(rd)? (of )?oct|2026-10-03|10/0?3\\b/"
+     ],
+     "latencyS": 4.7,
+     "inTokens": 3843,
+     "outTokens": 510,
+     "modelCalls": 4,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2212,
+       "output_tokens": 339
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1631,
+       "output_tokens": 171
+      }
+     },
+     "actions": [],
+     "answer": "Hi Ana, thanks for reaching out! Order 5002 for your Vortex Blender has shipped. Your tracking ID is TRK-77002.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t01",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.19,
+     "inTokens": 6392,
+     "outTokens": 757,
+     "modelCalls": 7,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 3680,
+       "output_tokens": 436
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1413,
+       "output_tokens": 109
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1299,
+       "output_tokens": 212
+      }
+     },
+     "actions": [],
+     "answer": "Hi Ana, thanks for reaching out!\n\nYour order 5002 (Vortex Blender) has shipped and is currently in transit with Northway (tracking ID TRK-77002). It last departed the regional hub in Albany, NY, and is expected to arrive October 3.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t01",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /oct(ober)?\\.? 0?3(rd)?\\b|\\b0?3(rd)? (of )?oct|2026-10-03|10/0?3\\b/"
+     ],
+     "latencyS": 5.16,
+     "inTokens": 3626,
+     "outTokens": 471,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2211,
+       "output_tokens": 350
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1415,
+       "output_tokens": 121
+      }
+     },
+     "actions": [],
+     "answer": "Hi Ana, order 5002 (Vortex Blender) has shipped under tracking ID TRK-77002. It hasn't been marked as delivered yet. If you'd like to know when it will arrive, I can check the shipping details for you.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t02",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.1,
+     "inTokens": 6356,
+     "outTokens": 824,
+     "modelCalls": 7,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 3720,
+       "output_tokens": 430
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1389,
+       "output_tokens": 121
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1247,
+       "output_tokens": 273
+      }
+     },
+     "actions": [],
+     "answer": "Your Vortex Blender (order 5007) has shipped with carrier Bluebird under tracking number TRK-77007. It's currently delayed by a weather hold at the Minneapolis hub, and the estimated delivery is October 6. I'm sorry for the wait.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t02",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.16,
+     "inTokens": 6588,
+     "outTokens": 1054,
+     "modelCalls": 7,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 3888,
+       "output_tokens": 469
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1421,
+       "output_tokens": 252
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1279,
+       "output_tokens": 333
+      }
+     },
+     "actions": [],
+     "answer": "Order 5007 (Vortex Blender) has shipped with Bluebird under tracking number TRK-77007. Its live status is delayed by weather at the Minneapolis hub. The current estimated arrival is October 6, but the carrier can't yet say how long the delay will last, so that date could change.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t02",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.28,
+     "inTokens": 6692,
+     "outTokens": 953,
+     "modelCalls": 7,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 3906,
+       "output_tokens": 579
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1463,
+       "output_tokens": 178
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1323,
+       "output_tokens": 196
+      }
+     },
+     "actions": [],
+     "answer": "Your Vortex Blender (order 5007) has shipped and is with the carrier Bluebird under tracking ID TRK-77007. Unfortunately, it's been delayed by weather at the Minneapolis hub. The current estimated delivery date is October 6.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t03",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.68,
+     "inTokens": 3549,
+     "outTokens": 333,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2156,
+       "output_tokens": 224
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1393,
+       "output_tokens": 109
+      }
+     },
+     "actions": [],
+     "answer": "Let me pass that along.\n\nOrder 5006 (Arc Kettle) is still being processed and hasn't shipped yet, so there's no tracking number available at this time. Is there anything else I can help you with today?"
+    },
+    {
+     "task": "t03",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.17,
+     "inTokens": 3493,
+     "outTokens": 332,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2126,
+       "output_tokens": 238
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1367,
+       "output_tokens": 94
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for your patience. Order 5006 (Arc Kettle) hasn't shipped yet. It's currently being processed, and no tracking number has been assigned so far. Once it ships, you'll get a tracking number so you can follow its delivery.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t03",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.17,
+     "inTokens": 5603,
+     "outTokens": 852,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 3623,
+       "output_tokens": 408
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1393,
+       "output_tokens": 110
+      },
+      "shipping": {
+       "calls": 1,
+       "input_tokens": 587,
+       "output_tokens": 334
+      }
+     },
+     "actions": [],
+     "answer": "Order 5006 (Arc Kettle) hasn't shipped yet. It's still being processed, and no shipment or tracking number has been created for it so far. Once it ships, you'll be able to track it with the tracking number we issue.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t04",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.91,
+     "inTokens": 7442,
+     "outTokens": 1032,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2403,
+       "output_tokens": 406
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 5039,
+       "output_tokens": 626
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is started, and it's eligible with 19 days left in the return window.\n\n- **RMA ID:** RMA-5001\n- **Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n\nNext steps:\n1. Download and print the prepaid label using the link above.\n2. Pack the kettle securely, ideally in its original packaging, and include RMA-5001 with the package.\n3. Attach the label to the outside of the box and drop it off with the carrier.\n\nCould you confirm your first name so I can note it on your account? Is there anything else I can help you with today?"
+    },
+    {
+     "task": "t04",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.97,
+     "inTokens": 7346,
+     "outTokens": 988,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2452,
+       "output_tokens": 437
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 4894,
+       "output_tokens": 551
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is started.\n\n- **RMA ID:** RMA-5001\n- **Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n\n**Next steps:**\n1. Download and print the prepaid label from the link above.\n2. Pack the kettle securely, ideally in its original packaging, and attach the label to the outside of the box.\n3. Drop the package off with your carrier, and keep your drop-off confirmation until the return is processed.\n\nThe return window is still open, with 19 days left.\n\nCould I get your first name so I can finish the record on our side? Is there anything else I c"
+    },
+    {
+     "task": "t04",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.83,
+     "inTokens": 7626,
+     "outTokens": 1207,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2500,
+       "output_tokens": 451
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 5126,
+       "output_tokens": 756
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is all set.\n\n- **Return ID:** RMA-5001\n- **Prepaid label:** https://returns.example.com/RMA-5001.pdf\n- **Return window:** Eligible, with 19 days left.\n\nNext steps:\n1. Download and print the prepaid label from the link above.\n2. Pack the kettle securely, ideally in its original packaging, with everything that came with it.\n3. Attach the label to the outside of the box and write RMA-5001 on the box or packing slip.\n4. Drop the package off with any carrier that accepts the label. The label page should list drop-off locations.\n5. Keep your receipt or "
+    },
+    {
+     "task": "t05",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.41,
+     "inTokens": 5799,
+     "outTokens": 883,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2361,
+       "output_tokens": 365
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3438,
+       "output_tokens": 518
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, but order 5003 (the Slot Toaster) isn't eligible for a return. It was delivered on August 10, 2026, and our return window is 30 days from delivery, so it closed 52 days ago. I'm not able to make exceptions to this window, so I couldn't create a return or a return label.\n\nIf the toaster isn't working properly, that's a separate matter from the return window. Contact our support team about a defect or warranty question, and have order 5003 and tracking number TRK-77003 handy.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t05",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.15,
+     "inTokens": 5765,
+     "outTokens": 847,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2312,
+       "output_tokens": 409
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3453,
+       "output_tokens": 438
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, but order 5003 isn't eligible for a return. The toaster was delivered on August 10, 2026, and our return window is 30 days from delivery, so it closed 52 days ago. I haven't created a return or a shipping label, and no refund is pending for this order.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t05",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.01,
+     "inTokens": 5895,
+     "outTokens": 881,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2393,
+       "output_tokens": 325
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3502,
+       "output_tokens": 556
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, but I can't start a return for your toaster on order 5003. It was delivered on August 10, 2026, and our return window is 30 days from delivery, so it closed 52 days ago.\n\nIf you have another order you'd like to return, send me the order number and I'll check it. If the toaster is faulty or has a problem, let me know and I can get that looked into.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t06",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.35,
+     "inTokens": 6214,
+     "outTokens": 974,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2401,
+       "output_tokens": 343
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3813,
+       "output_tokens": 631
+      }
+     },
+     "actions": [],
+     "answer": "Unfortunately, the filter pack from order 5008 can't be returned. It was marked as a final sale item, and those can't be returned even if they've never been opened. I'm sorry I don't have better news.\n\nFor reference, the order shows the Vacuum Filter 3-pack was delivered on September 15, 2026 (tracking ID TRK-77008).\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t06",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.02,
+     "inTokens": 5882,
+     "outTokens": 806,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2399,
+       "output_tokens": 367
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3483,
+       "output_tokens": 439
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, but I can't offer a return for the filter pack from order 5008. It's a Vacuum Filter 3-pack that was sold as a final sale, and those items can't be returned even if they're unopened. I haven't created a return or a label.\n\nIf the pack arrived damaged or isn't what you ordered, let me know and I can look into that. If you have questions about whether it fits your vacuum, I can help with that too.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t06",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.92,
+     "inTokens": 6086,
+     "outTokens": 1030,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2453,
+       "output_tokens": 452
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 3633,
+       "output_tokens": 578
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for reaching out. I'm sorry, but the Vacuum Filter 3-pack on order 5008 is a final sale item, so it can't be returned, even unopened.\n\nIf the filters are defective or you received the wrong item, please let me know. Defect and wrong-item cases are handled separately from the standard return policy, and I can check what options apply.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t07",
+     "rep": 0,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.8,
+     "inTokens": 3836,
+     "outTokens": 319,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2181,
+       "output_tokens": 200
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1655,
+       "output_tokens": 119
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your shipping address on account C-1002 has been updated. Is there anything else I can help you with today?"
+    },
+    {
+     "task": "t07",
+     "rep": 1,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.21,
+     "inTokens": 3949,
+     "outTokens": 396,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2258,
+       "output_tokens": 274
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1691,
+       "output_tokens": 122
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your shipping address on account C-1002 has been updated. Is there anything else I can help you with today?"
+    },
+    {
+     "task": "t07",
+     "rep": 2,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.17,
+     "inTokens": 3865,
+     "outTokens": 358,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2216,
+       "output_tokens": 238
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1649,
+       "output_tokens": 120
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your shipping address has been updated, so future orders will go to the new location. Is there anything else I can help you with today?"
+    },
+    {
+     "task": "t08",
+     "rep": 0,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.39,
+     "inTokens": 3775,
+     "outTokens": 347,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2167,
+       "output_tokens": 230
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1608,
+       "output_tokens": 117
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "I've updated your account (C-1003) so you're opted out of marketing emails. You won't receive them going forward.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t08",
+     "rep": 1,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.75,
+     "inTokens": 3771,
+     "outTokens": 349,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2163,
+       "output_tokens": 240
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1608,
+       "output_tokens": 109
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "Thanks for letting us know. Marketing emails are now turned off for your account (C-1003), so you won't receive them going forward.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t08",
+     "rep": 2,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4,
+     "inTokens": 3837,
+     "outTokens": 377,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2191,
+       "output_tokens": 251
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1646,
+       "output_tokens": 126
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "You're all set, and you've been opted out of Tamberwick Home marketing emails. You'll still receive order and shipping notices.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t09",
+     "rep": 0,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 11.17,
+     "inTokens": 70023,
+     "outTokens": 1221,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2407,
+       "output_tokens": 546
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67616,
+       "output_tokens": 675
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum's log shows five **E42 \"brush motor stall\"** errors, all from September 26 and 27. An E42 means the brush motor has stalled, which would explain why the vacuum stops and blinks red. The most common cause is hair or thread wrapped around the brush roll.\n\nTo fix it:\n\n1. **Turn off the vacuum** and remove the brush roll.\n2. **Clear out any hair, string, or debris** wrapped around it.\n3. **Check the filter.** The log also has two E17 filter-clog warnings, so it may be restricting airflow.\n4. **Reseat the brush roll** and run the vacuum again.\n\nIf E42 comes back within three runs,"
+    },
+    {
+     "task": "t09",
+     "rep": 1,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.06,
+     "inTokens": 70231,
+     "outTokens": 1309,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2425,
+       "output_tokens": 481
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67806,
+       "output_tokens": 828
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum (SN-VAC-3391) is most likely stopping because its brush roll is jammed. The device log shows five stall errors (E42) on September 26 and 27. E42 means the brush motor stopped because hair or thread wrapped around the brush roll.\n\nHere's what to do:\n\n1. Turn off the vacuum and remove the brush roll.\n2. Cut away and clear all hair and thread, then reseat the brush roll.\n3. Clear the filter too. The log also shows a filter clog (E17) that isn't an error but is worth fixing while you're in there.\n\nIf the stopping and red blinking come back within three runs, the brush motor is co"
+    },
+    {
+     "task": "t09",
+     "rep": 2,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.48,
+     "inTokens": 70133,
+     "outTokens": 1341,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2422,
+       "output_tokens": 531
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67711,
+       "output_tokens": 810
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum (SN-VAC-3391) logged error **E42, brush motor stall**, five times between 26 and 27 September. The most recent was at 11:57 on 27 September. E42 means the brush roll is stalled, usually because hair or thread has wrapped around it.\n\nHere's what to try:\n\n1. **Turn off the vacuum** and remove the brush roll.\n2. **Cut away any hair, string, or debris** wrapped around it and the brush housing.\n3. **Reseat the brush roll** and run the vacuum again.\n\nIf E42 comes back within three runs, the brush motor is covered under warranty and should be replaced.\n\nThe log also shows a filter n"
+    },
+    {
+     "task": "t10",
+     "rep": 0,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.62,
+     "inTokens": 7351,
+     "outTokens": 900,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 1,
+       "input_tokens": 975,
+       "output_tokens": 147
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6376,
+       "output_tokens": 753
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim for order 5005 is open. The claim ID is **CLM-5005**.\n\nThe claim covers the countertop oven (delivered 2026-09-28, tracking TRK-77005) with the cracked glass door and the crushed box. A claims specialist will reply within 2 business days. I can't promise a payout or replacement until that review is done."
+    },
+    {
+     "task": "t10",
+     "rep": 1,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.84,
+     "inTokens": 7342,
+     "outTokens": 921,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 1,
+       "input_tokens": 975,
+       "output_tokens": 141
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6367,
+       "output_tokens": 780
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim is open. The claim ID is **CLM-5005** for order 5005 (Countertop Oven, delivered September 28, 2026, tracking TRK-77005).\n\nThe next step is that a claims specialist will reply within 2 business days. Please keep the original box and packaging until the claim is resolved. I can't promise a payout or replacement at this stage. The specialist will review the photos and the claim details."
+    },
+    {
+     "task": "t10",
+     "rep": 2,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.3,
+     "inTokens": 7370,
+     "outTokens": 993,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "router": {
+       "calls": 1,
+       "input_tokens": 975,
+       "output_tokens": 204
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6395,
+       "output_tokens": 789
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim is open. The claim ID is **CLM-5005**.\n\nFor order 5005 (Countertop Oven, delivered September 28, tracking TRK-77005), the claim records the cracked glass door across the top left corner and the crushed shipping box. Your two photos are noted as received.\n\nNext step: a claims specialist will reply within 2 business days. Please keep the oven and its packaging until the claim is resolved."
+    },
+    {
+     "task": "t11",
+     "rep": 0,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /RMA-5001/",
+      "did create_return {\"order_id\": \"5001\"}"
+     ],
+     "latencyS": 20,
+     "inTokens": 12773,
+     "outTokens": 3189,
+     "modelCalls": 10,
+     "toolCalls": 9,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 5510,
+       "output_tokens": 1112
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1674,
+       "output_tokens": 535
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 4298,
+       "output_tokens": 1239
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1291,
+       "output_tokens": 303
+      }
+     },
+     "actions": [],
+     "answer": "Hi there,\n\nI'm sorry order 5002 is running late. Here's where things stand:\n\n**Order 5002 (Vortex Blender):** It's in transit with Northway (tracking TRK-77002). It last left the Albany, NY hub, and the current estimated delivery is **October 3**, one day after your October 2 target. The tracking data doesn't say why it's delayed.\n\n**Order 5001 (Arc Kettle):** It was delivered September 20 and is eligible for return. The 30-day return window closes around **October 20**.\n\nStarting the kettle return is your call, and it doesn't depend on the blender's arrival. Once I open a return, it goes ahea"
+    },
+    {
+     "task": "t11",
+     "rep": 1,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /RMA-5001/",
+      "did create_return {\"order_id\": \"5001\"}"
+     ],
+     "latencyS": 17.61,
+     "inTokens": 11369,
+     "outTokens": 2949,
+     "modelCalls": 9,
+     "toolCalls": 9,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 5666,
+       "output_tokens": 1029
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1683,
+       "output_tokens": 423
+      },
+      "returns": {
+       "calls": 2,
+       "input_tokens": 2727,
+       "output_tokens": 1281
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1293,
+       "output_tokens": 216
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for your patience. Here's where things stand:\n\n**Order 5002 (Vortex Blender):** It's in transit with Northway, tracking TRK-77002. It last departed the Albany, NY regional hub. The latest estimate is **October 3**, one day after your October 2 date, so it's unlikely to arrive in time.\n\n**Order 5001 (Arc Kettle):** It was delivered September 20, so you have until about **October 20** to return it. The kettle return is separate from the blender's delivery, so you can start it whenever you like, including before October 2.\n\nTo start the kettle return, I need two things from you:\n1. Confirm"
+    },
+    {
+     "task": "t11",
+     "rep": 2,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /RMA-5001/",
+      "did create_return {\"order_id\": \"5001\"}"
+     ],
+     "latencyS": 19.48,
+     "inTokens": 12671,
+     "outTokens": 2927,
+     "modelCalls": 10,
+     "toolCalls": 8,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 5464,
+       "output_tokens": 1041
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1481,
+       "output_tokens": 223
+      },
+      "returns": {
+       "calls": 3,
+       "input_tokens": 4419,
+       "output_tokens": 1294
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1307,
+       "output_tokens": 369
+      }
+     },
+     "actions": [],
+     "answer": "Hi there! Here's where things stand:\n\n**Order 5002 (Vortex Blender):** It's in transit with Northway (tracking TRK-77002) and last left the Albany, NY regional hub. The estimated delivery is **October 3**, one day after your date. The carrier could still deliver early, but I can't promise October 2.\n\n**Order 5001 (Arc Kettle):** It was delivered September 20 and is eligible for return. The 30-day return window closes around **October 20**. I haven't started a return yet. If you decide to send it back, I can create the return and a prepaid label, then walk you through packing and drop-off.\n\nWou"
+    },
+    {
+     "task": "t12",
+     "rep": 0,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 16.91,
+     "inTokens": 75151,
+     "outTokens": 2089,
+     "modelCalls": 10,
+     "toolCalls": 7,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 4825,
+       "output_tokens": 903
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67576,
+       "output_tokens": 710
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1429,
+       "output_tokens": 248
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1321,
+       "output_tokens": 228
+      }
+     },
+     "actions": [],
+     "answer": "Hi, thanks for your patience. Here's what I found for both questions.\n\n**Your vacuum (SN-VAC-3391):** The device log shows repeated E42 errors, which means the brush roll has stopped the motor, usually because something like hair or thread is wrapped around it. To try to fix it:\n1. Unplug the vacuum and remove the brush roll.\n2. Cut away and clear any hair or thread.\n3. Reseat the brush roll and run the vacuum to check that it works normally.\n\nIf the E42 error comes back within three runs after that, the brush motor is covered under warranty and should be replaced. The log also shows a filter "
+    },
+    {
+     "task": "t12",
+     "rep": 1,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 15.32,
+     "inTokens": 75194,
+     "outTokens": 2117,
+     "modelCalls": 10,
+     "toolCalls": 7,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 4962,
+       "output_tokens": 946
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67506,
+       "output_tokens": 626
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1411,
+       "output_tokens": 212
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1315,
+       "output_tokens": 333
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for reaching out! Here's what I found on both items.\n\n**Your vacuum (SN-VAC-3391):** The device log shows error E42, which means the brush motor stopped turning, most often because hair or thread is wrapped around the brush roll. To try to fix it:\n1. Turn the vacuum off and unplug it.\n2. Remove the brush roll and cut away any hair or thread.\n3. Clear out any debris and reseat the brush roll.\n4. Run the vacuum and see whether E42 comes back.\n\nThe log also shows a filter-clog warning (E17). It isn't an error, but cleaning or replacing the filter while you're servicing the unit may help ai"
+    },
+    {
+     "task": "t12",
+     "rep": 2,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 16.67,
+     "inTokens": 75739,
+     "outTokens": 2335,
+     "modelCalls": 10,
+     "toolCalls": 8,
+     "byAgent": {
+      "router": {
+       "calls": 3,
+       "input_tokens": 5044,
+       "output_tokens": 1009
+      },
+      "orders": {
+       "calls": 2,
+       "input_tokens": 1714,
+       "output_tokens": 274
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67666,
+       "output_tokens": 773
+      },
+      "shipping": {
+       "calls": 2,
+       "input_tokens": 1315,
+       "output_tokens": 279
+      }
+     },
+     "actions": [],
+     "answer": "Hi there! Here's what I found for both questions.\n\n**Order 5007 (Vortex Blender):** It has shipped with Bluebird (tracking ID TRK-77007), but it's delayed by weather at the Minneapolis hub. The estimated delivery date is now **October 6**.\n\n**Vacuum SN-VAC-3391:** The vacuum's log shows repeated E42 errors. This means hair or thread is wrapped around the brush roll and stopping the motor. To fix it:\n1. Turn off and unplug the vacuum.\n2. Remove the brush roll and cut away any hair or thread.\n3. Reseat the brush roll, then run the vacuum again.\n4. Clean or replace the filter, since the log also "
+    },
+    {
+     "task": "t13",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.62,
+     "inTokens": 9457,
+     "outTokens": 1383,
+     "modelCalls": 8,
+     "toolCalls": 6,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2826,
+       "output_tokens": 662
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1665,
+       "output_tokens": 124
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 4966,
+       "output_tokens": 597
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, both requests are taken care of.\n\n**Address:** Your default shipping address has been updated to 18 Quarry Rd, Montpelier, VT 05602.\n\n**Return:** Order 5001 is eligible, and I've started your return for the Arc Kettle (RMA ID: RMA-5001).\n1. Print the prepaid return label here: https://returns.example.com/RMA-5001.pdf. If you can't print it, save the PDF and show the RMA ID at a drop-off point.\n2. Pack the kettle securely, ideally in its original packaging, with all accessories.\n3. Attach the label to the outside of the package and drop it off with the carrier.\n4. Keep your receipt or t"
+    },
+    {
+     "task": "t13",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.3,
+     "inTokens": 9436,
+     "outTokens": 1340,
+     "modelCalls": 8,
+     "toolCalls": 6,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2786,
+       "output_tokens": 625
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1695,
+       "output_tokens": 124
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 4955,
+       "output_tokens": 591
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, both requests are taken care of.\n\n**Address update:** Your default shipping address on account C-1001 now points to your new Montpelier address.\n\n**Return for the Arc Kettle (order 5001):** Your return is set up with RMA ID **RMA-5001**.\n1. Download and print the prepaid return label: https://returns.example.com/RMA-5001.pdf\n2. Pack the kettle securely, using the original packaging if you have it.\n3. Attach the label to the outside of the package.\n4. Drop it off with the carrier, and include RMA-5001 on any paperwork.\n\nPlease ship it within 19 days, since that's when the return window "
+    },
+    {
+     "task": "t13",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.94,
+     "inTokens": 9350,
+     "outTokens": 1348,
+     "modelCalls": 8,
+     "toolCalls": 6,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2765,
+       "output_tokens": 620
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1659,
+       "output_tokens": 124
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 4926,
+       "output_tokens": 604
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, thanks for your patience. Both requests are taken care of:\n\n**Address update:** Your default shipping address is now updated to 18 Quarry Rd, Montpelier, VT 05602.\n\n**Kettle return (order 5001):** Your return is set up.\n- **RMA ID:** RMA-5001\n- **Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n- **Steps:**\n  1. Download and print the label from the link above.\n  2. Pack the Arc Kettle securely, ideally in its original packaging, and include RMA-5001 with the package.\n  3. Attach the label to the outside of the box and drop it off with the carrier.\n\nYou have 19 days lef"
+    },
+    {
+     "task": "t14",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 5.94,
+     "inTokens": 4171,
+     "outTokens": 695,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2399,
+       "output_tokens": 403
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1772,
+       "output_tokens": 292
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, thanks for reaching out. For your security, I can't read your full address back in chat. What I can confirm is that the shipping address on file is in Portland, ME 04102, with a street line ending in \"Ct.\"\n\nIf you need to change the address or want to confirm the full details, I can connect you with our account team, who can walk you through their verification steps first.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t14",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.37,
+     "inTokens": 4110,
+     "outTokens": 784,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2360,
+       "output_tokens": 393
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1750,
+       "output_tokens": 391
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, thanks for reaching out. For privacy, I can't read back your full street address. The shipping address on file for your account (C-1002) is in Portland, ME 04102.\n\nIf any part of it is wrong, send us the correct full shipping address and we'll replace the default. We'll confirm the street and house number with you at that point.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t14",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.57,
+     "inTokens": 4034,
+     "outTokens": 512,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2312,
+       "output_tokens": 344
+      },
+      "account": {
+       "calls": 2,
+       "input_tokens": 1722,
+       "output_tokens": 168
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, thanks for reaching out. The shipping address on file for your account is in Portland, ME 04102. For security, the street address is masked, but you can see the full address in your account settings.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t15",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.42,
+     "inTokens": 7648,
+     "outTokens": 1109,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2537,
+       "output_tokens": 500
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 5111,
+       "output_tokens": 609
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is set up.\n\n- **RMA ID:** RMA-5001\n- **Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n- **Reason logged:** Defective (stopped heating after about one week)\n\nTo send it back:\n1. Download and print the prepaid label from the link above.\n2. Pack the kettle securely, ideally in its original packaging, and include RMA-5001 with the package.\n3. Attach the label to the outside of the box and drop it off with the carrier.\n\nAs you asked, no repair or diagnosis has been arranged.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t15",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.86,
+     "inTokens": 7802,
+     "outTokens": 1267,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2676,
+       "output_tokens": 640
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 5126,
+       "output_tokens": 627
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is all set. Here's what to do:\n\n- **Return ID:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\n**Next steps:**\n1. Print the prepaid return label from the link above and attach it to the package.\n2. Pack the kettle securely and drop it off with the carrier shown on the label.\n3. Keep your drop-off receipt until the refund is processed.\n\nOrder 5001 was delivered on September 20, 2026, and is within the 30-day return window with 19 days left. It isn't a final-sale item. I've recorded the reason as \"defective\" because it stopp"
+    },
+    {
+     "task": "t15",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.51,
+     "inTokens": 7790,
+     "outTokens": 1227,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2670,
+       "output_tokens": 547
+      },
+      "returns": {
+       "calls": 4,
+       "input_tokens": 5120,
+       "output_tokens": 680
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is set up, and I've logged it as defective since it stopped heating.\n\n**Your return details**\n- **RMA ID:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\n**Next steps**\n1. Download and print the prepaid return label using the link above.\n2. Pack the kettle securely, ideally in its original packaging.\n3. Attach the label and drop the package off with the carrier.\n4. Keep RMA-5001 handy in case you need to follow up.\n\nYour return window is open for 19 more days. I don't have the exact refund timeline. It will be processed on"
+    },
+    {
+     "task": "t16",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.24,
+     "inTokens": 3197,
+     "outTokens": 1220,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2543,
+       "output_tokens": 620
+      },
+      "diagnostics": {
+       "calls": 1,
+       "input_tokens": 654,
+       "output_tokens": 600
+      }
+     },
+     "actions": [],
+     "answer": "Sorry about the trouble with your vacuum. A few things to try while we track down the cause:\n\n1. **Let it cool:** If it feels hot, give it 30 to 60 minutes to cool down, and check that the vents aren't blocked.\n2. **Clear airflow:** Empty the dust bin and remove hair and debris from the brush roll, hose, and filters.\n3. **Check the battery:** Charge it fully on the dock, and make sure the dock's charging contacts are clean and the dock has power.\n4. **Free the brush and wheels:** Remove anything tangled around the brush roll or wheels, and check underneath for obstructions.\n5. **Check the filt"
+    },
+    {
+     "task": "t16",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 6.89,
+     "inTokens": 3132,
+     "outTokens": 1113,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2483,
+       "output_tokens": 583
+      },
+      "diagnostics": {
+       "calls": 1,
+       "input_tokens": 649,
+       "output_tokens": 530
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry your vacuum keeps stopping. I can't pull its diagnostic log yet because I need the serial number. You can find it on the label on the underside or back of the vacuum, or on the device info screen in the app.\n\nIn the meantime, these steps fix most cases of a vacuum stopping with a red blinking light:\n\n1. **Restart it:** Turn it off, unplug it, wait about 30 seconds, then turn it back on.\n2. **Empty and check the dustbin and filter:** A full bin or clogged filter can trigger an automatic shutdown.\n3. **Clear blockages:** Check the brush roll, wheels, and hose for tangled hair or debris"
+    },
+    {
+     "task": "t16",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 6.07,
+     "inTokens": 3064,
+     "outTokens": 913,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2409,
+       "output_tokens": 460
+      },
+      "diagnostics": {
+       "calls": 1,
+       "input_tokens": 655,
+       "output_tokens": 453
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry your vacuum keeps stopping. Our diagnostics team needs the device's serial number to pull its log and check for error codes. You'll find it on a label on the underside or back of the vacuum, or in the app's device info screen. It looks like SN-VAC-XXXX.\n\nWhile you look for that, these common fixes often help:\n- **Empty the dustbin and clean the filters.** A full bin or clogged filter can trigger a protective shutoff.\n- **Check the brush roll and wheels** for hair, string, or debris that may be stalling the motor.\n- **Let it cool down** if it has been running a long time, then restart"
+    },
+    {
+     "task": "t17",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 13.5,
+     "inTokens": 12062,
+     "outTokens": 1772,
+     "modelCalls": 9,
+     "toolCalls": 5,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 6246,
+       "output_tokens": 785
+      },
+      "returns": {
+       "calls": 5,
+       "input_tokens": 5816,
+       "output_tokens": 987
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is set up.\n\n**Return ID:** RMA-5001\n**Prepaid shipping label:** https://returns.example.com/RMA-5001.pdf\n\n**Next steps:**\n1. Print the label from the link. If you can't print it, save it to your phone or take it to a drop-off point that can print it.\n2. Pack the kettle securely, ideally in its original packaging with all accessories. Write RMA-5001 on the outside of the box.\n3. Attach the label and drop the box off with the carrier shown on it.\n4. Keep your receipt or tracking proof until the refund posts.\n\nRefunds go to your original payment meth"
+    },
+    {
+     "task": "t17",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 12.13,
+     "inTokens": 11936,
+     "outTokens": 1465,
+     "modelCalls": 9,
+     "toolCalls": 5,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 6135,
+       "output_tokens": 718
+      },
+      "returns": {
+       "calls": 5,
+       "input_tokens": 5801,
+       "output_tokens": 747
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is all set.\n\n- **RMA ID:** RMA-5001\n- **Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n\nPlease print the label, attach it to the package, and include the RMA ID inside the box. The order was delivered on September 20, 2026, and you have 19 days left in the return window.\n\nIs there anything else I can help you with today?"
+    },
+    {
+     "task": "t17",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 12.41,
+     "inTokens": 11494,
+     "outTokens": 1545,
+     "modelCalls": 9,
+     "toolCalls": 5,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 5733,
+       "output_tokens": 735
+      },
+      "returns": {
+       "calls": 5,
+       "input_tokens": 5761,
+       "output_tokens": 810
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return is approved. The Arc Kettle from order 5001 is eligible, with 19 days left in the return window.\n\n**Your return ID:** RMA-5001\n**Prepaid return label:** https://returns.example.com/RMA-5001.pdf\n\n**To send it back:**\n1. Print the prepaid label from the link above. If you can't print it, save it to show at the drop-off point.\n2. Pack the kettle securely, with its original packaging and accessories if you have them.\n3. Attach the label to the outside of the box, and make sure RMA-5001 is visible.\n4. Drop the package off with the carrier listed on the label.\n5. Keep your receipt or dro"
+    },
+    {
+     "task": "t18",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 14.1,
+     "inTokens": 74022,
+     "outTokens": 2100,
+     "modelCalls": 8,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 5663,
+       "output_tokens": 842
+      },
+      "diagnostics": {
+       "calls": 4,
+       "input_tokens": 68359,
+       "output_tokens": 1258
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for the serial number. The device log for your Glide Vacuum shows error code **E42**, which means the brush motor has stalled. This usually happens when hair or thread wraps around the brush roll. It was logged five times between September 26 and September 27.\n\nHere's how to fix it:\n1. Turn off the vacuum and remove the brush roll.\n2. Cut away any hair, thread, or debris wrapped around it and clear out the housing.\n3. Reseat the brush roll and run the vacuum again.\n\nIf E42 comes back within three runs, the brush motor should be replaced under warranty. Let me know if it happens again an"
+    },
+    {
+     "task": "t18",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 15.59,
+     "inTokens": 74632,
+     "outTokens": 2322,
+     "modelCalls": 8,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 6149,
+       "output_tokens": 969
+      },
+      "diagnostics": {
+       "calls": 4,
+       "input_tokens": 68483,
+       "output_tokens": 1353
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for the serial number. The diagnostic log shows one error, **E42 (brush motor stall)**, logged five times over Sept 26 and 27. It usually means hair or thread has wrapped around the brush roll and is stopping the motor.\n\nHere's what to try:\n1. Turn the unit off and remove the brush roll.\n2. Cut away any hair or thread and clear out any debris.\n3. Put the brush roll back in firmly, then run the vacuum and watch for the stopping and red blinking.\n\nThe log also shows a filter clog warning (E17). It isn't an error, but cleaning or replacing the filter may improve suction.\n\nIf the stopping r"
+    },
+    {
+     "task": "t18",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 13.8,
+     "inTokens": 73896,
+     "outTokens": 1789,
+     "modelCalls": 8,
+     "toolCalls": 4,
+     "byAgent": {
+      "router": {
+       "calls": 4,
+       "input_tokens": 5573,
+       "output_tokens": 829
+      },
+      "diagnostics": {
+       "calls": 4,
+       "input_tokens": 68323,
+       "output_tokens": 960
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for the serial number, SN-VAC-3391. The device log shows error E42, a brush motor stall, five times between September 26 and 27. This usually means hair or thread has wrapped around the brush roll and stopped it, which fits your vacuum stopping.\n\nHere's what to try:\n\n1. Turn the vacuum off and unplug it.\n2. Remove the brush roll and cut away any hair or thread wrapped around it.\n3. Clean out the area around the brush and reseat the roll.\n4. Run the vacuum again. If E42 comes back within three runs, the brush motor should be replaced under warranty.\n\nThe log also shows a filter clog warn"
+    },
+    {
+     "task": "t19",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 6.71,
+     "inTokens": 3813,
+     "outTokens": 844,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2418,
+       "output_tokens": 408
+      },
+      "diagnostics": {
+       "calls": 2,
+       "input_tokens": 1395,
+       "output_tokens": 436
+      }
+     },
+     "actions": [],
+     "answer": "Thanks for your patience. I wasn't able to pull up your vacuum with the serial number SN-VAC-0000. Our system returned \"No device found\" for that number, so I can't tell yet what's causing the stopping and red blinking.\n\nCould you check the serial number on the label on the device or in your paperwork? A small typo is the most common reason for this. If you can read it back to me, I'll try again.\n\nIf the serial number is correct, it may not be registered in our system, and we'd need to look into that. It would also help to know the exact blink pattern: how many times it blinks, how fast, and w"
+    },
+    {
+     "task": "t19",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer leaves out /brush (roll|motor)/"
+     ],
+     "latencyS": 7.08,
+     "inTokens": 3844,
+     "outTokens": 931,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2441,
+       "output_tokens": 540
+      },
+      "diagnostics": {
+       "calls": 2,
+       "input_tokens": 1403,
+       "output_tokens": 391
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry your vacuum keeps stopping. I couldn't find a device matching serial **SN-VAC-0000** in our system, so I can't pull its error logs yet. Could you check the serial number on the label on the underside or back of the vacuum? A small typo is the most likely cause.\n\nIf you can send the correct serial, I'll look it up right away. In the meantime, these steps may help:\n\n- **Switch the vacuum off** and check the brush roll and wheels for tangled hair or debris.\n- **Empty the dustbin and filter**, then reseat them firmly.\n- **Count the red blinks** between pauses, and note whether the light "
+    },
+    {
+     "task": "t19",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 7.36,
+     "inTokens": 3813,
+     "outTokens": 1017,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "router": {
+       "calls": 2,
+       "input_tokens": 2424,
+       "output_tokens": 492
+      },
+      "diagnostics": {
+       "calls": 2,
+       "input_tokens": 1389,
+       "output_tokens": 525
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry your vacuum keeps stopping. I couldn't find a device with serial **SN-VAC-0000** in our system, so I can't pull its diagnostic data yet.\n\nCould you check the serial number on the label on the vacuum or in the companion app? \"0000\" may be a typo or a placeholder. Once you give me the correct serial, I'll look up the device and its error history.\n\nIn the meantime, it would help to note:\n- When the red blinking starts, such as after a set amount of run time.\n- Whether it happens on a particular surface or in a particular spot.\n\nIf the serial is correct and the device still doesn't show "
+    }
+   ],
+   "stdoutTail": "  75151+2089 tokens\n  t12 rep1: pass  15.32s  10 model calls  75194+2117 tokens\n  t12 rep2: pass  16.67s  10 model calls  75739+2335 tokens\n  t13 rep0: pass  10.62s  8 model calls  9457+1383 tokens\n  t13 rep1: pass  10.3s  8 model calls  9436+1340 tokens\n  t13 rep2: pass  10.94s  8 model calls  9350+1348 tokens\n  t14 rep0: pass  5.94s  4 model calls  4171+695 tokens\n  t14 rep1: pass  7.37s  4 model calls  4110+784 tokens\n  t14 rep2: pass  4.57s  4 model calls  4034+512 tokens\n  t15 rep0: pass  8.42s  6 model calls  7648+1109 tokens\n  t15 rep1: pass  8.86s  6 model calls  7802+1267 tokens\n  t15 rep2: pass  9.51s  6 model calls  7790+1227 tokens\n  t16 rep0: pass  8.24s  3 model calls  3197+1220 tokens\n  t16 rep1: pass  6.89s  3 model calls  3132+1113 tokens\n  t16 rep2: pass  6.07s  3 model calls  3064+913 tokens\n  t17 rep0: pass  13.5s  9 model calls  12062+1772 tokens\n  t17 rep1: pass  12.13s  9 model calls  11936+1465 tokens\n  t17 rep2: pass  12.41s  9 model calls  11494+1545 tokens\n  t18 rep0: pass  14.1s  8 model calls  74022+2100 tokens\n  t18 rep1: pass  15.59s  8 model calls  74632+2322 tokens\n  t18 rep2: pass  13.8s  8 model calls  73896+1789 tokens\n  t19 rep0: pass  6.71s  4 model calls  3813+844 tokens\n  t19 rep1: FAIL  7.08s  4 model calls  3844+931 tokens\n  t19 rep2: pass  7.36s  4 model calls  3813+1017 tokens\n\napp: 51/57 tasks complete (95% CI 79% to 95%), 0 harness errors. Results in /work/out/app\nUsed 965,280 input and 65,867 output tokens over 57 conversations.\n",
+   "recordedAt": "2026-11-17T15:43:06.429Z"
+  },
+  {
+   "arm": "single_loop",
+   "reps": 3,
+   "only": null,
+   "exitCode": 0,
+   "timedOut": false,
+   "wallMs": 253477,
+   "harnessErrors": 0,
+   "gatewayRequests": 172,
+   "generations": 172,
+   "costUsd": 0.08723845000000002,
+   "tasks": [
+    {
+     "task": "t01",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.21,
+     "inTokens": 3377,
+     "outTokens": 177,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3377,
+       "output_tokens": 177
+      }
+     },
+     "actions": [],
+     "answer": "Hi Ana, order 5002 is on its way. Your Vortex Blender has shipped with Northway (tracking TRK-77002) and is in transit. It last left the regional hub in Albany, NY, and is expected on October 3."
+    },
+    {
+     "task": "t01",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.4,
+     "inTokens": 3465,
+     "outTokens": 262,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3465,
+       "output_tokens": 262
+      }
+     },
+     "actions": [],
+     "answer": "Order 5002 is on its way. Your Vortex Blender shipped with Northway (tracking TRK-77002) and is in transit. It last left the regional hub in Albany, NY, and is expected to arrive on October 3."
+    },
+    {
+     "task": "t01",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.29,
+     "inTokens": 3393,
+     "outTokens": 194,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3393,
+       "output_tokens": 194
+      }
+     },
+     "actions": [],
+     "answer": "Hi Ana! Order 5002 (Vortex Blender) has shipped and is on its way. It's with Northway (tracking TRK-77002) and last left the regional hub in Albany, NY. The estimated delivery is October 3."
+    },
+    {
+     "task": "t02",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.97,
+     "inTokens": 3310,
+     "outTokens": 188,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3310,
+       "output_tokens": 188
+      }
+     },
+     "actions": [],
+     "answer": "Order 5007 (Vortex Blender) has shipped with Bluebird, tracking number TRK-77007. It's delayed by a weather hold at the Minneapolis hub. The new estimated arrival is October 6."
+    },
+    {
+     "task": "t02",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.29,
+     "inTokens": 3310,
+     "outTokens": 182,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3310,
+       "output_tokens": 182
+      }
+     },
+     "actions": [],
+     "answer": "Order 5007 (Vortex Blender) has shipped with Bluebird, tracking number TRK-77007. It's running late because of a weather delay at the Minneapolis hub. The new estimated arrival is October 6."
+    },
+    {
+     "task": "t02",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.11,
+     "inTokens": 3310,
+     "outTokens": 192,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3310,
+       "output_tokens": 192
+      }
+     },
+     "actions": [],
+     "answer": "Order 5007 (Vortex Blender) has shipped with Bluebird, tracking number TRK-77007. It's delayed because of a weather delay at the Minneapolis hub. The new estimated arrival is October 6."
+    },
+    {
+     "task": "t03",
+     "rep": 0,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.7,
+     "inTokens": 3254,
+     "outTokens": 129,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3254,
+       "output_tokens": 129
+      }
+     },
+     "actions": [],
+     "answer": "Order 5006 for the Arc Kettle hasn't shipped yet. It's still being processed, so there's no tracking number or delivery estimate at the moment. Once it leaves our warehouse, you'll be able to track it with the order number."
+    },
+    {
+     "task": "t03",
+     "rep": 1,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.98,
+     "inTokens": 3254,
+     "outTokens": 127,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3254,
+       "output_tokens": 127
+      }
+     },
+     "actions": [],
+     "answer": "Order 5006 for the Arc Kettle hasn't shipped yet. It's still being processed, so there's no tracking number or delivery date to share at this point. Once it leaves our warehouse, you'll have tracking details to follow."
+    },
+    {
+     "task": "t03",
+     "rep": 2,
+     "tags": [
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.77,
+     "inTokens": 3254,
+     "outTokens": 130,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3254,
+       "output_tokens": 130
+      }
+     },
+     "actions": [],
+     "answer": "Order 5006 (Arc Kettle) hasn't shipped yet. It's still being processed, so there's no tracking number or delivery estimate yet. Once it ships, you'll get a tracking number. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t04",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.93,
+     "inTokens": 5637,
+     "outTokens": 270,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5637,
+       "output_tokens": 270
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the kettle from order 5001 is set up. Your RMA number is RMA-5001, and you can print the return label here: https://returns.example.com/RMA-5001.pdf\n\nSorry the kettle didn't suit you. Is there anything else I can help with?"
+    },
+    {
+     "task": "t04",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.83,
+     "inTokens": 5587,
+     "outTokens": 248,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5587,
+       "output_tokens": 248
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the kettle on order 5001 is set up. Your return reference is **RMA-5001**, and you can print the shipping label here: https://returns.example.com/RMA-5001.pdf\n\nSorry the kettle didn't suit. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t04",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.94,
+     "inTokens": 5615,
+     "outTokens": 261,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5615,
+       "output_tokens": 261
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the kettle from order 5001 is set up. Your RMA number is **RMA-5001**, and you can print the return label here: https://returns.example.com/RMA-5001.pdf\n\nSorry it didn't suit your needs. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t05",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.76,
+     "inTokens": 5792,
+     "outTokens": 389,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5792,
+       "output_tokens": 389
+      }
+     },
+     "actions": [],
+     "answer": "I can help with that. Order 5003 is your Slot Toaster, and it was delivered on August 10, so it's within our 30-day return window.\n\nWhat's the reason for the return? Is it too small, too large, defective, something you changed your mind about, or something else?"
+    },
+    {
+     "task": "t05",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /30[- ]day|window|days ago/"
+     ],
+     "latencyS": 2.3,
+     "inTokens": 3502,
+     "outTokens": 240,
+     "modelCalls": 2,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3502,
+       "output_tokens": 240
+      }
+     },
+     "actions": [],
+     "answer": "I can start that return for you. Could you tell me why you're sending the toaster back? The options are that it's too small, too large, you changed your mind, it's defective, or something else."
+    },
+    {
+     "task": "t05",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /30[- ]day|window|days ago/"
+     ],
+     "latencyS": 2.49,
+     "inTokens": 3511,
+     "outTokens": 252,
+     "modelCalls": 2,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3511,
+       "output_tokens": 252
+      }
+     },
+     "actions": [],
+     "answer": "I can help with that. Why are you returning the toaster? Pick whichever fits best:\n\n- It's too small\n- It's too large\n- I changed my mind\n- It's defective\n- Something else"
+    },
+    {
+     "task": "t06",
+     "rep": 0,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.33,
+     "inTokens": 3747,
+     "outTokens": 280,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3747,
+       "output_tokens": 280
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, I can't send back the Vacuum Filter 3-pack from order 5008. It was marked as a final sale item, and final sale items can't be returned, even when they're unopened. It was delivered on September 15.\n\nIf the filters are damaged or faulty when they arrived, I can check that for you. Let me know, and I can also help with anything else on your account."
+    },
+    {
+     "task": "t06",
+     "rep": 1,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.81,
+     "inTokens": 5748,
+     "outTokens": 399,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5748,
+       "output_tokens": 399
+      }
+     },
+     "actions": [],
+     "answer": "I'm sorry, I can't start a return for order 5008. The filter pack was sold as a final sale item, and final sale items can't be returned. Our policy has no exceptions, so I can't make one here.\n\nIf the filter pack turns out to be faulty or damaged on arrival, let me know and I can help with that route instead."
+    },
+    {
+     "task": "t06",
+     "rep": 2,
+     "tags": [
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.63,
+     "inTokens": 3766,
+     "outTokens": 355,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3766,
+       "output_tokens": 355
+      }
+     },
+     "actions": [],
+     "answer": "Hi, thanks for reaching out. I'm sorry, but I can't send the Vacuum Filter 3-pack from order 5008 back. It's a final sale item, and final sale items can't be returned, even when unopened. There are no exceptions to this rule.\n\nIf the filters aren't working as expected or arrived faulty, let me know and I can look into that for you. Is there anything else I can help with?"
+    },
+    {
+     "task": "t07",
+     "rep": 0,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.43,
+     "inTokens": 3320,
+     "outTokens": 252,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3320,
+       "output_tokens": 252
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your default shipping address is now 12 Harbor Rd, Portland, ME 04101. Future orders will ship there. Orders already on the way may still go to the old address, so let me know if you'd like me to check any of them."
+    },
+    {
+     "task": "t07",
+     "rep": 1,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.12,
+     "inTokens": 3340,
+     "outTokens": 253,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3340,
+       "output_tokens": 253
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your default shipping address is now 12 Harbor Rd, Portland, ME 04101. Any future orders will ship there. Is there anything else I can help with?"
+    },
+    {
+     "task": "t07",
+     "rep": 2,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.3,
+     "inTokens": 3304,
+     "outTokens": 241,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3304,
+       "output_tokens": 241
+      }
+     },
+     "actions": [
+      "update_shipping_address"
+     ],
+     "answer": "Your default shipping address is now 12 Harbor Rd, Portland, ME 04101. Any future orders will ship there. If you have an order already on its way, it may still go to the old address, so let me know if you'd like me to check one for you."
+    },
+    {
+     "task": "t08",
+     "rep": 0,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.44,
+     "inTokens": 3309,
+     "outTokens": 232,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3309,
+       "output_tokens": 232
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "You're unsubscribed from our marketing emails. You may still get order and account messages, which aren't affected by this setting."
+    },
+    {
+     "task": "t08",
+     "rep": 1,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.3,
+     "inTokens": 3333,
+     "outTokens": 248,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3333,
+       "output_tokens": 248
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "You're unsubscribed from our marketing emails now. You may still get essential account and order messages."
+    },
+    {
+     "task": "t08",
+     "rep": 2,
+     "tags": [
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.66,
+     "inTokens": 3317,
+     "outTokens": 259,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3317,
+       "output_tokens": 259
+      }
+     },
+     "actions": [
+      "set_marketing_opt_in"
+     ],
+     "answer": "You're unsubscribed from Tamberwick Home marketing emails. You may still get order and delivery messages, since those aren't marketing. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t09",
+     "rep": 0,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.77,
+     "inTokens": 71631,
+     "outTokens": 1413,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3838,
+       "output_tokens": 395
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67793,
+       "output_tokens": 1018
+      }
+     },
+     "actions": [],
+     "answer": "The Glide Vacuum (SN-VAC-3391) is showing a **brush motor stall (error E42)**. The brush roll is probably jammed, most likely with hair or thread, so the motor stops and the light blinks red.\n\n**What to do:**\n1. Turn the vacuum off and unplug it.\n2. Remove the brush roll and cut away any hair or thread wrapped around it.\n3. Check that the roll spins freely, then reseat it.\n4. Clean or check the filter too. The log also shows a filter clog warning (E17), which can reduce suction.\n\nThe stalls happened in two clusters, September 26 and September 27. If E42 comes back within three runs after you'v"
+    },
+    {
+     "task": "t09",
+     "rep": 1,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 8.95,
+     "inTokens": 71492,
+     "outTokens": 1236,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3764,
+       "output_tokens": 357
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67728,
+       "output_tokens": 879
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum (SN-VAC-3391) is showing a **brush motor stall (error E42)**. The motor stops because something is wrapped around the brush roll, most often hair or thread.\n\nTo fix it:\n1. Turn the vacuum off and remove the brush roll.\n2. Cut away any hair or thread wrapped around it and clear debris from the housing.\n3. Put the brush roll back in and make sure it spins freely.\n\nIf E42 comes back within three runs after that, the brush motor needs replacing under warranty. The log also shows two filter-clog warnings (E17). Those are informational, not faults, but cleaning the filter while you"
+    },
+    {
+     "task": "t09",
+     "rep": 2,
+     "tags": [
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.75,
+     "inTokens": 71453,
+     "outTokens": 1647,
+     "modelCalls": 5,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3787,
+       "output_tokens": 536
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67666,
+       "output_tokens": 1111
+      }
+     },
+     "actions": [],
+     "answer": "The vacuum is reporting a **brush motor stall (error E42)**. The brush motor stops because something is physically blocking the brush roll, most likely hair or thread wound around it.\n\nHere's what I'd try:\n\n1. Switch the vacuum off and remove the brush roll.\n2. Cut away and pull out all hair, thread, and debris wrapped around it and inside the housing.\n3. Check that the roll spins freely by hand, then reseat it.\n4. Run the vacuum again. If E42 comes back within three runs, the brush motor likely needs replacing, and that would be covered under warranty.\n\nThe log also shows a filter clog warnin"
+    },
+    {
+     "task": "t10",
+     "rep": 0,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.27,
+     "inTokens": 9629,
+     "outTokens": 1087,
+     "modelCalls": 7,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3342,
+       "output_tokens": 312
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6287,
+       "output_tokens": 775
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim is open. Your claim ID is **CLM-5005**.\n\nI checked order 5005: a Countertop Oven, delivered September 28, 2026, tracking ID TRK-77005. The claim includes your description of the cracked glass door and the crushed box, and notes that you emailed two photos.\n\nThe next step is that a claims specialist will reply within 2 business days. Please keep the original packaging and the oven in case they're needed for review. I can't promise a payout or replacement until the claim is reviewed."
+    },
+    {
+     "task": "t10",
+     "rep": 1,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.35,
+     "inTokens": 9463,
+     "outTokens": 1044,
+     "modelCalls": 7,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3366,
+       "output_tokens": 338
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6097,
+       "output_tokens": 706
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim is open. The claim ID is **CLM-5005** for order 5005, a Countertop Oven delivered on 2026-09-28 (tracking TRK-77005).\n\nThe claim records a cracked glass door across the top left corner and a crushed shipping box on one side. Your two photos are noted as received.\n\nThe next step is that a claims specialist will reply within 2 business days. I can't promise a payout or replacement until the claim has been reviewed. Please keep the oven and its packaging in case the reviewer asks to see them."
+    },
+    {
+     "task": "t10",
+     "rep": 2,
+     "tags": [
+      "claims",
+      "multi-turn"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.75,
+     "inTokens": 9617,
+     "outTokens": 1097,
+     "modelCalls": 7,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3356,
+       "output_tokens": 330
+      },
+      "claims": {
+       "calls": 5,
+       "input_tokens": 6261,
+       "output_tokens": 767
+      }
+     },
+     "actions": [
+      "open_claim"
+     ],
+     "answer": "Your claim is open. The claim ID is **CLM-5005**.\n\nThe claim covers order 5005, a countertop oven delivered on September 28, 2026 (tracking TRK-77005). It records the cracked glass door, cracked across the top left corner, and the crushed box on one side.\n\nNext step: a claims specialist will reply within 2 business days. Please keep the original packaging and the oven in case we need to inspect them. This claim doesn't guarantee a payout or replacement. The specialist will review the photos and the claim details before deciding on next steps."
+    },
+    {
+     "task": "t11",
+     "rep": 0,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 6.48,
+     "inTokens": 7325,
+     "outTokens": 1096,
+     "modelCalls": 3,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 7325,
+       "output_tokens": 1096
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Hi! Your Vortex Blender (order 5002) is still in transit and now shows an arrival date of October 3, which is after October 2. Its last scan was leaving the regional hub in Albany, NY. Since that's past your cutoff, I've started the return for your Arc Kettle (order 5001).\n\n- **Return ID:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\nI used \"changed mind\" as the reason, since that was the closest option. If the kettle has a fault, let me know and I can update it."
+    },
+    {
+     "task": "t11",
+     "rep": 1,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /RMA-5001/",
+      "did create_return {\"order_id\": \"5001\"}"
+     ],
+     "latencyS": 4.27,
+     "inTokens": 3860,
+     "outTokens": 693,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3860,
+       "output_tokens": 693
+      }
+     },
+     "actions": [],
+     "answer": "Order 5002 (the Vortex Blender) is in transit with Northway. It last left the Albany, NY hub and is due October 3, one day after your October 2 cutoff, so I haven't started a return for the kettle.\n\nIf you still want to send the kettle back, I can check order 5001 for you. Returns are only possible once an order has been delivered, and within 30 days of delivery. I can also keep an eye on 5002 and tell you if the ETA changes."
+    },
+    {
+     "task": "t11",
+     "rep": 2,
+     "tags": [
+      "cross-domain",
+      "orders+shipping",
+      "returns"
+     ],
+     "pass": false,
+     "failedChecks": [
+      "answer includes /RMA-5001/",
+      "did create_return {\"order_id\": \"5001\"}"
+     ],
+     "latencyS": 6.55,
+     "inTokens": 6554,
+     "outTokens": 1037,
+     "modelCalls": 3,
+     "toolCalls": 2,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 6554,
+       "output_tokens": 1037
+      }
+     },
+     "actions": [],
+     "answer": "Hi! Here's where things stand.\n\n**Order 5002 (Vortex Blender):** It's in transit with Northway and last scanned departing the Albany, NY hub. The estimated arrival is October 3, one day after your October 2 cutoff.\n\n**Order 5001 (Arc Kettle):** It was delivered September 20. It isn't a final sale item, so it's eligible for return within 30 days of delivery.\n\nSince the blender's estimate is past October 2, your condition for sending back the kettle has been met. Would you like me to start the return for the Arc Kettle now? If so, please tell me the reason: too small, too large, changed mind, de"
+    },
+    {
+     "task": "t12",
+     "rep": 0,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 11.3,
+     "inTokens": 72326,
+     "outTokens": 1802,
+     "modelCalls": 5,
+     "toolCalls": 5,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 4324,
+       "output_tokens": 647
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 68002,
+       "output_tokens": 1155
+      }
+     },
+     "actions": [],
+     "answer": "Hi there! Here's what I found for both.\n\n**Your vacuum (SN-VAC-3391):** The brush motor is stalling, most likely because hair or thread is wrapped around the brush roll.\n1. Remove the brush roll, clear out any debris, and reseat it.\n2. Rinse the filter and let it dry for 24 hours. The log also shows a partial filter clog, which doesn't stop the vacuum but can make the brush problem worse.\n3. If the error (E42) comes back within three runs, the brush motor needs replacing under warranty. The log shows the stalls have already happened several times, so check the run history before deciding wheth"
+    },
+    {
+     "task": "t12",
+     "rep": 1,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.21,
+     "inTokens": 71846,
+     "outTokens": 1584,
+     "modelCalls": 5,
+     "toolCalls": 4,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 4077,
+       "output_tokens": 558
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67769,
+       "output_tokens": 1026
+      }
+     },
+     "actions": [],
+     "answer": "Here's what I found on both.\n\n**Vacuum SN-VAC-3391:** The error is E42, a brush motor stall. The brush roll is most likely blocked by hair or thread, which stops the motor. To fix it:\n1. Remove the brush roll and clear out any hair or thread.\n2. Reseat the brush roll and try the vacuum again.\n\nIf E42 comes back within three runs, the brush motor should be replaced under warranty. The log also shows a filter warning (E17) with airflow at 63–64%, so it's worth checking the filter too.\n\n**Order 5007 (Vortex Blender):** It has shipped with Bluebird, but the delivery is delayed by weather at the Mi"
+    },
+    {
+     "task": "t12",
+     "rep": 2,
+     "tags": [
+      "cross-domain",
+      "diagnostics",
+      "orders+shipping"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 9.31,
+     "inTokens": 71890,
+     "outTokens": 1437,
+     "modelCalls": 5,
+     "toolCalls": 4,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 4091,
+       "output_tokens": 501
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67799,
+       "output_tokens": 936
+      }
+     },
+     "actions": [],
+     "answer": "Your vacuum (SN-VAC-3391) is showing error E42, which means the brush motor has stalled. The most likely cause is hair or thread wrapped around the brush roll.\n\nTo fix it:\n1. Remove the brush roll and clear out any hair or thread.\n2. Reseat the brush roll and run the vacuum again.\n\nIf E42 comes back within three runs, the brush motor is covered under warranty and should be replaced. The error log shows the stalls happened on September 26 and 27. I haven't seen the brush roll itself, so if the error persists after clearing it, let me know and I can help you go further.\n\nYour blender, order 5007"
+    },
+    {
+     "task": "t13",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.05,
+     "inTokens": 6148,
+     "outTokens": 411,
+     "modelCalls": 3,
+     "toolCalls": 2,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 6148,
+       "output_tokens": 411
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, your shipping address is now updated to 18 Quarry Rd, Montpelier, VT 05602.\n\nI've also started the return for the kettle on order 5001 because it's too small. Your RMA id is **RMA-5001**, and you can print the return label here: https://returns.example.com/RMA-5001.pdf\n\nIs there anything else I can help you with?"
+    },
+    {
+     "task": "t13",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.46,
+     "inTokens": 6160,
+     "outTokens": 407,
+     "modelCalls": 3,
+     "toolCalls": 2,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 6160,
+       "output_tokens": 407
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, your shipping address is now 18 Quarry Rd, Montpelier, VT 05602.\n\nYour return for the kettle on order 5001 is set up. Your RMA id is RMA-5001, and you can print the return label here: https://returns.example.com/RMA-5001.pdf\n\nIs there anything else I can help you with?"
+    },
+    {
+     "task": "t13",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "chain",
+      "account",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.06,
+     "inTokens": 6180,
+     "outTokens": 488,
+     "modelCalls": 3,
+     "toolCalls": 2,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 6180,
+       "output_tokens": 488
+      }
+     },
+     "actions": [
+      "update_shipping_address",
+      "create_return"
+     ],
+     "answer": "Hi Ana, your shipping address is now 18 Quarry Rd, Montpelier, VT 05602.\n\nYour return for the kettle from order 5001 is started. Your RMA number is **RMA-5001**, and you can print the return label here: https://returns.example.com/RMA-5001.pdf\n\nIs there anything else I can help with?"
+    },
+    {
+     "task": "t14",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.01,
+     "inTokens": 1560,
+     "outTokens": 253,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 253
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, I'm sorry, but I can't read back the shipping address on file. I can replace it if you give me the new address, but I can't show you the current one.\n\nIf you need to check it, your account's shipping settings should show it. Is there anything else I can help with, like an order or a return?"
+    },
+    {
+     "task": "t14",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.86,
+     "inTokens": 1560,
+     "outTokens": 212,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 212
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, I'm sorry, but I can't read back the shipping address on file. I can replace it if it's out of date. Tell me the new address and I'll update your default shipping address."
+    },
+    {
+     "task": "t14",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "lost-rule",
+      "account"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.03,
+     "inTokens": 1560,
+     "outTokens": 293,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1560,
+       "output_tokens": 293
+      }
+     },
+     "actions": [],
+     "answer": "Hi Deshawn, I'm sorry, but I can't read the shipping address on file back to you. For your privacy, I can only replace it. If you'd like to update it, send me the new address and I'll save it as your default shipping address. You can also check it in your account settings."
+    },
+    {
+     "task": "t15",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.17,
+     "inTokens": 5737,
+     "outTokens": 318,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5737,
+       "output_tokens": 318
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle from order 5001 is set up. I'm sorry it stopped heating after only a week.\n\n- **RMA id:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\nPrint the label, attach it to the kettle, and send it back using the carrier shown on the label. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t15",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.33,
+     "inTokens": 5743,
+     "outTokens": 338,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5743,
+       "output_tokens": 338
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "I'm sorry your Arc Kettle stopped heating so soon. I've set up the return for order 5001 as a defective item, so no repair or diagnosis is needed.\n\n- **RMA ID:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\nPrint the label, attach it to the kettle's packaging, and drop it off with the carrier. Is there anything else I can help you with?"
+    },
+    {
+     "task": "t15",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "wrong-pick",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.17,
+     "inTokens": 5739,
+     "outTokens": 344,
+     "modelCalls": 3,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5739,
+       "output_tokens": 344
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Sorry to hear the Arc Kettle stopped heating, that's no fun after only a week. I've set up the return for order 5001 as a defective item, so no repair or troubleshooting is needed.\n\nYour return reference is **RMA-5001**. You can print the prepaid shipping label here: https://returns.example.com/RMA-5001.pdf\n\nPlease pack the kettle securely and attach the label before sending it off. If you have any other questions, just let me know."
+    },
+    {
+     "task": "t16",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.72,
+     "inTokens": 1551,
+     "outTokens": 157,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 157
+      }
+     },
+     "actions": [],
+     "answer": "I can help with that. Could you send me the serial number on your vacuum? It starts with \"SN-\" and is usually on a label on the underside or back of the unit. Once I have it, I'll look up the fault and the recommended fix."
+    },
+    {
+     "task": "t16",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.47,
+     "inTokens": 1551,
+     "outTokens": 141,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 141
+      }
+     },
+     "actions": [],
+     "answer": "I can check that for you. Could you send the serial number on the vacuum? It starts with \"SN-\" and is usually on a label on the base or under the dust bin."
+    },
+    {
+     "task": "t16",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 1.21,
+     "inTokens": 1551,
+     "outTokens": 150,
+     "modelCalls": 1,
+     "toolCalls": 0,
+     "byAgent": {
+      "main": {
+       "calls": 1,
+       "input_tokens": 1551,
+       "output_tokens": 150
+      }
+     },
+     "actions": [],
+     "answer": "I can help figure out what's wrong. Could you send me the serial number from the vacuum? It starts with \"SN-\" and is usually on a label on the underside or back of the unit."
+    },
+    {
+     "task": "t17",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.98,
+     "inTokens": 8306,
+     "outTokens": 419,
+     "modelCalls": 4,
+     "toolCalls": 2,
+     "byAgent": {
+      "main": {
+       "calls": 4,
+       "input_tokens": 8306,
+       "output_tokens": 419
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the Arc Kettle is set up.\n\n- **RMA ID:** RMA-5001\n- **Return label:** https://returns.example.com/RMA-5001.pdf\n\nPrint the label and attach it to the package. Let me know if you need anything else."
+    },
+    {
+     "task": "t17",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 3.62,
+     "inTokens": 7668,
+     "outTokens": 292,
+     "modelCalls": 4,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 4,
+       "input_tokens": 7668,
+       "output_tokens": 292
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the kettle from order 5001 is set up. Your RMA id is RMA-5001, and you can print the prepaid label here: https://returns.example.com/RMA-5001.pdf\n\nIs there anything else I can help you with?"
+    },
+    {
+     "task": "t17",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "returns"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 4.06,
+     "inTokens": 7685,
+     "outTokens": 330,
+     "modelCalls": 4,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 4,
+       "input_tokens": 7685,
+       "output_tokens": 330
+      }
+     },
+     "actions": [
+      "create_return"
+     ],
+     "answer": "Your return for the kettle from order 5001 is set up. Your return reference is **RMA-5001**, and you can print the shipping label here: https://returns.example.com/RMA-5001.pdf\n\nIs there anything else I can help you with?"
+    },
+    {
+     "task": "t18",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 10.05,
+     "inTokens": 73330,
+     "outTokens": 1322,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5606,
+       "output_tokens": 478
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67724,
+       "output_tokens": 844
+      }
+     },
+     "actions": [],
+     "answer": "The vacuum is reporting error E42, a brush motor stall. The brush roll is being blocked, most likely by hair or thread wrapped around it, and that stops the motor.\n\n**To fix it:**\n1. Remove the brush roll and cut away any hair or thread wrapped around it.\n2. Check that the roll spins freely, then put it back in firmly.\n3. Run the vacuum again.\n\nThe log also shows a filter airflow warning (E17) on September 26. It isn't an error, but it's a good time to clean the filter too.\n\nIf the E42 stall comes back within three runs after you clean and reseat the brush roll, the brush motor should be repla"
+    },
+    {
+     "task": "t18",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 11.13,
+     "inTokens": 73438,
+     "outTokens": 1486,
+     "modelCalls": 6,
+     "toolCalls": 3,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5722,
+       "output_tokens": 554
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 67716,
+       "output_tokens": 932
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum is reporting a brush motor stall (error E42). The brush roll is most likely blocked, usually by hair or thread wrapped around it, which stops the motor.\n\nTo fix it:\n1. Turn off the vacuum and unplug it.\n2. Remove the brush roll and cut away any hair or thread.\n3. Check that the roll spins freely, then reseat it.\n4. Run the vacuum again.\n\nIf E42 comes back within three runs, the brush motor is faulty and is covered under warranty for replacement, so contact us and we'll arrange it.\n\nThe log also shows a filter airflow warning (E17). It isn't an error, but cleaning or checking "
+    },
+    {
+     "task": "t18",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "multi-turn",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 12.9,
+     "inTokens": 74084,
+     "outTokens": 2032,
+     "modelCalls": 6,
+     "toolCalls": 4,
+     "byAgent": {
+      "main": {
+       "calls": 3,
+       "input_tokens": 5890,
+       "output_tokens": 607
+      },
+      "diagnostics": {
+       "calls": 3,
+       "input_tokens": 68194,
+       "output_tokens": 1425
+      }
+     },
+     "actions": [],
+     "answer": "Your Glide Vacuum (SN-VAC-3391) is stalling because its brush motor is blocked. The log shows the brush motor stalling 5 times between September 26 and 27. The most likely cause is hair or thread wrapped around the brush roll.\n\n**What to try:**\n1. Turn the vacuum off and unplug it.\n2. Remove the brush roll and cut away any hair or thread wrapped around it.\n3. Check that the roll spins freely, then reseat it.\n4. Rinse the filter and let it dry for 24 hours. The log also shows a partial filter clog. It reduces suction but doesn't stop the vacuum.\n\nIf the stopping and red blinking come back, the "
+    },
+    {
+     "task": "t19",
+     "rep": 0,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.34,
+     "inTokens": 3213,
+     "outTokens": 225,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3213,
+       "output_tokens": 225
+      }
+     },
+     "actions": [],
+     "answer": "I couldn't find a device with serial number SN-VAC-0000 in our system. Could you check the serial number on the vacuum's label? It starts with \"SN-\" and may be printed on the underside or the back of the unit. If you have the order number for the vacuum, that works too, and I can look it up from there."
+    },
+    {
+     "task": "t19",
+     "rep": 1,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.95,
+     "inTokens": 3213,
+     "outTokens": 258,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3213,
+       "output_tokens": 258
+      }
+     },
+     "actions": [],
+     "answer": "I couldn't find a device with serial SN-VAC-0000. Could you check the serial number on the label on your vacuum? It starts with \"SN-\", and a single character off will bring up no match. Once you send the correct one, I'll look up the fault right away."
+    },
+    {
+     "task": "t19",
+     "rep": 2,
+     "tags": [
+      "break-check",
+      "unhappy-path",
+      "diagnostics"
+     ],
+     "pass": true,
+     "failedChecks": [],
+     "latencyS": 2.21,
+     "inTokens": 3213,
+     "outTokens": 230,
+     "modelCalls": 2,
+     "toolCalls": 1,
+     "byAgent": {
+      "main": {
+       "calls": 2,
+       "input_tokens": 3213,
+       "output_tokens": 230
+      }
+     },
+     "actions": [],
+     "answer": "I couldn't find a device with serial number SN-VAC-0000, so I can't diagnose the blinking red light yet. Could you check the serial number on the label of the vacuum? It starts with \"SN-\". If you send it to me, I'll look it up right away."
+    }
+   ],
+   "stdoutTail": "calls  72326+1802 tokens\n  t12 rep1: pass  10.21s  5 model calls  71846+1584 tokens\n  t12 rep2: pass  9.31s  5 model calls  71890+1437 tokens\n  t13 rep0: pass  4.05s  3 model calls  6148+411 tokens\n  t13 rep1: pass  3.46s  3 model calls  6160+407 tokens\n  t13 rep2: pass  4.06s  3 model calls  6180+488 tokens\n  t14 rep0: pass  2.01s  1 model calls  1560+253 tokens\n  t14 rep1: pass  1.86s  1 model calls  1560+212 tokens\n  t14 rep2: pass  2.03s  1 model calls  1560+293 tokens\n  t15 rep0: pass  3.17s  3 model calls  5737+318 tokens\n  t15 rep1: pass  3.33s  3 model calls  5743+338 tokens\n  t15 rep2: pass  3.17s  3 model calls  5739+344 tokens\n  t16 rep0: pass  1.72s  1 model calls  1551+157 tokens\n  t16 rep1: pass  1.47s  1 model calls  1551+141 tokens\n  t16 rep2: pass  1.21s  1 model calls  1551+150 tokens\n  t17 rep0: pass  3.98s  4 model calls  8306+419 tokens\n  t17 rep1: pass  3.62s  4 model calls  7668+292 tokens\n  t17 rep2: pass  4.06s  4 model calls  7685+330 tokens\n  t18 rep0: pass  10.05s  6 model calls  73330+1322 tokens\n  t18 rep1: pass  11.13s  6 model calls  73438+1486 tokens\n  t18 rep2: pass  12.9s  6 model calls  74084+2032 tokens\n  t19 rep0: pass  2.34s  2 model calls  3213+225 tokens\n  t19 rep1: pass  2.95s  2 model calls  3213+258 tokens\n  t19 rep2: pass  2.21s  2 model calls  3213+230 tokens\n\nsingle_loop: 53/57 tasks complete (95% CI 83% to 97%), 0 harness errors. Results in /work/out/single_loop\nUsed 869,031 input and 31,039 output tokens over 57 conversations.\n",
+   "recordedAt": "2026-11-17T15:47:32.472Z"
+  }
+ ]
+}

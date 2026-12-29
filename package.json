@@ -1,0 +1,25 @@
+{
+  "name": "stackassay",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "dev:public": "VITE_STACKASSAY_VARIANT=public pnpm dev",
+    "dev:hub:public": "VITE_STACKASSAY_VARIANT=public pnpm --filter @stackassay/hub exec vite --port 5190 --strictPort",
+    "dev": "concurrently -k -n hub,genui,browser,system1,harness,voice,agents,design,explore,factory,sim,migration,bridge -c magenta,blue,yellow,cyan,red,white,gray,magentaBright,cyanBright,yellowBright,blueBright,redBright,green \"pnpm --filter @stackassay/hub dev\" \"pnpm --filter genui-lab dev:web\" \"pnpm --filter browser-use-lab dev:web\" \"pnpm --filter system-one-lab dev:web\" \"pnpm --filter harness-lab dev:web\" \"pnpm --filter voice-lab dev:web\" \"pnpm --filter agents-lab dev:web\" \"pnpm --filter design-systems-lab dev:web\" \"pnpm --filter explorables-lab dev:web\" \"pnpm --filter factory-lab dev:web\" \"pnpm --filter sim-lab dev:web\" \"pnpm --filter migration-lab dev:web\" \"pnpm --filter @stackassay/lab-kit bridge\"",
+    "test": "pnpm -r --if-present test",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build:site": "node scripts/build-site.mjs",
+    "audit:site": "node scripts/audit-site.mjs",
+    "check:site": "node scripts/check-site-limits.mjs && node scripts/check-site-private.mjs",
+    "check:seo": "node scripts/check-seo.mjs",
+    "preflight": "node scripts/preflight.mjs",
+    "prepare": "git config core.hooksPath scripts/git-hooks || true"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "concurrently": "^10.0.7",
+    "playwright": "1.63.0"
+  }
+}

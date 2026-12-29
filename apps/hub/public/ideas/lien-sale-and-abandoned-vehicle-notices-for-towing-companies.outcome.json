@@ -1,0 +1,83 @@
+{
+ "outcome": "Owner and lienholder notices, state forms and the sale file prepared for each stored vehicle inside the statutory dates.",
+ "from": {
+  "id": "lien-sale-and-abandoned-vehicle-notices-for-towing-companies",
+  "name": "Lien sale and abandoned-vehicle notices for towing companies"
+ },
+ "card": {
+  "rank": 36,
+  "buyer": "Small towing and storage operators",
+  "why": "State law voids storage fees and the sale if a notice is late or wrong",
+  "risk": "owner lookups need permitted access to motor vehicle records",
+  "fields": [
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$30-40 per vehicle in searches and certified letters"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "TowLien lien processing (Autura (TowLien))",
+      "where": "https://autura.com/towing-recovery-systems/lien-processing/"
+     },
+     {
+      "title": "Auto Data Direct home page (Auto Data Direct)",
+      "where": "https://www.add123.com/"
+     },
+     {
+      "title": "Towbook pricing (Towbook)",
+      "where": "https://www.towbook.com/pricing/"
+     },
+     {
+      "title": "Vehicle Code section 22851.12 (California Legislature (text at California.Public.Law))",
+      "where": "https://california.public.law/codes/vehicle_code_section_22851.12"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

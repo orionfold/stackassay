@@ -1,0 +1,76 @@
+{
+ "outcome": "The host receives an issued city permit number to put on the listing, with the application, floor plan, safety affidavits and neighbour notices accepted by the city.",
+ "from": {
+  "id": "short-term-rental-permits-obtained-and-renewed-for-hosts",
+  "name": "Short-term rental permits obtained and renewed for hosts"
+ },
+ "card": {
+  "rank": 51,
+  "buyer": "Short-term rental hosts and small co-hosting companies",
+  "why": "Booking platforms delist properties without a valid permit number, and cities fine per night",
+  "risk": "Cities cap or ban permits, which removes the market overnight",
+  "fields": [
+   {
+    "id": "real-estate",
+    "name": "Real estate",
+    "face": "clause"
+   },
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$250-600 per permit, $100 per renewal"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Airbnb managers and permit compliance (Fairly)",
+      "where": "https://www.fairly.com/blog/airbnb-managers-permit-compliance"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

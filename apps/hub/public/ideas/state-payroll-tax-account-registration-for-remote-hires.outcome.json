@@ -1,0 +1,95 @@
+{
+ "outcome": "An employer gets withholding and unemployment accounts opened in the new state and the numbers entered in its payroll system before the first pay run.",
+ "unit": "state",
+ "from": {
+  "id": "state-payroll-tax-account-registration-for-remote-hires",
+  "name": "State payroll tax account registration for remote hires"
+ },
+ "card": {
+  "rank": 5,
+  "buyer": "Founders and finance leads at small companies hiring their first employee in another state",
+  "why": "Payroll cannot run legally in the state until the accounts exist",
+  "risk": "state portals demand officer identity checks and mailed PINs",
+  "fields": [
+   {
+    "id": "hr-recruiting",
+    "name": "HR and recruiting",
+    "face": "sprout"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   },
+   {
+    "id": "tax",
+    "name": "Tax",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant",
+   "said": "I open payroll tax accounts when a company hires in a new state. Payroll cannot run until the numbers arrive."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$250-500 per state",
+    "usd": {
+     "low": 250,
+     "high": 500
+    },
+    "per": "state"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Tax registrations made easy with Middesk & Asure (Middesk (flyer hosted by Asure Software))",
+      "where": "https://offers.asuresoftware.com/hubfs/Marketplace/Middesk/Middesk%20-%20Marketing%20(Asure).pdf"
+     },
+     {
+      "title": "Payroll Tax Registration (Harbor Compliance)",
+      "where": "https://www.harborcompliance.com/payroll-tax-registration"
+     },
+     {
+      "title": "Register for Payroll Taxes (CorpNet)",
+      "where": "https://www.corpnet.com/register-payroll-taxes/"
+     },
+     {
+      "title": "Select the right plan for your business (Mosey)",
+      "where": "https://mosey.com/pricing"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

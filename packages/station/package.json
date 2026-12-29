@@ -1,0 +1,47 @@
+{
+  "name": "@stackassay/station",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "The station: a Stack's screen. A shell every Stack shares (the journey, tiles, the stepper) and each Stack's own stages, played here on the lab's recorded runs.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./copy": "./src/copy.ts",
+    "./recordings": "./src/recordings.ts",
+    "./live-stations": "./src/live-stations.ts",
+    "./model-migration": "./src/model-migration/Station.tsx",
+    "./model-migration/live": "./src/model-migration/live.tsx",
+    "./agent-simulation": "./src/agent-simulation/Station.tsx",
+    "./agent-simulation/live": "./src/agent-simulation/live.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "build:sample": "tsx scripts/build-sample.ts",
+    "build:host": "vite build -c vite.host.config.ts"
+  },
+  "dependencies": {
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/pages": "workspace:*",
+    "@stackassay/scenes": "workspace:*",
+    "@stackassay/tracks": "workspace:*",
+    "lucide-react": "1.78.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.21.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  }
+}

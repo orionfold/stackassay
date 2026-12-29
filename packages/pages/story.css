@@ -1,0 +1,123 @@
+/*
+ * Lab stories (ADR 0034). The article arrives as plain HTML from gen:pages, so it is styled here by element, not
+ * with utility classes. A lab report: one reading column, display face for titles only, numbers in the mono face.
+ */
+.story, .story-index { max-width: 50rem; color: var(--ink); font-size: 18px; line-height: 1.65; }
+/* Prose keeps a readable measure; the hero, figures and tables use the full column so wide screens are not half empty. */
+.story { max-width: none; }
+.story > :not(.story-hero):not(.story-body), .story-body > :not(figure) { max-width: 50rem; }
+.story h1, .story-index h1 { font-family: var(--lk-font-display); font-weight: 500; font-size: clamp(2.3rem, 1.6rem + 2vw, 3.1rem); line-height: 1.1; }
+.story .subtitle, .story-index .subtitle { margin-top: .75rem; font-size: 20px; line-height: 1.5; color: var(--ink-2); }
+.story-meta { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .35rem 1.5rem; font-size: 15px; color: var(--ink-2); }
+.story-meta div { display: flex; gap: .4rem; }
+.story-meta dt { color: var(--ink-3); }
+.story .downloads, .story-index .downloads { margin-top: .9rem; font-size: 16px; color: var(--ink-2); }
+.story .downloads, .story-list .downloads { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+.story h2 { margin-top: 3rem; font-family: var(--lk-font-display); font-weight: 500; font-size: 2rem; line-height: 1.2; scroll-margin-top: 8rem; }
+.story h3 { margin-top: 2rem; font-weight: 600; font-size: 1.15rem; scroll-margin-top: 8rem; }
+.story p, .story ul, .story ol, .story pre, .story figure { margin-top: 1rem; }
+.story ul { list-style: disc; padding-left: 1.4rem; }
+.story ol { list-style: decimal; padding-left: 1.4rem; }
+.story li + li { margin-top: .4rem; }
+.story a, .story-index a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.story strong { font-weight: 600; }
+.story code { font-family: var(--lk-font-mono); font-size: .88em; background: var(--surface-2); padding: .05em .3em; border-radius: 3px; }
+.story pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--code-bg); color: var(--code-ink); padding: 1rem 1.1rem; border-radius: 6px; font-size: 15px; line-height: 1.55; }
+.story pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.story .abstract { margin-top: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .25rem 0 1.25rem; }
+.story .abstract h2, .story .key-findings h2 { margin-top: 1rem; font-family: var(--lk-font-sans); font-size: 1.15rem; font-weight: 600; }
+.story .key-findings { margin-top: 1.5rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: .25rem 1.25rem 1.1rem; }
+.story table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.story .scroll { overflow-x: auto; }
+.story th, .story td { text-align: left; vertical-align: top; padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--line); }
+.story thead th { font-weight: 600; color: var(--ink-2); font-size: 15px; border-bottom-color: var(--ink-3); }
+.story tbody th { font-weight: 500; }
+.story thead th.num { text-align: right; }
+.story td.num { text-align: right; font-family: var(--lk-font-mono); font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap; }
+.story figure { margin-top: 1.75rem; }
+.story figure img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+/* A narrow Platform screenshot (the Guide panel) keeps its own width. */
+.story figure.narrow img { max-width: 420px; }
+.story figcaption { margin-top: .6rem; font-size: 16px; color: var(--ink); }
+.story figure.story-table figcaption { margin: 0 0 .6rem; }
+.story figcaption .label { font-weight: 600; }
+.story .source { margin-top: .35rem; font-size: 14px; color: var(--ink-3); }
+.story .sources { font-size: 16px; color: var(--ink-2); }
+.story-list { margin-top: 2.5rem; }
+.story-index { max-width: none; }
+.story-index > header { max-width: 52rem; }
+/* One band per story, like the home page's tracks (founder, 2026-11-23): full-width bands alternating white and the
+   page's grey, picture and text swapping sides. The band is a box-shadow, so the page never scrolls sideways. */
+.story-list li { padding: 3.5rem 0; display: grid; gap: 1.5rem 3.5rem; }
+.story-list li:nth-child(odd) { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
+@media (min-width: 1024px) {
+  .story-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .story-list li:nth-child(even) .thumb { order: 2; }
+}
+.story-list .thumb { display: block; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.story-list .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.story-list .when + h2 { margin-top: .25rem; }
+.story-list h2 { font-family: var(--lk-font-display); font-weight: 500; font-size: clamp(1.7rem, 1.3rem + 1vw, 2.2rem); line-height: 1.15; }
+.story-list h2 a { color: var(--ink); text-decoration: none; }
+.story-list h2 a:hover { text-decoration: underline; }
+.story-list .subtitle { font-size: 19px; margin-top: .5rem; }
+.story-list .when { margin-top: .4rem; font-size: 15px; color: var(--ink-3); }
+.story-list li > div > p:not(.when):not(.subtitle) { margin-top: .75rem; font-size: 17px; max-width: 42rem; }
+.story-hero { margin-top: 1.75rem; }
+.story-hero img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.story-quote { margin: 1.75rem 0 0 1.5rem; }
+.story-quote p { margin: 0; font-family: var(--lk-font-display); font-size: 1.5rem; line-height: 1.4; }
+.story-quote footer { margin-top: .5rem; font-size: 15px; color: var(--ink-2); }
+/* Long stories (ADR 0034, 2026-11-22 addendum): parts, contents, Stack boxes and experiment notes. */
+.story h2.part { margin-top: 4.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 2.3rem; }
+.story-toc { margin-top: 2rem; }
+/* From xl up the page's sticky Contents sidebar lists the parts, so the inline list is for narrow screens, print and Markdown. */
+@media screen and (min-width: 80rem) { .story-toc { display: none; } }
+.story-toc h2 { margin-top: 1rem; font-family: var(--lk-font-sans); font-size: 1.15rem; font-weight: 600; }
+.story-toc > ol { list-style: none; padding-left: 0; columns: 2 22rem; column-gap: 2.5rem; font-size: 16px; }
+.story-toc > ol > li { break-inside: avoid; margin-top: .75rem; font-weight: 600; }
+.story-toc > ol > li > ol { list-style: none; padding-left: 0; margin-top: .25rem; font-weight: 400; }
+.story-toc li + li { margin-top: .2rem; }
+.story-box, .story-experiment { margin-top: 1.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.25rem 1.1rem; }
+.story figure.story-box figcaption { margin: 0; }
+.story-box .box-body > :first-child { margin-top: .6rem; }
+.story-box h4 { margin-top: 1rem; font-weight: 600; font-family: var(--lk-font-mono); font-size: 16px; }
+.story-box h4 .when { font-family: var(--lk-font-sans); font-weight: 400; color: var(--ink-3); margin-left: .5rem; }
+.story-experiment p { margin-top: .35rem; }
+.story-experiment .title { margin-top: 0; font-weight: 600; }
+.story-experiment .note { color: var(--ink-2); font-size: 16px; }
+
+
+/* Action pills inside story HTML keep the pill look, not the story's link style. */
+.story-root a.lk-pill, .story-root a.lk-pill:hover { text-decoration: none; }
+.story-root a.lk-pill { color: var(--ink-2); }
+.story-root a.lk-pill:hover { color: var(--ink); }
+/* The book offer under a story's header (lab books): the 3D cover and a link to the book's landing page. */
+.story .story-book { display: flex; gap: 1rem; align-items: center; margin: 1.25rem 0 0; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.story .story-book img { width: 72px; height: auto; flex: none; }
+.story .story-book p { margin: 0; font-size: 16px; color: var(--ink-2); }
+.story .story-book > div { min-width: 0; flex: 1; }
+@media (max-width: 480px) { .story .story-book img { display: none; } }
+.story .story-book .story-book-form:not(:empty) { margin-top: .6rem; max-width: 28rem; }
+.story .story-book strong { color: var(--ink); font-weight: 600; }
+@media print { .story .story-book { display: none; } }
+/* The product the story ends in, under the title: on a phone it sits on the first screen. */
+.story .story-offer { margin-top: 1.1rem; padding: .9rem 1rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.story .story-offer p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink); }
+.story .story-offer .story-offer-act { margin-top: .75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; font-size: 15px; color: var(--ink-2); }
+.story-root a.story-offer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font-size: 16px; font-weight: 500; text-decoration: none; }
+.story-root a.story-offer-link:hover { background: var(--ink); color: var(--surface); }
+@media print { .story .story-offer { display: none; } }
+
+/* Keep on a finding, figure or table (ADR 0043): the page adds the press at the unit's foot. Never printed. */
+.story-root .story-keep { font-family: var(--font-sans, inherit); }
+@media print { .story-root .story-keep { display: none; } }
+
+/* A number opens to its record: marked only where the page's script is there to open it (StoryNumbers adds nums-on). */
+.story-root.nums-on .story-num { text-decoration: underline dotted; text-decoration-color: var(--ink-3); text-underline-offset: 3px; cursor: help; }
+.story-root.nums-on .story-num:hover { text-decoration-color: var(--ink); }
+@media print { .story-root.nums-on .story-num { text-decoration: none; } }
+/* A Stack's earlier releases fold under the newest (the founder, 2026-12-08), as on the Stack's page. */
+.story-box details.earlier { margin-top: 1rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+.story-box details.earlier > summary { cursor: pointer; font-weight: 500; color: var(--ink); }
+.story-box details.earlier[open] > summary { margin-bottom: .25rem; }

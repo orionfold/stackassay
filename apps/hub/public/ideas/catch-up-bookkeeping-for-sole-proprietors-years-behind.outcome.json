@@ -1,0 +1,83 @@
+{
+ "outcome": "Closed books for each missed year, reconciled to bank statements and ready for a preparer to file.",
+ "from": {
+  "id": "catch-up-bookkeeping-for-sole-proprietors-years-behind",
+  "name": "Catch-up bookkeeping for sole proprietors years behind"
+ },
+ "card": {
+  "rank": 62,
+  "buyer": "Self-employed people and small shops with unfiled years",
+  "why": "An IRS notice, a loan application or a divorce",
+  "risk": "missing records make some jobs impossible to close",
+  "fields": [
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   },
+   {
+    "id": "tax",
+    "name": "Tax",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$600-3,540 per year of books"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Merritt Bookkeeping home page (Merritt Bookkeeping)",
+      "where": "https://www.merrittbookkeeping.com/"
+     },
+     {
+      "title": "Catch-up bookkeeping (Xendoo)",
+      "where": "https://www.xendoo.com/catch-up-bookkeeping/"
+     },
+     {
+      "title": "Pricing (Bench)",
+      "where": "https://www.bench.co/pricing"
+     },
+     {
+      "title": "QuickBooks Online pricing (Intuit QuickBooks)",
+      "where": "https://quickbooks.intuit.com/pricing/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,226 @@
+{
+ "runs": [
+  {
+   "task": "f-envconfig",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqx6ep-gs6r",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 19649,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 102213,
+     "completionTokens": 4431,
+     "cachedTokens": 92417,
+     "costUsd": 0.004363919999999999
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 13,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.004363919999999999,
+   "wallMs": 24977,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/app/config.py b/app/config.py\n--- a/app/config.py\t2026-11-19 08:10:09\n+++ b/app/config.py\t2026-11-19 08:10:09\n@@ -13,19 +13,30 @@\n }\n \n \n+TRUE_VALUES = (\"true\", \"yes\", \"on\", \"1\")\n+FALSE_VALUES = (\"false\", \"no\", \"off\", \"0\")\n+\n+\n def _convert(value, default, name):\n-    if isinstance(default, bool):\n-        v = value.strip().lower()\n-        if v in (\"true\", \"1\"):\n-            return True\n-        if v in (\"false\", \"0\"):\n-            return False\n-        raise ConfigError(f\"{name}: not a boolean: {value!r}\")\n-    if isinstance(default, int):\n-        return int(value)\n+    try:\n+        if isinstance(default, bool):\n+            v = value.strip().lower()\n+            if v in TRUE_VALUES:\n+                return True\n+            if v in FALSE_VALUES:\n+                return False\n+            raise ConfigError(f\"{name}: not a boolean: {value!r}\")\n+        if isinstance(default, int):\n+            return int(value)\n+    except ValueError as e:\n+        raise ConfigError(f\"{name}: invalid value {value!r}\") from e\n     return value\n \n \n+def _env_name(section, key):\n+    return f\"APP_{section.upper()}_{key.upper()}\"\n+\n+\n def load(ini_path=\"settings.ini\", env=os.environ):\n     parser = configparser.ConfigParser()\n     parser.read(ini_path)\n@@ -33,12 +44,20 @@\n     for section, settings in DEFAULTS.items():\n         out[section] = {}\n         for key, default in settings.items():\n-            if parser.has_option(section, key):\n-                out[section][key] = _convert(parser.get(section, key), default, f\"{section}.{key}\")\n+            name = f\"{section}.{key}\"\n+            env_name = _env_name(section, key)\n+            if env_name in env:\n+                out[section][key] = _convert(env[env_name], default, name)\n+            elif parser.has_option(section, key):\n+                out[section][key] = _convert(parser.get(section, key), default, name)\n             else:\n                 out[section][key] = default\n-    for section, settings in out.items():\n-        for key, value in settings.items():\n-            if value is None:\n-                raise ConfigError(f\"missing required setting {section}.{key}\")\n+    missing = sorted(\n+        f\"{section}.{key}\"\n+        for section, settings in out.items()\n+        for key, value in settings.items()\n+        if value is None\n+    )\n+    if missing:\n+        raise ConfigError(\"missing required settings \" + \", \".join(missing))\n     return out\ndiff -ruN a/tests/test_config.py b/tests/test_config.py\n--- a/tests/test_config.py\t2026-11-19 08:10:09\n+++ b/tests/test_config.py\t2026-11-19 08:10:09\n@@ -2,18 +2,90 @@\n import tempfile\n import unittest\n \n-from app.config import load\n+from app.config import ConfigError, load\n \n+# Settings that must be provided for load() not to fail.\n+REQUIRED = {\"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"s\"}\n \n+\n class ConfigTest(unittest.TestCase):\n+    def setUp(self):\n+        self._tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(self._tmp.cleanup)\n+        self.ini = os.path.join(self._tmp.name, \"settings.ini\")\n+\n+    def write_ini(self, text):\n+        with open(self.ini, \"w\") as f:\n+            f.write(text)\n+\n     def test_ini(self):\n-        with tempfile.TemporaryDirectory() as d:\n-            p = os.path.join(d, \"settings.ini\")\n-            with open(p, \"w\") as f:\n-                f.write(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n-            cfg = load(p, env={})\n-            self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n-            self.assertTrue(cfg[\"http\"][\"debug\"])\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n+        cfg = load(self.ini, env={})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n+        self.assertTrue(cfg[\"http\"][\"debug\"])\n+\n+    def test_env_overrides_ini(self):\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\n\")\n+        cfg = load(self.ini, env={\"APP_DB_POOL_SIZE\": \"20\"})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 20)\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"pw\")\n+\n+    def test_env_overrides_default_without_ini(self):\n+        cfg = load(self.ini, env=dict(REQUIRED, APP_HTTP_PORT=\"9000\"))\n+        self.assertEqual(cfg[\"http\"][\"port\"], 9000)\n+        self.assertEqual(cfg[\"db\"][\"host\"], \"localhost\")\n+\n+    def test_env_supplies_required_setting(self):\n+        cfg = load(self.ini, env=REQUIRED)\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"pw\")\n+        self.assertEqual(cfg[\"http\"][\"secret_key\"], \"s\")\n+\n+    def test_env_name_uses_section_and_key_upper_case(self):\n+        cfg = load(self.ini, env=dict(REQUIRED, APP_MAIL_SENDER=\"ops@example.com\"))\n+        self.assertEqual(cfg[\"mail\"][\"sender\"], \"ops@example.com\")\n+\n+    def test_env_ignores_unrelated_variables(self):\n+        cfg = load(self.ini, env=dict(REQUIRED, DB_HOST=\"elsewhere\", APP_DB_HOST_X=\"no\"))\n+        self.assertEqual(cfg[\"db\"][\"host\"], \"localhost\")\n+\n+    def test_env_bool_synonyms(self):\n+        for value in (\"true\", \"YES\", \"On\", \"1\"):\n+            with self.subTest(value=value):\n+                cfg = load(self.ini, env=dict(REQUIRED, APP_HTTP_DEBUG=value))\n+                self.assertTrue(cfg[\"http\"][\"debug\"])\n+        for value in (\"false\", \"No\", \"OFF\", \"0\"):\n+            with self.subTest(value=value):\n+                cfg = load(self.ini, env=dict(REQUIRED, APP_MAIL_ENABLED=value))\n+                self.assertFalse(cfg[\"mail\"][\"enabled\"])\n+\n+    def test_bool_synonyms_in_ini(self):\n+        self.write_ini(\"[db]\\npassword = pw\\n[http]\\nsecret_key = s\\ndebug = yes\\n[mail]\\nenabled = off\\n\")\n+        cfg = load(self.ini, env={})\n+        self.assertTrue(cfg[\"http\"][\"debug\"])\n+        self.assertFalse(cfg[\"mail\"][\"enabled\"])\n+\n+    def test_invalid_bool_from_env_names_setting(self):\n+        with self.assertRaisesRegex(ConfigError, \"http.debug\"):\n+            load(self.ini, env=dict(REQUIRED, APP_HTTP_DEBUG=\"maybe\"))\n+\n+    def test_invali",
+   "recordedAt": "2026-11-19T16:10:09.870Z"
+  },
+  {
+   "task": "f-ratelimit",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqx6gi-014e",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 21196,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 129650,
+     "completionTokens": 4842,
+     "cachedTokens": 116248,
+     "costUsd": 0.00525843
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 9,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00525843,
+   "wallMs": 31646,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/api/app.py b/api/app.py\n--- a/api/app.py\t2026-11-19 08:10:16\n+++ b/api/app.py\t2026-11-19 08:10:16\n@@ -1,7 +1,7 @@\n import time\n from dataclasses import dataclass, field\n \n-from api.limits import LoginLimiter\n+from api.limits import LoginLimiter, SearchLimiter\n \n \n @dataclass\n@@ -25,6 +25,7 @@\n     def __init__(self, clock=time.monotonic):\n         self.clock = clock\n         self.login_limiter = LoginLimiter(clock)\n+        self.search_limiter = SearchLimiter(clock)\n \n     def handle(self, request):\n         client = request.headers.get(\"X-Api-Key\", \"anonymous\")\n@@ -36,6 +37,9 @@\n                 return Response(429, \"rate limited\", headers)\n             return Response(200, \"welcome\", headers)\n         if request.path == \"/search\":\n+            allowed, headers = self.search_limiter.check(client)\n+            if not allowed:\n+                return Response(429, \"rate limited\", headers)\n             q = request.query.get(\"q\", \"\").lower()\n-            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()))\n+            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()), headers)\n         return Response(404, \"not found\")\ndiff -ruN a/api/limits.py b/api/limits.py\n--- a/api/limits.py\t2026-11-19 08:10:16\n+++ b/api/limits.py\t2026-11-19 08:10:16\n@@ -1,12 +1,15 @@\n import math\n \n \n-class LoginLimiter:\n-    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+class SlidingWindowLimiter:\n+    \"\"\"Sliding-window limit: LIMIT requests per WINDOW seconds per client (docs/limits.md).\n \n-    LIMIT = 3\n-    WINDOW = 60\n+    Subclasses set LIMIT and WINDOW. Rejected requests are not counted.\n+    \"\"\"\n \n+    LIMIT = None\n+    WINDOW = None\n+\n     def __init__(self, clock):\n         self.clock = clock\n         self.seen = {}\n@@ -22,3 +25,17 @@\n         times.append(now)\n         self.seen[client] = times\n         return True, {\"X-RateLimit-Limit\": str(self.LIMIT), \"X-RateLimit-Remaining\": str(self.LIMIT - len(times))}\n+\n+\n+class LoginLimiter(SlidingWindowLimiter):\n+    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+\n+    LIMIT = 3\n+    WINDOW = 60\n+\n+\n+class SearchLimiter(SlidingWindowLimiter):\n+    \"\"\"The search limit: 5 requests per 10 seconds per client (docs/limits.md).\"\"\"\n+\n+    LIMIT = 5\n+    WINDOW = 10\ndiff -ruN a/docs/limits.md b/docs/limits.md\n--- a/docs/limits.md\t2026-11-19 08:10:16\n+++ b/docs/limits.md\t2026-11-19 08:10:16\n@@ -17,3 +17,4 @@\n | Route | Limit |\n | --- | --- |\n | `/login` | 3 per 60 seconds |\n+| `/search` | 5 per 10 seconds |\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:10:16\n+++ b/tests/test_app.py\t2026-11-19 08:10:16\n@@ -25,6 +25,73 @@\n         app = App(Clock())\n         self.assertIn(\"Search tips\", app.handle(Request(\"/search\", query={\"q\": \"search\"})).body)\n \n+    def test_search_limit(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+            self.assertEqual(r.status, 200)\n+        self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.body, \"rate limited\")\n+        self.assertEqual(r.headers[\"Retry-After\"], \"10\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+\n+    def test_search_first_response_headers(self):\n+        app = App(Clock())\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"4\")\n+\n+    def test_search_window_slides(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for i in range(5):\n+            clock.t = 1000.0 + i  # requests at 1000..1004\n+            self.assertEqual(app.handle(Request(\"/search\")).status, 200)\n+        clock.t = 1009.0  # oldest (1000) is 9s old: still counted\n+        r = app.handle(Request(\"/search\"))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.headers[\"Retry-After\"], \"1\")\n+        clock.t = 1010.0  # oldest is exactly 10s old: no longer counts\n+        self.assertEqual(app.handle(Request(\"/search\")).status, 200)\n+        self.assertEqual(app.handle(Request(\"/search\")).status, 429)  # 1001-1004 and 1010 are counted: full again\n+\n+    def test_search_rejected_requests_not_counted(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\"))\n+        clock.t += 5\n+        for _ in range(3):\n+            self.assertEqual(app.handle(Request(\"/search\")).status, 429)\n+        clock.t += 5  # the five allowed requests are now exactly 10s old\n+        r = app.handle(Request(\"/search\"))\n+        self.assertEqual(r.status, 200)\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"4\")\n+\n+    def test_search_limit_per_client(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}))\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"})).status, 429)\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"b\"})).status, 200)\n+\n+    def test_search_and_login_limits_are_independent(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\"))\n+        self.assertEqual(app.handle(Request(\"/search\")).status, 429)\n+        self.assertEqual(app.handle(Request(\"/login\")).status, 200)\n+\n+    def test_health_and_unknown_routes_have_no_limit_headers(self):\n+        app = App(Clock())\n+        self.assertNotIn(\"X-RateLimit-Limit\", app.handle(Request(\"/health\")).headers)\n+        self.assertNotIn(\"X-Rat",
+   "recordedAt": "2026-11-19T16:10:16.605Z"
+  },
+  {
+   "task": "f-csv",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqx6d1-hf8r",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 33817,
+     "calls": 15,
+     "priced": 15,
+     "promptTokens": 338564,
+     "completionTokens": 6403,
+     "cachedTokens": 325266,
+     "costUsd": 0.00811566
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 6,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00811566,
+   "wallMs": 44503,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/reports/orders.py b/reports/orders.py\n--- a/reports/orders.py\t2026-11-19 08:10:29\n+++ b/reports/orders.py\t2026-11-19 08:10:29\n@@ -1,6 +1,9 @@\n \"\"\"The orders report. Each order: {\"number\", \"customer\", \"placed\" (datetime.date), \"status\", \"total_cents\"}.\"\"\"\n \n+import csv\n+import io\n \n+\n def money(cents):\n     sign = \"-\" if cents < 0 else \"\"\n     cents = abs(cents)\n@@ -27,3 +30,31 @@\n     for o in report_rows(orders, status):\n         lines.append(\"\\t\".join(get(o) for _label, get in COLUMNS))\n     return \"\\n\".join(lines)\n+\n+\n+def plain_money(cents):\n+    \"\"\"Export money: a plain decimal with two places, no separators or currency sign.\"\"\"\n+    sign = \"-\" if cents < 0 else \"\"\n+    cents = abs(cents)\n+    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n+\n+\n+# Same labels and order as COLUMNS; only Total differs, because exports are machine-readable.\n+EXPORT_COLUMNS = [\n+    (\"Order\", lambda o: o[\"number\"]),\n+    (\"Placed\", lambda o: o[\"placed\"].isoformat()),\n+    (\"Customer\", lambda o: o[\"customer\"]),\n+    (\"Status\", lambda o: o[\"status\"].title()),\n+    (\"Total\", lambda o: plain_money(o[\"total_cents\"])),\n+]\n+\n+\n+def export_orders_csv(orders, status=None):\n+    \"\"\"The orders export: the same rows, order and columns as the screen, as CSV text.\"\"\"\n+    buf = io.StringIO()\n+    buf.write(\"﻿\")\n+    w = csv.writer(buf, lineterminator=\"\\r\\n\", quoting=csv.QUOTE_MINIMAL)\n+    w.writerow([label for label, _get in EXPORT_COLUMNS])\n+    for o in report_rows(orders, status):\n+        w.writerow([get(o) for _label, get in EXPORT_COLUMNS])\n+    return buf.getvalue()\ndiff -ruN a/tests/test_reports.py b/tests/test_reports.py\n--- a/tests/test_reports.py\t2026-11-19 08:10:29\n+++ b/tests/test_reports.py\t2026-11-19 08:10:29\n@@ -2,10 +2,51 @@\n import unittest\n \n from reports.customers import export_customers_csv\n-from reports.orders import render_table\n+from reports.orders import export_orders_csv, render_table, plain_money\n \n \n+ORDERS = [\n+    {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456},\n+    {\"number\": \"B2\", \"customer\": \"Bo, Inc\", \"placed\": datetime.date(2026, 2, 1), \"status\": \"open\", \"total_cents\": -5},\n+    {\"number\": \"C3\", \"customer\": 'Cy \"CJ\" Jones', \"placed\": datetime.date(2026, 2, 1), \"status\": \"paid\", \"total_cents\": 100},\n+]\n+\n+\n class ReportTest(unittest.TestCase):\n+    def test_plain_money(self):\n+        self.assertEqual(plain_money(123456), \"1234.56\")\n+        self.assertEqual(plain_money(-5), \"-0.05\")\n+        self.assertEqual(plain_money(0), \"0.00\")\n+\n+    def test_orders_export_matches_screen_columns_and_rows(self):\n+        out = export_orders_csv(ORDERS)\n+        self.assertTrue(out.startswith(\"﻿Order,Placed,Customer,Status,Total\\r\\n\"))\n+        self.assertTrue(out.endswith(\"\\r\\n\"))\n+        screen = render_table(ORDERS).splitlines()\n+        self.assertEqual(\n+            [line.split(\"\\t\")[0] for line in screen[1:]],\n+            [\"C3\", \"B2\", \"A1\"],\n+        )\n+        self.assertEqual(\n+            out,\n+            \"﻿Order,Placed,Customer,Status,Total\\r\\n\"\n+            'C3,2026-02-01,\"Cy \"\"CJ\"\" Jones\",Paid,1.00\\r\\n'\n+            'B2,2026-02-01,\"Bo, Inc\",Open,-0.05\\r\\n'\n+            \"A1,2026-01-05,Ann,Paid,1234.56\\r\\n\",\n+        )\n+\n+    def test_orders_export_status_filter(self):\n+        out = export_orders_csv(ORDERS, status=\"paid\")\n+        self.assertEqual(\n+            out,\n+            \"﻿Order,Placed,Customer,Status,Total\\r\\n\"\n+            'C3,2026-02-01,\"Cy \"\"CJ\"\" Jones\",Paid,1.00\\r\\n'\n+            \"A1,2026-01-05,Ann,Paid,1234.56\\r\\n\",\n+        )\n+\n+    def test_orders_export_empty(self):\n+        self.assertEqual(export_orders_csv([]), \"﻿Order,Placed,Customer,Status,Total\\r\\n\")\n+\n     def test_screen(self):\n         orders = [{\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456}]\n         self.assertEqual(render_table(orders).splitlines()[1], \"A1\\t2026-01-05\\tAnn\\tPaid\\t$1,234.56\")\n",
+   "recordedAt": "2026-11-19T16:10:29.337Z"
+  },
+  {
+   "task": "f-refunds",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqxpov-69rp",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 13277,
+     "calls": 4,
+     "priced": 4,
+     "promptTokens": 75026,
+     "completionTokens": 2721,
+     "cachedTokens": 67397,
+     "costUsd": 0.002987895
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 9,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.002987895,
+   "wallMs": 23435,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/billing/invoice.py b/billing/invoice.py\n--- a/billing/invoice.py\t2026-11-19 08:10:33\n+++ b/billing/invoice.py\t2026-11-19 08:10:33\n@@ -12,6 +12,7 @@\n         self.number = number\n         self.total_cents = total_cents\n         self.status = \"draft\"\n+        self.refunded_cents = 0\n         self.events = []\n \n     def issue(self):\n@@ -34,3 +35,16 @@\n             raise BillingError(f\"cannot void a {self.status} invoice\")\n         self.status = \"void\"\n         self.events.append((\"void\", 0))\n+\n+    def refund(self, amount_cents):\n+        _check_amount(amount_cents)\n+        if self.status not in (\"paid\", \"partially_refunded\"):\n+            raise BillingError(f\"cannot refund a {self.status} invoice\")\n+        if amount_cents > self.total_cents - self.refunded_cents:\n+            raise BillingError(\n+                f\"refund of {amount_cents} exceeds the refundable balance \"\n+                f\"of {self.total_cents - self.refunded_cents}\"\n+            )\n+        self.refunded_cents += amount_cents\n+        self.status = \"refunded\" if self.refunded_cents == self.total_cents else \"partially_refunded\"\n+        self.events.append((\"refunded\", amount_cents))\ndiff -ruN a/tests/test_invoice.py b/tests/test_invoice.py\n--- a/tests/test_invoice.py\t2026-11-19 08:10:33\n+++ b/tests/test_invoice.py\t2026-11-19 08:10:33\n@@ -15,6 +15,80 @@\n         with self.assertRaises(BillingError):\n             Invoice(\"A-2\", 10.5)\n \n+    def _paid(self, total=1000):\n+        inv = Invoice(\"A-3\", total)\n+        inv.issue()\n+        inv.pay(total)\n+        return inv\n+\n+    def test_full_refund(self):\n+        inv = self._paid()\n+        inv.refund(1000)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(inv.events[-1], (\"refunded\", 1000))\n+\n+    def test_partial_refunds_accumulate(self):\n+        inv = self._paid()\n+        inv.refund(300)\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 300)\n+        inv.refund(700)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(\n+            inv.events,\n+            [(\"issued\", 0), (\"paid\", 1000), (\"refunded\", 300), (\"refunded\", 700)],\n+        )\n+\n+    def test_refund_cannot_exceed_remaining_balance(self):\n+        inv = self._paid()\n+        inv.refund(600)\n+        with self.assertRaises(BillingError):\n+            inv.refund(401)\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 600)\n+        self.assertEqual(len(inv.events), 3)\n+\n+    def test_refund_exceeding_total_leaves_invoice_unchanged(self):\n+        inv = self._paid()\n+        with self.assertRaises(BillingError):\n+            inv.refund(1001)\n+        self.assertEqual(inv.status, \"paid\")\n+        self.assertEqual(inv.refunded_cents, 0)\n+        self.assertEqual(inv.events, [(\"issued\", 0), (\"paid\", 1000)])\n+\n+    def test_refund_requires_paid_status(self):\n+        draft = Invoice(\"A-4\", 1000)\n+        open_inv = Invoice(\"A-5\", 1000)\n+        open_inv.issue()\n+        voided = Invoice(\"A-6\", 1000)\n+        voided.void()\n+        for inv in (draft, open_inv, voided):\n+            with self.assertRaises(BillingError):\n+                inv.refund(100)\n+            self.assertEqual(inv.refunded_cents, 0)\n+        self.assertEqual(draft.status, \"draft\")\n+        self.assertEqual(open_inv.status, \"open\")\n+        self.assertEqual(voided.status, \"void\")\n+\n+    def test_cannot_refund_fully_refunded_invoice(self):\n+        inv = self._paid()\n+        inv.refund(1000)\n+        with self.assertRaises(BillingError):\n+            inv.refund(1)\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(inv.status, \"refunded\")\n+\n+    def test_refund_rejects_invalid_amounts(self):\n+        inv = self._paid()\n+        for bad in (0, -5, 1.5, True, \"100\"):\n+            with self.assertRaises(BillingError):\n+                inv.refund(bad)\n+        self.assertEqual(inv.refunded_cents, 0)\n+        self.assertEqual(inv.status, \"paid\")\n+        self.assertEqual(len(inv.events), 2)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:10:33.317Z"
+  },
+  {
+   "task": "f-rollout",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqxuvx-wt48",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 14366,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 97650,
+     "completionTokens": 2890,
+     "cachedTokens": 89271,
+     "costUsd": 0.0033848349999999997
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 12,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.0033848349999999997,
+   "wallMs": 17437,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/flags/flag.py b/flags/flag.py\n--- a/flags/flag.py\t2026-11-19 08:10:34\n+++ b/flags/flag.py\t2026-11-19 08:10:34\n@@ -1,14 +1,33 @@\n+from flags.bucket import bucket\n+\n+\n+def _validate_percent(percent):\n+    if percent is None:\n+        return None\n+    if isinstance(percent, bool) or not isinstance(percent, int):\n+        raise ValueError(f\"percent must be an int or None, got {percent!r}\")\n+    if not 0 <= percent <= 100:\n+        raise ValueError(f\"percent must be between 0 and 100, got {percent!r}\")\n+    return percent\n+\n+\n class Flag:\n-    def __init__(self, key, enabled=True, allow=(), deny=()):\n+    def __init__(self, key, enabled=True, percent=None, allow=(), deny=()):\n         self.key = key\n         self.enabled = enabled\n+        self.percent = _validate_percent(percent)\n         self.allow = set(allow)\n         self.deny = set(deny)\n \n \n def is_enabled(flag, user_id):\n+    # Precedence follows docs/flags.md: kill switch, deny, allow, then targeting.\n     if not flag.enabled:\n         return False\n     if user_id in flag.deny:\n         return False\n-    return True\n+    if user_id in flag.allow:\n+        return True\n+    if flag.percent is None:\n+        return True\n+    return bucket(flag.key, user_id) < flag.percent\ndiff -ruN a/tests/test_flags.py b/tests/test_flags.py\n--- a/tests/test_flags.py\t2026-11-19 08:10:34\n+++ b/tests/test_flags.py\t2026-11-19 08:10:34\n@@ -1,6 +1,7 @@\n import unittest\n \n from flags import Flag, is_enabled\n+from flags.bucket import bucket\n from flags.experiments import variant\n \n \n@@ -14,6 +15,54 @@\n \n     def test_variant_stable(self):\n         self.assertEqual(variant(\"exp\", \"u1\"), variant(\"exp\", \"u1\"))\n+\n+    def test_allow_list(self):\n+        flag = Flag(\"x\", allow=[\"u1\"], percent=0)\n+        self.assertTrue(is_enabled(flag, \"u1\"))\n+        self.assertFalse(is_enabled(flag, \"u2\"))\n+\n+    def test_deny_beats_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", allow=[\"u1\"], deny=[\"u1\"]), \"u1\"))\n+\n+    def test_kill_switch_beats_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", enabled=False, allow=[\"u1\"]), \"u1\"))\n+\n+    def test_no_percent_means_everyone(self):\n+        flag = Flag(\"x\")\n+        self.assertTrue(all(is_enabled(flag, f\"u{i}\") for i in range(200)))\n+\n+    def test_percent_zero_and_hundred(self):\n+        users = [f\"u{i}\" for i in range(200)]\n+        self.assertFalse(any(is_enabled(Flag(\"x\", percent=0), u) for u in users))\n+        self.assertTrue(all(is_enabled(Flag(\"x\", percent=100), u) for u in users))\n+\n+    def test_percent_matches_bucket(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        for i in range(500):\n+            user = f\"u{i}\"\n+            self.assertEqual(is_enabled(flag, user), bucket(\"rollout\", user) < 30)\n+\n+    def test_percent_is_stable_and_roughly_proportional(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        users = [f\"u{i}\" for i in range(5000)]\n+        first = [is_enabled(flag, u) for u in users]\n+        self.assertEqual(first, [is_enabled(flag, u) for u in users])\n+        share = sum(first) / len(users)\n+        self.assertTrue(0.25 < share < 0.35, share)\n+\n+    def test_percent_applies_after_deny_and_allow(self):\n+        flag = Flag(\"x\", percent=0, allow=[\"a\"], deny=[\"d\"])\n+        self.assertTrue(is_enabled(flag, \"a\"))\n+        self.assertFalse(is_enabled(flag, \"d\"))\n+\n+    def test_percent_validation(self):\n+        for bad in (-1, 101, 50.0, \"10\", True, False):\n+            with self.subTest(percent=bad):\n+                with self.assertRaises(ValueError):\n+                    Flag(\"x\", percent=bad)\n+        for good in (None, 0, 1, 100):\n+            with self.subTest(percent=good):\n+                Flag(\"x\", percent=good)\n \n \n if __name__ == \"__main__\":\n",
+   "recordedAt": "2026-11-19T16:10:34.051Z"
+  },
+  {
+   "task": "f-slugs",
+   "arm": "single:haiku",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "claude-code-mwnqy4pl-uqee",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 37261,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 106630,
+     "completionTokens": 8775,
+     "cachedTokens": 92240,
+     "costUsd": 0.0071084
+    }
+   ],
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 21,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.0071084,
+   "wallMs": 47687,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/cms/app.py b/cms/app.py\n--- a/cms/app.py\t2026-11-19 08:11:17\n+++ b/cms/app.py\t2026-11-19 08:11:17\n@@ -1,11 +1,21 @@\n+import re\n+\n+\n class App:\n     def __init__(self, store):\n         self.store = store\n \n     def get(self, path):\n         parts = path.strip(\"/\").split(\"/\")\n-        if len(parts) == 2 and parts[0] == \"articles\" and parts[1].isdigit():\n-            article = self.store.by_id(int(parts[1]))\n+        if len(parts) == 2 and parts[0] == \"articles\":\n+            segment = parts[1]\n+            # Slugs are the canonical address, so they are checked first.\n+            article = self.store.by_slug(segment)\n             if article:\n                 return 200, {}, article.title\n+            # Old id-based links permanently redirect to the article's slug.\n+            if re.fullmatch(r\"[0-9]+\", segment):\n+                article = self.store.by_id(int(segment))\n+                if article:\n+                    return 301, {\"Location\": f\"/articles/{article.slug}\"}, \"\"\n         return 404, {}, \"not found\"\ndiff -ruN a/cms/slug.py b/cms/slug.py\n--- a/cms/slug.py\t1969-12-31 16:00:00\n+++ b/cms/slug.py\t2026-11-19 08:11:17\n@@ -0,0 +1,23 @@\n+import re\n+import unicodedata\n+\n+MAX_LENGTH = 40\n+\n+\n+def make_slug(text, fallback=\"article\"):\n+    \"\"\"Build a URL slug from a title, following docs/urls.md.\"\"\"\n+    # 1. Transliterate to ASCII: decompose accents, then drop anything without an ASCII form.\n+    ascii_text = unicodedata.normalize(\"NFKD\", text).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n+    # 2. Lowercase.\n+    slug = ascii_text.lower()\n+    # 3. Runs of anything other than a-z and 0-9 become one hyphen; trim hyphens at both ends.\n+    slug = re.sub(r\"[^a-z0-9]+\", \"-\", slug).strip(\"-\")\n+    # 4. At most 40 characters: cut at the last hyphen within the first 40 characters so no\n+    #    word is split; if there is none, cut at 40. Then trim hyphens again.\n+    if len(slug) > MAX_LENGTH:\n+        head = slug[:MAX_LENGTH]\n+        cut = head.rfind(\"-\")\n+        slug = head[:cut] if cut != -1 else head\n+        slug = slug.strip(\"-\")\n+    # 5. Nothing left: use the fallback.\n+    return slug or fallback\ndiff -ruN a/cms/store.py b/cms/store.py\n--- a/cms/store.py\t2026-11-19 08:11:17\n+++ b/cms/store.py\t2026-11-19 08:11:17\n@@ -1,22 +1,39 @@\n from dataclasses import dataclass\n \n+from cms.slug import make_slug\n \n+\n @dataclass\n class Article:\n     id: int\n     title: str\n+    slug: str\n \n \n class Store:\n     def __init__(self):\n         self.articles = {}\n+        self.slugs = {}\n         self.next_id = 1\n \n     def create(self, title):\n-        article = Article(self.next_id, title)\n+        slug = self._unique_slug(make_slug(title, fallback=\"article\"))\n+        article = Article(self.next_id, title, slug)\n         self.articles[article.id] = article\n+        self.slugs[slug] = article\n         self.next_id += 1\n         return article\n \n+    def _unique_slug(self, base):\n+        # Taken slugs get -2, -3, ... in creation order.\n+        slug, n = base, 2\n+        while slug in self.slugs:\n+            slug = f\"{base}-{n}\"\n+            n += 1\n+        return slug\n+\n     def by_id(self, article_id):\n         return self.articles.get(article_id)\n+\n+    def by_slug(self, slug):\n+        return self.slugs.get(slug)\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:11:17\n+++ b/tests/test_app.py\t2026-11-19 08:11:17\n@@ -10,6 +10,40 @@\n         app = App(store)\n         self.assertEqual(app.get(\"/nope\")[0], 404)\n \n+    def test_article_served_at_slug(self):\n+        store = Store()\n+        article = store.create(\"Hello World\")\n+        status, headers, body = App(store).get(f\"/articles/{article.slug}\")\n+        self.assertEqual(status, 200)\n+        self.assertEqual(body, \"Hello World\")\n+\n+    def test_old_id_url_redirects_to_slug(self):\n+        store = Store()\n+        article = store.create(\"Hello World\")\n+        status, headers, body = App(store).get(f\"/articles/{article.id}\")\n+        self.assertEqual(status, 301)\n+        self.assertEqual(headers, {\"Location\": \"/articles/hello-world\"})\n+        self.assertEqual(body, \"\")\n+\n+    def test_old_id_redirect_uses_the_article_own_slug(self):\n+        store = Store()\n+        store.create(\"Same\")\n+        second = store.create(\"Same\")\n+        _, headers, _ = App(store).get(f\"/articles/{second.id}\")\n+        self.assertEqual(headers[\"Location\"], \"/articles/same-2\")\n+\n+    def test_unknown_slug_and_unknown_id_are_404(self):\n+        store = Store()\n+        store.create(\"Hello\")\n+        app = App(store)\n+        self.assertEqual(app.get(\"/articles/missing\"), (404, {}, \"not found\"))\n+        self.assertEqual(app.get(\"/articles/999\"), (404, {}, \"not found\"))\n+\n+    def test_non_numeric_non_slug_is_404_not_redirect(self):\n+        store = Store()\n+        store.create(\"Hello\")\n+        self.assertEqual(App(store).get(\"/articles/-1\")[0], 404)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\ndiff -ruN a/tests/test_slug.py b/tests/test_slug.py\n--- a/tests/test_slug.py\t1969-12-31 16:00:00\n+++ b/tests/test_slug.py\t2026-11-19 08:11:17\n@@ -0,0 +1,74 @@\n+import unittest\n+\n+from cms.slug import make_slug\n+from cms.store import Store\n+\n+\n+class MakeSlugTest(unittest.TestCase):\n+    def test_basic(self):\n+        self.assertEqual(make_slug(\"Hello World\"), \"hello-world\")\n+\n+    def test_accents_are_dropped_not_spaced(self):\n+        self.assertEqual(make_slug(\"Café Crème\"), \"cafe-creme\")\n+\n+    def test_characters_without_ascii_form_are_dropped(self):\n+        self.assertEqual(make_slug(\"Hi 日本 there\"), \"hi-there\")\n+\n+    def test_runs_of_other_characters_collapse_to_one_hyphen(self):\n+        self.assertEqual(make_slug(\"  Rust -- & Go!!  \"), \"rust-go\")\n+\n+    def test_digits_are_kept(self):\n+        self.assertEqual(make_slug(\"Top 10 in 2026\"), \"top-10-in-2026\")\n+\n+    def test_empty_falls_back_to_article(self):\n+        self.assertEqual(make_slug(\"!!! 日本\"), \"article\")\n+        self.assertEqual(make_slug(\"\"), \"article",
+   "recordedAt": "2026-11-19T16:11:17.037Z"
+  }
+ ]
+}

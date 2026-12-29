@@ -1,0 +1,10 @@
+{
+  "id": "f-csv",
+  "title": "CSV export for the orders report",
+  "area": "reports",
+  "tickets": {
+    "thin": "Add `export_orders_csv(orders, status=None)` returning the orders report as CSV text.",
+    "normal": "Finance wants the orders report as a spreadsheet. Add `export_orders_csv(orders, status=None)` in `reports/orders.py` that returns CSV text with the same columns as the screen. Follow docs/exports.md, like the customers export does.",
+    "detailed": "Finance wants the orders report as a spreadsheet. Add `export_orders_csv(orders, status=None)` in `reports/orders.py` that returns CSV text. Rules, from docs/exports.md:\n- Same columns, labels and row order as the screen report (`render_table`), including its status filter.\n- The text starts with a UTF-8 byte order mark (`\\ufeff`) and every line, the last one included, ends with `\\r\\n`.\n- Quote a field only when it contains a comma, a double quote, a carriage return or a newline; double any double quotes inside it.\n- Money is machine-readable: the amount in cents as a plain decimal with two places and no thousands separators or currency sign (`123456` cents is `1234.56`; negatives keep a leading minus).\n- Dates are ISO `YYYY-MM-DD`, as on screen."
+  }
+}

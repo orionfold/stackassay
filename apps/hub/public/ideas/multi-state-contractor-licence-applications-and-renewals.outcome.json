@@ -1,0 +1,77 @@
+{
+ "outcome": "Licence applications, qualifier paperwork, bonds and renewals filed in each state and city the contractor works in; checked by the licence number issued.",
+ "check": "the licence number issued",
+ "from": {
+  "id": "multi-state-contractor-licence-applications-and-renewals",
+  "name": "Multi-state contractor licence applications and renewals"
+ },
+ "card": {
+  "rank": 4,
+  "buyer": "Specialty contractors expanding across state lines (solar, roofing, HVAC, low voltage)",
+  "why": "Cannot bid or pull permits without the licence; unlicensed work voids contracts",
+  "risk": "Exams and qualifier rules still need the client's own people",
+  "fields": [
+   {
+    "id": "construction-trades-admin",
+    "name": "Construction admin",
+    "face": "hop"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "hop",
+   "who": "A contractor’s office manager",
+   "said": "I keep our contractor licences current in every state we work in. One lapsed renewal stops a bid."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$500-1,500 per licence, $150-300 per renewal"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Contractor licence services, paperwork catalogue (American Contractors Exam Services (examprep.org))",
+      "where": "https://www.examprep.org/contractors-license-services/paperwork/"
+     },
+     {
+      "title": "Does the $979.00 Application Service Fee cover the cost of the state application fee? (Contractor Training Center)",
+      "where": "https://contractortrainingcenter.com/a/answers/3877984/Does-the-979-00-Application-Service-Fee-cover-the-cost-of-the-state-application-fee"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

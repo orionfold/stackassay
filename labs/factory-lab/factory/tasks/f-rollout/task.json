@@ -1,0 +1,10 @@
+{
+  "id": "f-rollout",
+  "title": "Percentage rollouts for feature flags",
+  "area": "flags",
+  "tickets": {
+    "thin": "Add a `percent` option to `Flag` so a flag can be on for only some users.",
+    "normal": "We want to roll features out gradually. Add `percent` to `Flag` (`Flag(key, enabled=True, percent=None, allow=(), deny=())`) so a flag is on for that share of users, the same users every time. Follow docs/flags.md.",
+    "detailed": "We want to roll features out gradually. Add `percent` to `Flag` (`Flag(key, enabled=True, percent=None, allow=(), deny=())`) so a flag is on for that share of users. Rules, from docs/flags.md:\n- Precedence in `is_enabled(flag, user_id)`: `enabled=False` is the kill switch and turns the flag off for everyone; then the deny list; then the allow list; then the percentage.\n- `percent=None` means no rollout: the flag is on for everyone not denied.\n- With a percentage, a user is in if `bucket(flag.key, user_id) < percent`, using the existing `flags.bucket.bucket` (the same bucketing experiments use), so it is stable per user and independent across flags.\n- `percent` must be an `int` from 0 to 100 (not a bool); anything else raises `ValueError` when the `Flag` is created."
+  }
+}

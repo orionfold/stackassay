@@ -1,0 +1,80 @@
+{
+ "outcome": "Every web form and missed call is answered within 60 seconds and booked into the schedule, checked by response time and booked jobs per lead.",
+ "check": "response time and booked jobs per lead",
+ "from": {
+  "id": "speed-to-lead-phone-and-text-responder-for-home-services",
+  "name": "Speed-to-lead phone and text responder for home services"
+ },
+ "card": {
+  "rank": 48,
+  "buyer": "Owners of roofing, HVAC, plumbing and remodelling companies",
+  "why": "Paid leads go to whichever contractor answers first",
+  "risk": "field-service software vendors bundle a voice agent",
+  "fields": [
+   {
+    "id": "sales-revops",
+    "name": "Sales",
+    "face": "shell"
+   },
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "atlas",
+   "who": "A support lead"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$50-800 a month, or from $2.75 per call"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Henry Cheng interview (ServiceTitan (Mastering ServiceTitan podcast page))",
+      "where": "https://www.servicetitan.com/podcasts/mastering-servicetitan/henry-cheng-interview"
+     },
+     {
+      "title": "AI Receptionist pricing (Smith.ai)",
+      "where": "https://www.smith.ai/pricing/ai-receptionist"
+     },
+     {
+      "title": "Plans and pricing (Ruby)",
+      "where": "https://www.ruby.com/plans-and-pricing/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

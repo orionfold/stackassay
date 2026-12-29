@@ -1,0 +1,71 @@
+{
+ "outcome": "A permit application with code-compliant area calculations, site plan, elevations and landlord consent for the city in question; checked by the permit issued without a correction round.",
+ "check": "the permit issued without a correction round",
+ "from": {
+  "id": "sign-permit-packets-for-sign-companies",
+  "name": "Sign permit packets for sign companies"
+ },
+ "card": {
+  "rank": 28,
+  "buyer": "Sign shops and national sign programme managers",
+  "why": "No install without a permit, and the tenant's opening date is fixed",
+  "risk": "Some cities require stamped engineering we must subcontract",
+  "fields": [
+   {
+    "id": "construction-trades-admin",
+    "name": "Construction admin",
+    "face": "hop"
+   },
+   {
+    "id": "design-ux",
+    "name": "Design",
+    "face": "tally"
+   },
+   {
+    "id": "real-estate",
+    "name": "Real estate",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "hop",
+   "who": "A contractor’s office manager"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "under $100-250 per permit, which is what a sign shop bills its own customer"
+   },
+   "basis": {
+    "kind": "judged",
+    "reason": "what sign shops say they charge"
+   }
+  }
+ }
+}

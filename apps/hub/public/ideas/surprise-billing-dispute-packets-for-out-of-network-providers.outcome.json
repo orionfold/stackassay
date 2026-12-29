@@ -1,0 +1,81 @@
+{
+ "outcome": "For each underpaid out-of-network claim, the open negotiation notice sent on time and the arbitration offer with supporting rate evidence filed in the federal portal; checked by the award.",
+ "check": "the award",
+ "from": {
+  "id": "surprise-billing-dispute-packets-for-out-of-network-providers",
+  "name": "Surprise billing dispute packets for out-of-network providers"
+ },
+ "card": {
+  "rank": 1,
+  "buyer": "Emergency, anaesthesia, radiology and air ambulance groups and their billing companies",
+  "why": "Strict 30 and 4 business day windows; underpayments on every out-of-network claim",
+  "risk": "The rules are in court and funded firms file at volume",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "insurance",
+    "name": "Insurance",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$75-150 per dispute plus 10-15% of the award above the first payment"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Trends in Volume and Filer Type in No Surprises Act Disputes (Harvard T.H. Chan School of Public Health, Healthcare Quality and Outcomes Lab)",
+      "where": "https://hsph.harvard.edu/wp-content/uploads/2026/10/Trends-in-Volume-and-Filer-Type-in-NSA-Disputes_HQO-Harvard-2.pdf"
+     },
+     {
+      "title": "Federal Independent Dispute Resolution Operations Final Rule (fact sheet) (CMS)",
+      "where": "https://www.cms.gov/newsroom/fact-sheets/federal-independent-dispute-resolution-operations-final-rule"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

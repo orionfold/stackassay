@@ -1,0 +1,26 @@
+{
+ "id": "platform",
+ "name": "Assay Platform",
+ "package": "@stackassay/platform",
+ "upgrade": "npm i -g @stackassay/platform@latest",
+ "url": "https://stackassay.com/platform/",
+ "why": "Know by morning what got worse in your AI stack",
+ "what": "Assay Platform re-runs your own evals on your own machines on a schedule and names the task that got worse, with every Stack included.",
+ "releases": [
+  {
+   "version": "0.10.0",
+   "date": "2026-12-28",
+   "notes": [
+    "No defaults changed.",
+    "Assay Platform is open source under the Apache License 2.0, and so is every Stack. Install it with `npm i -g @stackassay/platform` from the public npm registry: no key, no licence file and no `.npmrc` lines.",
+    "The licence check is gone. The Licence page, the licence step on Home, the licence rows in `doctor` and Health, the header notice and the Guide's licence item are removed, and Platform no longer reads `STACKASSAY_LICENCE`, `STACKASSAY_KEY` or `licence.json` in the data folder. You can delete that file.",
+    "Choose your Stacks installs from the npm registry your npm config names, the public one by default, with no key. The update check asks the public npm registry only and sends the package name only.",
+    "The admin password has its own page under Account. It was on the Licence page.",
+    "Lab books: each book's page links to the files on stackassay.com. Platform no longer fetches a book, and `PLATFORM_FULFILMENT_URL` is not read.",
+    "Own this Stack sends your note, name, email and company, and nothing else.",
+    "A run that could not start because no OpenRouter key is on file now links to Models, where the key goes.",
+    "Assays with no suite yet points to Stacks, where Platform sets a Stack up in your project."
+   ]
+  }
+ ]
+}

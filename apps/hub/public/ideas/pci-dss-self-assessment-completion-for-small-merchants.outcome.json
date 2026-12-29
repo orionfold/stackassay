@@ -1,0 +1,84 @@
+{
+ "outcome": "A merchant receives the right self-assessment questionnaire completed with scan results and an attestation ready to sign, checked by the acquirer's portal marking it compliant.",
+ "check": "the acquirer's portal marking it compliant",
+ "from": {
+  "id": "pci-dss-self-assessment-completion-for-small-merchants",
+  "name": "PCI DSS self-assessment completion for small merchants"
+ },
+ "card": {
+  "rank": 58,
+  "buyer": "Owners of small online stores and restaurants",
+  "why": "Monthly non-compliance fees from the card processor and the 4.0.1 requirements",
+  "risk": "processors sell their own cheap compliance programme",
+  "fields": [
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$400-1,200 per year"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "PCI compliance fees (Merchant Maverick)",
+      "where": "https://www.merchantmaverick.com/pci-compliance-fees/"
+     },
+     {
+      "title": "Pricing (ServerScan)",
+      "where": "https://www.serverscan.com/pricing"
+     },
+     {
+      "title": "PCI compliance scanning (Clone Systems)",
+      "where": "https://www.clone-systems.com/pci-compliance-scanning/"
+     },
+     {
+      "title": "Small businesses PCI compliance pricing (SecurityMetrics)",
+      "where": "https://www.securitymetrics.com/pci-small-business-pricing"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

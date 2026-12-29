@@ -1,0 +1,80 @@
+{
+ "outcome": "The contractor texts an address and job type and gets the permit applied for, paid and issued in the city's portal, with the inspection booked.",
+ "from": {
+  "id": "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts",
+  "name": "Simple permit packets for reroofs, water heaters and HVAC changeouts"
+ },
+ "card": {
+  "rank": 18,
+  "buyer": "Residential roofing, plumbing and HVAC replacement contractors",
+  "why": "Work without a permit risks stop-work orders and fails at resale, and office staff lose hours per portal",
+  "risk": "Thousands of jurisdictions with different portals, and thin revenue per permit",
+  "fields": [
+   {
+    "id": "construction-trades-admin",
+    "name": "Construction admin",
+    "face": "hop"
+   },
+   {
+    "id": "government-public-sector",
+    "name": "Government",
+    "face": "orri"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "shell",
+   "who": "A supplier quality manager"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$40-120 per permit plus fees"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Permit expediter (PermitFlow)",
+      "where": "https://www.permitflow.com/blog/permit-expediter"
+     },
+     {
+      "title": "How Much Does a Permit Expediter Cost? A Complete Breakdown (Permit Place)",
+      "where": "https://permitplace.com/permit-expediter-cost-guide/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

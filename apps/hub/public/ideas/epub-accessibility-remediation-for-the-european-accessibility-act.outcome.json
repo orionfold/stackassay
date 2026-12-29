@@ -1,0 +1,78 @@
+{
+ "outcome": "Each ebook file is fixed for structure, alt text, navigation and accessibility metadata, checked by a clean pass in the standard EPUB and accessibility checkers.",
+ "unit": "title",
+ "check": "a clean pass in the standard EPUB and accessibility checkers",
+ "from": {
+  "id": "epub-accessibility-remediation-for-the-european-accessibility-act",
+  "name": "EPUB accessibility remediation for the European Accessibility Act"
+ },
+ "card": {
+  "rank": 8,
+  "buyer": "Production managers at small and mid-size publishers selling ebooks in the European Union",
+  "why": "The Act applies to ebooks since June 2025 and retailers flag failing files",
+  "risk": "offshore conversion houses compete on price",
+  "fields": [
+   {
+    "id": "writing-editorial-media",
+    "name": "Writing and media",
+    "face": "hop"
+   },
+   {
+    "id": "design-ux",
+    "name": "Design",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "hop",
+   "who": "Someone from writing and media"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$40-150 per title",
+    "usd": {
+     "low": 40,
+     "high": 150
+    },
+    "per": "title"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Document Accessibility Services (Georgia Tech Center for Inclusive Design and Innovation)",
+      "where": "https://cidi.gatech.edu/services/DAS"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

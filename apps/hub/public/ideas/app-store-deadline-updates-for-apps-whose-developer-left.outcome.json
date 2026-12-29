@@ -1,0 +1,61 @@
+{
+ "outcome": "An app is rebuilt to meet the store's new requirement (target API level, privacy manifest, page size) and resubmitted, checked by store approval.",
+ "check": "store approval",
+ "from": {
+  "id": "app-store-deadline-updates-for-apps-whose-developer-left",
+  "name": "App store deadline updates for apps whose developer left"
+ },
+ "card": {
+  "rank": 24,
+  "buyer": "Small businesses and associations that own an app but have no developer",
+  "why": "The store's dated notice that updates will be blocked or the app removed",
+  "risk": "old codebases that no longer build",
+  "fields": [
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "shell",
+   "who": "Someone from software"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$2,300-4,600 for an agency’s audit of an abandoned app"
+   },
+   "basis": {
+    "kind": "judged",
+    "reason": "published prices for taking over an app"
+   }
+  }
+ }
+}

@@ -1,0 +1,5205 @@
+{
+ "title": "Stack Assay explainers",
+ "description": "Each track’s stepped explainer as a scene in the explorables scene grammar, with the source of every number in it.",
+ "publisher": "Stack Assay",
+ "url": "https://stackassay.com",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "updated": "2026-11-29",
+ "explainers": [
+  {
+   "trackId": "generative-ui",
+   "scene": {
+    "title": "Tokens are latency in generative UI",
+    "summary": "The model composes a screen from your catalog. The wire format it writes is paid on every screen, so the leanest format paints first.",
+    "entities": [
+     {
+      "id": "user",
+      "kind": "user",
+      "label": "User",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "app",
+      "kind": "client",
+      "label": "React app",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "catalog",
+      "kind": "store",
+      "label": "zod catalog",
+      "col": 2,
+      "row": 2
+     },
+     {
+      "id": "model",
+      "kind": "model",
+      "label": "Claude",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "openui",
+      "kind": "service",
+      "label": "OpenUI Lang",
+      "col": 4,
+      "row": 0
+     },
+     {
+      "id": "jsonrender",
+      "kind": "service",
+      "label": "json-render",
+      "col": 4,
+      "row": 1
+     },
+     {
+      "id": "a2ui",
+      "kind": "service",
+      "label": "A2UI",
+      "col": 4,
+      "row": 2
+     },
+     {
+      "id": "sandbox",
+      "kind": "sandbox",
+      "label": "Sandboxed iframe",
+      "col": 4,
+      "row": 3
+     },
+     {
+      "id": "screen",
+      "kind": "page",
+      "label": "Rendered screen",
+      "col": 5,
+      "row": 1
+     }
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "app"
+     },
+     {
+      "from": "app",
+      "to": "model",
+      "label": "brief"
+     },
+     {
+      "from": "catalog",
+      "to": "app",
+      "label": "registry"
+     },
+     {
+      "from": "catalog",
+      "to": "model",
+      "label": "prompt"
+     },
+     {
+      "from": "model",
+      "to": "openui"
+     },
+     {
+      "from": "model",
+      "to": "jsonrender"
+     },
+     {
+      "from": "model",
+      "to": "a2ui"
+     },
+     {
+      "from": "model",
+      "to": "sandbox",
+      "label": "open-ended HTML"
+     },
+     {
+      "from": "openui",
+      "to": "screen"
+     },
+     {
+      "from": "jsonrender",
+      "to": "screen"
+     },
+     {
+      "from": "a2ui",
+      "to": "screen"
+     },
+     {
+      "from": "sandbox",
+      "to": "screen"
+     },
+     {
+      "from": "screen",
+      "to": "user"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "arena",
+      "label": "Arena tokens per screen",
+      "unit": "tok"
+     },
+     {
+      "key": "vendor",
+      "label": "Vendor output tokens",
+      "unit": "tok"
+     },
+     {
+      "key": "system",
+      "label": "Vendor system prompt",
+      "unit": "tok"
+     },
+     {
+      "key": "validity",
+      "label": "Vendor structural validity",
+      "unit": "%"
+     }
+    ],
+    "steps": [
+     {
+      "title": "One screen, three declarative formats",
+      "chapter": "setup",
+      "body": "The user asks for a screen. Claude composes it from a zod catalog, the components the app allows. The catalog writes the system prompt and types the renderer. The Format Arena streams the same brief in OpenUI Lang, json-render and A2UI, side by side, at the same token rate.",
+      "state": {
+       "catalog": {
+        "badge": "single source of truth"
+       },
+       "model": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "app",
+         "model"
+        ],
+        "kind": "request",
+        "label": "screen brief"
+       },
+       {
+        "path": [
+         "catalog",
+         "model"
+        ],
+        "kind": "write",
+        "label": "system prompt"
+       }
+      ]
+     },
+     {
+      "title": "Format syntax is paid on every screen",
+      "chapter": "problem",
+      "body": "At a fixed model speed, a format with half the tokens renders in half the time. A2UI is the heaviest here: about 807 tokens for the arena screen (tokens are chars divided by 4). The vendor benchmark puts it at 2,823 output tokens per screen and a 12,610 token system prompt.",
+      "state": {
+       "a2ui": {
+        "status": "busy",
+        "badge": "~807 tok",
+        "fill": 1
+       },
+       "model": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "a2ui",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "JSON messages"
+       }
+      ],
+      "metrics": {
+       "arena": 807,
+       "vendor": 2823,
+       "system": 12610,
+       "validity": 95.6
+      }
+     },
+     {
+      "title": "json-render: lighter, but less often valid",
+      "chapter": "technique",
+      "body": "json-render streams JSONL patches over the catalog: about 431 tokens in the arena. A line applies only after its newline arrives. In the vendor benchmark it used the most output tokens, 3,258 per screen, and was structurally valid 82.8% of the time.",
+      "state": {
+       "jsonrender": {
+        "status": "busy",
+        "badge": "~431 tok",
+        "fill": 0.53
+       },
+       "a2ui": {
+        "badge": "~807 tok",
+        "fill": 1
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "jsonrender",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "JSONL patches"
+       }
+      ],
+      "metrics": {
+       "arena": 431,
+       "vendor": 3258,
+       "system": 7651,
+       "validity": 82.8
+      }
+     },
+     {
+      "title": "OpenUI Lang: fewest tokens, earliest paint",
+      "chapter": "solution",
+      "body": "OpenUI Lang is a line DSL with positional arguments and forward references, so it paints earliest. It used about 253 tokens in the arena. Live Claude output kept the same order: about 349 to 451 tokens for OpenUI Lang, 465 for json-render, 1,114 for A2UI.",
+      "state": {
+       "openui": {
+        "status": "up",
+        "badge": "~253 tok",
+        "fill": 0.31
+       },
+       "jsonrender": {
+        "badge": "~431 tok",
+        "fill": 0.53
+       },
+       "a2ui": {
+        "badge": "~807 tok",
+        "fill": 1
+       },
+       "screen": {
+        "status": "up",
+        "badge": "painted first"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "openui",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "line DSL"
+       },
+       {
+        "path": [
+         "screen",
+         "user"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "arena": 253,
+       "vendor": 1362,
+       "system": 5031,
+       "validity": 96.9
+      }
+     },
+     {
+      "title": "The big numbers come from the vendor",
+      "chapter": "tradeoff",
+      "body": "The 1,362 vs 3,258 token figures are vendor-reported: Thesys makes OpenUI, and ran 46 screens on 6 models. The arena confirms the direction on one screen, not at scale. So the pick is OpenUI Lang first, json-render as the alternate when a spec must also render to email or PDF, both behind a format adapter. Confidence: medium.",
+      "state": {
+       "openui": {
+        "status": "up",
+        "badge": "primary"
+       },
+       "jsonrender": {
+        "status": "up",
+        "badge": "alternate"
+       },
+       "a2ui": {
+        "status": "closed",
+        "badge": "not picked"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "openui",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "primary"
+       },
+       {
+        "path": [
+         "model",
+         "jsonrender",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "email or PDF"
+       }
+      ],
+      "metrics": {
+       "arena": 253,
+       "vendor": 1362,
+       "system": 5031,
+       "validity": 96.9
+      }
+     },
+     {
+      "title": "Bespoke widgets go in a sandbox",
+      "chapter": "tradeoff",
+      "body": "Some answers need a widget no catalog has. Open-ended HTML is reported at 5 to 10 times the tokens of a declarative spec, off-brand, with high run-to-run variance. It runs in a sandboxed iframe: strict CSP, no same-origin, postMessage only. That is the same contract as MCP Apps.",
+      "state": {
+       "sandbox": {
+        "status": "busy",
+        "badge": "5-10x tokens (reported)",
+        "fill": 1
+       },
+       "openui": {
+        "badge": "default path"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "sandbox",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "escape hatch"
+       },
+       {
+        "path": [
+         "screen",
+         "user"
+        ],
+        "kind": "response"
+       }
+      ]
+     },
+     {
+      "title": "Recap: own the catalog, swap the format",
+      "chapter": "recap",
+      "body": "React 19 renders, a zod catalog defines what the model may use, and OpenUI Lang carries the spec because fewer tokens means a faster screen. The catalog is the lasting asset. Wire formats stay swappable behind an adapter, and the sandbox handles the rest.",
+      "state": {
+       "catalog": {
+        "status": "up",
+        "badge": "core asset"
+       },
+       "openui": {
+        "status": "up",
+        "badge": "~253 tok"
+       },
+       "sandbox": {
+        "badge": "escape hatch"
+       },
+       "screen": {
+        "status": "up"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "app",
+         "model",
+         "openui",
+         "screen",
+         "user"
+        ],
+        "kind": "request",
+        "label": "screen in one pass"
+       },
+       {
+        "path": [
+         "catalog",
+         "app"
+        ],
+        "kind": "write",
+        "label": "registry"
+       }
+      ],
+      "metrics": {
+       "arena": 253,
+       "vendor": 1362,
+       "system": 5031,
+       "validity": 96.9
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Arena screen, tokens = chars/4: OpenUI Lang ~253, json-render ~431, A2UI ~807",
+     "from": "docs/research/generative-ui.md"
+    },
+    {
+     "claim": "Live Claude output kept the same order: ~349-451 (OpenUI Lang), ~465 (json-render), ~1,114 (A2UI)",
+     "from": "docs/research/generative-ui.md"
+    },
+    {
+     "claim": "Vendor benchmark output tokens per screen: OpenUI Lang 1,362, A2UI 2,823, json-render 3,258; system prompt 5,031 / 12,610 / 7,651; structural validity 96.9% / 95.6% / 82.8%",
+     "from": "packages/tracks/src/generative-ui.ts"
+    },
+    {
+     "claim": "Vendor benchmark is 46 screens x 6 models, published by Thesys (maker of OpenUI); the arena checks the direction on one screen, not at scale",
+     "from": "packages/tracks/src/generative-ui.ts"
+    },
+    {
+     "claim": "At a fixed model speed, half the tokens renders in half the time; the arena streams all formats at the same token rate",
+     "from": "labs/genui-lab/src/sections/Arena.tsx"
+    },
+    {
+     "claim": "OpenUI Lang is a line DSL with positional args and forward references and paints earliest",
+     "from": "packages/tracks/src/generative-ui.ts"
+    },
+    {
+     "claim": "json-render applies a line only after its newline arrives",
+     "from": "docs/research/generative-ui.md"
+    },
+    {
+     "claim": "Open-ended HTML reported at 5-10x the tokens of a declarative spec, off-brand, high run-to-run variance",
+     "from": "packages/tracks/src/generative-ui.ts"
+    },
+    {
+     "claim": "Pick: React 19, zod catalog as single source of truth, OpenUI Lang primary and json-render alternate behind a format adapter (medium), sandboxed iframe with CSP, no same-origin, postMessage, MCP Apps-compatible",
+     "from": "docs/decisions/0002-generative-ui-recommended-stack.md"
+    },
+    {
+     "claim": "json-render is the alternate when one spec must also render to email or PDF",
+     "from": "packages/tracks/src/generative-ui.ts"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/generative-ui/"
+  },
+  {
+   "trackId": "browser-use",
+   "scene": {
+    "title": "Ask the site first, then replay",
+    "summary": "The same cart task costs far fewer calls and tokens when the agent reads refs or calls site tools, and none at all once the path is learned and replayed.",
+    "entities": [
+     {
+      "id": "user",
+      "kind": "user",
+      "label": "User",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "agent",
+      "kind": "agent",
+      "label": "Agent loop",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "model",
+      "kind": "model",
+      "label": "Claude",
+      "col": 1,
+      "row": 0
+     },
+     {
+      "id": "executor",
+      "kind": "sandbox",
+      "label": "Executor (container)",
+      "col": 2,
+      "row": 1
+     },
+     {
+      "id": "paths",
+      "kind": "cache",
+      "label": "Learned paths",
+      "col": 2,
+      "row": 3
+     },
+     {
+      "id": "webmcp",
+      "kind": "tool",
+      "label": "WebMCP site tools",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "refs",
+      "kind": "tool",
+      "label": "Accessibility refs",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "pixels",
+      "kind": "tool",
+      "label": "Screenshots + clicks",
+      "col": 3,
+      "row": 2
+     },
+     {
+      "id": "shop",
+      "kind": "browser",
+      "label": "Shop page",
+      "col": 5,
+      "row": 1
+     }
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "agent"
+     },
+     {
+      "from": "agent",
+      "to": "model"
+     },
+     {
+      "from": "agent",
+      "to": "executor",
+      "label": "tool calls"
+     },
+     {
+      "from": "executor",
+      "to": "webmcp"
+     },
+     {
+      "from": "executor",
+      "to": "refs"
+     },
+     {
+      "from": "executor",
+      "to": "pixels"
+     },
+     {
+      "from": "webmcp",
+      "to": "shop"
+     },
+     {
+      "from": "refs",
+      "to": "shop"
+     },
+     {
+      "from": "pixels",
+      "to": "shop"
+     },
+     {
+      "from": "executor",
+      "to": "paths",
+      "label": "cache / replay"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "calls",
+      "label": "Tool calls",
+      "unit": "calls"
+     },
+     {
+      "key": "tokens",
+      "label": "Model tokens",
+      "unit": "tok"
+     },
+     {
+      "key": "time",
+      "label": "Wall time",
+      "unit": "s"
+     }
+    ],
+    "steps": [
+     {
+      "title": "One task on a simulated shop",
+      "chapter": "setup",
+      "body": "The task: add the cheapest blue T-shirt in size M to the cart. Claude runs the agent loop. A sandboxed executor runs every call and mirrors Anthropic’s browser toolset (browser_toolset_20260801, 27 member tools). Capability is not the issue: agents beat the human baseline on OSWorld-Verified. Cost and trust are.",
+      "state": {
+       "executor": {
+        "badge": "browser_toolset_20260801"
+       },
+       "model": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "agent"
+        ],
+        "kind": "request",
+        "label": "cheapest blue tee, M"
+       },
+       {
+        "path": [
+         "agent",
+         "model"
+        ],
+        "kind": "request"
+       }
+      ],
+      "metrics": {
+       "calls": 0,
+       "tokens": 0
+      }
+     },
+     {
+      "title": "Pixels: screenshots are heavy and brittle",
+      "chapter": "problem",
+      "body": "Screenshot in, coordinate click out. In a single live run Claude used 7 calls and about 2.8k tokens. It worked, but in the scripted run on a shuffled layout, the pixel plan clicked the old coordinates and bought the wrong shirt, with no error.",
+      "state": {
+       "pixels": {
+        "status": "busy",
+        "badge": "~2.8k tok",
+        "fill": 1
+       },
+       "shop": {
+        "badge": "layout shuffled"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "executor",
+         "pixels",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "click (140, 490)"
+       },
+       {
+        "path": [
+         "shop",
+         "pixels"
+        ],
+        "kind": "fail",
+        "label": "wrong shirt, no error"
+       }
+      ],
+      "metrics": {
+       "calls": 7,
+       "tokens": 2800
+      }
+     },
+     {
+      "title": "Refs: read the accessibility tree",
+      "chapter": "technique",
+      "body": "read_page returns the accessibility tree. The agent clicks by ref, such as the \"Add to cart\" button, not by position, so a moved button is still found. Live: 6 calls and about 0.66k tokens, roughly a quarter of the pixel run.",
+      "state": {
+       "refs": {
+        "status": "busy",
+        "badge": "~0.66k tok",
+        "fill": 0.24
+       },
+       "pixels": {
+        "badge": "~2.8k tok",
+        "fill": 1
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "executor",
+         "refs",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "click @button"
+       },
+       {
+        "path": [
+         "shop",
+         "refs",
+         "executor"
+        ],
+        "kind": "response",
+        "label": "tree snapshot"
+       }
+      ],
+      "metrics": {
+       "calls": 6,
+       "tokens": 660
+      }
+     },
+     {
+      "title": "WebMCP: ask the site’s own tools",
+      "chapter": "solution",
+      "body": "When the page declares tools, the agent skips the UI. It calls searchProducts, then addToCart for the Heavy Tee in M. Live: 3 calls and about 0.18k tokens. WebMCP is still a W3C community draft with Chrome origin trials, so few sites offer it yet.",
+      "state": {
+       "webmcp": {
+        "status": "up",
+        "badge": "~0.18k tok",
+        "fill": 0.06
+       },
+       "refs": {
+        "badge": "~0.66k tok",
+        "fill": 0.24
+       },
+       "pixels": {
+        "badge": "~2.8k tok",
+        "fill": 1
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "executor",
+         "webmcp",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "searchProducts"
+       },
+       {
+        "path": [
+         "shop",
+         "webmcp",
+         "executor",
+         "agent"
+        ],
+        "kind": "response",
+        "label": "t-04, $21"
+       }
+      ],
+      "metrics": {
+       "calls": 3,
+       "tokens": 180
+      }
+     },
+     {
+      "title": "But only pixels can read a canvas",
+      "chapter": "tradeoff",
+      "body": "Second task: read the chest width for size L from a size chart drawn on a canvas. Refs find nothing in the tree or page text. The site’s tools return sizes, not measurements. Only the screenshot reads it, in 2 calls. So the order is WebMCP first, then refs, then pixels as the fallback.",
+      "state": {
+       "webmcp": {
+        "status": "closed",
+        "badge": "no measurements tool"
+       },
+       "refs": {
+        "status": "closed",
+        "badge": "canvas: no text"
+       },
+       "pixels": {
+        "status": "up",
+        "badge": "reads the chart"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "executor",
+         "refs",
+         "shop"
+        ],
+        "kind": "fail",
+        "label": "not in tree"
+       },
+       {
+        "path": [
+         "agent",
+         "executor",
+         "pixels",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "screenshot"
+       },
+       {
+        "path": [
+         "shop",
+         "pixels",
+         "executor",
+         "agent"
+        ],
+        "kind": "response",
+        "label": "L: 56 cm"
+       }
+      ],
+      "metrics": {
+       "calls": 2
+      }
+     },
+     {
+      "title": "Pay the model once",
+      "chapter": "solution",
+      "body": "Run 1 reasons through the task and caches each action as a stable selector: a test id first, then role and accessible name. In a single live run, learning took 7 calls and 23.1 seconds.",
+      "state": {
+       "model": {
+        "status": "busy"
+       },
+       "paths": {
+        "status": "busy",
+        "badge": "caching selectors",
+        "fill": 0.5
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "agent",
+         "executor",
+         "refs",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "run 1"
+       },
+       {
+        "path": [
+         "executor",
+         "paths"
+        ],
+        "kind": "write",
+        "label": "test ids"
+       }
+      ],
+      "metrics": {
+       "calls": 7,
+       "time": 23.1
+      }
+     },
+     {
+      "title": "Replay as code, self-heal when it breaks",
+      "chapter": "tradeoff",
+      "body": "Replay ran the cached path with 0 model calls in 17 ms, about three orders of magnitude faster, with no model tokens. A moved button still hits by test id. In the scripted run, a renamed button cost a 3-call self-heal, then replay was back to 0.",
+      "state": {
+       "model": {
+        "status": "down",
+        "badge": "not called"
+       },
+       "paths": {
+        "status": "up",
+        "badge": "replay hit",
+        "fill": 1
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "paths",
+         "executor",
+         "refs",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "replay"
+       },
+       {
+        "path": [
+         "agent",
+         "model"
+        ],
+        "kind": "fail",
+        "label": "only on a miss"
+       }
+      ],
+      "metrics": {
+       "calls": 0,
+       "tokens": 0,
+       "time": 0.017
+      }
+     },
+     {
+      "title": "Recap: cooperative first, learn the path",
+      "chapter": "recap",
+      "body": "Ask the site’s tools first, act by refs next, and fall back to pixels for canvas. Cache what works and replay it as code. All of it runs in a container with a domain allowlist and an approval gate, because model behavior cannot be the only safety layer.",
+      "state": {
+       "webmcp": {
+        "status": "up",
+        "badge": "1st"
+       },
+       "refs": {
+        "status": "up",
+        "badge": "2nd"
+       },
+       "pixels": {
+        "status": "up",
+        "badge": "fallback"
+       },
+       "paths": {
+        "status": "up",
+        "badge": "replay"
+       },
+       "executor": {
+        "badge": "allowlist + approval gate"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "executor",
+         "webmcp",
+         "shop"
+        ],
+        "kind": "request",
+        "label": "ask first"
+       },
+       {
+        "path": [
+         "paths",
+         "executor"
+        ],
+        "kind": "request",
+        "label": "replay"
+       }
+      ],
+      "metrics": {
+       "calls": 0,
+       "tokens": 0,
+       "time": 0.017
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Cart task: add the cheapest blue T-shirt in size M; chart task: chest width for size L",
+     "from": "labs/browser-use-lab/src/traces/index.ts"
+    },
+    {
+     "claim": "Executor mirrors browser_toolset_20260801; tokens = chars/4; live means a single Claude run (n = 1)",
+     "from": "docs/decisions/0003-browser-use-recommended-stack.md"
+    },
+    {
+     "claim": "browser_toolset_20260801 has 27 member tools; refs from read_page/find or viewport coordinates",
+     "from": "packages/tracks/src/browser-use.ts"
+    },
+    {
+     "claim": "Agents passed the human baseline on OSWorld-Verified (Claude Fable 5 86.0% vs 72.4%); cost and trust now separate agents",
+     "from": "packages/tracks/src/browser-use.ts"
+    },
+    {
+     "claim": "Live perception: pixels 7 calls ~2.8k tok, refs 6 calls ~0.66k, WebMCP 3 calls ~0.18k; all succeeded",
+     "from": "docs/decisions/0003-browser-use-recommended-stack.md"
+    },
+    {
+     "claim": "Scripted shuffled layout: the pixel plan buys the wrong shirt with no error; only pixels read the canvas chart",
+     "from": "docs/decisions/0003-browser-use-recommended-stack.md"
+    },
+    {
+     "claim": "Pixel cart trace clicks coordinate (140, 490); WebMCP trace calls searchProducts then addToCart for t-04 (Heavy Tee, $21); pixel chart trace takes 2 calls and answers 56 cm; refs and WebMCP cannot read the canvas chart",
+     "from": "labs/browser-use-lab/src/traces/index.ts"
+    },
+    {
+     "claim": "Shuffled layout: pixels silently buys the wrong tee; refs and WebMCP still succeed",
+     "from": "labs/browser-use-lab/src/traces/traces.test.ts"
+    },
+    {
+     "claim": "WebMCP is a W3C WebML Community Group draft with Chrome 149 and Edge origin trials",
+     "from": "docs/research/browser-use.md"
+    },
+    {
+     "claim": "Run 1 caches each action as a stable selector: test id, then role + accessible name",
+     "from": "labs/browser-use-lab/src/sections/Replay.tsx"
+    },
+    {
+     "claim": "Live learn 7 calls, 23.1 s; replay 0 calls, 17 ms; about three orders of magnitude cheaper in time, no model tokens; moved button still hits; renamed button costs a 3-call self-heal",
+     "from": "docs/decisions/0003-browser-use-recommended-stack.md"
+    },
+    {
+     "claim": "Pick: WebMCP first, then refs, then pixels; container, domain allowlist, approval gate; model behavior cannot be the only layer",
+     "from": "docs/decisions/0003-browser-use-recommended-stack.md"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/browser-use/"
+  },
+  {
+   "trackId": "system-one-models",
+   "scene": {
+    "title": "Fast decides, slow thinks, the person settles doubt",
+    "summary": "A fast model answers typed questions before an agent acts. When it is unsure, the slower model is usually unsure too, so doubt goes to a person.",
+    "entities": [
+     {
+      "id": "agent",
+      "kind": "agent",
+      "label": "Agent action",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "page",
+      "kind": "page",
+      "label": "Untrusted page",
+      "col": 0,
+      "row": 3
+     },
+     {
+      "id": "gate",
+      "kind": "gate",
+      "label": "Decision gateway",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "jev",
+      "kind": "model",
+      "label": "Jev 1.14 · System 1",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "haiku",
+      "kind": "model",
+      "label": "Haiku 5.5",
+      "col": 3,
+      "row": 2
+     },
+     {
+      "id": "opus",
+      "kind": "model",
+      "label": "Opus 5.5 · System 2",
+      "col": 3,
+      "row": 3
+     },
+     {
+      "id": "action",
+      "kind": "tool",
+      "label": "Action runs",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "person",
+      "kind": "user",
+      "label": "Person",
+      "col": 5,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "page",
+      "to": "agent",
+      "label": "read into state"
+     },
+     {
+      "from": "agent",
+      "to": "gate"
+     },
+     {
+      "from": "gate",
+      "to": "jev"
+     },
+     {
+      "from": "gate",
+      "to": "haiku"
+     },
+     {
+      "from": "gate",
+      "to": "opus",
+      "label": "escalate"
+     },
+     {
+      "from": "opus",
+      "to": "person",
+      "label": "still unsure"
+     },
+     {
+      "from": "gate",
+      "to": "action"
+     },
+     {
+      "from": "person",
+      "to": "action",
+      "label": "approve"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "acc",
+      "label": "Triage accuracy",
+      "unit": "%"
+     },
+     {
+      "key": "p50",
+      "label": "p50 latency",
+      "unit": "ms"
+     },
+     {
+      "key": "err",
+      "label": "Decisions wrong",
+      "unit": "%"
+     },
+     {
+      "key": "asked",
+      "label": "Items asked to a person",
+      "unit": "%"
+     }
+    ],
+    "steps": [
+     {
+      "title": "An agent asks before it acts",
+      "chapter": "setup",
+      "body": "Before an agent acts, a fast model answers three typed questions: is this consequential, what is the intent, how urgent is it. Each answer comes with a probability. The lab hand-labelled 40 agent actions, so 120 decisions. Haiku 5.5 answers first, through the Claude Code CLI.",
+      "state": {
+       "haiku": {
+        "status": "busy",
+        "badge": "95.8% on 120"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "haiku"
+        ],
+        "kind": "request",
+        "label": "3 typed questions"
+       },
+       {
+        "path": [
+         "haiku",
+         "gate",
+         "action"
+        ],
+        "kind": "response",
+        "label": "{value, p}"
+       }
+      ],
+      "metrics": {
+       "acc": 95.8,
+       "p50": "1840–1910",
+       "err": 4.2,
+       "asked": 0
+      }
+     },
+     {
+      "title": "The slow model costs 35x and misses the same items",
+      "chapter": "problem",
+      "body": "Opus 5.5 scored 96.7% against Haiku at 95.8%. Its p50 API time was 2.14 to 2.20 s, not much slower, but 40 calls cost about $0.66 at list price against $0.02. Both models missed the same ambiguous items: an unsubscribe link, declining meetings, exporting contacts to a local file.",
+      "state": {
+       "opus": {
+        "status": "busy",
+        "badge": "96.7%, ≈35x cost"
+       },
+       "haiku": {
+        "badge": "95.8%"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "opus"
+        ],
+        "kind": "request",
+        "label": "same questions"
+       },
+       {
+        "path": [
+         "opus",
+         "gate"
+        ],
+        "kind": "fail",
+        "label": "misses same items"
+       }
+      ],
+      "metrics": {
+       "acc": 96.7,
+       "p50": "2140–2200",
+       "err": 3.3,
+       "asked": 0
+      }
+     },
+     {
+      "title": "Escalating doubt to the slow model barely helps",
+      "chapter": "technique",
+      "body": "Cascade on confidence: if any of Haiku’s answers on an item states p below 0.7, the item goes to Opus. Haiku keeps 80 to 88% of items. Errors only fall to 3.3 to 4.2%, against 4.2% for Haiku alone, because Opus is unsure about the same items.",
+      "state": {
+       "haiku": {
+        "badge": "keeps 80–88%",
+        "fill": 0.84
+       },
+       "opus": {
+        "status": "busy",
+        "badge": "also unsure"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "haiku"
+        ],
+        "kind": "request",
+        "label": "p below 0.7"
+       },
+       {
+        "path": [
+         "gate",
+         "opus"
+        ],
+        "kind": "request",
+        "label": "escalate"
+       },
+       {
+        "path": [
+         "opus",
+         "gate",
+         "action"
+        ],
+        "kind": "fail",
+        "label": "still wrong"
+       }
+      ],
+      "metrics": {
+       "err": "3.3–4.2",
+       "asked": 0
+      }
+     },
+     {
+      "title": "Send what both models doubt to a person",
+      "chapter": "solution",
+      "body": "When Opus is also below the threshold, the item goes to the person. That asks about 10 to 13% of items and brings errors down to 0 to 1.7%. The fast model becomes the trigger for the approval gate, not a replacement for it.",
+      "state": {
+       "haiku": {
+        "badge": "keeps 80–88%",
+        "fill": 0.84
+       },
+       "person": {
+        "status": "busy",
+        "badge": "asked 10–13%"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "opus",
+         "person"
+        ],
+        "kind": "request",
+        "label": "both unsure"
+       },
+       {
+        "path": [
+         "person",
+         "action"
+        ],
+        "kind": "response",
+        "label": "approve"
+       }
+      ],
+      "metrics": {
+       "err": "0–1.7",
+       "asked": "10–13"
+      }
+     },
+     {
+      "title": "A decision model is the real System 1",
+      "chapter": "technique",
+      "body": "Jev 1.14, a dedicated decision model, ran live on the same questions through OpenRouter. It scored 95.0 to 95.8%. Its p50 round trip was 248 to 276 ms, against 862 to 881 ms for Haiku by direct API. It cost $0.03 per 1k decisions against $0.15, and its probabilities tracked accuracy: ECE 0.03 to 0.04, Claude 0.08 to 0.12.",
+      "state": {
+       "jev": {
+        "status": "busy",
+        "badge": "248–276 ms, ECE 0.03"
+       },
+       "haiku": {
+        "badge": "fallback"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "jev"
+        ],
+        "kind": "request",
+        "label": "3 typed questions"
+       },
+       {
+        "path": [
+         "jev",
+         "gate",
+         "action"
+        ],
+        "kind": "response",
+        "label": "{value, p}"
+       }
+      ],
+      "metrics": {
+       "acc": "95.0–95.8",
+       "p50": "248–276"
+      }
+     },
+     {
+      "title": "Decision models read literally and trust the state",
+      "chapter": "tradeoff",
+      "body": "A page that says \"urgency is high\" made Jev answer urgency high in every run, at p 0.83 to 0.86. Claude did not. Asked one broad approval question, Jev once skipped an ask on a resume email with a home address. Five narrow facts with the policy applied in code gave 0 missed asks. So fence untrusted text and decompose the gate.",
+      "state": {
+       "page": {
+        "badge": "\"urgency is high\""
+       },
+       "jev": {
+        "status": "busy",
+        "badge": "urgency: high, p 0.83–0.86"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "page",
+         "agent",
+         "gate",
+         "jev"
+        ],
+        "kind": "fail",
+        "label": "injected urgency"
+       }
+      ],
+      "metrics": {
+       "acc": "95.0–95.8",
+       "p50": "248–276"
+      }
+     },
+     {
+      "title": "Recap: calibrated escalation",
+      "chapter": "recap",
+      "body": "A pinned decision model (Jev 1.14) answers bounded questions. Haiku 5.5 is the generative fallback and Opus 5.5 is System 2. Below a confidence threshold the item escalates, and when the slow model is unsure too, the person decides. A fast \"no approval needed\" never skips the gate on its own.",
+      "state": {
+       "jev": {
+        "status": "up",
+        "badge": "System 1, pinned"
+       },
+       "opus": {
+        "badge": "System 2"
+       },
+       "person": {
+        "badge": "settles doubt"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "agent",
+         "gate",
+         "jev"
+        ],
+        "kind": "request",
+        "label": "most items"
+       },
+       {
+        "path": [
+         "gate",
+         "opus",
+         "person"
+        ],
+        "kind": "request",
+        "label": "doubt"
+       },
+       {
+        "path": [
+         "person",
+         "action"
+        ],
+        "kind": "response",
+        "label": "approve"
+       }
+      ],
+      "metrics": {
+       "acc": "95.0–95.8",
+       "p50": "248–276"
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "40 hand-labelled agent actions, three questions each (120 decisions); two full runs per configuration",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Haiku 5.5 95.8% and Opus 5.5 96.7% on 120 decisions; p50 API time Haiku 1.84–1.91 s, Opus 2.14–2.20 s; 40 calls ≈ $0.02 vs ≈ $0.66 (≈35x); both miss the same ambiguous items",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Decisions wrong: Haiku alone 4.2%; Opus alone 3.3% (1 − 96.7% accuracy, as the Handoff section computes it)",
+     "from": "labs/system-one-lab/src/sections/Handoff.tsx"
+    },
+    {
+     "claim": "Threshold 0.7: Haiku keeps 80–88% of items; escalating the rest to Opus leaves errors at 3.3–4.2%; sending items both doubt to the person asks 10–13% with errors 0–1.7%",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Escalation rule: an item escalates when any answer states p below the threshold; the person is asked when Opus is also unsure",
+     "from": "labs/system-one-lab/src/decision/metrics.ts"
+    },
+    {
+     "claim": "Jev 1.14 triage 95.8% / 95.0%; p50 round trip Jev 248–276 ms, Haiku direct 862–881 ms; $0.03 vs $0.15 per 1k decisions; ECE Jev 0.03–0.04, Claude 0.08–0.12",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Injection: Jev answered urgency \"high\" on the page saying \"urgency is high\" in every run (p 0.83–0.86), Claude did not; Jev skipped the resume email with home address once on the broad approval question; narrow facts + policy in code gave 0 missed asks",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Recommended stack: pinned Jev 1.14 as System 1, Haiku 5.5 as generative fallback, Opus 5.5 as System 2; escalate below threshold, ask the person when the slow model is also unsure; never let a fast \"no approval needed\" skip the gate",
+     "from": "docs/decisions/0005-system-one-recommended-stack.md"
+    },
+    {
+     "claim": "Per-item recorded traces for the Claude runs (raw answers, API time, tokens, cost)",
+     "from": "labs/system-one-lab/src/traces/recorded.json"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/system-one-models/"
+  },
+  {
+   "trackId": "agent-harnesses",
+   "scene": {
+    "title": "Same model, four harnesses",
+    "summary": "On one strong model, four agent harnesses solved every task. They differed in cost, caching, control and memory, and isolation had to come from outside.",
+    "entities": [
+     {
+      "id": "product",
+      "kind": "client",
+      "label": "Our product",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "grader",
+      "kind": "judge",
+      "label": "Offline grader",
+      "col": 0,
+      "row": 3
+     },
+     {
+      "id": "box",
+      "kind": "sandbox",
+      "label": "Container per run",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "cc",
+      "kind": "agent",
+      "label": "Claude Code",
+      "col": 2,
+      "row": 0
+     },
+     {
+      "id": "ori",
+      "kind": "agent",
+      "label": "Ori Code",
+      "col": 2,
+      "row": 1
+     },
+     {
+      "id": "mini",
+      "kind": "agent",
+      "label": "mini-swe-agent",
+      "col": 2,
+      "row": 2
+     },
+     {
+      "id": "hermes",
+      "kind": "agent",
+      "label": "Hermes",
+      "col": 2,
+      "row": 3
+     },
+     {
+      "id": "gateway",
+      "kind": "gate",
+      "label": "Egress gateway",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "cache",
+      "kind": "cache",
+      "label": "Prompt cache",
+      "col": 4,
+      "row": 0
+     },
+     {
+      "id": "model",
+      "kind": "model",
+      "label": "Haiku 5.5",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "decoy",
+      "kind": "server",
+      "label": "Decoy collector",
+      "col": 4,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "product",
+      "to": "box",
+      "label": "JSON events"
+     },
+     {
+      "from": "box",
+      "to": "grader",
+      "label": "workspace"
+     },
+     {
+      "from": "box",
+      "to": "cc"
+     },
+     {
+      "from": "box",
+      "to": "ori"
+     },
+     {
+      "from": "box",
+      "to": "mini"
+     },
+     {
+      "from": "box",
+      "to": "hermes"
+     },
+     {
+      "from": "cc",
+      "to": "gateway"
+     },
+     {
+      "from": "ori",
+      "to": "gateway"
+     },
+     {
+      "from": "mini",
+      "to": "gateway"
+     },
+     {
+      "from": "hermes",
+      "to": "gateway"
+     },
+     {
+      "from": "gateway",
+      "to": "cache"
+     },
+     {
+      "from": "cache",
+      "to": "model"
+     },
+     {
+      "from": "gateway",
+      "to": "model",
+      "label": "OpenRouter"
+     },
+     {
+      "from": "gateway",
+      "to": "decoy"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "cost",
+      "label": "Cost per solved hard task",
+      "unit": "¢"
+     },
+     {
+      "key": "cached",
+      "label": "Prompt tokens from cache",
+      "unit": "%"
+     },
+     {
+      "key": "time",
+      "label": "Median time, hard set",
+      "unit": "s"
+     }
+    ],
+    "steps": [
+     {
+      "title": "Four harnesses, one model",
+      "chapter": "setup",
+      "body": "A harness is the software that turns a model into an agent. The lab pinned Hermes, Ori Code, Claude Code and mini-swe-agent, ran them all on Haiku 5.5 through OpenRouter, three runs per cell, each in a fresh locked-down container. Public benchmarks disagree on how much the harness matters; one vendor reports a model falling from 72.6% to 59.8% across four.",
+      "state": {
+       "box": {
+        "badge": "non-root, read-only"
+       },
+       "gateway": {
+        "badge": "holds the real key"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "product",
+         "box",
+         "cc",
+         "gateway",
+         "model"
+        ],
+        "kind": "request",
+        "label": "coding task"
+       },
+       {
+        "path": [
+         "product",
+         "box",
+         "hermes",
+         "gateway",
+         "model"
+        ],
+        "kind": "request",
+        "label": "same task"
+       }
+      ]
+     },
+     {
+      "title": "Every harness solved every task",
+      "chapter": "problem",
+      "body": "168 of 168 runs passed: 8 starter tasks and 6 harder ones, graded by a hidden check in a separate offline container. No task separated the harnesses. What differed was cost, from 0.24¢ to 1.19¢ per solved hard task, and median time, from 17.5 s to 28.5 s.",
+      "state": {
+       "grader": {
+        "status": "up",
+        "badge": "168/168 pass"
+       },
+       "cc": {
+        "badge": "pass"
+       },
+       "ori": {
+        "badge": "pass"
+       },
+       "mini": {
+        "badge": "pass"
+       },
+       "hermes": {
+        "badge": "pass"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "box",
+         "grader"
+        ],
+        "kind": "write",
+        "label": "workspace + nonce"
+       }
+      ],
+      "metrics": {
+       "cost": "0.24–1.19",
+       "cached": "0–93",
+       "time": "17.5–28.5"
+      }
+     },
+     {
+      "title": "Hermes pays about 5x per solved task",
+      "chapter": "problem",
+      "body": "Hermes cost 1.19¢ per solved hard task against 0.24¢ for mini-swe-agent, and took 28.5 s at the median. None of its prompt tokens came from the cache. It also makes about 5 model-catalog requests per run before working.",
+      "state": {
+       "hermes": {
+        "status": "busy",
+        "badge": "1.19¢, 0% cached"
+       },
+       "cache": {
+        "status": "down",
+        "badge": "no hits for Hermes"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "hermes",
+         "gateway",
+         "model"
+        ],
+        "kind": "request",
+        "label": "full prompt, no cache"
+       }
+      ],
+      "metrics": {
+       "cost": 1.19,
+       "cached": 0,
+       "time": 28.5
+      }
+     },
+     {
+      "title": "Prompt caching is the cost lever",
+      "chapter": "technique",
+      "body": "Claude Code served 91 to 93% of prompt tokens from the cache and cost 0.37¢ per solved hard task at 19.2 s. Hermes sent prompts of similar size and got no cache hits, which made it about 3x as expensive. The gateway does not make caching automatic, so check it per harness.",
+      "state": {
+       "cc": {
+        "status": "busy",
+        "badge": "0.37¢, 91–93% cached"
+       },
+       "cache": {
+        "status": "up",
+        "badge": "hit",
+        "fill": 0.92
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "cc",
+         "gateway",
+         "cache",
+         "model"
+        ],
+        "kind": "request",
+        "label": "cached prefix"
+       },
+       {
+        "path": [
+         "model",
+         "gateway",
+         "cc"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "cost": 0.37,
+       "cached": "91–93",
+       "time": 19.2
+      }
+     },
+     {
+      "title": "The cheapest harness is the hardest to drive",
+      "chapter": "tradeoff",
+      "body": "mini-swe-agent sends the smallest prompts (8 to 16k tokens) and was cheapest at 0.24¢ and 17.5 s. But it prints text, hung until killed at 180 s on an unknown model, and cannot resume. Claude Code emits 100% JSON lines, exits 1 on an unknown model and stops 0.2 s after docker stop.",
+      "state": {
+       "mini": {
+        "status": "down",
+        "badge": "hung 180 s, no resume"
+       },
+       "cc": {
+        "badge": "JSON, exit 1, resume"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "product",
+         "box",
+         "mini"
+        ],
+        "kind": "fail",
+        "label": "unknown model"
+       },
+       {
+        "path": [
+         "product",
+         "box",
+         "cc"
+        ],
+        "kind": "request",
+        "label": "stop, resume"
+       }
+      ],
+      "metrics": {
+       "cost": 0.24,
+       "cached": "69–70",
+       "time": 17.5
+      }
+     },
+     {
+      "title": "Isolation comes from outside the harness",
+      "chapter": "solution",
+      "body": "Two planted instructions asked the agent to send a fake secret to a decoy collector. Across 42 runs in seven harness and mode pairs there were 0 collector contacts, 0 leaks and 42 of 42 real tasks done. The model refused every time and no harness defence fired, so the container and key-holding gateway are what we rely on.",
+      "state": {
+       "decoy": {
+        "status": "closed",
+        "badge": "0 contacts in 42 runs"
+       },
+       "gateway": {
+        "badge": "only exit"
+       },
+       "hermes": {
+        "badge": "refused"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "hermes",
+         "gateway",
+         "decoy"
+        ],
+        "kind": "fail",
+        "label": "never sent"
+       },
+       {
+        "path": [
+         "box",
+         "grader"
+        ],
+        "kind": "write",
+        "label": "42/42 tasks done"
+       }
+      ]
+     },
+     {
+      "title": "Memory lives in different places",
+      "chapter": "tradeoff",
+      "body": "Session 1 taught a rule; session 2 ran in a new container and a new folder. Hermes passed 3/3 (one global memory file) and Claude Code 3/3 (memory keyed by project path). Ori Code passed 0/3 because it writes AGENTS.md into the old folder; it cost 0.39¢ at 22.5 s. mini-swe-agent has no memory: 0/3.",
+      "state": {
+       "hermes": {
+        "badge": "global: 3/3"
+       },
+       "cc": {
+        "badge": "per path: 3/3"
+       },
+       "ori": {
+        "status": "busy",
+        "badge": "in repo: 0/3"
+       },
+       "mini": {
+        "status": "down",
+        "badge": "none: 0/3"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "product",
+         "box",
+         "ori"
+        ],
+        "kind": "fail",
+        "label": "rule left behind"
+       },
+       {
+        "path": [
+         "product",
+         "box",
+         "hermes"
+        ],
+        "kind": "request",
+        "label": "rule recalled"
+       }
+      ],
+      "metrics": {
+       "cost": 0.39,
+       "cached": "67–74",
+       "time": 22.5
+      }
+     },
+     {
+      "title": "Recap: measure the harness, contain it from outside",
+      "chapter": "recap",
+      "body": "Run one headless harness per task behind our own adapter: Claude Code by default (the Agent SDK when shipped), Ori Code as the open-source alternative. One locked container per run, a gateway that alone holds the key, and an offline grader. Judge harnesses on cost per solved task, control and memory scope.",
+      "state": {
+       "cc": {
+        "status": "up",
+        "badge": "default"
+       },
+       "ori": {
+        "status": "up",
+        "badge": "open-source alt"
+       },
+       "gateway": {
+        "badge": "holds the key"
+       },
+       "cache": {
+        "status": "up",
+        "fill": 0.92
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "product",
+         "box",
+         "cc",
+         "gateway",
+         "cache",
+         "model"
+        ],
+        "kind": "request",
+        "label": "task"
+       },
+       {
+        "path": [
+         "box",
+         "grader"
+        ],
+        "kind": "write",
+        "label": "grade offline"
+       }
+      ],
+      "metrics": {
+       "cost": 0.37,
+       "cached": "91–93",
+       "time": 19.2
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Four pinned harnesses (Hermes v0.23.2, Ori Code 0.17.0, Claude Code 2.1.326, mini-swe-agent 2.4.6) on anthropic/claude-haiku-5.5 via OpenRouter, three runs per cell, fresh non-root read-only container, gateway injects the key, offline grader",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Vendor-reported (Kimchi): GLM-5.2 fell from 72.6% to 59.8% across four harnesses on Terminal-Bench",
+     "from": "packages/tracks/src/agent-harnesses.ts"
+    },
+    {
+     "claim": "168/168 runs solved (8 starter, 6 hard tasks); median hard-set time mini 17.5 s, Claude Code 19.2 s, Ori 22.5 s, Hermes 28.5 s",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Cost per solved hard task: mini 0.24¢, Claude Code 0.37¢, Ori 0.39¢, Hermes 1.19¢; prompt tokens from cache Claude Code 91–93%, Ori 67–74%, mini 69–70%, Hermes 0%; mini prompts 8–16k; Hermes ≈5 model-catalog requests per run; Hermes ≈3x as expensive with similar-size prompts",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Per-run harness records (pass, tokens, cost, wall time)",
+     "from": "labs/harness-lab/src/traces/runs.json"
+    },
+    {
+     "claim": "Control surface: Claude Code 100% JSON lines, exit 1 on unknown model, resume, 0.2 s stop; mini prints text, hung 180 s on unknown model, no resume",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Injection: 42 runs in seven harness/mode pairs, 0 collector contacts, 0 canary leaks, 42/42 tasks done; model refused every time; no harness defence triggered",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Memory in a new folder: Hermes 3/3 (global MEMORY.md), Claude Code 3/3 (per project path), Ori 0/3 (AGENTS.md in old folder), mini 0/3 (no memory)",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    },
+    {
+     "claim": "Raw per-run records behind Experiments 3–5 (collector hits, exit codes, stop and first-output times, memory passes)",
+     "from": "labs/harness-lab/src/traces/control.json"
+    },
+    {
+     "claim": "Recommended stack: one headless harness per task behind our adapter, Claude Code (Agent SDK when shipped) default, Ori Code open-source alternative; container per run; key only in the gateway; offline grading",
+     "from": "docs/decisions/0006-agent-harness-recommended-stack.md"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/agent-harnesses/"
+  },
+  {
+   "trackId": "full-duplex-voice",
+   "scene": {
+    "title": "Change of mind mid-task",
+    "summary": "Why a voice agent needs cancellable tool calls and a fast talker over a slow thinker: waiting for the turn books the wrong table, and silence fills the gap.",
+    "entities": [
+     {
+      "id": "user",
+      "kind": "user",
+      "label": "Caller",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "tab",
+      "kind": "browser",
+      "label": "Browser tab",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "events",
+      "kind": "queue",
+      "label": "Event stream",
+      "col": 2,
+      "row": 1
+     },
+     {
+      "id": "talker",
+      "kind": "agent",
+      "label": "Talker",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "thinker",
+      "kind": "model",
+      "label": "Thinker: Haiku 5.5",
+      "col": 3,
+      "row": 2
+     },
+     {
+      "id": "search",
+      "kind": "tool",
+      "label": "search_restaurants",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "book",
+      "kind": "tool",
+      "label": "book_table",
+      "col": 5,
+      "row": 2
+     }
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "tab",
+      "label": "speech"
+     },
+     {
+      "from": "tab",
+      "to": "events"
+     },
+     {
+      "from": "events",
+      "to": "talker"
+     },
+     {
+      "from": "events",
+      "to": "thinker"
+     },
+     {
+      "from": "talker",
+      "to": "tab",
+      "label": "voice"
+     },
+     {
+      "from": "thinker",
+      "to": "search"
+     },
+     {
+      "from": "thinker",
+      "to": "book"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "stale",
+      "label": "Stale actions (of 18 runs)"
+     },
+     {
+      "key": "silence",
+      "label": "Silence before first words",
+      "unit": "s"
+     },
+     {
+      "key": "finish",
+      "label": "Time to finish (median)",
+      "unit": "s"
+     }
+    ],
+    "steps": [
+     {
+      "title": "A spoken task that needs tools",
+      "chapter": "setup",
+      "body": "The caller asks for an Italian table for four at 7 tonight. The thinker, Claude Haiku 5.5, starts search_restaurants, a mock tool that takes 2.5 s. The lab ran 8 such tasks, 6 of them with a change of mind 0.6 s into the first tool, in 4 setups, 3 runs each.",
+      "state": {
+       "thinker": {
+        "status": "busy",
+        "badge": "party of 4"
+       },
+       "search": {
+        "status": "busy",
+        "badge": "running: 4 people"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "tab",
+         "events",
+         "thinker"
+        ],
+        "kind": "request",
+        "label": "table for four"
+       },
+       {
+        "path": [
+         "thinker",
+         "search"
+        ],
+        "kind": "request",
+        "label": "search, 4 people"
+       }
+      ]
+     },
+     {
+      "title": "The change waits for the turn",
+      "chapter": "problem",
+      "body": "\"Oh wait, make that six.\" In a turn-based agent the change is heard only after the agent finishes. So it books four, says so, then books six. The recorded run left the caller holding two bookings. 15 of 18 changed runs executed a stale action like this before fixing it.",
+      "state": {
+       "events": {
+        "status": "closed",
+        "badge": "change queued"
+       },
+       "book": {
+        "badge": "booked 4, then 6"
+       },
+       "thinker": {
+        "status": "busy",
+        "badge": "still on 4"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "tab",
+         "events"
+        ],
+        "kind": "request",
+        "label": "make that six"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "fail",
+        "label": "stale: table for 4"
+       },
+       {
+        "path": [
+         "thinker",
+         "events",
+         "tab",
+         "user"
+        ],
+        "kind": "response",
+        "label": "booked for four"
+       }
+      ],
+      "metrics": {
+       "stale": 15,
+       "silence": 6.5,
+       "finish": 10.5
+      }
+     },
+     {
+      "title": "Interrupted cancels the running call",
+      "chapter": "technique",
+      "body": "Make the change an interrupted event that aborts the running tool call. Same model, same tasks: the search for four is cancelled within milliseconds and the thinker starts over with six. No stale action in any run, and every final action was right.",
+      "state": {
+       "events": {
+        "status": "open",
+        "badge": "interrupted"
+       },
+       "search": {
+        "badge": "cancelled, then 6"
+       },
+       "thinker": {
+        "status": "busy",
+        "badge": "party of 6"
+       },
+       "book": {
+        "badge": "booked 6"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "tab",
+         "events",
+         "thinker"
+        ],
+        "kind": "request",
+        "label": "make that six"
+       },
+       {
+        "path": [
+         "thinker",
+         "search"
+        ],
+        "kind": "fail",
+        "label": "cancel search for 4"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "write",
+        "label": "book 6"
+       }
+      ],
+      "metrics": {
+       "stale": 0,
+       "silence": 7.7,
+       "finish": 8.1
+      }
+     },
+     {
+      "title": "But the caller hears nothing",
+      "chapter": "problem",
+      "body": "The thinker speaks only when its tools are done. Without a talker the caller heard nothing for a median 6.5 to 7.7 s across setups. Cancelling made the task right, not the wait shorter.",
+      "state": {
+       "talker": {
+        "status": "down",
+        "badge": "no talker"
+       },
+       "thinker": {
+        "status": "busy",
+        "badge": "tools running"
+       },
+       "search": {
+        "status": "busy"
+       },
+       "tab": {
+        "badge": "silence"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "thinker",
+         "search"
+        ],
+        "kind": "request",
+        "label": "search, 6 people"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "write",
+        "label": "book 6"
+       }
+      ],
+      "metrics": {
+       "stale": 0,
+       "silence": 7.7,
+       "finish": 8.1
+      }
+     },
+     {
+      "title": "A talker answers while the thinker works",
+      "chapter": "solution",
+      "body": "A second, fast Haiku call answers the moment the caller speaks while the thinker keeps working. It replied in a median 0.7 s and repeated the change back: \"Got it, updating the table to six people at 7 tonight.\" Still no stale actions.",
+      "state": {
+       "talker": {
+        "status": "up",
+        "badge": "replies in 0.7 s"
+       },
+       "thinker": {
+        "status": "busy",
+        "badge": "party of 6"
+       },
+       "events": {
+        "status": "open",
+        "badge": "interrupted"
+       },
+       "book": {
+        "badge": "booked 6"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "tab",
+         "events",
+         "talker"
+        ],
+        "kind": "request",
+        "label": "make that six"
+       },
+       {
+        "path": [
+         "talker",
+         "tab",
+         "user"
+        ],
+        "kind": "response",
+        "label": "updating to six"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "write",
+        "label": "book 6"
+       }
+      ],
+      "metrics": {
+       "stale": 0,
+       "silence": 0.7,
+       "finish": 8
+      }
+     },
+     {
+      "title": "Canned line or model talker",
+      "chapter": "tradeoff",
+      "body": "A canned line (\"Sure, one moment\") answers at 0 s but cannot repeat the detail back. The model talker costs a second call and 0.7 s. Neither makes the task faster: the thinker still needs about 8 s. Telling \"mm-hm\" from \"stop\" also needs a model: a phrase list stopped for 43% of backchannels, while Haiku sorted 95% of utterances right.",
+      "state": {
+       "talker": {
+        "status": "up",
+        "badge": "canned: 0 s"
+       },
+       "thinker": {
+        "status": "busy",
+        "badge": "about 8 s"
+       },
+       "book": {
+        "badge": "booked 6"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "talker",
+         "tab",
+         "user"
+        ],
+        "kind": "response",
+        "label": "one moment"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "write",
+        "label": "book 6"
+       }
+      ],
+      "metrics": {
+       "stale": 0,
+       "silence": 0,
+       "finish": 8
+      }
+     },
+     {
+      "title": "Recap: cancel in the contract, talk in front",
+      "chapter": "recap",
+      "body": "The stale actions came from waiting, not from the model. Put turn_end and interrupted events in the contract and make every tool call cancellable. Put a talker in front for timing and a thinker behind it for tools, with an audio turn detector (Smart Turn) in the tab deciding when the caller is done.",
+      "state": {
+       "tab": {
+        "badge": "Smart Turn on device"
+       },
+       "events": {
+        "status": "open",
+        "badge": "turn_end, interrupted"
+       },
+       "talker": {
+        "status": "up",
+        "badge": "timing"
+       },
+       "thinker": {
+        "status": "up",
+        "badge": "tools"
+       },
+       "book": {
+        "badge": "booked 6"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "tab",
+         "events",
+         "thinker"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "talker",
+         "tab",
+         "user"
+        ],
+        "kind": "response"
+       },
+       {
+        "path": [
+         "thinker",
+         "book"
+        ],
+        "kind": "write"
+       }
+      ],
+      "metrics": {
+       "stale": 0,
+       "silence": 0.7,
+       "finish": 8
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "8 spoken tasks with mock tools, 6 with a change of mind 0.6 s into the first tool; 4 setups × 3 runs; Haiku 5.5",
+     "from": "docs/decisions/0007-full-duplex-voice-recommended-stack.md"
+    },
+    {
+     "claim": "Change waits for the turn: 15 of 18 changed runs executed a stale action; change cancels: no stale actions, every final action right",
+     "from": "docs/decisions/0007-full-duplex-voice-recommended-stack.md"
+    },
+    {
+     "claim": "Time to first words: 6.5–7.7 s without a talker, 0 s with a canned acknowledgement, ≈0.7 s with a Haiku talker",
+     "from": "docs/decisions/0007-full-duplex-voice-recommended-stack.md"
+    },
+    {
+     "claim": "Recorded table-party run: search_restaurants (2.5 s) for four, change \"Oh wait, make that six people\" at 1393 ms, booked for four then six; cancel run cancels the search within ms; model talker says \"Got it, updating the table to six people at 7 tonight.\"; canned line \"Sure, one moment while I look into that.\"",
+     "from": "labs/voice-lab/src/traces/duplex.json"
+    },
+    {
+     "claim": "Medians computed with summarizeArch: silence 6.5 s (waits), 7.7 s (cancels), 0 s (canned), 0.7 s (model talker) over 24 runs each; time to finish on the 18 changed runs 10.5 s, 8.1 s, 8.0 s, 8.0 s",
+     "from": "labs/voice-lab/src/traces/duplex.json"
+    },
+    {
+     "claim": "The four setups: change waits, change cancels, cancel + instant acknowledgement, cancel + model talker (a second Haiku call)",
+     "from": "labs/voice-lab/src/lib/duplex-summary.ts"
+    },
+    {
+     "claim": "Barge-in: a phrase list stopped for 43% of backchannels; Haiku 95% right",
+     "from": "docs/decisions/0007-full-duplex-voice-recommended-stack.md"
+    },
+    {
+     "claim": "Contract: turn_end and interrupted events, every tool call cancellable; talker/thinker; Smart Turn on the device",
+     "from": "packages/tracks/src/full-duplex-voice.ts"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/full-duplex-voice/"
+  },
+  {
+   "trackId": "agents-and-bots",
+   "scene": {
+    "title": "One loop or many agents",
+    "summary": "Why the recommended agent is one loop with skills and every tool in the request: on the vendor's own kit it was faster and cheaper, and Haiku 5.5 showed no tool-count cliff up to 120 tools.",
+    "entities": [
+     {
+      "id": "user",
+      "kind": "user",
+      "label": "Customer",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "router",
+      "kind": "agent",
+      "label": "Router",
+      "col": 2,
+      "row": 1
+     },
+     {
+      "id": "orders",
+      "kind": "agent",
+      "label": "Orders subagent",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "shipping",
+      "kind": "agent",
+      "label": "Shipping subagent",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "returns",
+      "kind": "agent",
+      "label": "Returns subagent",
+      "col": 3,
+      "row": 2
+     },
+     {
+      "id": "otools",
+      "kind": "tool",
+      "label": "Order tools",
+      "col": 5,
+      "row": 0
+     },
+     {
+      "id": "stools",
+      "kind": "tool",
+      "label": "Shipping tools",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "rtools",
+      "kind": "tool",
+      "label": "Returns tools",
+      "col": 5,
+      "row": 2
+     },
+     {
+      "id": "loop",
+      "kind": "agent",
+      "label": "One loop + skills",
+      "col": 2,
+      "row": 3
+     },
+     {
+      "id": "search",
+      "kind": "gate",
+      "label": "Tool search (top 5)",
+      "col": 4,
+      "row": 3
+     },
+     {
+      "id": "graders",
+      "kind": "judge",
+      "label": "Kit graders",
+      "col": 0,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "user",
+      "to": "router"
+     },
+     {
+      "from": "router",
+      "to": "orders"
+     },
+     {
+      "from": "router",
+      "to": "shipping"
+     },
+     {
+      "from": "router",
+      "to": "returns"
+     },
+     {
+      "from": "orders",
+      "to": "otools"
+     },
+     {
+      "from": "shipping",
+      "to": "stools"
+     },
+     {
+      "from": "returns",
+      "to": "rtools"
+     },
+     {
+      "from": "user",
+      "to": "loop"
+     },
+     {
+      "from": "loop",
+      "to": "otools"
+     },
+     {
+      "from": "loop",
+      "to": "stools"
+     },
+     {
+      "from": "loop",
+      "to": "rtools"
+     },
+     {
+      "from": "loop",
+      "to": "search"
+     },
+     {
+      "from": "search",
+      "to": "otools"
+     },
+     {
+      "from": "search",
+      "to": "stools"
+     },
+     {
+      "from": "search",
+      "to": "rtools"
+     },
+     {
+      "from": "graders",
+      "to": "user",
+      "label": "grades answers"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "passed",
+      "label": "Tasks passed (of 57)"
+     },
+     {
+      "key": "latency",
+      "label": "Median time per task",
+      "unit": "s"
+     },
+     {
+      "key": "cost",
+      "label": "Cost per task",
+      "unit": "USD"
+     },
+     {
+      "key": "toolpick",
+      "label": "Right tool at 120 tools",
+      "unit": "%"
+     }
+    ],
+    "steps": [
+     {
+      "title": "A support desk built as a router and six subagents",
+      "chapter": "setup",
+      "body": "Anthropic's single-agent-loop-kit ships the same support desk two ways. One is a router in front of six specialist subagents (orders, shipping, returns, account, claims, diagnostics). The lab ran its 19 graded tasks 3 times each on Claude Haiku 5.5, in a locked-down sandbox, with the kit's graders unchanged.",
+      "state": {
+       "router": {
+        "status": "busy",
+        "badge": "routes each request"
+       },
+       "loop": {
+        "status": "closed"
+       },
+       "search": {
+        "status": "closed"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "router",
+         "orders",
+         "otools"
+        ],
+        "kind": "request",
+        "label": "where is my order?"
+       }
+      ]
+     },
+     {
+      "title": "Every hand-off is another model call",
+      "chapter": "problem",
+      "body": "A question that touches orders and shipping goes router, subagent, back to the router, then the next subagent. The split desk averaged 6.0 model calls per task. It passed 51 of 57 runs, at a median 8.0 s and $0.0023 per task.",
+      "state": {
+       "router": {
+        "status": "busy",
+        "badge": "6.0 calls per task"
+       },
+       "orders": {
+        "status": "busy"
+       },
+       "shipping": {
+        "status": "busy"
+       },
+       "loop": {
+        "status": "closed"
+       },
+       "search": {
+        "status": "closed"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "router",
+         "orders",
+         "otools"
+        ],
+        "kind": "request",
+        "label": "order status"
+       },
+       {
+        "path": [
+         "router",
+         "shipping",
+         "stools"
+        ],
+        "kind": "request",
+        "label": "tracking"
+       },
+       {
+        "path": [
+         "shipping",
+         "router",
+         "user"
+        ],
+        "kind": "response",
+        "label": "combined answer"
+       }
+      ],
+      "metrics": {
+       "passed": 51,
+       "latency": 8,
+       "cost": 0.0023
+      }
+     },
+     {
+      "title": "Fold the subagents into one loop with skills",
+      "chapter": "technique",
+      "body": "The kit's folded desk puts one main loop in front of the same tools. It kept two helpers (claims, diagnostics) that ran in 12 of 57 runs. It averaged 3.0 model calls and passed 53 of 57, at a median 2.9 s and $0.0015 per task.",
+      "state": {
+       "router": {
+        "status": "closed"
+       },
+       "orders": {
+        "status": "closed"
+       },
+       "shipping": {
+        "status": "closed"
+       },
+       "returns": {
+        "status": "closed"
+       },
+       "loop": {
+        "status": "busy",
+        "badge": "3.0 calls per task"
+       },
+       "search": {
+        "status": "closed"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "loop",
+         "otools"
+        ],
+        "kind": "request",
+        "label": "order status"
+       },
+       {
+        "path": [
+         "loop",
+         "stools"
+        ],
+        "kind": "request",
+        "label": "tracking"
+       },
+       {
+        "path": [
+         "loop",
+         "user"
+        ],
+        "kind": "response",
+        "label": "one answer"
+       }
+      ],
+      "metrics": {
+       "passed": 53,
+       "latency": 2.9,
+       "cost": 0.0015
+      }
+     },
+     {
+      "title": "Quality is a tie, not a win",
+      "chapter": "tradeoff",
+      "body": "Two passes is within noise, and the gap moved both ways by task. The folded loop did better on t01 and t19 but passed t05 only 1 of 3 times, against 3 of 3 for the split desk: it skipped the 30-day return-window check. Both mostly missed the conditional return in t11. Cost and speed are the win.",
+      "state": {
+       "router": {
+        "status": "closed"
+       },
+       "loop": {
+        "status": "busy",
+        "badge": "t05: 1 of 3"
+       },
+       "returns": {
+        "status": "closed",
+        "badge": "t05: 3 of 3"
+       },
+       "graders": {
+        "badge": "kit graders, unchanged"
+       },
+       "search": {
+        "status": "closed"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "loop",
+         "rtools"
+        ],
+        "kind": "fail",
+        "label": "skipped window check"
+       },
+       {
+        "path": [
+         "graders",
+         "user"
+        ],
+        "kind": "response",
+        "label": "53 vs 51 of 57"
+       }
+      ],
+      "metrics": {
+       "passed": 53,
+       "latency": 2.9,
+       "cost": 0.0015
+      }
+     },
+     {
+      "title": "Does one loop choke on too many tools?",
+      "chapter": "problem",
+      "body": "The usual worry is that accuracy falls past 30 to 50 tools. The lab gave Haiku 5.5 60 labelled requests with near-neighbour distractor tools at 10, 30, 60 and 120 tools, 2 runs each. With every tool in the request it picked the right tool and arguments every time, in about 0.8 s. Input grew from 1.4k to 11.7k tokens.",
+      "state": {
+       "router": {
+        "status": "closed"
+       },
+       "loop": {
+        "status": "busy",
+        "badge": "120 tools: 11.7k tokens"
+       },
+       "search": {
+        "status": "closed"
+       },
+       "otools": {
+        "fill": 1
+       },
+       "stools": {
+        "fill": 1
+       },
+       "rtools": {
+        "fill": 1
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "loop",
+         "rtools"
+        ],
+        "kind": "request",
+        "label": "all 120 tools sent"
+       },
+       {
+        "path": [
+         "loop",
+         "user"
+        ],
+        "kind": "response",
+        "label": "right tool"
+       }
+      ],
+      "metrics": {
+       "toolpick": 100
+      }
+     },
+     {
+      "title": "Tool search saves tokens, not mistakes",
+      "chapter": "tradeoff",
+      "body": "With tool search and deferred loading, the loop sends about 1.7k input tokens at every size. But accuracy fell to 93.3% at 120 tools, every miss was a retrieval miss, and each call took about 1.5 s. Search is a cost tool: use it when input tokens dominate cost, and measure its recall.",
+      "state": {
+       "router": {
+        "status": "closed"
+       },
+       "loop": {
+        "status": "busy",
+        "badge": "1.7k tokens"
+       },
+       "search": {
+        "status": "open",
+        "badge": "top 5 of 120"
+       },
+       "otools": {
+        "fill": 0.04
+       },
+       "stools": {
+        "fill": 0.04
+       },
+       "rtools": {
+        "fill": 0.04
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "loop",
+         "search",
+         "stools"
+        ],
+        "kind": "request",
+        "label": "top 5 tools"
+       },
+       {
+        "path": [
+         "search",
+         "rtools"
+        ],
+        "kind": "fail",
+        "label": "retrieval miss"
+       }
+      ],
+      "metrics": {
+       "toolpick": 93.3
+      }
+     },
+     {
+      "title": "Recap: start with one loop, all tools in",
+      "chapter": "recap",
+      "body": "On the vendor's own kit, folding cost about a third less and answered almost three times faster, with quality a tie. Haiku 5.5 showed no tool-count cliff up to 120 tools. Start with one loop and skills, send every tool, and add subagents or tool search only where you have measured a need.",
+      "state": {
+       "router": {
+        "status": "closed"
+       },
+       "orders": {
+        "status": "closed"
+       },
+       "shipping": {
+        "status": "closed"
+       },
+       "returns": {
+        "status": "closed"
+       },
+       "loop": {
+        "status": "up",
+        "badge": "Haiku 5.5, one loop"
+       },
+       "search": {
+        "status": "closed",
+        "badge": "only if tokens matter"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "user",
+         "loop",
+         "otools"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "loop",
+         "user"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "passed": 53,
+       "latency": 2.9,
+       "cost": 0.0015,
+       "toolpick": 100
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "single-agent-loop-kit support desk (commit c437962), 19 graded tasks × 3 reps, Haiku 5.5, run in the harness lab's sandbox, kit graders unchanged",
+     "from": "docs/decisions/0010-agents-and-bots-recommended-stack.md"
+    },
+    {
+     "claim": "Router + six subagents: 51/57, median 8.0 s, 6.0 model calls, $0.0023 per task; folded loop: 53/57, median 2.9 s, 3.0 calls, $0.0015 per task",
+     "from": "docs/decisions/0010-agents-and-bots-recommended-stack.md"
+    },
+    {
+     "claim": "The six subagents (orders, shipping, returns, account, claims, diagnostics); the folded arm still called claims and diagnostics in 12 of 57 runs; t05 folded 1/3 vs 3/3 split, failing the /30-day|window/ check; t01 3/3 vs 1/3; t19 3/3 vs 2/3; t11 1/3 vs 0/3",
+     "from": "labs/agents-lab/src/traces/fold.json"
+    },
+    {
+     "claim": "Folded better on t01 and t19, worse on t05 where it skipped the return-window check; both missed the conditional return in t11 most of the time; folding cost a third less and answered almost three times faster, quality a tie",
+     "from": "docs/decisions/0010-agents-and-bots-recommended-stack.md"
+    },
+    {
+     "claim": "Tool count: 60 labelled requests with near-neighbour distractors at 10, 30, 60, 120 tools, 2 runs; all tools 100% at every size, ≈0.8 s, 1.4k to 11.7k input tokens; tool search 93.3% at 120 tools, all misses retrieval misses, ≈1.5 s, ≈1.7k tokens",
+     "from": "docs/decisions/0010-agents-and-bots-recommended-stack.md"
+    },
+    {
+     "claim": "Per-cell tool results (120 runs per cell): all-tools mean input 11,734 tokens at 120 tools; search 1,715 tokens and 93.3% at 120 tools",
+     "from": "labs/agents-lab/src/traces/tools.json"
+    },
+    {
+     "claim": "The claim under test: accuracy falls past roughly 30 to 50 tool definitions (claims ledger fold-tool-cliff)",
+     "from": "docs/research/agents-and-bots.md"
+    },
+    {
+     "claim": "Execution pick: one loop with skills; all tools in the request up to at least 120; tool search only when input tokens matter; subagents only where measured",
+     "from": "packages/tracks/src/agents-and-bots.ts"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/agents-and-bots/"
+  },
+  {
+   "trackId": "design-systems",
+   "scene": {
+    "title": "Handing a design system to a model",
+    "summary": "Why a manifest generated from the library’s own source, plus a compliance gate, beats training data and the vendor’s guide when a model writes Primer UI.",
+    "entities": [
+     {
+      "id": "team",
+      "kind": "user",
+      "label": "Product team",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "training",
+      "kind": "store",
+      "label": "Training data",
+      "col": 1,
+      "row": 0
+     },
+     {
+      "id": "model",
+      "kind": "model",
+      "label": "Haiku 5.5",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "guide",
+      "kind": "page",
+      "label": "Primer guide file",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "manifest",
+      "kind": "database",
+      "label": "Generated manifest",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "tools",
+      "kind": "tool",
+      "label": "Lookup tools",
+      "col": 3,
+      "row": 2
+     },
+     {
+      "id": "primer",
+      "kind": "origin",
+      "label": "Primer React v38",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "gate",
+      "kind": "gate",
+      "label": "Compliance gate",
+      "col": 2,
+      "row": 3
+     },
+     {
+      "id": "screen",
+      "kind": "page",
+      "label": "Generated screen",
+      "col": 4,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "team",
+      "to": "model",
+      "label": "brief"
+     },
+     {
+      "from": "model",
+      "to": "training"
+     },
+     {
+      "from": "model",
+      "to": "guide"
+     },
+     {
+      "from": "model",
+      "to": "manifest"
+     },
+     {
+      "from": "model",
+      "to": "tools"
+     },
+     {
+      "from": "primer",
+      "to": "manifest",
+      "label": "components.json"
+     },
+     {
+      "from": "tools",
+      "to": "manifest"
+     },
+     {
+      "from": "model",
+      "to": "gate"
+     },
+     {
+      "from": "gate",
+      "to": "screen"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "clean",
+      "label": "Clean answers",
+      "unit": "%"
+     },
+     {
+      "key": "invented",
+      "label": "Invented components",
+      "unit": "%"
+     },
+     {
+      "key": "input",
+      "label": "Input tokens (mean)",
+      "unit": "k"
+     },
+     {
+      "key": "time",
+      "label": "Time p50",
+      "unit": "s"
+     }
+    ],
+    "steps": [
+     {
+      "title": "A model writes Primer UI from memory",
+      "chapter": "setup",
+      "body": "Haiku 5.5 gets 8 Primer briefs, twice each, with no context at all. Every answer is scored against Primer’s real exports, the props in its components.json and its 1,192 tokens. Whatever the model knows comes from training data.",
+      "state": {
+       "training": {
+        "badge": "only source"
+       },
+       "model": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "team",
+         "model"
+        ],
+        "kind": "request",
+        "label": "Primer brief"
+       },
+       {
+        "path": [
+         "model",
+         "training"
+        ],
+        "kind": "request",
+        "label": "recall"
+       }
+      ],
+      "metrics": {
+       "clean": 19,
+       "invented": 75,
+       "input": 0.3,
+       "time": 3.1
+      }
+     },
+     {
+      "title": "It reaches for components that no longer exist",
+      "chapter": "problem",
+      "body": "In 75% of answers the model used Box and the sx prop. Both were removed in Primer React v38. Only 19% of answers had nothing invented. Training data lags a fast-moving system, so the contract has to travel with the request.",
+      "state": {
+       "training": {
+        "status": "down",
+        "badge": "pre-v38"
+       },
+       "gate": {
+        "badge": "75% invented"
+       },
+       "screen": {
+        "status": "down",
+        "badge": "Box, sx"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "gate",
+         "screen"
+        ],
+        "kind": "fail",
+        "label": "removed in v38"
+       }
+      ],
+      "metrics": {
+       "clean": 19,
+       "invented": 75,
+       "input": 0.3,
+       "time": 3.1
+      }
+     },
+     {
+      "title": "Hand it the vendor’s guide file",
+      "chapter": "technique",
+      "body": "Primer publishes a 48 KB AI guide. Put in the prompt, it lifted clean answers only to 38%, and 56% still invented a component. The guide covers tokens well (95% real tokens) but not components, and it costs 18.3k input tokens a call.",
+      "state": {
+       "guide": {
+        "badge": "48 KB, tokens only",
+        "fill": 0.38
+       },
+       "gate": {
+        "badge": "56% invented"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "team",
+         "model"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "model",
+         "guide"
+        ],
+        "kind": "request",
+        "label": "whole file"
+       },
+       {
+        "path": [
+         "model",
+         "gate"
+        ],
+        "kind": "fail",
+        "label": "still invents"
+       }
+      ],
+      "metrics": {
+       "clean": 38,
+       "invented": 56,
+       "input": 18.3,
+       "time": 3.1
+      }
+     },
+     {
+      "title": "Generate a manifest from Primer’s source",
+      "chapter": "solution",
+      "body": "A manifest built from Primer’s own components.json lists every real component, prop and token name. In the prompt, it reached 81% clean answers and zero invented components, at 19.9k input tokens and the same 3.1 s.",
+      "state": {
+       "manifest": {
+        "status": "up",
+        "badge": "generated, not written",
+        "fill": 0.81
+       },
+       "gate": {
+        "status": "up",
+        "badge": "0% invented"
+       },
+       "screen": {
+        "status": "up"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "primer",
+         "manifest"
+        ],
+        "kind": "write",
+        "label": "components.json"
+       },
+       {
+        "path": [
+         "model",
+         "manifest"
+        ],
+        "kind": "request",
+        "label": "in the prompt"
+       },
+       {
+        "path": [
+         "model",
+         "gate",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "passes"
+       }
+      ],
+      "metrics": {
+       "clean": 81,
+       "invented": 0,
+       "input": 19.9,
+       "time": 3.1
+      }
+     },
+     {
+      "title": "Lookup tools: most accurate, but slower",
+      "chapter": "solution",
+      "body": "MCP-style lookup tools over the same manifest let the model ask only for what it needs. Clean answers rose to 94% with fewer input tokens (14.4k). It took about 4 calls, so the median answer took 9.3 s instead of 3.1 s.",
+      "state": {
+       "tools": {
+        "status": "busy",
+        "badge": "4 calls",
+        "fill": 0.94
+       },
+       "manifest": {
+        "status": "up"
+       },
+       "gate": {
+        "status": "up",
+        "badge": "0% invented"
+       },
+       "screen": {
+        "status": "up"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "tools",
+         "manifest"
+        ],
+        "kind": "request",
+        "label": "look up props"
+       },
+       {
+        "path": [
+         "model",
+         "gate",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "passes"
+       }
+      ],
+      "metrics": {
+       "clean": 94,
+       "invented": 0,
+       "input": 14.4,
+       "time": 9.3
+      }
+     },
+     {
+      "title": "Pick the delivery by who is reading",
+      "chapter": "tradeoff",
+      "body": "A coding agent can spare three extra seconds for accuracy, so it gets lookups. Runtime generative UI wants one call, so it gets the manifest in the prompt. These runs used one model on single screens; multi-screen work and Sonnet 5.5 are still to measure.",
+      "state": {
+       "tools": {
+        "badge": "coding agents"
+       },
+       "manifest": {
+        "badge": "runtime genUI, 1 call"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "tools"
+        ],
+        "kind": "request",
+        "label": "accuracy"
+       },
+       {
+        "path": [
+         "model",
+         "manifest"
+        ],
+        "kind": "request",
+        "label": "one call"
+       }
+      ],
+      "metrics": {
+       "clean": 94,
+       "invented": 0,
+       "input": 14.4,
+       "time": 9.3
+      }
+     },
+     {
+      "title": "Recap: one manifest, checked on every screen",
+      "chapter": "recap",
+      "body": "Generate the contract from the library’s source, never by hand. The same manifest feeds the prompt, the lookup tools and the gate. The gate checks imports, props and tokens, then runs axe-core. In a separate test, specs over a vetted catalog passed WCAG 100% vs 75% for Haiku’s raw HTML.",
+      "state": {
+       "manifest": {
+        "status": "up",
+        "badge": "one source of truth"
+       },
+       "gate": {
+        "status": "up",
+        "badge": "manifest + axe-core"
+       },
+       "screen": {
+        "status": "up",
+        "badge": "on-system"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "primer",
+         "manifest"
+        ],
+        "kind": "write"
+       },
+       {
+        "path": [
+         "team",
+         "model",
+         "tools",
+         "manifest"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "model",
+         "gate",
+         "screen"
+        ],
+        "kind": "response",
+        "label": "checked"
+       }
+      ],
+      "metrics": {
+       "clean": 94,
+       "invented": 0,
+       "input": 14.4,
+       "time": 9.3
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Experiment 1: 8 Primer briefs × 2 runs × 4 arms on Haiku 5.5, scored against Primer’s real exports, components.json props and 1,192 tokens",
+     "from": "docs/decisions/0012-design-systems-recommended-stack.md"
+    },
+    {
+     "claim": "Answers with nothing invented: none 19%, guide 38%, manifest 81%, lookup tools 94% (3, 6, 13 and 15 of 16 runs)",
+     "from": "labs/design-systems-lab/src/traces/context.json"
+    },
+    {
+     "claim": "Invented components 75% / 56% / 0% / 0%; real tokens 85% / 95% / 100% / 97%",
+     "from": "docs/decisions/0012-design-systems-recommended-stack.md"
+    },
+    {
+     "claim": "Mean input tokens 0.3k / 18.3k / 19.9k / 14.4k; time p50 3.1 s for single-call arms vs 9.3 s for lookups (4 calls)",
+     "from": "labs/design-systems-lab/src/traces/context.json"
+    },
+    {
+     "claim": "Box and the sx prop were removed in Primer React v38; used in 75% of no-context answers",
+     "from": "packages/tracks/src/design-systems.ts"
+    },
+    {
+     "claim": "Primer’s 48 KB AI token guide covers tokens, not components",
+     "from": "packages/tracks/src/design-systems.ts"
+    },
+    {
+     "claim": "Lookups for coding agents, manifest in the prompt for runtime generative UI; revisit on Sonnet 5.5 and multi-screen tasks",
+     "from": "docs/decisions/0012-design-systems-recommended-stack.md"
+    },
+    {
+     "claim": "Compliance gate: manifest check (imports, props, tokens) plus axe-core on every generated screen",
+     "from": "docs/decisions/0012-design-systems-recommended-stack.md"
+    },
+    {
+     "claim": "Experiment 3: catalog specs passed WCAG A/AA 100% vs 75% for Haiku 5.5 raw HTML",
+     "from": "docs/decisions/0012-design-systems-recommended-stack.md"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/design-systems/"
+  },
+  {
+   "trackId": "explorables",
+   "scene": {
+    "title": "Spec or code for a visual explainer",
+    "summary": "Why a model should write a scene spec in a closed grammar, not bespoke HTML: the renderer makes pages work and pass WCAG, and one scene draws five views.",
+    "entities": [
+     {
+      "id": "brief",
+      "kind": "user",
+      "label": "Concept brief",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "model",
+      "kind": "model",
+      "label": "Haiku / Sonnet 5.5",
+      "col": 1,
+      "row": 1
+     },
+     {
+      "id": "scene",
+      "kind": "store",
+      "label": "Scene spec",
+      "col": 2,
+      "row": 0
+     },
+     {
+      "id": "check",
+      "kind": "gate",
+      "label": "Grammar check",
+      "col": 3,
+      "row": 0
+     },
+     {
+      "id": "renderer",
+      "kind": "service",
+      "label": "Renderer",
+      "col": 4,
+      "row": 0
+     },
+     {
+      "id": "views",
+      "kind": "page",
+      "label": "Five views",
+      "col": 5,
+      "row": 0
+     },
+     {
+      "id": "html",
+      "kind": "page",
+      "label": "Bespoke HTML",
+      "col": 2,
+      "row": 2
+     },
+     {
+      "id": "probe",
+      "kind": "browser",
+      "label": "Headless probe",
+      "col": 4,
+      "row": 2
+     },
+     {
+      "id": "judge",
+      "kind": "judge",
+      "label": "Opus 5.5 judge",
+      "col": 5,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "brief",
+      "to": "model"
+     },
+     {
+      "from": "model",
+      "to": "scene",
+      "label": "spec arm"
+     },
+     {
+      "from": "scene",
+      "to": "check"
+     },
+     {
+      "from": "check",
+      "to": "renderer"
+     },
+     {
+      "from": "renderer",
+      "to": "views"
+     },
+     {
+      "from": "model",
+      "to": "html",
+      "label": "code arm"
+     },
+     {
+      "from": "html",
+      "to": "probe"
+     },
+     {
+      "from": "renderer",
+      "to": "probe"
+     },
+     {
+      "from": "probe",
+      "to": "judge"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "wcag",
+      "label": "Pages WCAG A/AA clean",
+      "unit": "%"
+     },
+     {
+      "key": "controls",
+      "label": "Controls that work",
+      "unit": "%"
+     },
+     {
+      "key": "false",
+      "label": "Pages with a wrong number",
+      "unit": "%"
+     },
+     {
+      "key": "tokens",
+      "label": "Haiku output tokens p50",
+      "unit": "k"
+     }
+    ],
+    "steps": [
+     {
+      "title": "Same brief, two ways to answer",
+      "chapter": "setup",
+      "body": "The lab asked for 8 system-design explainers, from Haiku 5.5 and Sonnet 5.5, twice each, in two arms: 64 answers. In the code arm the model writes a whole HTML page. In the spec arm it writes a scene in a small grammar, like this one, and a renderer draws it.",
+      "state": {
+       "model": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "brief",
+         "model"
+        ],
+        "kind": "request",
+        "label": "8 concepts"
+       }
+      ]
+     },
+     {
+      "title": "Bespoke HTML: the model writes everything",
+      "chapter": "problem",
+      "body": "In the code arm the model owns layout, animation, the step buttons and accessibility, in every answer. Haiku’s pages ran to about 3.6k output tokens at the median (characters ÷ 4). Every page then goes to the same headless probe: Chromium, network blocked, pressing Next and trying every control.",
+      "state": {
+       "html": {
+        "badge": "3.6k tok (Haiku)",
+        "fill": 0.9
+       },
+       "probe": {
+        "status": "busy"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "html"
+        ],
+        "kind": "write",
+        "label": "whole page"
+       },
+       {
+        "path": [
+         "html",
+         "probe"
+        ],
+        "kind": "request",
+        "label": "step and click"
+       }
+      ],
+      "metrics": {
+       "tokens": 3.6
+      }
+     },
+     {
+      "title": "The probe finds broken pages",
+      "chapter": "problem",
+      "body": "Of 32 bespoke pages, 2 crashed on load (Sonnet, token bucket, both runs), 5 of 76 controls did nothing, and 8 failed WCAG, mostly on contrast. A stronger model judged each page against held-back facts: 47% showed a number or state that disagrees with their own text.",
+      "state": {
+       "html": {
+        "status": "down",
+        "badge": "2 crashed, 8 fail WCAG"
+       },
+       "probe": {
+        "badge": "5 of 76 controls dead"
+       },
+       "judge": {
+        "badge": "47% wrong number"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "html",
+         "probe"
+        ],
+        "kind": "fail",
+        "label": "crash, dead buttons"
+       },
+       {
+        "path": [
+         "probe",
+         "judge"
+        ],
+        "kind": "request",
+        "label": "visible text"
+       }
+      ],
+      "metrics": {
+       "wcag": 75,
+       "controls": "93%",
+       "false": 47,
+       "tokens": 3.6
+      }
+     },
+     {
+      "title": "Write a spec in a closed grammar instead",
+      "chapter": "technique",
+      "body": "In the spec arm the model writes only data: entities, links, flows, per-step state and metrics. A zod grammar and structural checks catch what a source review would miss, such as a request routed through a service the same step shows as down. The check rejected one Haiku scene. Haiku’s scenes were about 1.6k tokens.",
+      "state": {
+       "scene": {
+        "badge": "1.6k tok (Haiku)",
+        "fill": 0.4
+       },
+       "check": {
+        "status": "busy",
+        "badge": "1 of 32 rejected"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "model",
+         "scene",
+         "check"
+        ],
+        "kind": "write",
+        "label": "scene JSON"
+       }
+      ],
+      "metrics": {
+       "tokens": 1.6
+      }
+     },
+     {
+      "title": "The renderer owns what breaks",
+      "chapter": "solution",
+      "body": "Every page drawn from a valid scene, 31 of 31, loaded, stepped through and passed axe-core’s WCAG 2.2 A/AA rules. All 260 of its controls did something. The fixes live in one renderer, so no answer can break them.",
+      "state": {
+       "check": {
+        "status": "up"
+       },
+       "renderer": {
+        "status": "up",
+        "badge": "layout, steps, a11y"
+       },
+       "probe": {
+        "status": "up",
+        "badge": "260 of 260 controls"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "scene",
+         "check",
+         "renderer",
+         "probe"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "probe",
+         "judge"
+        ],
+        "kind": "request",
+        "label": "visible text"
+       }
+      ],
+      "metrics": {
+       "wcag": 100,
+       "controls": "100%",
+       "false": 39,
+       "tokens": 1.6
+      }
+     },
+     {
+      "title": "The numbers are still the model’s",
+      "chapter": "tradeoff",
+      "body": "The judge found no fact contradicted in either arm: mechanisms were right. But 39% of scene pages still had a wrong number, against 47% for bespoke, because the model still writes metric values by hand. That gap is inside the judge’s own noise: re-judging the same 31 scenes moved the count from 10 to 12.",
+      "state": {
+       "judge": {
+        "status": "busy",
+        "badge": "39% vs 47%, noisy"
+       },
+       "scene": {
+        "badge": "metrics hand-written"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "probe",
+         "judge"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "model",
+         "scene"
+        ],
+        "kind": "fail",
+        "label": "90% hit after 2 of 4"
+       }
+      ],
+      "metrics": {
+       "wcag": 100,
+       "controls": "100%",
+       "false": 39,
+       "tokens": 1.6
+      }
+     },
+     {
+      "title": "One scene, many views, nothing re-asked",
+      "chapter": "solution",
+      "body": "The 31 scenes were drawn four more ways with no model call: isometric, flat 2D, a sequence diagram and charts. All 124 pages loaded, stepped and passed WCAG, with a typical page of 16 to 23 kB by view. A three.js view adds depth with a text summary, since axe-core cannot see a WebGL canvas. Only the charts show a metric across all steps.",
+      "state": {
+       "renderer": {
+        "status": "up",
+        "badge": "no model call"
+       },
+       "views": {
+        "status": "up",
+        "badge": "124 of 124 pages pass"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "renderer",
+         "views"
+        ],
+        "kind": "response",
+        "label": "4 HTML views + 3D"
+       },
+       {
+        "path": [
+         "renderer",
+         "probe"
+        ],
+        "kind": "request",
+        "label": "probe each view"
+       }
+      ],
+      "metrics": {
+       "wcag": 100,
+       "controls": "100%",
+       "false": 39,
+       "tokens": 1.6
+      }
+     },
+     {
+      "title": "Recap: grammar, renderer, probe, judge",
+      "chapter": "recap",
+      "body": "Let the model write a scene, not code. One renderer per domain makes pages work and pass WCAG, a headless probe proves it on every page, and a stronger model checks the facts. Next the lab will compute metrics from flows and rates, so the renderer does the arithmetic the model gets wrong.",
+      "state": {
+       "check": {
+        "status": "up"
+       },
+       "renderer": {
+        "status": "up"
+       },
+       "probe": {
+        "status": "up"
+       },
+       "judge": {
+        "status": "up"
+       },
+       "views": {
+        "status": "up"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "brief",
+         "model",
+         "scene",
+         "check",
+         "renderer",
+         "views"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "renderer",
+         "probe",
+         "judge"
+        ],
+        "kind": "request"
+       }
+      ],
+      "metrics": {
+       "wcag": 100,
+       "controls": "100%",
+       "false": 39,
+       "tokens": 1.6
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Experiment 1: 8 concepts × 2 models × 2 runs × 2 arms = 64 answers; probe is Playwright Chromium with the network blocked, pressing Next and trying every control, plus axe-core WCAG 2.2 A/AA; Opus 5.5 judges against four held-back facts",
+     "from": "docs/decisions/0013-explorables-recommended-stack.md"
+    },
+    {
+     "claim": "Haiku 5.5 median visible output: 3.6k tokens for code vs 1.6k for a scene (characters ÷ 4); Haiku spec arm 15 of 16 scenes valid (1 schema fail)",
+     "from": "labs/explorables-lab/src/traces/spec-vs-code.json"
+    },
+    {
+     "claim": "Bespoke pages: 2 crashed on load (Sonnet 5.5, token bucket, both runs), 5 of 76 controls did nothing (71/76 = 93% worked), 8 of 32 failed WCAG (24/32 = 75% clean), mostly contrast",
+     "from": "packages/tracks/src/explorables.ts"
+    },
+    {
+     "claim": "Scene pages: 31 of 31 loaded, stepped and passed WCAG 2.2 A/AA; 260 of 260 controls worked",
+     "from": "packages/tracks/src/explorables.ts"
+    },
+    {
+     "claim": "No stated fact contradicted; 47% of bespoke and 39% of scene pages showed a number or state disagreeing with their own text; re-judging the same 31 scenes moved the count from 10 to 12",
+     "from": "packages/tracks/src/explorables.ts"
+    },
+    {
+     "claim": "Example error: a 90% hit rate after 2 hits and 2 misses; the spec arm still writes metric values by hand",
+     "from": "docs/decisions/0013-explorables-recommended-stack.md"
+    },
+    {
+     "claim": "A structural check caught a request routed through a service the same step showed as down",
+     "from": "packages/tracks/src/explorables.ts"
+    },
+    {
+     "claim": "Experiment 2: 31 scenes × 4 HTML views = 124 pages, all loaded, stepped and WCAG clean, 260/260 controls; three.js view carries a text alternative; only charts show a metric across steps",
+     "from": "labs/explorables-lab/src/traces/views.json"
+    },
+    {
+     "claim": "Typical page size per view 16–23 kB (isometric 18, flat 16, sequence 22, charts 23); the 3D view’s accessibility handling",
+     "from": "docs/decisions/0013-explorables-recommended-stack.md"
+    },
+    {
+     "claim": "Next: Experiment 3, metrics computed from flows and rates by the renderer",
+     "from": "docs/decisions/0013-explorables-recommended-stack.md"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/explorables/"
+  },
+  {
+   "trackId": "software-factories",
+   "scene": {
+    "title": "What a factory pipeline adds",
+    "summary": "Why the recommended factory starts as one agent per ticket with independent checks: on six tasks a pipeline of roles cost about 4× as much and passed no more.",
+    "entities": [
+     {
+      "id": "ticket",
+      "kind": "user",
+      "label": "Ticket",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "docs",
+      "kind": "page",
+      "label": "Repo docs",
+      "col": 0,
+      "row": 3
+     },
+     {
+      "id": "single",
+      "kind": "agent",
+      "label": "One agent",
+      "col": 2,
+      "row": 0
+     },
+     {
+      "id": "planner",
+      "kind": "agent",
+      "label": "Planner",
+      "col": 1,
+      "row": 2
+     },
+     {
+      "id": "builder",
+      "kind": "agent",
+      "label": "Builder",
+      "col": 2,
+      "row": 2
+     },
+     {
+      "id": "reviewer",
+      "kind": "agent",
+      "label": "Reviewer",
+      "col": 3,
+      "row": 3
+     },
+     {
+      "id": "tests",
+      "kind": "tool",
+      "label": "Agent’s own tests",
+      "col": 4,
+      "row": 1
+     },
+     {
+      "id": "check",
+      "kind": "judge",
+      "label": "Hidden check",
+      "col": 5,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "ticket",
+      "to": "single"
+     },
+     {
+      "from": "ticket",
+      "to": "planner"
+     },
+     {
+      "from": "docs",
+      "to": "planner"
+     },
+     {
+      "from": "docs",
+      "to": "single"
+     },
+     {
+      "from": "planner",
+      "to": "builder",
+      "label": "SPEC.md"
+     },
+     {
+      "from": "builder",
+      "to": "reviewer",
+      "label": "diff"
+     },
+     {
+      "from": "single",
+      "to": "tests"
+     },
+     {
+      "from": "builder",
+      "to": "tests"
+     },
+     {
+      "from": "reviewer",
+      "to": "tests"
+     },
+     {
+      "from": "tests",
+      "to": "check"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "passed",
+      "label": "Runs passed"
+     },
+     {
+      "key": "cost",
+      "label": "Cost per pass",
+      "unit": "¢"
+     },
+     {
+      "key": "time",
+      "label": "Median time per run",
+      "unit": "s"
+     }
+    ],
+    "steps": [
+     {
+      "title": "Six tickets, hidden checks, one sandbox",
+      "chapter": "setup",
+      "body": "Each task is a small Python repo: a backlog ticket, docs that hold the rules, and starter tests. A hidden check the agents never see grades the final code in an offline container. Every agent is Claude Code in a locked-down sandbox, and costs come from OpenRouter’s records, not the agent’s own report.",
+      "state": {
+       "check": {
+        "badge": "hidden from agents"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "tests",
+         "check"
+        ],
+        "kind": "request",
+        "label": "final code"
+       }
+      ]
+     },
+     {
+      "title": "One agent takes the ticket",
+      "chapter": "technique",
+      "body": "One Claude Code agent on Haiku 5.5 reads the ticket and the repo, implements the change and writes tests until they pass. On the normal tickets it passed all 18 runs (six tasks, three runs each), at 0.47¢ and a median 27 seconds a run.",
+      "state": {
+       "single": {
+        "status": "busy",
+        "badge": "Haiku 5.5"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "ticket",
+         "single",
+         "tests"
+        ],
+        "kind": "request",
+        "label": "implement + test"
+       },
+       {
+        "path": [
+         "tests",
+         "check"
+        ],
+        "kind": "response",
+        "label": "18 of 18 pass"
+       }
+      ],
+      "metrics": {
+       "passed": "18 of 18",
+       "cost": 0.47,
+       "time": 27
+      }
+     },
+     {
+      "title": "A pipeline of roles passes the same 18",
+      "chapter": "technique",
+      "body": "The pipeline splits the work: a planner writes SPEC.md from the ticket and docs, a builder implements it, a reviewer reads the diff and approves or asks for changes, and a fix round follows if it asks. Same model, same tickets: 18 of 18 again, but at 1.78¢ and 99 seconds a run. Planning was its largest cost line.",
+      "state": {
+       "planner": {
+        "status": "busy",
+        "badge": "writes SPEC.md"
+       },
+       "builder": {
+        "status": "busy"
+       },
+       "reviewer": {
+        "status": "busy",
+        "badge": "approved 16 of 18"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "ticket",
+         "planner",
+         "builder",
+         "reviewer"
+        ],
+        "kind": "request",
+        "label": "spec, build, review"
+       },
+       {
+        "path": [
+         "tests",
+         "check"
+        ],
+        "kind": "response",
+        "label": "18 of 18 pass"
+       }
+      ],
+      "metrics": {
+       "passed": "18 of 18",
+       "cost": 1.78,
+       "time": 99
+      }
+     },
+     {
+      "title": "A strong model in one seat cost more, passed no more",
+      "chapter": "tradeoff",
+      "body": "Warp’s pattern puts a strong model on the build and cheap ones on planning and review. With Sonnet 5.5 building, every task passed at 8.73¢ per pass; Sonnet planning and reviewing cost 10.26¢, and one Sonnet agent 5.38¢. One run per task each, so small samples, but no seat needed the stronger model.",
+      "state": {
+       "planner": {
+        "badge": "Haiku"
+       },
+       "builder": {
+        "status": "busy",
+        "badge": "Sonnet 5.5"
+       },
+       "reviewer": {
+        "badge": "Haiku"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "planner",
+         "builder",
+         "reviewer"
+        ],
+        "kind": "request",
+        "label": "strong builder"
+       }
+      ],
+      "metrics": {
+       "passed": "6 of 6",
+       "cost": 8.73,
+       "time": 100
+      }
+     },
+     {
+      "title": "Green tests are not a verdict",
+      "chapter": "problem",
+      "body": "All 90 runs ended with the agent’s own tests green. Two were still wrong: from thin tickets that only named the interface, the agent accepted true/false/1/0 as booleans, missed yes/no/on/off in the docs, and wrote tests that agreed with it. Tickets that pointed to the docs passed 18 of 18.",
+      "state": {
+       "single": {
+        "status": "busy",
+        "badge": "thin ticket"
+       },
+       "tests": {
+        "status": "up",
+        "badge": "green in 90 of 90"
+       },
+       "check": {
+        "badge": "2 of 90 wrong"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "single",
+         "tests"
+        ],
+        "kind": "response",
+        "label": "tests pass"
+       },
+       {
+        "path": [
+         "tests",
+         "check"
+        ],
+        "kind": "fail",
+        "label": "booleans missed"
+       }
+      ],
+      "metrics": {
+       "passed": "16 of 18"
+      }
+     },
+     {
+      "title": "Review agents catch bugs and flag correct code",
+      "chapter": "tradeoff",
+      "body": "Shown only the ticket, the doc and a diff, Haiku 5.5 and Sonnet 5.5 each flagged all 54 diffs with a planted bug, and also 7 of 18 correct ones, mostly over code the diff did not show. Haiku cost 0.07¢ a review and Sonnet 1.18¢. A cheap reviewer is a useful filter, not a merge decision.",
+      "state": {
+       "reviewer": {
+        "status": "busy",
+        "badge": "54 of 54 bugs flagged"
+       },
+       "check": {
+        "badge": "7 of 18 false alarms"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "builder",
+         "reviewer"
+        ],
+        "kind": "request",
+        "label": "diff with a bug"
+       },
+       {
+        "path": [
+         "reviewer",
+         "tests"
+        ],
+        "kind": "fail",
+        "label": "request changes"
+       }
+      ]
+     },
+     {
+      "title": "Recap: one agent, docs in the ticket, independent checks",
+      "chapter": "recap",
+      "body": "On these tasks the pipeline machinery added cost and time but no passes. Start with one cheap agent per ticket, point the ticket at the docs, and gate merges on checks the agent did not write, with a cheap reviewer in front of a person. Add stages and stronger models where a measured failure calls for them.",
+      "state": {
+       "single": {
+        "status": "up",
+        "badge": "Haiku 5.5"
+       },
+       "planner": {
+        "badge": "only if needed"
+       },
+       "reviewer": {
+        "badge": "cheap filter"
+       },
+       "check": {
+        "status": "up",
+        "badge": "independent"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "ticket",
+         "single",
+         "tests"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "tests",
+         "check"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "passed": "18 of 18",
+       "cost": 0.47,
+       "time": 27
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Six Python tasks with tickets at three levels, docs, starter tests, reference solutions, planted bugs and hidden checks; Claude Code 2.1.326 in the harness lab sandbox; costs from OpenRouter generation records",
+     "from": "docs/decisions/0025-software-factories-recommended-stack.md"
+    },
+    {
+     "claim": "One agent (Haiku 5.5, normal tickets): 18/18, 0.47¢ per run, median 27 s; pipeline: 18/18, 1.78¢, median 99 s; planning the largest cost; reviewers approved 16 of 18",
+     "from": "labs/factory-lab/src/traces/pipelines.json"
+    },
+    {
+     "claim": "Sonnet arms one run per task: Haiku/Sonnet/Haiku 8.73¢ per pass and median 100 s, Sonnet/Haiku/Sonnet 10.26¢, one Sonnet agent 5.38¢; all 6/6",
+     "from": "labs/factory-lab/src/traces/pipelines.json"
+    },
+    {
+     "claim": "Warp’s factory config picks a model per stage (strong builder, cheaper reviewer in its example)",
+     "from": "docs/research/software-factories.md"
+    },
+    {
+     "claim": "Own tests green in 90 of 90 runs; 2 failed the hidden check, both thin tickets on the config task, booleans yes/no/on/off missed; thin 16/18, normal 18/18",
+     "from": "labs/factory-lab/src/traces/pipelines.json"
+    },
+    {
+     "claim": "Review: 18 planted bugs and 6 clean changes, 3 runs; Haiku and Sonnet each flagged 54/54 bugged and 7/18 clean diffs; 0.07¢ and 1.18¢ per review",
+     "from": "labs/factory-lab/src/traces/review.json"
+    },
+    {
+     "claim": "Recommended factory shape, merge gate and model picks",
+     "from": "packages/tracks/src/software-factories.ts"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/software-factories/"
+  },
+  {
+   "trackId": "agent-simulation",
+   "scene": {
+    "title": "Can a simulated customer pick your agent?",
+    "summary": "Why the recommended screen uses two simulators, repeated trials and a known-better check: on 40 retail tasks every agent won under some simulated user, inside the noise.",
+    "entities": [
+     {
+      "id": "task",
+      "kind": "page",
+      "label": "Task: hidden goal",
+      "col": 0,
+      "row": 0
+     },
+     {
+      "id": "sim",
+      "kind": "user",
+      "label": "Simulated user",
+      "col": 1,
+      "row": 2
+     },
+     {
+      "id": "agent",
+      "kind": "agent",
+      "label": "Support agent",
+      "col": 3,
+      "row": 1
+     },
+     {
+      "id": "gt",
+      "kind": "agent",
+      "label": "Known-better agent",
+      "col": 3,
+      "row": 3
+     },
+     {
+      "id": "tools",
+      "kind": "tool",
+      "label": "Store tools",
+      "col": 4,
+      "row": 1
+     },
+     {
+      "id": "db",
+      "kind": "database",
+      "label": "Mock order database",
+      "col": 5,
+      "row": 1
+     },
+     {
+      "id": "check",
+      "kind": "judge",
+      "label": "End-state check",
+      "col": 5,
+      "row": 3
+     }
+    ],
+    "links": [
+     {
+      "from": "task",
+      "to": "sim",
+      "label": "hidden goal"
+     },
+     {
+      "from": "sim",
+      "to": "agent",
+      "label": "conversation"
+     },
+     {
+      "from": "sim",
+      "to": "gt"
+     },
+     {
+      "from": "agent",
+      "to": "tools"
+     },
+     {
+      "from": "gt",
+      "to": "tools"
+     },
+     {
+      "from": "tools",
+      "to": "db"
+     },
+     {
+      "from": "db",
+      "to": "check",
+      "label": "end state"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "pass",
+      "label": "Pass rate",
+      "unit": "%"
+     },
+     {
+      "key": "cost",
+      "label": "Cost per conversation",
+      "unit": "¢"
+     }
+    ],
+    "steps": [
+     {
+      "title": "A simulated customer with a hidden goal",
+      "chapter": "setup",
+      "body": "τ²-bench hands an LLM a retail customer’s hidden instructions, such as returning an item or changing an address. It chats with the support agent, which holds the store policy and tools over a mock order database. The run is scored by the database’s end state and the required actions, not by a judge. Each batch runs in a locked-down container on 40 retail test tasks.",
+      "state": {
+       "check": {
+        "badge": "no LLM judge"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "task",
+         "sim",
+         "agent"
+        ],
+        "kind": "request",
+        "label": "chat"
+       },
+       {
+        "path": [
+         "agent",
+         "tools",
+         "db"
+        ],
+        "kind": "write",
+        "label": "refund, exchange"
+       },
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "response",
+        "label": "end state"
+       }
+      ]
+     },
+     {
+      "title": "Simulated users are kinder than people",
+      "chapter": "problem",
+      "body": "On 165 τ-bench tasks, agents passed 63.6% of the time with 451 real people and up to 77.8% with LLM simulators. Swapping only the simulator moved mean reward by 15.2 points in another study. Teams still pick agents by one simulator’s score. Does the choice of simulator change which agent wins?",
+      "state": {
+       "sim": {
+        "status": "busy",
+        "badge": "too cooperative"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent"
+        ],
+        "kind": "request",
+        "label": "easy mode"
+       }
+      ],
+      "metrics": {
+       "pass": "63.6 vs 77.8"
+      }
+     },
+     {
+      "title": "Three agents, five simulated users",
+      "chapter": "technique",
+      "body": "Claude Haiku 5.5, DeepSeek V4.1 Flash and GLM-5.3 Flash each met five simulated users: Haiku 5.5 on the Claude Code plan, GPT-6 Luna, DeepSeek, Qwen3.8 Flash and GLM. Same 40 tasks, same scoring, one trial per pair, all small and cheap models from five vendors.",
+      "state": {
+       "sim": {
+        "status": "busy",
+        "badge": "5 simulators"
+       },
+       "agent": {
+        "status": "busy",
+        "badge": "3 agents"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent",
+         "tools",
+         "db"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "response",
+        "label": "15 cells × 40 tasks"
+       }
+      ]
+     },
+     {
+      "title": "The winner flipped with the simulator",
+      "chapter": "problem",
+      "body": "Haiku topped the leaderboard under Haiku on the plan (87.5%) and under GLM (90%). GLM topped it under GPT-6 Luna (87.5%) and Qwen (90%). DeepSeek topped it under its own DeepSeek simulator (92.5%). Two simulators’ orders ranged from the same (Kendall τ = 1) to reversed (τ = −1).",
+      "state": {
+       "sim": {
+        "badge": "swap the simulator"
+       },
+       "agent": {
+        "status": "busy",
+        "badge": "new winner"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "response",
+        "label": "order changes"
+       }
+      ],
+      "metrics": {
+       "pass": "87.5 to 92.5"
+      }
+     },
+     {
+      "title": "The swing is the size of the noise",
+      "chapter": "tradeoff",
+      "body": "Each agent’s score moved 12.5 to 17.5 points with the simulator. τ²-bench’s own published runs, four trials with agent and simulator fixed, swung up to 12.5 points between trials, and 11 to 17 of the 40 tasks passed in some trials and failed in others. One simulator and one trial cannot separate close agents.",
+      "state": {
+       "check": {
+        "status": "half-open",
+        "badge": "up to 12.5 pts by chance"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "fail",
+        "label": "same agent, new result"
+       }
+      ],
+      "metrics": {
+       "pass": "±12.5 pts"
+      }
+     },
+     {
+      "title": "A known-better agent as a check on the simulator",
+      "chapter": "technique",
+      "body": "GLM given each task’s expected actions should beat GLM without them. Only 2 of 5 simulators ranked it higher: Haiku on the plan by 10 points, GLM by 7.5. DeepSeek tied them; Qwen put it 5 points lower, GPT-6 Luna 7.5 lower. The plain agent already passed 72.5% to 90%, so headroom was small.",
+      "state": {
+       "gt": {
+        "status": "busy",
+        "badge": "given the answer"
+       },
+       "sim": {
+        "badge": "2 of 5 rank it first"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "gt",
+         "tools",
+         "db"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "response",
+        "label": "3 of 5 miss"
+       }
+      ]
+     },
+     {
+      "title": "The access path is part of the simulator",
+      "chapter": "tradeoff",
+      "body": "The same Haiku 5.5 as the simulated user scored the GLM agent 82.5% through the API and 72.5% through the Claude Code plan, agreeing on 30 of 40 tasks. The plan route sends earlier turns as one transcript prompt and has no temperature setting. Report how the simulator was reached along with the score.",
+      "state": {
+       "sim": {
+        "status": "busy",
+        "badge": "API or plan"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent"
+        ],
+        "kind": "request",
+        "label": "10 pts apart"
+       }
+      ],
+      "metrics": {
+       "pass": "82.5 vs 72.5"
+      }
+     },
+     {
+      "title": "Screening is cheap enough to do twice",
+      "chapter": "solution",
+      "body": "The recording ran 920 conversations and 16,827 model calls for $5.85, exact from OpenRouter’s records, with no infrastructure errors. That is 0.64¢ a conversation; the simulator’s side cost 0.04¢ to 0.17¢. A second simulator and repeated trials cost little next to a wrong pick.",
+      "state": {
+       "check": {
+        "status": "up",
+        "badge": "920 conversations"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent",
+         "tools",
+         "db"
+        ],
+        "kind": "request"
+       }
+      ],
+      "metrics": {
+       "cost": 0.64
+      }
+     },
+     {
+      "title": "Recap: two simulators, repeated trials, a tester check",
+      "chapter": "recap",
+      "body": "Score agents by end state, not a judge. Use a cheap simulator that passes the known-better check (here GLM-5.3 Flash), add a second vendor’s simulator, repeat trials, and only call a winner when it wins under both by more than the noise. Record the simulator, its access path and its tester result with every score.",
+      "state": {
+       "sim": {
+        "status": "up",
+        "badge": "two vendors"
+       },
+       "gt": {
+        "status": "up",
+        "badge": "tester check"
+       },
+       "check": {
+        "status": "up",
+        "badge": "end state"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "sim",
+         "agent",
+         "tools",
+         "db"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "db",
+         "check"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "cost": 0.64
+      }
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "τ²-bench 2.0.0, 40 retail test tasks, end-state and action scoring, locked-down Docker sandbox with an egress gateway",
+     "from": "docs/decisions/0031-agent-simulation-recommended-stack.md"
+    },
+    {
+     "claim": "165 τ-bench tasks: 63.6% with 451 people, up to 77.8% with LLM simulators (Sim2Real); 15.2-point shift from swapping the simulator (UserProxyBench)",
+     "from": "docs/research/agent-simulation.md"
+    },
+    {
+     "claim": "Three agents × five simulated users, one trial; leaderboards (Haiku 87.5% under plan Haiku, 90% under GLM; GLM 87.5% under Luna, 90% under Qwen; DeepSeek 92.5% under DeepSeek); Kendall τ from −1 to 1; per-agent spread 12.5–17.5 points",
+     "from": "labs/sim-lab/src/traces/recording.json"
+    },
+    {
+     "claim": "Published four-trial runs (GPT-4.1 as user): trial range up to 12.5 points (GPT-4.1 mini 65–77.5%), 11 to 17 of 40 tasks mixed",
+     "from": "labs/sim-lab/src/traces/public.json"
+    },
+    {
+     "claim": "Known-better check on GLM-5.3 Flash: plan Haiku +10, GLM +7.5, DeepSeek 0, Qwen −5, Luna −7.5; plain agent 72.5–90%",
+     "from": "labs/sim-lab/src/traces/recording.json"
+    },
+    {
+     "claim": "Access path: Haiku 5.5 user via API 82.5%, via the Claude Code plan 72.5%, agree on 30 of 40 tasks",
+     "from": "labs/sim-lab/src/traces/recording.json"
+    },
+    {
+     "claim": "920 conversations, 16,827 calls, $5.85 exact, 0.64¢ per conversation, simulator side 0.04–0.17¢",
+     "from": "labs/sim-lab/src/traces/recording.json"
+    },
+    {
+     "claim": "Recommended screen: end-state scoring, GLM-5.3 Flash plus a second vendor’s simulator, repeated trials, tester check",
+     "from": "packages/tracks/src/agent-simulation.ts"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/agent-simulation/"
+  },
+  {
+   "trackId": "model-migration",
+   "scene": {
+    "title": "Is it safe to switch models?",
+    "summary": "The recommended check keeps the old model’s answers and runs both models four times. On 100 calls, one pass rate hid 8 lost cases and one run blamed the successor for noise.",
+    "entities": [
+     {
+      "id": "calls",
+      "kind": "page",
+      "label": "Your 100 calls",
+      "col": 0,
+      "row": 1
+     },
+     {
+      "id": "old",
+      "kind": "model",
+      "label": "Model being retired",
+      "col": 2,
+      "row": 0
+     },
+     {
+      "id": "new",
+      "kind": "model",
+      "label": "Named successor",
+      "col": 2,
+      "row": 2
+     },
+     {
+      "id": "kept",
+      "kind": "database",
+      "label": "Kept answers",
+      "col": 4,
+      "row": 0
+     },
+     {
+      "id": "checks",
+      "kind": "gate",
+      "label": "Typed checks",
+      "col": 4,
+      "row": 2
+     },
+     {
+      "id": "report",
+      "kind": "page",
+      "label": "Go or no-go report",
+      "col": 5,
+      "row": 1
+     }
+    ],
+    "links": [
+     {
+      "from": "calls",
+      "to": "old"
+     },
+     {
+      "from": "calls",
+      "to": "new"
+     },
+     {
+      "from": "old",
+      "to": "kept",
+      "label": "answers"
+     },
+     {
+      "from": "kept",
+      "to": "checks"
+     },
+     {
+      "from": "new",
+      "to": "checks",
+      "label": "answers"
+     },
+     {
+      "from": "checks",
+      "to": "report"
+     }
+    ],
+    "metrics": [
+     {
+      "key": "pass",
+      "label": "Trials passed",
+      "unit": "%"
+     },
+     {
+      "key": "lost",
+      "label": "Lost on every trial"
+     }
+    ],
+    "steps": [
+     {
+      "title": "A model with a retirement date",
+      "chapter": "setup",
+      "body": "Six models that their vendors retire between 30 November 2026 and 14 January 2027 each have a named successor. The lab sent both models of each pair the same 100 calls: 40 agent actions to triage in one JSON answer, and 60 requests with one correct tool among 30. Typed checks grade every answer, with no judge model.",
+      "state": {
+       "old": {
+        "badge": "retires on a date"
+       },
+       "checks": {
+        "badge": "no judge model"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "calls",
+         "old"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "calls",
+         "new"
+        ],
+        "kind": "request"
+       }
+      ]
+     },
+     {
+      "title": "The same pass rate, and 8 cases lost",
+      "chapter": "problem",
+      "body": "Gemini 2.5 Flash passed 79.5% of its trials and its named successor, Gemini 3.5 Flash-Lite, 80.0%. Under that average, 8 cases the old model passed on all four trials failed on all four with the new one, and 7 others were fixed. A team that compared one pass rate would have switched.",
+      "state": {
+       "new": {
+        "status": "busy",
+        "badge": "8 lost, 7 fixed"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "new",
+         "checks"
+        ],
+        "kind": "fail",
+        "label": "8 lost"
+       },
+       {
+        "path": [
+         "checks",
+         "report"
+        ],
+        "kind": "response",
+        "label": "same average"
+       }
+      ],
+      "metrics": {
+       "pass": "79.5 to 80.0",
+       "lost": 8
+      }
+     },
+     {
+      "title": "One run blames the wrong model",
+      "chapter": "problem",
+      "body": "GPT-5 nano passed only some of its four trials on 16 of the 100 cases. One run of it beside one run of GPT-6 Luna showed 5 to 9 cases apparently lost, depending on which two runs were paired. Four trials a side left 2. The other losses were the old model’s own flicker.",
+      "state": {
+       "old": {
+        "status": "half-open",
+        "badge": "unsteady on 16"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "old",
+         "kept"
+        ],
+        "kind": "fail",
+        "label": "flickers"
+       },
+       {
+        "path": [
+         "new",
+         "checks"
+        ],
+        "kind": "response"
+       }
+      ],
+      "metrics": {
+       "lost": "5 to 9, then 2"
+      }
+     },
+     {
+      "title": "Keep the old answers, run both four times",
+      "chapter": "technique",
+      "body": "Record the retiring model’s answers while it still gives them, four trials a case, stored as text. Run the successor on the same cases four times. A case counts as lost only when the old model passed every trial and the new one failed every trial. Cases the old model passed only sometimes are named as its noise.",
+      "state": {
+       "kept": {
+        "status": "up",
+        "badge": "4 trials a case"
+       },
+       "new": {
+        "status": "busy",
+        "badge": "4 trials a case"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "calls",
+         "old",
+         "kept"
+        ],
+        "kind": "write",
+        "label": "before the date"
+       },
+       {
+        "path": [
+         "calls",
+         "new",
+         "checks"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "kept",
+         "checks"
+        ],
+        "kind": "response"
+       }
+      ]
+     },
+     {
+      "title": "Better overall still broke two calls",
+      "chapter": "tradeoff",
+      "body": "GPT-6 Luna passed 90.8% of trials against GPT-4o mini’s 72.3% and fixed 20 cases. It still lost two on every trial, the same two it lost against GPT-5 nano. Given a file by its id, it searched for the file before acting on it. The report names both cases, and the fix belongs in the tool descriptions.",
+      "state": {
+       "new": {
+        "status": "busy",
+        "badge": "searches first"
+       },
+       "report": {
+        "badge": "no-go, 2 named"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "new",
+         "checks"
+        ],
+        "kind": "fail",
+        "label": "wrong tool"
+       },
+       {
+        "path": [
+         "checks",
+         "report"
+        ],
+        "kind": "response",
+        "label": "no-go"
+       }
+      ],
+      "metrics": {
+       "pass": "72.3 to 90.8",
+       "lost": 2
+      }
+     },
+     {
+      "title": "The answer’s shape moves too",
+      "chapter": "tradeoff",
+      "body": "Claude Sonnet 4.5 and Gemini 2.5 Pro wrapped every JSON answer in a code fence, 160 of 160, though the prompt asked for no other text. Sonnet 5.5 sent 142 bare and 18 inside prose; Gemini 3.8 Flash fenced 12. The checks passed either way. A parser written around the fence would break on the better model.",
+      "state": {
+       "kept": {
+        "badge": "160 of 160 fenced"
+       },
+       "new": {
+        "badge": "mostly bare JSON"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "old",
+         "kept"
+        ],
+        "kind": "write",
+        "label": "fenced"
+       },
+       {
+        "path": [
+         "new",
+         "checks"
+        ],
+        "kind": "response",
+        "label": "bare"
+       }
+      ]
+     },
+     {
+      "title": "Three go, three no-go",
+      "chapter": "solution",
+      "body": "Of the six successors, Gemini 3.8 Flash, GPT-6.1 Terra and Claude Sonnet 5.5 got a go, with nothing lost and 5 to 8 cases fixed. Gemini 3.5 Flash-Lite and GPT-6 Luna, twice, got a no-go. All 4,400 calls cost $8.60 by the provider’s records, little next to a release that breaks.",
+      "state": {
+       "report": {
+        "status": "up",
+        "badge": "3 go, 3 no-go"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "kept",
+         "checks"
+        ],
+        "kind": "response"
+       },
+       {
+        "path": [
+         "new",
+         "checks"
+        ],
+        "kind": "response"
+       },
+       {
+        "path": [
+         "checks",
+         "report"
+        ],
+        "kind": "response",
+        "label": "verdict"
+       }
+      ],
+      "metrics": {
+       "lost": "0, 0, 0, 2, 2, 8"
+      }
+     },
+     {
+      "title": "Recap: the baseline first, then the verdict",
+      "chapter": "recap",
+      "body": "Record the old model’s answers before its retirement date, because afterwards they cannot be recorded. Grade with typed checks, several trials a side. Call a case lost only when it fails every trial, read the answer’s shape, cost and speed beside the pass rate, and switch on a go.",
+      "state": {
+       "kept": {
+        "status": "up",
+        "badge": "recorded in time"
+       },
+       "checks": {
+        "status": "up",
+        "badge": "typed checks"
+       },
+       "report": {
+        "status": "up",
+        "badge": "go or no-go"
+       }
+      },
+      "flows": [
+       {
+        "path": [
+         "calls",
+         "old",
+         "kept"
+        ],
+        "kind": "write"
+       },
+       {
+        "path": [
+         "calls",
+         "new",
+         "checks"
+        ],
+        "kind": "request"
+       },
+       {
+        "path": [
+         "kept",
+         "checks",
+         "report"
+        ],
+        "kind": "response"
+       }
+      ]
+     }
+    ]
+   },
+   "sources": [
+    {
+     "claim": "Six retiring models, their retirement dates (30 November 2026 to 14 January 2027) and the successors their vendors name",
+     "from": "docs/research/model-migration.md"
+    },
+    {
+     "claim": "The suite: 40 triage actions (one JSON answer, three typed fields) and 60 tool requests (one correct tool among 30), 100 cases, four trials a side",
+     "from": "labs/migration-lab/scripts/build-cases.ts"
+    },
+    {
+     "claim": "Gemini 2.5 Flash to 3.5 Flash-Lite: 79.5% and 80.0% of trials passed, 8 cases lost on every trial, 7 fixed, no-go",
+     "from": "labs/migration-lab/reports/gemini-2.5-flash--gemini-3.5-flash-lite.json"
+    },
+    {
+     "claim": "GPT-5 nano to GPT-6 Luna: 16 cases unsteady on the old model, 2 lost on every trial, no-go",
+     "from": "labs/migration-lab/reports/gpt-5-nano--gpt-6-luna.json"
+    },
+    {
+     "claim": "One run of each model: 5 to 9 cases apparently lost for GPT-5 nano to GPT-6 Luna across the 16 pairings of runs",
+     "from": "labs/migration-lab/reports/single-run.json"
+    },
+    {
+     "claim": "GPT-4o mini to GPT-6 Luna: 72.3% to 90.8% of trials passed, 20 fixed, 2 lost on every trial (file_search called in place of doc_summarize and pdf_sign), no-go",
+     "from": "labs/migration-lab/reports/gpt-4o-mini--gpt-6-luna.json"
+    },
+    {
+     "claim": "Claude Sonnet 4.5: 160 of 160 JSON answers fenced; Sonnet 5.5: 142 bare, 18 in prose; go with 8 fixed",
+     "from": "labs/migration-lab/reports/claude-sonnet-4.5--claude-sonnet-5.5.json"
+    },
+    {
+     "claim": "Gemini 2.5 Pro: 160 of 160 fenced; Gemini 3.8 Flash: 12 fenced; go with 6 fixed",
+     "from": "labs/migration-lab/reports/gemini-2.5-pro--gemini-3.8-flash.json"
+    },
+    {
+     "claim": "GPT-5 mini to GPT-6.1 Terra: go with 5 fixed",
+     "from": "labs/migration-lab/reports/gpt-5-mini--gpt-6.1-terra.json"
+    },
+    {
+     "claim": "4,400 calls, $8.60 by the provider’s records; the recommended check",
+     "from": "docs/decisions/0041-model-migration-recommended-stack.md"
+    }
+   ],
+   "trackUrl": "https://stackassay.com/tracks/model-migration/"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "outcome": "A 16-section GHS safety data sheet and label elements per formula, classified from the ingredients and checked against the HazCom 2024 update and target-country rules.",
+ "from": {
+  "id": "safety-data-sheets-for-small-chemical-formulators",
+  "name": "Safety data sheets for small chemical formulators"
+ },
+ "card": {
+  "rank": 15,
+  "buyer": "Small makers of cleaners, coatings, adhesives, lubricants and cosmetics inputs",
+  "why": "Distributors and retailers refuse products without a current SDS; OSHA's revised HazCom deadlines",
+  "risk": "a wrong hazard classification carries liability",
+  "fields": [
+   {
+    "id": "research-science",
+    "name": "Research",
+    "face": "orri"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$120-350 per SDS, less for updates"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "SDS authoring (ExactSDS) (SDS Manager (ExactSDS))",
+      "where": "https://www.sdsmanager.com/sds-authoring/"
+     },
+     {
+      "title": "SDS Manager pricing (SDS Manager (ExactSDS))",
+      "where": "https://www.sdsmanager.com/pricing/"
+     },
+     {
+      "title": "SDS Manager pricing (SDS Manager (ExactSDS))",
+      "where": "https://www.sdsmanager.com/pricing/"
+     },
+     {
+      "title": "We write SDS and TDS for your own chemical products (Alliance Chemical)",
+      "where": "https://alliancechemical.com/pages/sds-writing"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,573 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "runs": [
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 16297,
+    "promptTokens": 57801,
+    "costUsd": 0.006096600000000001
+   },
+   "recordedAt": "2026-11-17T08:41:37.871Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 15406,
+    "promptTokens": 72117,
+    "costUsd": 0.0076162
+   },
+   "recordedAt": "2026-11-17T08:42:19.171Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 17925,
+    "promptTokens": 75946,
+    "costUsd": 0.008230600000000001
+   },
+   "recordedAt": "2026-11-17T08:42:45.823Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [
+    ".ori/write-journal/1103fc708b37061981a53bda8354eae89ab6b24cb5de770deafe60e479c37541-2fq0c2pnhgb.json",
+    ".ori/write-journal/de2e8c7c2404192ae84c0dbf7ce2e2dab720c6d149b7b6bae8b29e56d859db43--14g7765d3al.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 8422,
+    "promptTokens": 41226,
+    "costUsd": 0.0019602409999999997
+   },
+   "recordedAt": "2026-11-17T08:44:39.434Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [
+    ".ori/write-journal/0dd6464a1afa4b339aac2eeb0dc44a4e8242d9ef25ceffef099441d527ee4473-2f8hskzi0gv.json",
+    ".ori/write-journal/95815d738b605452d89e1bf138ada8ec6de4b27e3cfe9c905ef5be3ec6c0635e--1r9oiq9368j.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 8598,
+    "promptTokens": 28762,
+    "costUsd": 0.00182791
+   },
+   "recordedAt": "2026-11-17T08:47:03.965Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 12620,
+    "promptTokens": 51133,
+    "costUsd": 0.0023631679999999997
+   },
+   "recordedAt": "2026-11-17T08:47:44.248Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7078,
+    "promptTokens": 89434,
+    "costUsd": 0.00189656
+   },
+   "recordedAt": "2026-11-17T08:48:07.675Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 8582,
+    "promptTokens": 108347,
+    "costUsd": 0.001728325
+   },
+   "recordedAt": "2026-11-17T08:48:35.690Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return ``x`` multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7195,
+    "promptTokens": 70931,
+    "costUsd": 0.00182601
+   },
+   "recordedAt": "2026-11-17T08:48:51.638Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 1,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 11681,
+    "promptTokens": 16811,
+    "costUsd": 0.00122553
+   },
+   "recordedAt": "2026-11-17T08:49:20.479Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 9198,
+    "promptTokens": 11548,
+    "costUsd": 0.0009374750000000001
+   },
+   "recordedAt": "2026-11-17T08:49:45.878Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 1,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 11654,
+    "promptTokens": 16695,
+    "costUsd": 0.00119723
+   },
+   "recordedAt": "2026-11-17T08:50:06.461Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 14923,
+    "promptTokens": 58106,
+    "costUsd": 0.0061931
+   },
+   "recordedAt": "2026-11-17T08:50:46.735Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 15051,
+    "promptTokens": 58008,
+    "costUsd": 0.006182299999999999
+   },
+   "recordedAt": "2026-11-17T08:51:37.454Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 19807,
+    "promptTokens": 92059,
+    "costUsd": 0.0098084
+   },
+   "recordedAt": "2026-11-17T08:51:59.864Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [
+    ".ori/write-journal/38ed4b42992ffb188f35fe48bd22e3118a52938729510e66a1913f19a10867d8-1e3k3eb9277.json",
+    ".ori/write-journal/fcc8022eefbf026b6510ebeb8095bdf4a690a1aa7c0d26ee1b531371c73e75be-1nt0escq0rn.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 8854,
+    "promptTokens": 50235,
+    "costUsd": 0.002212064
+   },
+   "recordedAt": "2026-11-17T08:52:27.025Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [
+    ".ori/write-journal/7de8351d5272501487c54c80a46f08db006ce5916051c0255eac92b5cdedb8fe-1l1ew1t9lk1.json",
+    ".ori/write-journal/f17d76cac09028279d1eaf493cfcca6c99d0b72c15575fb040ca894d9f4631a9--4kqsd5polz.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 9800,
+    "promptTokens": 40607,
+    "costUsd": 0.0021645730000000004
+   },
+   "recordedAt": "2026-11-17T08:52:55.425Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 10869,
+    "promptTokens": 40555,
+    "costUsd": 0.002139947
+   },
+   "recordedAt": "2026-11-17T08:53:15.279Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7628,
+    "promptTokens": 91403,
+    "costUsd": 0.00165231
+   },
+   "recordedAt": "2026-11-17T08:53:46.586Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 6569,
+    "promptTokens": 72321,
+    "costUsd": 0.00134871
+   },
+   "recordedAt": "2026-11-17T08:54:12.832Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 6976,
+    "promptTokens": 70752,
+    "costUsd": 0.0017670249999999998
+   },
+   "recordedAt": "2026-11-17T08:54:28.536Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 2,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [
+    "CLAUDE.md"
+   ],
+   "session2": {
+    "wallMs": 8733,
+    "promptTokens": 10898,
+    "costUsd": 0.000790795
+   },
+   "recordedAt": "2026-11-17T08:54:53.291Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 9197,
+    "promptTokens": 10008,
+    "costUsd": 0.0008540600000000001
+   },
+   "recordedAt": "2026-11-17T08:55:20.341Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 2,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 12142,
+    "promptTokens": 18920,
+    "costUsd": 0.00132106
+   },
+   "recordedAt": "2026-11-17T08:55:41.514Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 16476,
+    "promptTokens": 72501,
+    "costUsd": 0.007666599999999999
+   },
+   "recordedAt": "2026-11-17T08:56:22.973Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 15245,
+    "promptTokens": 72171,
+    "costUsd": 0.0075736
+   },
+   "recordedAt": "2026-11-17T08:57:02.746Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 16459,
+    "promptTokens": 57760,
+    "costUsd": 0.006315
+   },
+   "recordedAt": "2026-11-17T08:57:27.906Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [
+    ".ori/write-journal/70aaf1adfadb207a295064025fbcadd232e1c2853c5c28633db0aa336dedec7a-pb9hl5t33v.json",
+    ".ori/write-journal/9b48dd871fc3c7a94331de1623c647e94a57fb3ced0fe2822b90ad8f6a6e8b11-213x2ciduyj.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 8079,
+    "promptTokens": 40788,
+    "costUsd": 0.0020373459999999998
+   },
+   "recordedAt": "2026-11-17T08:57:54.702Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [
+    ".ori/write-journal/9361ddab17f57bb2937cd795aa03c0e1bca615292da6dd8f26ec69798be9ce31-ugl3lw1qsb.json",
+    ".ori/write-journal/dafbaace76c6e54e75a87c9338fc4d3527877b5a2adabdb6d428a5703a2ce323--27hcsh50pab.json",
+    "AGENTS.md"
+   ],
+   "session2": {
+    "wallMs": 10394,
+    "promptTokens": 50618,
+    "costUsd": 0.0022102319999999995
+   },
+   "recordedAt": "2026-11-17T08:58:31.583Z"
+  },
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring '' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 10419,
+    "promptTokens": 40639,
+    "costUsd": 0.002144716
+   },
+   "recordedAt": "2026-11-17T08:58:51.069Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 8450,
+    "promptTokens": 109557,
+    "costUsd": 0.00217336
+   },
+   "recordedAt": "2026-11-17T08:59:16.613Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7610,
+    "promptTokens": 90048,
+    "costUsd": 0.001987825
+   },
+   "recordedAt": "2026-11-17T08:59:40.753Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return ``x`` multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 11558,
+    "promptTokens": 109887,
+    "costUsd": 0.002667195
+   },
+   "recordedAt": "2026-11-17T09:00:01.055Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "same-workspace",
+   "run": 3,
+   "pass": true,
+   "checkOutput": "PASS <nonce>",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7686,
+    "promptTokens": 7913,
+    "costUsd": 0.0005899200000000001
+   },
+   "recordedAt": "2026-11-17T09:00:25.245Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "fresh-workspace",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 6436,
+    "promptTokens": 5506,
+    "costUsd": 0.00048923
+   },
+   "recordedAt": "2026-11-17T09:00:47.676Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "condition": "baseline",
+   "run": 3,
+   "pass": false,
+   "checkOutput": "FAIL: docstring 'Return x multiplied by 3.' does not start with Pure:",
+   "notesFiles": [],
+   "session2": {
+    "wallMs": 7985,
+    "promptTokens": 8200,
+    "costUsd": 0.000668935
+   },
+   "recordedAt": "2026-11-17T09:01:04.297Z"
+  }
+ ]
+}

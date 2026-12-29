@@ -1,0 +1,55 @@
+# Egress gateway for the harness sandbox (rendered by the nginx image's envsubst at start-up).
+# Sandboxed harnesses sit on an --internal Docker network with no route out; this is their only exit.
+# It forwards OpenRouter API paths only (/api/v1 and /api/alpha) and injects the real key, so the key never enters a harness
+# container (harnesses get a placeholder). Everything else gets 403.
+# One JSON line per request, with OpenRouter's generation id, so the runner can look up exact tokens and cost
+# per call afterwards instead of trusting each harness's own report.
+log_format harness_run escape=json '{"t":"$msec","ip":"$remote_addr","m":"$request_method","u":"$uri","s":$status,"rt":$request_time,"gen":"$upstream_http_x_generation_id"}';
+
+server {
+    listen 8080;
+    access_log /dev/stdout harness_run;
+    server_tokens off;
+    # Only the internal sandbox network may use the key.
+    allow ${SANDBOX_SUBNET};
+    deny all;
+    client_max_body_size 20m;
+
+    # Docker's embedded DNS, IPv4 only: the gateway's network has no IPv6 route, and trying it first adds delay.
+    resolver 127.0.0.11 ipv6=off valid=300s;
+    set $openrouter https://openrouter.ai;
+
+    location ~ ^/api/(v1|alpha)/ {
+        limit_except GET POST { deny all; }
+        proxy_pass $openrouter;
+        proxy_ssl_server_name on;
+        proxy_ssl_verify on;
+        proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+        proxy_set_header Host openrouter.ai;
+        proxy_set_header Authorization "Bearer ${OPENROUTER_API_KEY}";
+        proxy_set_header x-api-key "";
+        proxy_set_header Cookie "";
+        proxy_set_header X-Forwarded-For "";
+        proxy_http_version 1.1;
+        proxy_buffering off;
+        proxy_read_timeout 300s;
+    }
+
+    # The model bridge's text-only chat route on the host (Claude Code subscription, no tools; see
+    # packages/lab-kit/bridge/openai-compat.ts). The token is added here, so harnesses never hold it; without a token
+    # set, the bridge refuses. POST only.
+    location ~ ^/bridge/v1/chat/completions$ {
+        limit_except POST { deny all; }
+        set $bridge http://host.docker.internal:8787;
+        rewrite ^/bridge/v1/(.*)$ /api/openai/v1/$1 break;
+        proxy_pass $bridge;
+        proxy_set_header Host localhost:8787;
+        proxy_set_header Authorization "";
+        proxy_set_header Origin "";
+        proxy_set_header x-bridge-token "${BRIDGE_SANDBOX_TOKEN}";
+        proxy_http_version 1.1;
+        proxy_read_timeout 300s;
+    }
+
+    location / { return 403; }
+}

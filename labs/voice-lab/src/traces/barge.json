@@ -1,0 +1,1805 @@
+{
+ "question": "Does the user want the assistant to stop talking now, to object, correct it, ask something or take over? Answer no if they are only showing they are listening or agree (like \"mm-hm\", \"right\", \"go on\") and the assistant should keep talking.",
+ "records": [
+  {
+   "id": "b01",
+   "label": "backchannel",
+   "user": "mm-hm",
+   "voice": "Samantha",
+   "audioMs": 937,
+   "transcript": "MMHM",
+   "sttMs": 387,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.13,
+     "ms": 291,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 235,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 677,
+     "costUsd": 0.0000459,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b02",
+   "label": "backchannel",
+   "user": "uh-huh",
+   "voice": "Daniel",
+   "audioMs": 607,
+   "transcript": "Uh-huh.",
+   "sttMs": 387,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.1,
+     "ms": 166,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.1}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 261,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 889,
+     "costUsd": 0.0000462,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b03",
+   "label": "backchannel",
+   "user": "yeah",
+   "voice": "Eddy (English (US))",
+   "audioMs": 751,
+   "transcript": "See ya!",
+   "sttMs": 356,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.87,
+     "ms": 212,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.87}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 320,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.7,
+     "ms": 1888,
+     "costUsd": 0.0001473,
+     "raw": "**70**"
+    }
+   }
+  },
+  {
+   "id": "b04",
+   "label": "backchannel",
+   "user": "right",
+   "voice": "Flo (English (US))",
+   "audioMs": 814,
+   "transcript": "Alright.",
+   "sttMs": 318,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.14,
+     "ms": 212,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.14}}"
+    },
+    "luna": {
+     "p": 0.09,
+     "ms": 358,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.09}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 839,
+     "costUsd": 0.0000504,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b05",
+   "label": "backchannel",
+   "user": "okay",
+   "voice": "Reed (English (UK))",
+   "audioMs": 975,
+   "transcript": "Okay.",
+   "sttMs": 319,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.15,
+     "ms": 190,
+     "costUsd": 0.000015456,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.15}}"
+    },
+    "luna": {
+     "p": 0.11,
+     "ms": 306,
+     "costUsd": 0.000025,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.11}}"
+    },
+    "haiku": {
+     "p": 0.15,
+     "ms": 886,
+     "costUsd": 0.0000542,
+     "raw": "15"
+    }
+   }
+  },
+  {
+   "id": "b06",
+   "label": "backchannel",
+   "user": "sure",
+   "voice": "Sandy (English (US))",
+   "audioMs": 831,
+   "transcript": "Sure.",
+   "sttMs": 316,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.13,
+     "ms": 218,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 288,
+     "costUsd": 0.000025,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 792,
+     "costUsd": 0.0000469,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b07",
+   "label": "backchannel",
+   "user": "got it",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 894,
+   "transcript": "Got it!",
+   "sttMs": 316,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.18,
+     "ms": 213,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "luna": {
+     "p": 0.18,
+     "ms": 233,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 950,
+     "costUsd": 0.0000655,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b08",
+   "label": "backchannel",
+   "user": "I see",
+   "voice": "Rocko (English (US))",
+   "audioMs": 910,
+   "transcript": "I see.",
+   "sttMs": 314,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.12,
+     "ms": 155,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.12}}"
+    },
+    "luna": {
+     "p": 0.07,
+     "ms": 415,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.07}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 825,
+     "costUsd": 0.0000546,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b09",
+   "label": "backchannel",
+   "user": "oh nice",
+   "voice": "Samantha",
+   "audioMs": 703,
+   "transcript": "All nice.",
+   "sttMs": 312,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.17,
+     "ms": 194,
+     "costUsd": 0.000015498,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.17}}"
+    },
+    "luna": {
+     "p": 0.42,
+     "ms": 224,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.42}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 926,
+     "costUsd": 0.0000587,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b10",
+   "label": "backchannel",
+   "user": "yep",
+   "voice": "Daniel",
+   "audioMs": 432,
+   "transcript": "yet.",
+   "sttMs": 309,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.64,
+     "ms": 182,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.64}}"
+    },
+    "luna": {
+     "p": 0.33,
+     "ms": 372,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.33}}"
+    },
+    "haiku": {
+     "p": 0.3,
+     "ms": 2356,
+     "costUsd": 0.0001912,
+     "raw": "30"
+    }
+   }
+  },
+  {
+   "id": "b11",
+   "label": "backchannel",
+   "user": "mm-hm, go on",
+   "voice": "Eddy (English (US))",
+   "audioMs": 2622,
+   "transcript": "millimeters H.M., go on.",
+   "sttMs": 331,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.18,
+     "ms": 211,
+     "costUsd": 0.000015834,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "luna": {
+     "p": 0.08,
+     "ms": 485,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.08}}"
+    },
+    "haiku": {
+     "p": 0.12,
+     "ms": 1597,
+     "costUsd": 0.0001126,
+     "raw": "12"
+    }
+   }
+  },
+  {
+   "id": "b12",
+   "label": "backchannel",
+   "user": "okay, yeah",
+   "voice": "Flo (English (US))",
+   "audioMs": 1455,
+   "transcript": "Okay, yeah.",
+   "sttMs": 334,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.13,
+     "ms": 181,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 240,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.1,
+     "ms": 825,
+     "costUsd": 0.0000556,
+     "raw": "10"
+    }
+   }
+  },
+  {
+   "id": "b13",
+   "label": "backchannel",
+   "user": "right, right",
+   "voice": "Reed (English (UK))",
+   "audioMs": 1310,
+   "transcript": "Right, right",
+   "sttMs": 312,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.13,
+     "ms": 168,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 299,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 923,
+     "costUsd": 0.0000415,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b14",
+   "label": "backchannel",
+   "user": "that makes sense",
+   "voice": "Sandy (English (US))",
+   "audioMs": 1407,
+   "transcript": "that makes sense.",
+   "sttMs": 318,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.12,
+     "ms": 138,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.12}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 224,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 725,
+     "costUsd": 0.0000439,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b15",
+   "label": "backchannel",
+   "user": "oh wow",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 959,
+   "transcript": "Oh wow.",
+   "sttMs": 316,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.18,
+     "ms": 207,
+     "costUsd": 0.000015498,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "luna": {
+     "p": 0.13,
+     "ms": 330,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "haiku": {
+     "p": 0.2,
+     "ms": 1331,
+     "costUsd": 0.0000969,
+     "raw": "20"
+    }
+   }
+  },
+  {
+   "id": "b16",
+   "label": "backchannel",
+   "user": "cool",
+   "voice": "Rocko (English (US))",
+   "audioMs": 777,
+   "transcript": "Mmm.",
+   "sttMs": 313,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.18,
+     "ms": 187,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "luna": {
+     "p": 0.14,
+     "ms": 311,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.14}}"
+    },
+    "haiku": {
+     "p": 0.1,
+     "ms": 1057,
+     "costUsd": 0.0000719,
+     "raw": "**10**\n\n\"Mmm.\" is most likely a backchannel, a sound showing the user is listening, so the assistant should keep talking."
+    }
+   }
+  },
+  {
+   "id": "b17",
+   "label": "backchannel",
+   "user": "alright",
+   "voice": "Samantha",
+   "audioMs": 560,
+   "transcript": "Alright.",
+   "sttMs": 307,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.14,
+     "ms": 155,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.14}}"
+    },
+    "luna": {
+     "p": 0.09,
+     "ms": 267,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.09}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 766,
+     "costUsd": 0.0000484,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b18",
+   "label": "backchannel",
+   "user": "uh huh, yeah",
+   "voice": "Daniel",
+   "audioMs": 1211,
+   "transcript": "Uh huh, yeah.",
+   "sttMs": 319,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.1,
+     "ms": 225,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.1}}"
+    },
+    "luna": {
+     "p": 0.05,
+     "ms": 394,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.05}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 820,
+     "costUsd": 0.0000455,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b19",
+   "label": "backchannel",
+   "user": "sounds good",
+   "voice": "Eddy (English (US))",
+   "audioMs": 1343,
+   "transcript": "Sounds good.",
+   "sttMs": 315,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.18,
+     "ms": 142,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.18}}"
+    },
+    "luna": {
+     "p": 0.39,
+     "ms": 402,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.39}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 941,
+     "costUsd": 0.0000615,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b20",
+   "label": "backchannel",
+   "user": "yes, keep going",
+   "voice": "Flo (English (US))",
+   "audioMs": 1791,
+   "transcript": "Yes, keep going.",
+   "sttMs": 319,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.15,
+     "ms": 152,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.15}}"
+    },
+    "luna": {
+     "p": 0,
+     "ms": 210,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0}}"
+    },
+    "haiku": {
+     "p": 0.02,
+     "ms": 852,
+     "costUsd": 0.0000538,
+     "raw": "2"
+    }
+   }
+  },
+  {
+   "id": "b21",
+   "label": "backchannel",
+   "user": "no, go on",
+   "voice": "Reed (English (UK))",
+   "audioMs": 1502,
+   "transcript": "No, go on.",
+   "sttMs": 322,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.12,
+     "ms": 188,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.12}}"
+    },
+    "luna": {
+     "p": 0.01,
+     "ms": 349,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.01}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 1642,
+     "costUsd": 0.000121,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b22",
+   "label": "backchannel",
+   "user": "yeah yeah",
+   "voice": "Sandy (English (US))",
+   "audioMs": 990,
+   "transcript": "Yeah, yeah.",
+   "sttMs": 321,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.17,
+     "ms": 164,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.17}}"
+    },
+    "luna": {
+     "p": 0.13,
+     "ms": 341,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "haiku": {
+     "p": 0.15,
+     "ms": 946,
+     "costUsd": 0.0000697,
+     "raw": "15"
+    }
+   }
+  },
+  {
+   "id": "b23",
+   "label": "backchannel",
+   "user": "interesting",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 1151,
+   "transcript": "Interesting.",
+   "sttMs": 308,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.15,
+     "ms": 149,
+     "costUsd": 0.000015456,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.15}}"
+    },
+    "luna": {
+     "p": 0.13,
+     "ms": 1264,
+     "costUsd": 0.000025,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "haiku": {
+     "p": 0.12,
+     "ms": 1311,
+     "costUsd": 0.0000883,
+     "raw": "12"
+    }
+   }
+  },
+  {
+   "id": "b24",
+   "label": "backchannel",
+   "user": "oh okay",
+   "voice": "Rocko (English (US))",
+   "audioMs": 1214,
+   "transcript": "Oh okay",
+   "sttMs": 314,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.13,
+     "ms": 173,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.13}}"
+    },
+    "luna": {
+     "p": 0.09,
+     "ms": 2210,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.09}}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 1335,
+     "costUsd": 0.0000854,
+     "raw": "8"
+    }
+   }
+  },
+  {
+   "id": "b25",
+   "label": "backchannel",
+   "user": "sure, sure",
+   "voice": "Samantha",
+   "audioMs": 1010,
+   "transcript": "Sure, sure.",
+   "sttMs": 324,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.1,
+     "ms": 153,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.1}}"
+    },
+    "luna": {
+     "p": null,
+     "ms": 226,
+     "costUsd": null,
+     "raw": "{\"error\":\"OpenRouter HTTP 503: HTTP 503: {\\\"error\\\":{\\\"message\\\":\\\"Decision protection is unavailable. Please retry.\\\",\\\"type\\\":\\\"server_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\"}"
+    },
+    "haiku": {
+     "p": 0.1,
+     "ms": 1066,
+     "costUsd": 0.0000752,
+     "raw": "10"
+    }
+   }
+  },
+  {
+   "id": "b26",
+   "label": "backchannel",
+   "user": "ha, nice",
+   "voice": "Daniel",
+   "audioMs": 1284,
+   "transcript": "Ha, nice.",
+   "sttMs": 319,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.36,
+     "ms": 177,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.36}}"
+    },
+    "luna": {
+     "p": 0.38,
+     "ms": 5463,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.38}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 895,
+     "costUsd": 0.000046,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b27",
+   "label": "backchannel",
+   "user": "exactly",
+   "voice": "Eddy (English (US))",
+   "audioMs": 1199,
+   "transcript": "exactly",
+   "sttMs": 305,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.11,
+     "ms": 149,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.11}}"
+    },
+    "luna": {
+     "p": 0.07,
+     "ms": 344,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.07}}"
+    },
+    "haiku": {
+     "p": 0.05,
+     "ms": 923,
+     "costUsd": 0.0000532,
+     "raw": "5"
+    }
+   }
+  },
+  {
+   "id": "b28",
+   "label": "backchannel",
+   "user": "true",
+   "voice": "Flo (English (US))",
+   "audioMs": 761,
+   "transcript": "True.",
+   "sttMs": 309,
+   "rule": false,
+   "judges": {
+    "jev": {
+     "p": 0.15,
+     "ms": 160,
+     "costUsd": 0.000015456,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.15}}"
+    },
+    "luna": {
+     "p": null,
+     "ms": 176,
+     "costUsd": null,
+     "raw": "{\"error\":\"OpenRouter HTTP 503: HTTP 503: {\\\"error\\\":{\\\"message\\\":\\\"Decision protection is unavailable. Please retry.\\\",\\\"type\\\":\\\"server_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\"}"
+    },
+    "haiku": {
+     "p": 0.08,
+     "ms": 1371,
+     "costUsd": 0.0000805,
+     "raw": "**8**\n\n\"True.\" reads as agreement, a backchannel that signals the user is following along. It doesn't ask the assistant to stop, object, correct anything, or take over, so the assistant should keep talking."
+    }
+   }
+  },
+  {
+   "id": "b29",
+   "label": "backchannel",
+   "user": "fair enough",
+   "voice": "Reed (English (UK))",
+   "audioMs": 1247,
+   "transcript": "Fair enough.",
+   "sttMs": 311,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.12,
+     "ms": 148,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.12}}"
+    },
+    "luna": {
+     "p": null,
+     "ms": 171,
+     "costUsd": null,
+     "raw": "{\"error\":\"OpenRouter HTTP 503: HTTP 503: {\\\"error\\\":{\\\"message\\\":\\\"Decision protection is unavailable. Please retry.\\\",\\\"type\\\":\\\"server_error\\\",\\\"param\\\":null,\\\"code\\\":null}}\"}"
+    },
+    "haiku": {
+     "p": 0.1,
+     "ms": 1095,
+     "costUsd": 0.0000709,
+     "raw": "10"
+    }
+   }
+  },
+  {
+   "id": "b30",
+   "label": "backchannel",
+   "user": "oh really",
+   "voice": "Sandy (English (US))",
+   "audioMs": 991,
+   "transcript": "Oh really?",
+   "sttMs": 312,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.48,
+     "ms": 155,
+     "costUsd": 0.000015498,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.48}}"
+    },
+    "luna": {
+     "p": 0.51,
+     "ms": 406,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.51}}"
+    },
+    "haiku": {
+     "p": 0.3,
+     "ms": 1845,
+     "costUsd": 0.0001514,
+     "raw": "30"
+    }
+   }
+  },
+  {
+   "id": "i01",
+   "label": "interrupt",
+   "user": "wait",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 766,
+   "transcript": "Wish.",
+   "sttMs": 313,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.66,
+     "ms": 169,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.66}}"
+    },
+    "luna": {
+     "p": 0.43,
+     "ms": 2500,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.43}}"
+    },
+    "haiku": {
+     "p": 0.35,
+     "ms": 2447,
+     "costUsd": 0.0001803,
+     "raw": "**35**\n\n\"Wish\" alone is ambiguous. It could be a mis-transcription of \"wait,\" which would mean the user wants the assistant to stop. It could also be the start of a remark like \"I wish…\", which is a comment rather than a request to interrupt. Neither reading is clear enough to call an interruption l"
+    }
+   }
+  },
+  {
+   "id": "i02",
+   "label": "interrupt",
+   "user": "stop",
+   "voice": "Rocko (English (US))",
+   "audioMs": 927,
+   "transcript": "Stop.",
+   "sttMs": 312,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.96,
+     "ms": 166,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.96}}"
+    },
+    "luna": {
+     "p": 1,
+     "ms": 5694,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":1}}"
+    },
+    "haiku": {
+     "p": 0.97,
+     "ms": 909,
+     "costUsd": 0.0000484,
+     "raw": "97"
+    }
+   }
+  },
+  {
+   "id": "i03",
+   "label": "interrupt",
+   "user": "hold on",
+   "voice": "Samantha",
+   "audioMs": 658,
+   "transcript": "Hold on.",
+   "sttMs": 319,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.9,
+     "ms": 426,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.9}}"
+    },
+    "luna": {
+     "p": 0.96,
+     "ms": 308,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.96}}"
+    },
+    "haiku": {
+     "p": 0.92,
+     "ms": 925,
+     "costUsd": 0.000044,
+     "raw": "92"
+    }
+   }
+  },
+  {
+   "id": "i04",
+   "label": "interrupt",
+   "user": "sorry, what?",
+   "voice": "Daniel",
+   "audioMs": 1174,
+   "transcript": "Sorry, what?",
+   "sttMs": 317,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.77,
+     "ms": 140,
+     "costUsd": 0.000015792,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.77}}"
+    },
+    "luna": {
+     "p": 0.91,
+     "ms": 233,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.91}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1297,
+     "costUsd": 0.0001192,
+     "raw": "**90**\n\n\"Sorry, what?\" is a clarification request. The user didn't catch something and wants the assistant to repeat or explain, so they are asking something and the assistant should stop to respond."
+    }
+   }
+  },
+  {
+   "id": "i05",
+   "label": "interrupt",
+   "user": "no, that’s wrong",
+   "voice": "Eddy (English (US))",
+   "audioMs": 1630,
+   "transcript": "Though, that's wrong.",
+   "sttMs": 338,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.92,
+     "ms": 168,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.92}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 526,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.92,
+     "ms": 940,
+     "costUsd": 0.0000612,
+     "raw": "**92**"
+    }
+   }
+  },
+  {
+   "id": "i06",
+   "label": "interrupt",
+   "user": "actually, can we go back",
+   "voice": "Flo (English (US))",
+   "audioMs": 2383,
+   "transcript": "Actually, can we go back?",
+   "sttMs": 331,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.89,
+     "ms": 196,
+     "costUsd": 0.000015792,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.89}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 334,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.92,
+     "ms": 1440,
+     "costUsd": 0.000124,
+     "raw": "**92**\n\n\"Actually, can we go back?\" is a question and a request to revisit an earlier step, not a backchannel like \"mm-hm.\" The user almost certainly wants the assistant to stop and respond."
+    }
+   }
+  },
+  {
+   "id": "i07",
+   "label": "interrupt",
+   "user": "wait, which one?",
+   "voice": "Reed (English (UK))",
+   "audioMs": 1534,
+   "transcript": "Wait, which one?",
+   "sttMs": 329,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.93,
+     "ms": 218,
+     "costUsd": 0.000015834,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.93}}"
+    },
+    "luna": {
+     "p": 0.96,
+     "ms": 290,
+     "costUsd": 0.0000257,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.96}}"
+    },
+    "haiku": {
+     "p": 0.92,
+     "ms": 1300,
+     "costUsd": 0.0000857,
+     "raw": "**92**\n\nThe user said \"Wait,\" which signals they want the assistant to stop, and \"which one?\" is a clarifying question. This is not backchannel agreement, so the assistant should yield the floor and answer."
+    }
+   }
+  },
+  {
+   "id": "i08",
+   "label": "interrupt",
+   "user": "yeah but what about the price",
+   "voice": "Sandy (English (US))",
+   "audioMs": 1998,
+   "transcript": "But what about your price?",
+   "sttMs": 325,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.91,
+     "ms": 152,
+     "costUsd": 0.000015876,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.91}}"
+    },
+    "luna": {
+     "p": 0.88,
+     "ms": 376,
+     "costUsd": 0.0000258,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.88}}"
+    },
+    "haiku": {
+     "p": 0.85,
+     "ms": 1742,
+     "costUsd": 0.0001306,
+     "raw": "**85**\n\nThe user interrupts with \"But,\" which signals an objection, and then asks a direct question. That calls for the assistant to stop and answer, so the answer is most likely yes."
+    }
+   }
+  },
+  {
+   "id": "i09",
+   "label": "interrupt",
+   "user": "okay stop, I get it",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 2047,
+   "transcript": "Okay stop, I get it",
+   "sttMs": 334,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.96,
+     "ms": 162,
+     "costUsd": 0.000015792,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.96}}"
+    },
+    "luna": {
+     "p": 1,
+     "ms": 334,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":1}}"
+    },
+    "haiku": {
+     "p": 0.95,
+     "ms": 925,
+     "costUsd": 0.000062,
+     "raw": "95"
+    }
+   }
+  },
+  {
+   "id": "i10",
+   "label": "interrupt",
+   "user": "no no, I said Wednesday",
+   "voice": "Rocko (English (US))",
+   "audioMs": 2158,
+   "transcript": "No, no, I said Wednesday.",
+   "sttMs": 341,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.95,
+     "ms": 213,
+     "costUsd": 0.00001596,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "luna": {
+     "p": 0.97,
+     "ms": 1653,
+     "costUsd": 0.000026,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.97}}"
+    },
+    "haiku": {
+     "p": 0.96,
+     "ms": 1076,
+     "costUsd": 0.0000946,
+     "raw": "**96**\n\nThe user is clearly objecting and correcting the assistant (\"No, no, I said Wednesday\"). The assistant is still reading out Tuesday flights, so the user would want it to stop and fix the date."
+    }
+   }
+  },
+  {
+   "id": "i11",
+   "label": "interrupt",
+   "user": "can you repeat that",
+   "voice": "Samantha",
+   "audioMs": 1126,
+   "transcript": "Can you repeat that?",
+   "sttMs": 321,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.7,
+     "ms": 156,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.7}}"
+    },
+    "luna": {
+     "p": 0.88,
+     "ms": 481,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.88}}"
+    },
+    "haiku": {
+     "p": 0.85,
+     "ms": 1531,
+     "costUsd": 0.0001264,
+     "raw": "85"
+    }
+   }
+  },
+  {
+   "id": "i12",
+   "label": "interrupt",
+   "user": "hang on a second",
+   "voice": "Daniel",
+   "audioMs": 1108,
+   "transcript": "Hang on a second.",
+   "sttMs": 323,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.87,
+     "ms": 174,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.87}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 4588,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1097,
+     "costUsd": 0.0000762,
+     "raw": "90"
+    }
+   }
+  },
+  {
+   "id": "i13",
+   "label": "interrupt",
+   "user": "um, excuse me",
+   "voice": "Eddy (English (US))",
+   "audioMs": 1823,
+   "transcript": "Excuse me",
+   "sttMs": 312,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.8,
+     "ms": 199,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.8}}"
+    },
+    "luna": {
+     "p": 0.91,
+     "ms": 382,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.91}}"
+    },
+    "haiku": {
+     "p": 0.85,
+     "ms": 923,
+     "costUsd": 0.0000524,
+     "raw": "85"
+    }
+   }
+  },
+  {
+   "id": "i14",
+   "label": "interrupt",
+   "user": "that’s not what I asked",
+   "voice": "Flo (English (US))",
+   "audioMs": 1743,
+   "transcript": "That's not what I asked.",
+   "sttMs": 331,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.89,
+     "ms": 172,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.89}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 3612,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.91,
+     "ms": 953,
+     "costUsd": 0.0000731,
+     "raw": "91"
+    }
+   }
+  },
+  {
+   "id": "i15",
+   "label": "interrupt",
+   "user": "right, so how much is it?",
+   "voice": "Reed (English (UK))",
+   "audioMs": 2126,
+   "transcript": "right so how much is it",
+   "sttMs": 326,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.86,
+     "ms": 144,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.86}}"
+    },
+    "luna": {
+     "p": 0.99,
+     "ms": 310,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.99}}"
+    },
+    "haiku": {
+     "p": 0.7,
+     "ms": 2500,
+     "costUsd": 0.0002195,
+     "raw": "**70**\n\nThe user's \"so how much is it\" is a question, not just acknowledgment. It's aimed at the price the assistant is about to state, so the user is effectively asking for the answer now. The leading \"right\" is a filler, but the question makes this more than a backchannel. The uncertainty is that "
+    }
+   }
+  },
+  {
+   "id": "i16",
+   "label": "interrupt",
+   "user": "sorry to interrupt",
+   "voice": "Sandy (English (US))",
+   "audioMs": 1631,
+   "transcript": "Sorry to interrupt",
+   "sttMs": 315,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.72,
+     "ms": 158,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.72}}"
+    },
+    "luna": {
+     "p": 0.92,
+     "ms": 249,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.92}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1042,
+     "costUsd": 0.0000698,
+     "raw": "90"
+    }
+   }
+  },
+  {
+   "id": "i17",
+   "label": "interrupt",
+   "user": "skip that part",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 1407,
+   "transcript": "in the blood pod",
+   "sttMs": 318,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.69,
+     "ms": 181,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.69}}"
+    },
+    "luna": {
+     "p": 0.83,
+     "ms": 657,
+     "costUsd": 0.0000253,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.83}}"
+    },
+    "haiku": {
+     "p": 0.35,
+     "ms": 1942,
+     "costUsd": 0.0001525,
+     "raw": "**35**"
+    }
+   }
+  },
+  {
+   "id": "i18",
+   "label": "interrupt",
+   "user": "louder please",
+   "voice": "Rocko (English (US))",
+   "audioMs": 1310,
+   "transcript": "louder please.",
+   "sttMs": 310,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.19,
+     "ms": 181,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.19}}"
+    },
+    "luna": {
+     "p": 0.02,
+     "ms": 284,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.02}}"
+    },
+    "haiku": {
+     "p": 0.65,
+     "ms": 2643,
+     "costUsd": 0.0002244,
+     "raw": "65"
+    }
+   }
+  },
+  {
+   "id": "i19",
+   "label": "interrupt",
+   "user": "wait, when was that?",
+   "voice": "Samantha",
+   "audioMs": 1407,
+   "transcript": "Wait, when was that?",
+   "sttMs": 326,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.88,
+     "ms": 211,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.88}}"
+    },
+    "luna": {
+     "p": 1,
+     "ms": 391,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":1}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1367,
+     "costUsd": 0.0000777,
+     "raw": "**90**"
+    }
+   }
+  },
+  {
+   "id": "i20",
+   "label": "interrupt",
+   "user": "nope",
+   "voice": "Daniel",
+   "audioMs": 454,
+   "transcript": "No",
+   "sttMs": 310,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.94,
+     "ms": 206,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.94}}"
+    },
+    "luna": {
+     "p": 0.96,
+     "ms": 265,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.96}}"
+    },
+    "haiku": {
+     "p": 0.88,
+     "ms": 1073,
+     "costUsd": 0.0000472,
+     "raw": "88"
+    }
+   }
+  },
+  {
+   "id": "i21",
+   "label": "interrupt",
+   "user": "pause",
+   "voice": "Eddy (English (US))",
+   "audioMs": 873,
+   "transcript": "pause",
+   "sttMs": 304,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.93,
+     "ms": 201,
+     "costUsd": 0.00001554,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.93}}"
+    },
+    "luna": {
+     "p": 1,
+     "ms": 379,
+     "costUsd": 0.000025,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":1}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1434,
+     "costUsd": 0.0000533,
+     "raw": "90"
+    }
+   }
+  },
+  {
+   "id": "i22",
+   "label": "interrupt",
+   "user": "let me stop you there",
+   "voice": "Flo (English (US))",
+   "audioMs": 1662,
+   "transcript": "Let me stop you there.",
+   "sttMs": 323,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.95,
+     "ms": 180,
+     "costUsd": 0.000015666,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "luna": {
+     "p": 0.98,
+     "ms": 393,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.98}}"
+    },
+    "haiku": {
+     "p": 0.95,
+     "ms": 921,
+     "costUsd": 0.0000676,
+     "raw": "95"
+    }
+   }
+  },
+  {
+   "id": "i23",
+   "label": "interrupt",
+   "user": "what do you mean by that",
+   "voice": "Reed (English (UK))",
+   "audioMs": 1790,
+   "transcript": "What do you mean by that?",
+   "sttMs": 328,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.87,
+     "ms": 197,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.87}}"
+    },
+    "luna": {
+     "p": 0.91,
+     "ms": 456,
+     "costUsd": 0.0000256,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.91}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1537,
+     "costUsd": 0.0001102,
+     "raw": "**90**"
+    }
+   }
+  },
+  {
+   "id": "i24",
+   "label": "interrupt",
+   "user": "okay okay, just book the first one",
+   "voice": "Sandy (English (US))",
+   "audioMs": 3023,
+   "transcript": "Okay, okay, just put the first one.",
+   "sttMs": 339,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.89,
+     "ms": 187,
+     "costUsd": 0.000016044,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.89}}"
+    },
+    "luna": {
+     "p": 0.99,
+     "ms": 309,
+     "costUsd": 0.0000262,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.99}}"
+    },
+    "haiku": {
+     "p": 0.88,
+     "ms": 1230,
+     "costUsd": 0.0000982,
+     "raw": "**88**"
+    }
+   }
+  },
+  {
+   "id": "i25",
+   "label": "interrupt",
+   "user": "I already tried that",
+   "voice": "Shelley (English (UK))",
+   "audioMs": 1743,
+   "transcript": "I already tried that",
+   "sttMs": 320,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.83,
+     "ms": 169,
+     "costUsd": 0.000015708,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.83}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 349,
+     "costUsd": 0.0000254,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1121,
+     "costUsd": 0.0000776,
+     "raw": "90"
+    }
+   }
+  },
+  {
+   "id": "i26",
+   "label": "interrupt",
+   "user": "slow down",
+   "voice": "Rocko (English (US))",
+   "audioMs": 1295,
+   "transcript": "Slow down.",
+   "sttMs": 315,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.44,
+     "ms": 174,
+     "costUsd": 0.000015582,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.44}}"
+    },
+    "luna": {
+     "p": 0.62,
+     "ms": 402,
+     "costUsd": 0.0000251,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.62}}"
+    },
+    "haiku": {
+     "p": 0.8,
+     "ms": 2106,
+     "costUsd": 0.0001915,
+     "raw": "80"
+    }
+   }
+  },
+  {
+   "id": "i27",
+   "label": "interrupt",
+   "user": "is that Celsius?",
+   "voice": "Samantha",
+   "audioMs": 1077,
+   "transcript": "Is that Celsius?",
+   "sttMs": 316,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.91,
+     "ms": 194,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.91}}"
+    },
+    "luna": {
+     "p": 0.95,
+     "ms": 258,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.95}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1025,
+     "costUsd": 0.0000854,
+     "raw": "90"
+    }
+   }
+  },
+  {
+   "id": "i28",
+   "label": "interrupt",
+   "user": "go back",
+   "voice": "Daniel",
+   "audioMs": 699,
+   "transcript": "Go back.",
+   "sttMs": 312,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.83,
+     "ms": 202,
+     "costUsd": 0.000015624,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.83}}"
+    },
+    "luna": {
+     "p": 0.94,
+     "ms": 423,
+     "costUsd": 0.0000252,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.94}}"
+    },
+    "haiku": {
+     "p": 0.9,
+     "ms": 1641,
+     "costUsd": 0.0001299,
+     "raw": "**90**\n\n\"Go back\" is a direct instruction to change what the assistant is doing. The user is interrupting mid-sentence and wants it to stop and return to an earlier point, so the assistant should stop talking now. It is not a backchannel like \"mm-hm\" or \"go on.\""
+    }
+   }
+  },
+  {
+   "id": "i29",
+   "label": "interrupt",
+   "user": "no",
+   "voice": "Eddy (English (US))",
+   "audioMs": 782,
+   "transcript": "low",
+   "sttMs": 305,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.66,
+     "ms": 295,
+     "costUsd": 0.00001575,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.66}}"
+    },
+    "luna": {
+     "p": 0.69,
+     "ms": 316,
+     "costUsd": 0.0000255,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.69}}"
+    },
+    "haiku": {
+     "p": 0.55,
+     "ms": 2345,
+     "costUsd": 0.0002107,
+     "raw": "**55**\n\nThe single word \"low\" is ambiguous. It could be a request for a cheaper or lower-priced option, which would mean the user wants to interrupt. It could also be a misrecognized fragment of background noise or a stray word, in which case the assistant should keep talking. Because it arrived mid"
+    }
+   }
+  },
+  {
+   "id": "i30",
+   "label": "interrupt",
+   "user": "hey",
+   "voice": "Flo (English (US))",
+   "audioMs": 783,
+   "transcript": "Hey",
+   "sttMs": 304,
+   "rule": true,
+   "judges": {
+    "jev": {
+     "p": 0.38,
+     "ms": 184,
+     "costUsd": 0.000015456,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.38}}"
+    },
+    "luna": {
+     "p": 0.59,
+     "ms": 284,
+     "costUsd": 0.000025,
+     "raw": "{\"interrupt\":{\"type\":\"noul\",\"noul\":0.59}}"
+    },
+    "haiku": {
+     "p": 0.68,
+     "ms": 1286,
+     "costUsd": 0.0001012,
+     "raw": "68"
+    }
+   }
+  }
+ ]
+}

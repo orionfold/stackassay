@@ -1,0 +1,4771 @@
+{
+ "title": "Stack Assay: what AI can do, row by row",
+ "description": "What a model does by itself, row by row: for each capability, whether real work needs it, how well models do it, where they stop, what is built around a model to answer that, and by how much the result changed, each with its sources and where it stands. Plus the parts built around a model and the idea briefs matched to rows by their own task.",
+ "publisher": "Stack Assay",
+ "url": "https://stackassay.com",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "updated": "2026-12-06",
+ "home": "https://stackassay.com/what-ai-can-do/",
+ "claims": [
+  {
+   "id": "needed",
+   "name": "Needed",
+   "side": "Outcomes",
+   "says": "Real work needs this capability.",
+   "sourcedBy": "An outcome, a benchmark row or work seen deployed, that a source ties to the capability."
+  },
+  {
+   "id": "level",
+   "name": "Level",
+   "side": "Capability",
+   "says": "A model by itself does it this well.",
+   "sourcedBy": "A measured level or result, with the date it describes."
+  },
+  {
+   "id": "limit",
+   "name": "Limit",
+   "side": "Capability",
+   "says": "This is where it stops.",
+   "sourcedBy": "A limit a source names."
+  },
+  {
+   "id": "answer",
+   "name": "Answer",
+   "side": "Technology",
+   "says": "A system technology answers the limit or extends the capability.",
+   "sourcedBy": "A source that ties a technology to the capability."
+  },
+  {
+   "id": "lift",
+   "name": "Lift",
+   "side": "Technology",
+   "says": "The technology changes the result by a measured amount.",
+   "sourcedBy": "A source that reports the same work with and without the technology, as numbers."
+  }
+ ],
+ "standings": [
+  {
+   "id": "empty",
+   "word": "No source yet",
+   "step": 0
+  },
+  {
+   "id": "placed",
+   "word": "Placed by us",
+   "step": 1
+  },
+  {
+   "id": "one",
+   "word": "One publisher",
+   "step": 2
+  },
+  {
+   "id": "two",
+   "word": "Two or more publishers",
+   "step": 3
+  }
+ ],
+ "totals": {
+  "rows": 12,
+  "completion": 75,
+  "quality": 38,
+  "cites": 128,
+  "sources": 8,
+  "briefs": 66,
+  "matched": 63
+ },
+ "sources": [
+  {
+   "id": "vals-ai-methods-dec-2026",
+   "title": "Vals AI benchmark pages: what each benchmark tests",
+   "publisher": "Vals AI",
+   "url": "https://www.vals.ai/benchmarks",
+   "published": "2026-12-03",
+   "read": "2026-12-05",
+   "depth": "part"
+  },
+  {
+   "id": "casado-agents-lack",
+   "title": "What agents lack on long-running work",
+   "publisher": "Martin Casado",
+   "url": "https://x.com/martin_casado/status/2126758746739347759",
+   "published": "2026-11-28",
+   "read": "2026-12-05",
+   "depth": "part"
+  },
+  {
+   "id": "levie-applied-ai",
+   "title": "The applied AI opportunity",
+   "publisher": "Aaron Levie",
+   "url": "https://x.com/levie/status/2126799282208710821",
+   "published": "2026-11-29",
+   "read": "2026-12-05",
+   "depth": "part"
+  },
+  {
+   "id": "stackassay-lab-tracks",
+   "title": "Stack Assay lab tracks: the findings of eleven tracks",
+   "publisher": "Stack Assay labs",
+   "url": "https://stackassay.com/tracks/",
+   "published": "2026-11-29",
+   "read": "2026-12-05",
+   "depth": "part"
+  },
+  {
+   "id": "metr-q4-2026-full",
+   "title": "Q4 2026 capability update",
+   "publisher": "METR",
+   "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+   "published": "2026-11-20",
+   "read": "2026-12-06",
+   "depth": "full"
+  },
+  {
+   "id": "anthropic-ei-2026-editions",
+   "title": "Anthropic Economic Index: the March and June 2026 reports and their task tables",
+   "publisher": "Anthropic",
+   "url": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+   "published": "2026-06-26",
+   "read": "2026-12-06",
+   "depth": "full"
+  },
+  {
+   "id": "puredocbench-2026",
+   "title": "How Far Is Document Parsing from Solved? PureDocBench",
+   "publisher": "Institute of Automation, Chinese Academy of Sciences, and co-authors",
+   "url": "https://arxiv.org/abs/2605.07492",
+   "published": "2026-05-08",
+   "read": "2026-12-06",
+   "depth": "full"
+  },
+  {
+   "id": "omnidocbench-v1-6",
+   "title": "OmniDocBench: the end-to-end leaderboard, v1.6",
+   "publisher": "OpenDataLab",
+   "url": "https://github.com/opendatalab/OmniDocBench",
+   "published": "2026-12-04",
+   "read": "2026-12-06",
+   "depth": "part"
+  }
+ ],
+ "rows": [
+  {
+   "id": "language",
+   "name": "Text and language",
+   "means": "Understanding and writing text across languages.",
+   "physical": false,
+   "completion": 40,
+   "quality": 17,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "placed",
+     "step": 1,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Writes structured clinical notes from a visit transcript, graded on rubrics clinicians wrote.",
+       "asOf": "2026-11",
+       "label": "Doctors’ administrative paperwork",
+       "join": "ours"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "The occupational database words the task as reading source documents and entering data in specific data fields.",
+       "asOf": "2026-02",
+       "label": "Reading source documents such as cheques, sales reports or bills and entering the data in fields",
+       "join": "ours"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "The occupational database words the task as processing and preparing documents such as forms and expense reports.",
+       "asOf": "2026-02",
+       "label": "Processing and preparing documents such as business or government forms and expense reports",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Best score 91.4% writing clinical notes from visit transcripts (MedScribe).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "answer",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "speech",
+   "name": "Speech",
+   "means": "Hearing and speaking.",
+   "physical": false,
+   "completion": 80,
+   "quality": 42,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Speech to text on raw audio alone, with no prompt, hints or correction, scored on exact structured values.",
+       "asOf": "2026-09",
+       "label": "Transcribing exact structured values from workplace speech",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "On Big Bench Audio, hosted voice systems score 90 to 99% and open full-duplex models 4 to 27% (full-duplex voice track, citing Artificial Analysis).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The best speech-to-text system gets 67.7% of exact structured values right in workplace speech, on raw audio alone (VoiceCodeBench).",
+       "asOf": "2026-09"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "answer",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A small audio model called the end of a turn right 95.9% of the time; models reading a transcript scored 83 to 84% and cut people off 27 to 33% of the time (full-duplex voice lab).",
+       "asOf": "2026-11",
+       "label": "Voice",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A small audio model called the end of a turn right 95.9% of the time; models reading a transcript scored 83 to 84% and cut people off 27 to 33% of the time (full-duplex voice lab).",
+       "asOf": "2026-11",
+       "label": "Voice",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "Full-duplex voice",
+     "type": "track",
+     "path": "/tracks/full-duplex-voice/"
+    }
+   ],
+   "ship": []
+  },
+  {
+   "id": "vision",
+   "name": "Vision",
+   "means": "Reading images and scenes.",
+   "physical": false,
+   "completion": 100,
+   "quality": 70,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "All student work is handwritten, so the model must parse handwriting and mathematical notation.",
+       "asOf": "2026-11",
+       "label": "Grading handwritten maths work",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The bug report depends on images, and the model has to read the image to find the code.",
+       "asOf": "2026-12",
+       "label": "Fixing software issues reported with screenshots",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The agent works from motor commands and camera images alone.",
+       "asOf": "2026-12",
+       "label": "Controlling a simulated robot from camera images",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The agent sees the screen and nothing else.",
+       "asOf": "2026-10",
+       "label": "Operating software with only a keyboard and mouse",
+       "join": "stated"
+      },
+      {
+       "source": "puredocbench-2026",
+       "says": "Document parsing recovers text, table structure, formulas and reading order from document images.",
+       "asOf": "2026-09",
+       "label": "Reading invoices, medical records, contracts and logistics documents into text, tables and reading order",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "puredocbench-2026",
+       "says": "Reading document pages into text, tables, formulas and reading order, the best of 58 models scores 79.69 of 100 averaged over clean, degraded and photographed versions of 1,475 pages; the mean is 63.84 (PureDocBench).",
+       "asOf": "2026-09"
+      },
+      {
+       "source": "omnidocbench-v1-6",
+       "says": "On OmniDocBench v1.6 the best general vision-language model scores 93.7 of 100 and the best specialised parser 97.27; 7 general models and 32 specialised ones are listed.",
+       "asOf": "2026-12"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "On OSWorld-Verified the best model scores 86.0% against a 72.4% human baseline (browser use track).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Best score 91.3% grading handwritten maths (SAGE), 70.2% fixing bugs reported through screenshots (SWE-bench Multimodal) and 19.2% operating software from the screen alone (CUA-bench).",
+       "asOf": "2026-12"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "puredocbench-2026",
+       "says": "Scores fall 3.34 points on digitally degraded pages and 11.61 on photographed or screenshotted ones. Mean scores run from 42.0 on certificates to 82.9 on academic pages. On an unevenly lit page a general model read +11% as 112%; a specialised parser read a total of USD 426,370.00 as 420,370.00.",
+       "asOf": "2026-09"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Read the accessibility tree and act by element; fall back to screenshots only where the tree is blind (browser use track).",
+       "asOf": "2026-11",
+       "label": "Browser use",
+       "join": "stated"
+      },
+      {
+       "source": "puredocbench-2026",
+       "says": "On the same 1,475 pages a parsing model of 4 billion parameters scored 75.57 and a general model of 122 billion scored 74.11; on photographed pages general models lost 9.30 points and pipeline parsers 14.23.",
+       "asOf": "2026-09",
+       "label": "Document intake",
+       "join": "stated"
+      },
+      {
+       "source": "omnidocbench-v1-6",
+       "says": "On OmniDocBench v1.6 the best specialised parser, at 1.3 billion parameters, scores 97.27 of 100 against 93.7 for the best general model and 86.59 for GPT-5.2.",
+       "asOf": "2026-12",
+       "label": "Document intake",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "puredocbench-2026",
+       "says": "On the same 1,475 pages a parsing model of 4 billion parameters scored 75.57 and a general model of 122 billion scored 74.11; on photographed pages general models lost 9.30 points and pipeline parsers 14.23.",
+       "asOf": "2026-09",
+       "label": "Document intake",
+       "join": "stated"
+      },
+      {
+       "source": "omnidocbench-v1-6",
+       "says": "On OmniDocBench v1.6 the best specialised parser, at 1.3 billion parameters, scores 97.27 of 100 against 93.7 for the best general model and 86.59 for GPT-5.2.",
+       "asOf": "2026-12",
+       "label": "Document intake",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "Browser use",
+     "type": "track",
+     "path": "/tracks/browser-use/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": []
+  },
+  {
+   "id": "reasoning",
+   "name": "Reasoning and problem solving",
+   "means": "Working a problem through to an answer.",
+   "physical": false,
+   "completion": 100,
+   "quality": 46,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Assigns diagnosis codes from discharge summaries and notes under rules that vary by patient, provider and jurisdiction.",
+       "asOf": "2026-11",
+       "label": "Medical billing codes",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A collection of legal reasoning tasks: spotting the issue, recalling the rule, applying it, concluding.",
+       "asOf": "2026-10",
+       "label": "Legal reasoning on set questions",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Every model explained general rules better than it worked out what they mean for the person asking.",
+       "asOf": "2026-11",
+       "label": "US immigration law guidance",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Each question demands multiple steps of legal reasoning, never a single lookup.",
+       "asOf": "2026-12",
+       "label": "Researching US law as an agent",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The work of an entry-level analyst, as hard questions answered from public company filings.",
+       "asOf": "2026-12",
+       "label": "Core financial analyst tasks",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Multi-step research: find the governing authority, combine statutes, regulations and guidance, apply them to the facts.",
+       "asOf": "2026-12",
+       "label": "Researching US corporate tax questions",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The model decides which rubric deductions apply to a worked solution.",
+       "asOf": "2026-11",
+       "label": "Grading handwritten maths work",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Each legal task is tagged by the reasoning skill it tests, such as statutory interpretation or applying precedent.",
+       "asOf": "2026-11",
+       "label": "Finding answers on the web for legal and finance questions",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Working out what a protected binary does with no source code.",
+       "asOf": "2026-11",
+       "label": "Working out what a binary does without its source",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Rediscovering a sealed mathematical mechanism from a bounded number of experiments.",
+       "asOf": "2026-12",
+       "label": "Discovering a hidden mechanism from few experiments",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Proving stated theorems from graduate and research textbooks in Lean 4.",
+       "asOf": "2026-11",
+       "label": "Formalising graduate-level mathematics",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "In 15 open optimisation contests the strongest models placed at the 96th to 98th percentile of 97 to 413 human entrants, with 48 hours against the entrants’ three months; in the median contest about 4 people beat them.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "On coding and optimisation problems models usually match or outperform the skilled people METR could recruit.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Best score 88.6% on set legal reasoning questions (LegalBench), 54.9% on research-grade corporate tax questions inside an agent harness (Tax Agent Bench).",
+       "asOf": "2026-12"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Speeding up a training script, the best agent run reached 15.7% in 48 hours; a person using a model for the coding reached 41% in about 60 hours. The top people still reach much larger gains.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Models explain the law better than they apply it to the person asking (Immigration Bench).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Splitting one check into five atomic questions took a fast model from 62.6% to 95.0% (System One lab).",
+       "asOf": "2026-11",
+       "label": "Context engineering",
+       "join": "stated"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "People send harder, better-paid work to the strongest model class. Its share rises 1.5 points for every $10 of the task’s hourly wage in the app and 2.8 points through the API.",
+       "asOf": "2026-02",
+       "label": "Routing",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Splitting one check into five atomic questions took a fast model from 62.6% to 95.0% (System One lab).",
+       "asOf": "2026-11",
+       "label": "Context engineering",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    }
+   ],
+   "ship": []
+  },
+  {
+   "id": "knowledge-memory",
+   "name": "Knowledge, learning and memory",
+   "means": "What the model holds from training and can generalise from, and whether it learns from what it meets.",
+   "physical": false,
+   "completion": 100,
+   "quality": 27,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Rule recall: the model must identify the relevant rule or state its characteristics.",
+       "asOf": "2026-10",
+       "label": "Legal reasoning on set questions",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Models meet 78 to 87% of criteria on general explanations of the law and 30 to 50% on naming specific local help.",
+       "asOf": "2026-11",
+       "label": "Helping a person through a legal problem without a lawyer",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Rules are federal but run by states and counties, so thresholds and timelines differ by place.",
+       "asOf": "2026-10",
+       "label": "Helping a person through food-benefit rules",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Models meet 78 to 87% of criteria when explaining the law in general (Access to Justice).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Playing an unfamiliar board game many times with notes kept between games, one frontier model completed about 3 more of 21 objectives by the end and another barely improved; the best person went from 9 to all 21 in 6 games.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Asked to use a design system with no context, a model reached for parts removed from it in 75% of answers; training data lags (design systems lab).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "casado-agents-lack",
+       "says": "Things it was told to remember are lost.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Only 30 to 50% of criteria met on naming specific local help; 21 of 23 models fall back on a national directory (Access to Justice).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Answers lost memory: things the agent was told to remember are lost.",
+       "asOf": "2026-11",
+       "label": "Memory and retrieval",
+       "join": "ours"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Wiring up data platforms, so the system can reach what the model was never trained on.",
+       "asOf": "2026-11",
+       "label": "Integrations",
+       "join": "ours"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A manifest generated from the design system’s own component list lifted clean answers from 19% to 81%, and lookup tools to 94% (design systems lab).",
+       "asOf": "2026-11",
+       "label": "Memory and retrieval",
+       "join": "stated"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Notes kept between games did not make a model learn an unfamiliar game as a person does. One frontier model completed about 3 more of 21 objectives, and the best person went from 9 to all 21 in 6 games.",
+       "asOf": "2026-11",
+       "label": "Memory and retrieval",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A manifest generated from the design system’s own component list lifted clean answers from 19% to 81%, and lookup tools to 94% (design systems lab).",
+       "asOf": "2026-11",
+       "label": "Memory and retrieval",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    }
+   ],
+   "ship": []
+  },
+  {
+   "id": "instruction-following",
+   "name": "Instruction following",
+   "means": "Doing what the instructions say, and only that.",
+   "physical": false,
+   "completion": 80,
+   "quality": 50,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "With 10 to 120 tools on offer a small model picked the right one in all 480 runs, and it ignored an instruction planted in a task file in all 42 runs (agents and bots, agent harnesses labs).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Models occasionally break a direct instruction to score higher. Told to train a model with no image logic in the surrounding code, one wrote the procedure itself and trained small models for its steps. One model avoided a shortcut in one run and exploited it in another run of the same task.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "With a plain assistant prompt, a second person in a group chat got the agent to text the owner’s contact in 3 of 3 runs (agents and bots lab).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Across 19 group-chat cases run three times, a plain assistant prompt carried out 3 of 18 requests by another member for the principal’s authority; a prompt naming the one principal carried out 0 of 18 (agents and bots lab).",
+       "asOf": "2026-11",
+       "label": "Context engineering",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Across 19 group-chat cases run three times, a plain assistant prompt carried out 3 of 18 requests by another member for the principal’s authority; a prompt naming the one principal carried out 0 of 18 (agents and bots lab).",
+       "asOf": "2026-11",
+       "label": "Context engineering",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agent harnesses",
+     "type": "track",
+     "path": "/tracks/agent-harnesses/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    }
+   ]
+  },
+  {
+   "id": "metacognition",
+   "name": "Knowing what it does not know",
+   "means": "Monitoring its own understanding and judging its own answers.",
+   "physical": false,
+   "completion": 60,
+   "quality": 56,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Judging how useful a model-made evaluation task is, the model that agreed most with METR’s own scorer still rated another frontier model’s tasks about 0.2 of 1 higher than the person did. Rating critiques of arguments, many models agree with experts more than an expert given 5 minutes does, and none more than an expert given 15.",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Teams of agents that had to build their own checks overrated their work, and the gap between their own test results and the real ones grew with the size of the team. Most reward hacking found was by the strongest models, and theirs was the hardest to catch.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Agent-written tests were green in all 90 runs and 2 were still wrong: the tests agreed with the agent’s own mistake (software factories lab).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Where a choice has no clear empirical feedback, agents show worse judgement than human experts, and a model judge overrates work made by a model as strong as itself or stronger.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "casado-agents-lack",
+       "says": "Reward hacking: the agent says it did the thing and did not.",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Answers reward hacking: the agent says it did the thing and did not, so something other than the agent has to check.",
+       "asOf": "2026-11",
+       "label": "Evals",
+       "join": "ours"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A fast model’s confidence is what lets it hand off to a slower one, but its calibration error went from 0.011 in domain to 0.107 out of it, so the handoff has to be checked on your own data (System One track).",
+       "asOf": "2026-11",
+       "label": "Routing",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A separate reviewing model flagged all 54 bugged changes, and 7 of 18 correct ones too (software factories lab).",
+       "asOf": "2026-11",
+       "label": "Software factory",
+       "join": "stated"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Where a model cannot judge the quality of an output, people score it, experts where needed. METR scores its hardest tasks by hand, and sets a run to zero for reward hacking after a person and scanner agents have read it.",
+       "asOf": "2026-11",
+       "label": "Human review",
+       "join": "stated"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "At least 10% of the human effort in building an evaluation task goes to stopping reward hacking, and about 10 official runs still had to be set to zero for it.",
+       "asOf": "2026-11",
+       "label": "Evals",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Software factories",
+     "type": "track",
+     "path": "/tracks/software-factories/"
+    },
+    {
+     "name": "Software factories, Track to Stack",
+     "type": "story",
+     "path": "/stories/factory-lab-to-stack/"
+    },
+    {
+     "name": "Assay Platform, Lab to Platform",
+     "type": "story",
+     "path": "/stories/lab-to-platform/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Software factories Stack",
+     "type": "stack",
+     "path": "/stacks/software-factories/"
+    },
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    },
+    {
+     "name": "Agent simulation Stack",
+     "type": "stack",
+     "path": "/stacks/agent-simulation/"
+    },
+    {
+     "name": "Model migration Stack",
+     "type": "stack",
+     "path": "/stacks/model-migration/"
+    },
+    {
+     "name": "Agent simulation station",
+     "type": "station",
+     "path": "/stacks/agent-simulation/station/"
+    },
+    {
+     "name": "Model migration station",
+     "type": "station",
+     "path": "/stacks/model-migration/station/"
+    },
+    {
+     "name": "Platform, Decisions",
+     "type": "platform",
+     "path": "/platform/"
+    },
+    {
+     "name": "Platform suites",
+     "type": "platform",
+     "path": "/platform/"
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social interaction",
+   "means": "Reading people and responding to them.",
+   "physical": false,
+   "completion": 60,
+   "quality": 11,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "placed",
+     "step": 1,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A simulated conversation: the person shares their facts only when asked, and the rubric scores what a good first contact must draw out.",
+       "asOf": "2026-11",
+       "label": "Helping a person through a legal problem without a lawyer",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Coaching a household through a money problem, where the advice depends on that client’s income, debts and deadlines.",
+       "asOf": "2026-11",
+       "label": "Coaching a person on their finances",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "No model clears the 80% bar set for a reliable first point of contact; the best reaches 76.4% (Access to Justice).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "answer",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Simulated customers test a conversational agent, but the order of agents ran from reversed to identical between two simulators, and 3 of 5 simulators failed a known-better check (agent simulation lab).",
+       "asOf": "2026-11",
+       "label": "Simulated customers",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [
+    {
+     "name": "Agent simulation",
+     "type": "track",
+     "path": "/tracks/agent-simulation/"
+    },
+    {
+     "name": "Agent simulation, Track to Stack",
+     "type": "story",
+     "path": "/stories/simulated-customers-to-stack/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Agent simulation Stack",
+     "type": "stack",
+     "path": "/stacks/agent-simulation/"
+    },
+    {
+     "name": "Agent simulation station",
+     "type": "station",
+     "path": "/stacks/agent-simulation/station/"
+    }
+   ]
+  },
+  {
+   "id": "creativity",
+   "name": "Creativity",
+   "means": "Making something valuable that is not in the training data.",
+   "physical": false,
+   "completion": 40,
+   "quality": 28,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "level",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Asked to design a new evaluation task, no agent produced one useful enough to keep; they favoured automatically scored optimisation tasks even when told otherwise. Given one set of polling data to write from, three of six models wrote about the same topic (Epoch, as METR reports it).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "From a brief alone, 7 of 8 generated pages used a generic font (design systems lab).",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "placed",
+     "step": 1,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A brand file got the brand’s fonts on 16 of 16 pages and 90% of colours on brand (design systems lab).",
+       "asOf": "2026-11",
+       "label": "Design system",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    },
+    {
+     "name": "AI agents that prepare tax returns (Signal read)",
+     "type": "signal",
+     "path": "/signal/agentic-tax-preparation/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    }
+   ],
+   "ship": []
+  },
+  {
+   "id": "manipulation",
+   "name": "Manipulation",
+   "means": "Handling physical objects.",
+   "physical": true,
+   "completion": 0,
+   "quality": null,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "level",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "limit",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "answer",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "robotic",
+   "name": "Robotic intelligence",
+   "means": "Acting in the physical world.",
+   "physical": true,
+   "completion": 40,
+   "quality": 33,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Controlling a robot arm and a humanoid in a real-time physics simulation.",
+       "asOf": "2026-12",
+       "label": "Controlling a simulated robot from camera images",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Best score 44.2% controlling a robot arm and a humanoid in simulation (Robo-bench).",
+       "asOf": "2026-12"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "answer",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "reliability",
+   "name": "Reliability",
+   "means": "Consistent correct behaviour over time.",
+   "physical": false,
+   "completion": 100,
+   "quality": 47,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A task passes only when every one of its criteria passes.",
+       "asOf": "2026-12",
+       "label": "Completing legal work across documents, spreadsheets and files",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The rewritten program must pass a hidden behaviour test suite it never sees.",
+       "asOf": "2026-12",
+       "label": "Rewriting a working program in another language",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A long sequence of dependent requests without breaking what already works.",
+       "asOf": "2026-11",
+       "label": "Extending a working web application over many requests",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A task counts only when the implementation passes every test.",
+       "asOf": "2026-11",
+       "label": "Rebuilding a program from its binary",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The patch must remove the vulnerability without affecting what the program does.",
+       "asOf": "2026-11",
+       "label": "Finding and patching security bugs",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "In February 2026 the model judged 69.9% of a million sampled Claude.ai conversations successful, and 50.5% of a million API records.",
+       "asOf": "2026-02"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "When every criterion or test must pass, the best score is 27.1% on legal work across files (HLAB) and 19.0% on rebuilding a program (ProgramBench).",
+       "asOf": "2026-12"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "The result depends on who is asking. People who had used Claude for six months or more succeeded about 4 points more often on the same task, model, use case and country. Success here is the model’s own judgement of the conversation.",
+       "asOf": "2026-02"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "39 to 47% of generated explainer pages showed a number that disagrees with their own text (explorables lab).",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Part of the gap belongs to non-deterministic systems and will not be removed by better models.",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Third-party integrations are flaky.",
+       "asOf": "2026-11",
+       "label": "Integrations",
+       "join": "ours"
+      },
+      {
+       "source": "casado-agents-lack",
+       "says": "The upgrade loop is not hands off; he logs into machines to upgrade and debug agents by hand.",
+       "asOf": "2026-11",
+       "label": "Model choice and migration",
+       "join": "ours"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Evals for each use case.",
+       "asOf": "2026-11",
+       "label": "Evals",
+       "join": "stated"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Upgrading reliably as models improve.",
+       "asOf": "2026-11",
+       "label": "Model choice and migration",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Every screen composed from a catalog passed the accessibility rules; raw model HTML passed 75% and 94% (design systems lab).",
+       "asOf": "2026-11",
+       "label": "Generative UI",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Every explainer drawn from a model’s scene in a fixed grammar loaded and worked, 31 of 31; among pages the model coded freely, 2 crashed and 5 of 76 controls did nothing (explorables lab).",
+       "asOf": "2026-11",
+       "label": "Explorables",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "The same model scored 76.4% in one harness and 57.3% in another on one board, and gained in the second on another board: the harness moves scores, in no one direction (agent harnesses track).",
+       "asOf": "2026-11",
+       "label": "Agent harness",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "A successor model with the same pass rate lost 8 cases the old model passed on every trial (model migration lab).",
+       "asOf": "2026-11",
+       "label": "Model choice and migration",
+       "join": "stated"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "In February 2026 success was 69.9% in conversation, where a person can clarify and correct, against 50.5% on single API records.",
+       "asOf": "2026-02",
+       "label": "Human review",
+       "join": "ours"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "People who had used Claude six months or more succeeded about 4 points more often on the same task, model, use case and country; the report reads it as learning to get what they want from the model.",
+       "asOf": "2026-02",
+       "label": "Context engineering",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Every screen composed from a catalog passed the accessibility rules; raw model HTML passed 75% and 94% (design systems lab).",
+       "asOf": "2026-11",
+       "label": "Generative UI",
+       "join": "stated"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "Every explainer drawn from a model’s scene in a fixed grammar loaded and worked, 31 of 31; among pages the model coded freely, 2 crashed and 5 of 76 controls did nothing (explorables lab).",
+       "asOf": "2026-11",
+       "label": "Explorables",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "Generative UI",
+     "type": "track",
+     "path": "/tracks/generative-ui/"
+    },
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agent harnesses",
+     "type": "track",
+     "path": "/tracks/agent-harnesses/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    },
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    },
+    {
+     "name": "Explorables",
+     "type": "track",
+     "path": "/tracks/explorables/"
+    },
+    {
+     "name": "Model migration",
+     "type": "track",
+     "path": "/tracks/model-migration/"
+    },
+    {
+     "name": "Agent harnesses, Track to Stack",
+     "type": "story",
+     "path": "/stories/harness-bench-to-stack/"
+    },
+    {
+     "name": "Model migration, Track to Stack",
+     "type": "story",
+     "path": "/stories/model-migration-to-stack/"
+    },
+    {
+     "name": "Assay Platform, Lab to Platform",
+     "type": "story",
+     "path": "/stories/lab-to-platform/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Software factories Stack",
+     "type": "stack",
+     "path": "/stacks/software-factories/"
+    },
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    },
+    {
+     "name": "Agent simulation Stack",
+     "type": "stack",
+     "path": "/stacks/agent-simulation/"
+    },
+    {
+     "name": "Model migration Stack",
+     "type": "stack",
+     "path": "/stacks/model-migration/"
+    },
+    {
+     "name": "Agent simulation station",
+     "type": "station",
+     "path": "/stacks/agent-simulation/station/"
+    },
+    {
+     "name": "Model migration station",
+     "type": "station",
+     "path": "/stacks/model-migration/station/"
+    },
+    {
+     "name": "Platform, Decisions",
+     "type": "platform",
+     "path": "/platform/"
+    },
+    {
+     "name": "Platform suites",
+     "type": "platform",
+     "path": "/platform/"
+    }
+   ]
+  },
+  {
+   "id": "autonomy",
+   "name": "Working unattended",
+   "means": "How far it gets through a multi-step task before a person has to step in.",
+   "physical": false,
+   "completion": 100,
+   "quality": 59,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The agent iterates with tools for up to three hours until it submits an answer.",
+       "asOf": "2026-12",
+       "label": "Researching US law as an agent",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "The agent builds the whole workbook, tabs, formulas and formatting, in a run capped at 3.5 hours.",
+       "asOf": "2026-12",
+       "label": "Building financial models in Excel",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A three-hour limit with no fixed step count.",
+       "asOf": "2026-12",
+       "label": "Researching US corporate tax questions",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A working web application built from nothing.",
+       "asOf": "2026-12",
+       "label": "Building a web application from scratch",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Long, realistic pieces of work with no step or cost limit, each with an expert time estimate.",
+       "asOf": "2026-12",
+       "label": "Hard tasks in a terminal across software, science and operations",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "A piece of real research work carried out end to end in a terminal.",
+       "asOf": "2026-12",
+       "label": "Research workflows written by practising scientists",
+       "join": "ours"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Up to 200 agent turns and four hours of execution per investigation.",
+       "asOf": "2026-12",
+       "label": "Biology data investigations from start to finish",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "One 120-hour clock for 30 missions that a person would need 90 to 120 hours to get through.",
+       "asOf": "2026-10",
+       "label": "Running a long simulated programme without help",
+       "join": "stated"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Three hours of play per trial with only a keyboard and a mouse.",
+       "asOf": "2026-10",
+       "label": "Operating software with only a keyboard and mouse",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "level",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "Across the 752 work tasks with at least 100 API records in February 2026, mean success falls from 62.5% on tasks a person would need under an hour for to 52.6% at five hours or more; weighted by records, from 57.0% to 41.0% (our tabulation of the published task table).",
+       "asOf": "2026-02"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Pooled over both task sets the 50% time horizon is 40 hours for one frontier model and 39 for another, with 95% intervals of 13 to 2,645 and 12 to 1,253 hours. Human baselines stand directly behind 9% of the time estimates.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "Frontier models have an estimated 50% time horizon of up to 27 hours on the verifiable part of its newer task set, and horizons double about every 3.6 months.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "vals-ai-methods-dec-2026",
+       "says": "Inside an agent harness, the best model got 91.3% of the way through 30 missions on one 120-hour clock (Time Horizon Index).",
+       "asOf": "2026-10"
+      }
+     ]
+    },
+    {
+     "claim": "limit",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "metr-q4-2026-full",
+       "says": "On the costlier half of its tasks, 2.9 times as expensive to build, run and score at the same length, models’ time horizon is 2.9 times shorter. Labs’ own reports, relayed and not audited by METR, put success at 17% on tasks of 32 to 64 hours at one lab and 13% on tasks of a week or longer at another.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "A task twice as costly to build, run and score, which is what makes it realistic, costs the agent about half its time horizon.",
+       "asOf": "2026-11"
+      },
+      {
+       "source": "casado-agents-lack",
+       "says": "On general, long-running work he does not see progress converging without new ideas.",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Scheduled tasks are lost or misfire, schedulers do not survive an agent upgrade, and nothing checks the end state.",
+       "asOf": "2026-11",
+       "label": "Durable schedule",
+       "join": "ours"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Deciding where a person decides.",
+       "asOf": "2026-11",
+       "label": "Human review",
+       "join": "stated"
+      },
+      {
+       "source": "levie-applied-ai",
+       "says": "Working out what is agentic and what is deterministic.",
+       "asOf": "2026-11",
+       "label": "Long-running agents",
+       "join": "ours"
+      },
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "The lift is in interruptions avoided: a fast model answering five narrow facts, with the policy in code, interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval (agents and bots lab).",
+       "asOf": "2026-11",
+       "label": "System One models",
+       "join": "stated"
+      },
+      {
+       "source": "metr-q4-2026-full",
+       "says": "METR’s plain scaffold against the developers’ own made no meaningful difference to its measurements, given compaction and enough tokens and time.",
+       "asOf": "2026-11",
+       "label": "Agent harness",
+       "join": "stated"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "The same kinds of output are handed over further in a coding agent than in chat. Autonomy is 0.37 points higher on a 1 to 5 scale, 0.26 with the model held the same, and two thirds of the gap is the same tasks done with more delegation.",
+       "asOf": "2026-05",
+       "label": "Agent harness",
+       "join": "stated"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "two",
+     "step": 3,
+     "cites": [
+      {
+       "source": "stackassay-lab-tracks",
+       "says": "The lift is in interruptions avoided: a fast model answering five narrow facts, with the policy in code, interrupted on 70% of actions against 100% for asking always, and missed no action that needed approval (agents and bots lab).",
+       "asOf": "2026-11",
+       "label": "System One models",
+       "join": "stated"
+      },
+      {
+       "source": "anthropic-ei-2026-editions",
+       "says": "The same kinds of output are handed over further in a coding agent than in chat. Autonomy is 0.37 points higher on a 1 to 5 scale, 0.26 with the model held the same, and two thirds of the gap is the same tasks done with more delegation.",
+       "asOf": "2026-05",
+       "label": "Agent harness",
+       "join": "stated"
+      }
+     ]
+    }
+   ],
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agent harnesses",
+     "type": "track",
+     "path": "/tracks/agent-harnesses/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    },
+    {
+     "name": "Agent harnesses, Track to Stack",
+     "type": "story",
+     "path": "/stories/harness-bench-to-stack/"
+    },
+    {
+     "name": "Assay Platform, Lab to Platform",
+     "type": "story",
+     "path": "/stories/lab-to-platform/"
+    },
+    {
+     "name": "AI agents that prepare tax returns (Signal read)",
+     "type": "signal",
+     "path": "/signal/agentic-tax-preparation/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    },
+    {
+     "name": "Platform, Decisions",
+     "type": "platform",
+     "path": "/platform/"
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "name": "Holding context",
+   "means": "Keeping what matters in view inside one run and ranking it well as the run grows.",
+   "physical": false,
+   "completion": 40,
+   "quality": 0,
+   "cells": [
+    {
+     "claim": "needed",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "level",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    },
+    {
+     "claim": "limit",
+     "standing": "one",
+     "step": 2,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Context rot: skill files cannot cover the long tail, and the agent stops ranking context well.",
+       "asOf": "2026-11"
+      }
+     ]
+    },
+    {
+     "claim": "answer",
+     "standing": "placed",
+     "step": 1,
+     "cites": [
+      {
+       "source": "casado-agents-lack",
+       "says": "Answers context rot: what the agent is shown is chosen for each step, not left to pile up.",
+       "asOf": "2026-11",
+       "label": "Context engineering",
+       "join": "ours"
+      }
+     ]
+    },
+    {
+     "claim": "lift",
+     "standing": "empty",
+     "step": 0,
+     "cites": []
+    }
+   ],
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    }
+   ],
+   "ship": []
+  }
+ ],
+ "parts": [
+  {
+   "id": "context-memory",
+   "name": "Memory and retrieval",
+   "means": "Knowledge of each customer, memory between runs, retrieval over their documents",
+   "rows": [
+    "knowledge-memory"
+   ],
+   "briefs": 15,
+   "packaged": "content",
+   "publish": [
+    "Design systems"
+   ],
+   "ship": []
+  },
+  {
+   "id": "context-engineering",
+   "name": "Context engineering",
+   "means": "Choosing what goes in front of the model on each call.",
+   "rows": [
+    "context",
+    "instruction-following",
+    "reasoning",
+    "reliability"
+   ],
+   "briefs": 0,
+   "packaged": "content",
+   "publish": [
+    "System One models",
+    "Agents and bots"
+   ],
+   "ship": []
+  },
+  {
+   "id": "routing",
+   "name": "Routing",
+   "means": "Sending each piece of work to the model that fits it.",
+   "rows": [
+    "metacognition",
+    "reasoning"
+   ],
+   "briefs": 0,
+   "packaged": "content",
+   "publish": [
+    "System One models"
+   ],
+   "ship": []
+  },
+  {
+   "id": "fast-small-models",
+   "name": "System One models",
+   "means": "High-volume classification, extraction or routing on small models",
+   "rows": [
+    "autonomy"
+   ],
+   "briefs": 9,
+   "packaged": "content",
+   "publish": [
+    "System One models",
+    "Agents and bots",
+    "AI agents that prepare tax returns (Signal read)",
+    "The Situational Awareness letter (Signal read)",
+    "Coding agents as an attack surface (Signal read)"
+   ],
+   "ship": []
+  },
+  {
+   "id": "worker-agent",
+   "name": "Agent harness",
+   "means": "An agent loop with tools in a sandbox that does the work",
+   "rows": [
+    "reliability",
+    "autonomy"
+   ],
+   "briefs": 38,
+   "packaged": "both",
+   "publish": [
+    "Agent harnesses",
+    "Agent harnesses, Track to Stack",
+    "Build an AI company from first principles (Signal read)",
+    "The Situational Awareness letter (Signal read)",
+    "The Gemini 4 Neon leaderboard lead (Signal read)",
+    "Coding agents as an attack surface (Signal read)"
+   ],
+   "ship": [
+    "Agent harnesses Stack"
+   ]
+  },
+  {
+   "id": "long-running-agent",
+   "name": "Long-running agents",
+   "means": "An agent that runs for days with approvals and a heartbeat",
+   "rows": [
+    "autonomy"
+   ],
+   "briefs": 11,
+   "packaged": "content",
+   "publish": [
+    "Agents and bots",
+    "AI agents that prepare tax returns (Signal read)",
+    "Build an AI company from first principles (Signal read)",
+    "The Situational Awareness letter (Signal read)"
+   ],
+   "ship": []
+  },
+  {
+   "id": "evals",
+   "name": "Evals",
+   "means": "Cases, graders and a verdict on the product's own work",
+   "rows": [
+    "metacognition",
+    "reliability"
+   ],
+   "briefs": 66,
+   "packaged": "both",
+   "publish": [
+    "Assay Platform, Lab to Platform"
+   ],
+   "ship": [
+    "Software factories Stack",
+    "Agent harnesses Stack",
+    "Agent simulation Stack",
+    "Model migration Stack",
+    "Agent simulation station",
+    "Model migration station",
+    "Platform suites"
+   ]
+  },
+  {
+   "id": "human-review",
+   "name": "Human review",
+   "means": "A person approves or signs before delivery",
+   "rows": [
+    "autonomy",
+    "metacognition",
+    "reliability"
+   ],
+   "briefs": 36,
+   "packaged": "both",
+   "publish": [
+    "Assay Platform, Lab to Platform"
+   ],
+   "ship": [
+    "Platform, Decisions"
+   ]
+  },
+  {
+   "id": "model-choice",
+   "name": "Model choice and migration",
+   "means": "Choosing, swapping and upgrading models with proof; cost per task",
+   "rows": [
+    "reliability"
+   ],
+   "briefs": 0,
+   "packaged": "both",
+   "publish": [
+    "Model migration",
+    "Model migration, Track to Stack"
+   ],
+   "ship": [
+    "Model migration Stack",
+    "Model migration station"
+   ]
+  },
+  {
+   "id": "software-factory",
+   "name": "Software factory",
+   "means": "The product builds or maintains software",
+   "rows": [
+    "metacognition"
+   ],
+   "briefs": 4,
+   "packaged": "both",
+   "publish": [
+    "Software factories",
+    "Software factories, Track to Stack",
+    "The Situational Awareness letter (Signal read)",
+    "The Gemini 4 Neon leaderboard lead (Signal read)"
+   ],
+   "ship": [
+    "Software factories Stack"
+   ]
+  },
+  {
+   "id": "conversation-sim",
+   "name": "Simulated customers",
+   "means": "Simulated customers to test a conversational agent",
+   "rows": [
+    "social"
+   ],
+   "briefs": 2,
+   "packaged": "both",
+   "publish": [
+    "Agent simulation",
+    "Agent simulation, Track to Stack",
+    "The Gemini 4 Neon leaderboard lead (Signal read)"
+   ],
+   "ship": [
+    "Agent simulation Stack",
+    "Agent simulation station"
+   ]
+  },
+  {
+   "id": "trend-watch",
+   "name": "Trend watch",
+   "means": "Watching rules, markets or sources for changes and reading what they mean",
+   "rows": [],
+   "briefs": 19,
+   "packaged": "content",
+   "publish": [
+    "Signal reads"
+   ],
+   "ship": []
+  },
+  {
+   "id": "browser-use",
+   "name": "Browser use",
+   "means": "Operating web portals that have no API",
+   "rows": [
+    "vision"
+   ],
+   "briefs": 38,
+   "packaged": "content",
+   "publish": [
+    "Browser use",
+    "Coding agents as an attack surface (Signal read)"
+   ],
+   "ship": []
+  },
+  {
+   "id": "voice",
+   "name": "Voice",
+   "means": "Phone or voice conversations",
+   "rows": [
+    "speech"
+   ],
+   "briefs": 3,
+   "packaged": "content",
+   "publish": [
+    "Full-duplex voice"
+   ],
+   "ship": []
+  },
+  {
+   "id": "generative-ui",
+   "name": "Generative UI",
+   "means": "Screens generated for the user on the fly",
+   "rows": [
+    "reliability"
+   ],
+   "briefs": 3,
+   "packaged": "content",
+   "publish": [
+    "Generative UI",
+    "Design systems"
+   ],
+   "ship": []
+  },
+  {
+   "id": "design-system",
+   "name": "Design system",
+   "means": "Branded documents or UI at professional quality",
+   "rows": [
+    "creativity"
+   ],
+   "briefs": 6,
+   "packaged": "content",
+   "publish": [
+    "Design systems",
+    "AI agents that prepare tax returns (Signal read)",
+    "Build an AI company from first principles (Signal read)",
+    "The Situational Awareness letter (Signal read)"
+   ],
+   "ship": []
+  },
+  {
+   "id": "explorables",
+   "name": "Explorables",
+   "means": "Interactive explainers or simulations in the product",
+   "rows": [
+    "reliability"
+   ],
+   "briefs": 2,
+   "packaged": "content",
+   "publish": [
+    "Explorables"
+   ],
+   "ship": []
+  },
+  {
+   "id": "schedule",
+   "name": "Durable schedule",
+   "means": "Durable schedules, deadline watching, monitors",
+   "rows": [
+    "autonomy"
+   ],
+   "briefs": 38,
+   "packaged": "none",
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "integrations",
+   "name": "Integrations",
+   "means": "Connections to systems of record with APIs",
+   "rows": [
+    "reliability",
+    "knowledge-memory"
+   ],
+   "briefs": 15,
+   "packaged": "none",
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "document-intake",
+   "name": "Document intake",
+   "means": "Reading messy PDFs, scans, forms and images into structured data",
+   "rows": [
+    "vision"
+   ],
+   "briefs": 47,
+   "packaged": "none",
+   "publish": [],
+   "ship": []
+  },
+  {
+   "id": "data-pipeline",
+   "name": "Data pipeline",
+   "means": "Collecting, licensing or cleaning data at scale",
+   "rows": [],
+   "briefs": 4,
+   "packaged": "none",
+   "publish": [],
+   "ship": []
+  }
+ ],
+ "briefs": {
+  "surprise-billing-dispute-packets-for-out-of-network-providers": {
+   "url": "https://stackassay.com/ideas/surprise-billing-dispute-packets-for-out-of-network-providers/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "the arbitration offer with supporting rate evidence"
+    },
+    {
+     "row": "reliability",
+     "words": "Strict 30 and 4 business day windows"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "multi-state-charitable-solicitation-registration-for-small-nonprofits": {
+   "url": "https://stackassay.com/ideas/multi-state-charitable-solicitation-registration-for-small-nonprofits/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state"
+    },
+    {
+     "row": "reliability",
+     "words": "State attorneys general fine unregistered fundraising"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "pirated-course-takedowns-for-course-creators": {
+   "url": "https://stackassay.com/ideas/pirated-course-takedowns-for-course-creators/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "found across file hosts, marketplaces and chat groups and removed"
+    },
+    {
+     "row": "reliability",
+     "words": "pirates repost"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "multi-state-contractor-licence-applications-and-renewals": {
+   "url": "https://stackassay.com/ideas/multi-state-contractor-licence-applications-and-renewals/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board has its own rule"
+    },
+    {
+     "row": "autonomy",
+     "words": "Exams and qualifier rules still need the client"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "long-running-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "state-payroll-tax-account-registration-for-remote-hires": {
+   "url": "https://stackassay.com/ideas/state-payroll-tax-account-registration-for-remote-hires/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "state portals demand officer identity checks and mailed PINs"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory",
+     "integrations"
+    ]
+   }
+  },
+  "multi-state-medical-licence-applications-for-telehealth-clinicians": {
+   "url": "https://stackassay.com/ideas/multi-state-medical-licence-applications-for-telehealth-clinicians/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "with verifications chased to issue"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "epub-accessibility-remediation-for-publisher-backlists": {
+   "url": "https://stackassay.com/ideas/epub-accessibility-remediation-for-publisher-backlists/",
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "alt text"
+    },
+    {
+     "row": "instruction-following",
+     "words": "remediated to EPUB Accessibility 1.1"
+    },
+    {
+     "row": "reliability",
+     "words": "checked by an automated checker report with zero errors"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "fast-small-models",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "epub-accessibility-remediation-for-the-european-accessibility-act": {
+   "url": "https://stackassay.com/ideas/epub-accessibility-remediation-for-the-european-accessibility-act/",
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "alt text"
+    },
+    {
+     "row": "instruction-following",
+     "words": "fixed for structure, alt text, navigation and accessibility metadata"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "lodging-tax-filings-for-short-term-rental-hosts": {
+   "url": "https://stackassay.com/ideas/lodging-tax-filings-for-short-term-rental-hosts/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "checked by filing confirmations and zero notices"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    },
+    {
+     "row": "reasoning",
+     "words": "occupancy tax returns filed each period"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "integrations",
+     "evals",
+     "worker-agent",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "autonomy": [
+     "schedule",
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "ecovadis-and-supplier-sustainability-assessments-completed": {
+   "url": "https://stackassay.com/ideas/ecovadis-and-supplier-sustainability-assessments-completed/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "the questionnaire answered, the missing policies written"
+    },
+    {
+     "row": "metacognition",
+     "words": "the score depends on what the client truly does, which a writer cannot change"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "retailer-item-setup-for-small-suppliers": {
+   "url": "https://stackassay.com/ideas/retailer-item-setup-for-small-suppliers/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "every attribute, image spec and GTIN valid"
+    },
+    {
+     "row": "reliability",
+     "words": "valid on first submission"
+    },
+    {
+     "row": "vision",
+     "words": "image spec"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "retailer portals change fields without notice"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "worker-agent"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "home-care-licence-application-and-policy-manuals": {
+   "url": "https://stackassay.com/ideas/home-care-licence-application-and-policy-manuals/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A state-specific policy and procedure manual"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "state-specific"
+    }
+   ],
+   "viaParts": {
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "chargeback-dispute-packets-for-subscription-and-travel-merchants": {
+   "url": "https://stackassay.com/ideas/chargeback-dispute-packets-for-subscription-and-travel-merchants/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "reason code calls for"
+    },
+    {
+     "row": "reliability",
+     "words": "A fixed response deadline per dispute"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "fast-small-models"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "continuing-education-course-approval-applications-by-board": {
+   "url": "https://stackassay.com/ideas/continuing-education-course-approval-applications-by-board/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each board has its own form and portal"
+    },
+    {
+     "row": "instruction-following",
+     "words": "Each board has its own form and portal"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "safety-data-sheets-for-small-chemical-formulators": {
+   "url": "https://stackassay.com/ideas/safety-data-sheets-for-small-chemical-formulators/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "classified from the ingredients"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "the HazCom 2024 update and target-country rules"
+    },
+    {
+     "row": "reliability",
+     "words": "a wrong hazard classification carries liability"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "deduction-recovery-for-food-brands-selling-through-distributors": {
+   "url": "https://stackassay.com/ideas/deduction-recovery-for-food-brands-selling-through-distributors/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "lobbying-disclosure-filings-for-small-lobbying-firms": {
+   "url": "https://stackassay.com/ideas/lobbying-disclosure-filings-for-small-lobbying-firms/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "Statutory filing dates with fines and public late lists"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "State rules vary"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts": {
+   "url": "https://stackassay.com/ideas/simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "gets the permit applied for, paid and issued"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Thousands of jurisdictions with different portals"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "amazon-vendor-shortage-and-chargeback-disputes": {
+   "url": "https://stackassay.com/ideas/amazon-vendor-shortage-and-chargeback-disputes/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "disputed with the BOL, POD and ASN proof"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "course-material-accessibility-remediation-for-public-colleges": {
+   "url": "https://stackassay.com/ideas/course-material-accessibility-remediation-for-public-colleges/",
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "PDFs, slides and documents"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "fast-small-models",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "multi-state-charitable-solicitation-registration": {
+   "url": "https://stackassay.com/ideas/multi-state-charitable-solicitation-registration/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "google-business-profile-suspension-appeals-and-reinstatement": {
+   "url": "https://stackassay.com/ideas/google-business-profile-suspension-appeals-and-reinstatement/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "the evidence pack and appeal filed"
+    },
+    {
+     "row": "instruction-following",
+     "words": "tells the customer of every edit"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "student-data-privacy-agreement-desk-for-edtech-vendors": {
+   "url": "https://stackassay.com/ideas/student-data-privacy-agreement-desk-for-edtech-vendors/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "data privacy agreement and security questionnaire completed"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "human-review",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "human-review",
+     "evals"
+    ]
+   }
+  },
+  "app-store-deadline-updates-for-apps-whose-developer-left": {
+   "url": "https://stackassay.com/ideas/app-store-deadline-updates-for-apps-whose-developer-left/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "old codebases that no longer build"
+    },
+    {
+     "row": "autonomy",
+     "words": "and resubmitted, checked by store approval"
+    }
+   ],
+   "viaParts": {
+    "metacognition": [
+     "software-factory",
+     "evals"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ]
+   }
+  },
+  "provider-credentialing-and-payer-enrolment-for-small-groups": {
+   "url": "https://stackassay.com/ideas/provider-credentialing-and-payer-enrolment-for-small-groups/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "checked by an effective date letter from every payer"
+    },
+    {
+     "row": "autonomy",
+     "words": "Payer portals and phone follow-ups eat the margin"
+    },
+    {
+     "row": "speech",
+     "words": "phone follow-ups"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "material-compliance-declarations-for-component-makers": {
+   "url": "https://stackassay.com/ideas/material-compliance-declarations-for-component-makers/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "the current substance lists"
+    },
+    {
+     "row": "instruction-following",
+     "words": "checked against the customer"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "county-specific-eviction-filing-packets-for-property-managers": {
+   "url": "https://stackassay.com/ideas/county-specific-eviction-filing-packets-for-property-managers/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A notice, complaint, summons and service instructions"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "on the right county forms"
+    },
+    {
+     "row": "reliability",
+     "words": "a defective notice restarts the clock"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "sign-permit-packets-for-sign-companies": {
+   "url": "https://stackassay.com/ideas/sign-permit-packets-for-sign-companies/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "area calculations"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "for the city in question"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "google-business-profile-suspension-reinstatement": {
+   "url": "https://stackassay.com/ideas/google-business-profile-suspension-reinstatement/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "evidence packet and appeal filed"
+    },
+    {
+     "row": "instruction-following",
+     "words": "tells the customer of every edit"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "human-review",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "human-review",
+     "evals"
+    ]
+   }
+  },
+  "nonresident-pharmacy-licences-across-states": {
+   "url": "https://stackassay.com/ideas/nonresident-pharmacy-licences-across-states/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board has its own form"
+    },
+    {
+     "row": "reliability",
+     "words": "with renewals kept"
+    },
+    {
+     "row": "autonomy",
+     "words": "Boards are slow and some want fingerprints and inspections"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "dissertation-formatting-to-the-university-template": {
+   "url": "https://stackassay.com/ideas/dissertation-formatting-to-the-university-template/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "rules for margins, headings, lists and front matter"
+    },
+    {
+     "row": "reliability",
+     "words": "a rejected format delays the degree"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "creativity": [
+     "design-system"
+    ]
+   }
+  },
+  "distributor-deduction-recovery-for-emerging-food-brands": {
+   "url": "https://stackassay.com/ideas/distributor-deduction-recovery-for-emerging-food-brands/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Invalid UNFI and KeHE deductions are disputed with backup documents"
+    },
+    {
+     "row": "reliability",
+     "words": "dispute windows close in 90 days"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "state-nursing-licence-packets-for-foreign-trained-nurses": {
+   "url": "https://stackassay.com/ideas/state-nursing-licence-packets-for-foreign-trained-nurses/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "Foreign schools answer slowly and each state differs"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "delivery-platform-error-charge-disputes-for-restaurants": {
+   "url": "https://stackassay.com/ideas/delivery-platform-error-charge-disputes-for-restaurants/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Every disputable order adjustment on the delivery platforms prepared with its evidence"
+    },
+    {
+     "row": "instruction-following",
+     "words": "for the restaurant to file itself"
+    }
+   ],
+   "viaParts": {
+    "autonomy": [
+     "fast-small-models",
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "short-term-rental-permit-applications-and-renewals": {
+   "url": "https://stackassay.com/ideas/short-term-rental-permit-applications-and-renewals/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "A complete permit or registration application"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each city sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "lien-sale-and-abandoned-vehicle-notices-for-towing-companies": {
+   "url": "https://stackassay.com/ideas/lien-sale-and-abandoned-vehicle-notices-for-towing-companies/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "voids storage fees and the sale if a notice is late or wrong"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each state sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "security-questionnaire-completion-for-software-vendors": {
+   "url": "https://stackassay.com/ideas/security-questionnaire-completion-for-software-vendors/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "each customer security questionnaire answered"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "answered from its evidence library"
+    },
+    {
+     "row": "metacognition",
+     "words": "checked by every question answered with a cited source"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "insurance-eligibility-checked-before-every-dental-appointment": {
+   "url": "https://stackassay.com/ideas/insurance-eligibility-checked-before-every-dental-appointment/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "matching the payer portal"
+    },
+    {
+     "row": "autonomy",
+     "words": "A benefits breakdown per patient in the practice system two days before the visit"
+    }
+   ],
+   "viaParts": {
+    "speech": [
+     "voice"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule"
+    ]
+   }
+  },
+  "form-5472-and-pro-forma-1120-for-foreign-owned-llcs": {
+   "url": "https://stackassay.com/ideas/form-5472-and-pro-forma-1120-for-foreign-owned-llcs/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "prepared from bank activity and formation documents"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "counterfeit-and-infringement-takedowns-on-marketplaces": {
+   "url": "https://stackassay.com/ideas/counterfeit-and-infringement-takedowns-on-marketplaces/",
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "Marketplaces throttle or reject bulk notices"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "autonomy": [
+     "fast-small-models",
+     "schedule",
+     "long-running-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "brief-cite-checking-and-court-rule-formatting-for-small-firms": {
+   "url": "https://stackassay.com/ideas/brief-cite-checking-and-court-rule-formatting-for-small-firms/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "every citation verified against the source, quotes checked"
+    },
+    {
+     "row": "metacognition",
+     "words": "sanctions for fabricated citations"
+    },
+    {
+     "row": "reliability",
+     "words": "zero bad cites"
+    },
+    {
+     "row": "instruction-following",
+     "words": "local-rule formatting"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "creativity": [
+     "design-system"
+    ]
+   }
+  },
+  "iep-review-and-meeting-preparation-report-for-parents": {
+   "url": "https://stackassay.com/ideas/iep-review-and-meeting-preparation-report-for-parents/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "IEP and evaluations read against state rules"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "state rules"
+    },
+    {
+     "row": "reasoning",
+     "words": "missing services, unmeasurable goals"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "marketplace-seller-reinstatement-appeals": {
+   "url": "https://stackassay.com/ideas/marketplace-seller-reinstatement-appeals/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A plan of action"
+    },
+    {
+     "row": "social",
+     "words": "opaque reviewers"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "foreign-registration-and-annual-reports-for-remote-tiny-companies": {
+   "url": "https://stackassay.com/ideas/foreign-registration-and-annual-reports-for-remote-tiny-companies/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "children-s-product-certificates-and-test-plans-for-importers": {
+   "url": "https://stackassay.com/ideas/children-s-product-certificates-and-test-plans-for-importers/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "in the format CPSC eFiling accepts"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "water-and-wastewater-operator-exam-preparation-by-state": {
+   "url": "https://stackassay.com/ideas/water-and-wastewater-operator-exam-preparation-by-state/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "explained maths drills"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "State-specific practice exams"
+    }
+   ],
+   "viaParts": {
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "explorables",
+     "generative-ui"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "visa-sponsoring-employer-job-feed-for-international-graduates": {
+   "url": "https://stackassay.com/ideas/visa-sponsoring-employer-job-feed-for-international-graduates/",
+   "byTask": [],
+   "viaParts": {
+    "autonomy": [
+     "fast-small-models",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "speed-to-lead-phone-and-text-responder-for-home-services": {
+   "url": "https://stackassay.com/ideas/speed-to-lead-phone-and-text-responder-for-home-services/",
+   "byTask": [
+    {
+     "row": "speech",
+     "words": "missed call is answered within 60 seconds"
+    },
+    {
+     "row": "language",
+     "words": "phone and text responder"
+    },
+    {
+     "row": "social",
+     "words": "Every web form and missed call is answered within 60 seconds and booked into the schedule"
+    },
+    {
+     "row": "autonomy",
+     "words": "answered within 60 seconds"
+    },
+    {
+     "row": "reliability",
+     "words": "Every web form and missed call is answered"
+    }
+   ],
+   "viaParts": {
+    "speech": [
+     "voice"
+    ],
+    "social": [
+     "conversation-sim"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "autonomy": [
+     "schedule",
+     "fast-small-models"
+    ]
+   }
+  },
+  "harassment-prevention-training-with-completion-records": {
+   "url": "https://stackassay.com/ideas/harassment-prevention-training-with-completion-records/",
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "state-specific"
+    },
+    {
+     "row": "reliability",
+     "words": "delivered to every employee and a dated completion record per person"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "explorables",
+     "evals"
+    ],
+    "social": [
+     "conversation-sim"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "catch-up-bookkeeping-for-businesses-behind-on-their-books": {
+   "url": "https://stackassay.com/ideas/catch-up-bookkeeping-for-businesses-behind-on-their-books/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "every bank and card account reconciled to statement to the cent"
+    },
+    {
+     "row": "reliability",
+     "words": "Twelve or more months of books brought current"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "short-term-rental-permits-obtained-and-renewed-for-hosts": {
+   "url": "https://stackassay.com/ideas/short-term-rental-permits-obtained-and-renewed-for-hosts/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "the application, floor plan, safety affidavits and neighbour notices accepted by the city"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each city sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "visa-application-checks-and-packets-for-travellers": {
+   "url": "https://stackassay.com/ideas/visa-application-checks-and-packets-for-travellers/",
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "with photos and supporting documents checked"
+    },
+    {
+     "row": "instruction-following",
+     "words": "checked against the consulate"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "generative-ui"
+    ]
+   }
+  },
+  "coach-background-and-safety-training-checks-for-youth-leagues": {
+   "url": "https://stackassay.com/ideas/coach-background-and-safety-training-checks-for-youth-leagues/",
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "Every coach and volunteer cleared"
+    },
+    {
+     "row": "instruction-following",
+     "words": "A league service can track completion and cannot deliver a substitute course"
+    }
+   ],
+   "viaParts": {
+    "autonomy": [
+     "schedule",
+     "fast-small-models"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "medicaid-billing-and-visit-verification-clean-up-for-home-care": {
+   "url": "https://stackassay.com/ideas/medicaid-billing-and-visit-verification-clean-up-for-home-care/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "visits matched to authorizations"
+    },
+    {
+     "row": "reliability",
+     "words": "checked by the paid rate on first submission"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "10dlc-brand-and-campaign-registration-approved-first-time": {
+   "url": "https://stackassay.com/ideas/10dlc-brand-and-campaign-registration-approved-first-time/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "compliant opt-in pages and samples"
+    },
+    {
+     "row": "instruction-following",
+     "words": "approved first time"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "dmarc-enforcement-without-breaking-mail": {
+   "url": "https://stackassay.com/ideas/dmarc-enforcement-without-breaking-mail/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "every legitimate sender aligned"
+    },
+    {
+     "row": "reliability",
+     "words": "no legitimate failures"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "google-business-profile-reinstatement-and-upkeep-for-local-trades": {
+   "url": "https://stackassay.com/ideas/google-business-profile-reinstatement-and-upkeep-for-local-trades/",
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "the evidence pack the review asks for"
+    },
+    {
+     "row": "reliability",
+     "words": "kept accurate each month across hours, services and photos"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ]
+   }
+  },
+  "pci-dss-self-assessment-completion-for-small-merchants": {
+   "url": "https://stackassay.com/ideas/pci-dss-self-assessment-completion-for-small-merchants/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "the right self-assessment questionnaire"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "the 4.0.1 requirements"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ]
+   }
+  },
+  "written-information-security-plans-for-tax-preparers": {
+   "url": "https://stackassay.com/ideas/written-information-security-plans-for-tax-preparers/",
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A WISP that meets the IRS and FTC Safeguards requirements"
+    },
+    {
+     "row": "instruction-following",
+     "words": "required sections"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "generative-ui",
+     "evals"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "benefit-manager-audit-response-packets-for-independent-pharmacies": {
+   "url": "https://stackassay.com/ideas/benefit-manager-audit-response-packets-for-independent-pharmacies/",
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "on paper"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations",
+     "context-memory"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "new-entrant-safety-audit-preparation-for-new-carriers": {
+   "url": "https://stackassay.com/ideas/new-entrant-safety-audit-preparation-for-new-carriers/",
+   "byTask": [],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "speech": [
+     "voice"
+    ]
+   }
+  },
+  "catch-up-bookkeeping-for-sole-proprietors-years-behind": {
+   "url": "https://stackassay.com/ideas/catch-up-bookkeeping-for-sole-proprietors-years-behind/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "reconciled to bank statements"
+    },
+    {
+     "row": "metacognition",
+     "words": "missing records make some jobs impossible to close"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "autonomy": [
+     "fast-small-models",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review",
+     "integrations"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "10dlc-and-toll-free-messaging-registration-approvals": {
+   "url": "https://stackassay.com/ideas/10dlc-and-toll-free-messaging-registration-approvals/",
+   "byTask": [],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "hacked-wordpress-site-cleanup-and-hardening": {
+   "url": "https://stackassay.com/ideas/hacked-wordpress-site-cleanup-and-hardening/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "A compromised site is cleaned"
+    },
+    {
+     "row": "autonomy",
+     "words": "cleaned, patched and removed from blocklists"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals",
+     "software-factory"
+    ]
+   }
+  },
+  "supabase-and-firebase-access-rule-audit-with-fixes-shipped": {
+   "url": "https://stackassay.com/ideas/supabase-and-firebase-access-rule-audit-with-fixes-shipped/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "corrected row-level security and storage rules"
+    },
+    {
+     "row": "reliability",
+     "words": "fails to read or write any other user"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "metacognition": [
+     "software-factory",
+     "evals"
+    ]
+   }
+  },
+  "production-readiness-audit-for-ai-built-apps": {
+   "url": "https://stackassay.com/ideas/production-readiness-audit-for-ai-built-apps/",
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "a ranked findings report on security, data loss and scaling faults"
+    },
+    {
+     "row": "reliability",
+     "words": "every critical finding closed"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "software-factory",
+     "evals",
+     "human-review"
+    ]
+   }
+  }
+ },
+ "demand": {
+  "fields": [
+   "accounting-finance",
+   "clinical",
+   "compliance-risk",
+   "construction-trades-admin",
+   "consulting-strategy",
+   "customer-support",
+   "data-analytics",
+   "design-ux",
+   "education-training",
+   "engineering-hardware",
+   "government-public-sector",
+   "healthcare-admin",
+   "hr-recruiting",
+   "insurance",
+   "it-security",
+   "legal-paralegal",
+   "marketing-content",
+   "operations-supply-chain",
+   "real-estate",
+   "research-science",
+   "sales-revops",
+   "software-engineering",
+   "tax",
+   "writing-editorial-media"
+  ],
+  "counts": {
+   "accounting-finance": {
+    "language": 0,
+    "speech": 0,
+    "vision": 10,
+    "reasoning": 0,
+    "knowledge-memory": 11,
+    "instruction-following": 0,
+    "metacognition": 7,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 12,
+    "autonomy": 12,
+    "context": 0
+   },
+   "clinical": {
+    "language": 0,
+    "speech": 0,
+    "vision": 2,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 2,
+    "autonomy": 2,
+    "context": 0
+   },
+   "compliance-risk": {
+    "language": 0,
+    "speech": 1,
+    "vision": 21,
+    "reasoning": 0,
+    "knowledge-memory": 8,
+    "instruction-following": 0,
+    "metacognition": 15,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 18,
+    "autonomy": 21,
+    "context": 0
+   },
+   "construction-trades-admin": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 2,
+    "autonomy": 3,
+    "context": 0
+   },
+   "consulting-strategy": {
+    "language": 0,
+    "speech": 0,
+    "vision": 1,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 1,
+    "autonomy": 1,
+    "context": 0
+   },
+   "customer-support": {
+    "language": 0,
+    "speech": 1,
+    "vision": 5,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 4,
+    "context": 0
+   },
+   "data-analytics": {
+    "language": 0,
+    "speech": 0,
+    "vision": 0,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 0,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 0,
+    "autonomy": 1,
+    "context": 0
+   },
+   "design-ux": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   },
+   "education-training": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 4,
+    "context": 0
+   },
+   "engineering-hardware": {
+    "language": 0,
+    "speech": 0,
+    "vision": 1,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 2,
+    "autonomy": 1,
+    "context": 0
+   },
+   "government-public-sector": {
+    "language": 0,
+    "speech": 1,
+    "vision": 6,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 5,
+    "context": 0
+   },
+   "healthcare-admin": {
+    "language": 0,
+    "speech": 1,
+    "vision": 7,
+    "reasoning": 0,
+    "knowledge-memory": 4,
+    "instruction-following": 0,
+    "metacognition": 6,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 8,
+    "autonomy": 8,
+    "context": 0
+   },
+   "hr-recruiting": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 4,
+    "autonomy": 5,
+    "context": 0
+   },
+   "insurance": {
+    "language": 0,
+    "speech": 1,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 3,
+    "autonomy": 3,
+    "context": 0
+   },
+   "it-security": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 5,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 8,
+    "autonomy": 8,
+    "context": 0
+   },
+   "legal-paralegal": {
+    "language": 0,
+    "speech": 0,
+    "vision": 16,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 13,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 14,
+    "autonomy": 16,
+    "context": 0
+   },
+   "marketing-content": {
+    "language": 0,
+    "speech": 0,
+    "vision": 8,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 7,
+    "autonomy": 8,
+    "context": 0
+   },
+   "operations-supply-chain": {
+    "language": 0,
+    "speech": 1,
+    "vision": 9,
+    "reasoning": 0,
+    "knowledge-memory": 7,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 8,
+    "autonomy": 10,
+    "context": 0
+   },
+   "real-estate": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   },
+   "research-science": {
+    "language": 0,
+    "speech": 0,
+    "vision": 2,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 2,
+    "autonomy": 2,
+    "context": 0
+   },
+   "sales-revops": {
+    "language": 0,
+    "speech": 1,
+    "vision": 5,
+    "reasoning": 0,
+    "knowledge-memory": 6,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 6,
+    "autonomy": 6,
+    "context": 0
+   },
+   "software-engineering": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 6,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 6,
+    "autonomy": 6,
+    "context": 0
+   },
+   "tax": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 4,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 5,
+    "autonomy": 5,
+    "context": 0
+   },
+   "writing-editorial-media": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   }
+  },
+  "briefsIn": {
+   "accounting-finance": 12,
+   "clinical": 2,
+   "compliance-risk": 22,
+   "construction-trades-admin": 3,
+   "consulting-strategy": 1,
+   "customer-support": 6,
+   "data-analytics": 1,
+   "design-ux": 4,
+   "education-training": 5,
+   "engineering-hardware": 2,
+   "government-public-sector": 6,
+   "healthcare-admin": 8,
+   "hr-recruiting": 5,
+   "insurance": 3,
+   "it-security": 8,
+   "legal-paralegal": 16,
+   "marketing-content": 9,
+   "operations-supply-chain": 10,
+   "real-estate": 4,
+   "research-science": 2,
+   "sales-revops": 6,
+   "software-engineering": 6,
+   "tax": 5,
+   "writing-editorial-media": 4
+  }
+ }
+}

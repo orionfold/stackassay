@@ -1,0 +1,89 @@
+{
+ "outcome": "State registrations, payroll accounts and annual reports filed in every state where the company has staff, with state confirmations.",
+ "unit": "filing",
+ "from": {
+  "id": "foreign-registration-and-annual-reports-for-remote-tiny-companies",
+  "name": "Foreign registration and annual reports for remote tiny companies"
+ },
+ "card": {
+  "rank": 44,
+  "buyer": "Companies under ten people with remote staff in several states",
+  "why": "State penalties, loss of good standing and payroll that cannot run in a new state",
+  "risk": "payroll providers and registered agents bundle it",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-300 per filing",
+    "usd": {
+     "low": 150,
+     "high": 300
+    },
+    "per": "filing"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Pricing (Mosey)",
+      "where": "https://mosey.com/pricing/"
+     },
+     {
+      "title": "Foreign Qualification Service (Harbor Compliance)",
+      "where": "https://www.harborcompliance.com/information/certificate-of-authority"
+     },
+     {
+      "title": "Middesk in OnPay's app directory (OnPay)",
+      "where": "https://onpay.com/app-directory/category/state-tax-registration/middesk/"
+     },
+     {
+      "title": "Tax registrations made easy with Middesk and Asure (Asure Software (Middesk partner sheet))",
+      "where": "https://offers.asuresoftware.com/hubfs/Marketplace/Middesk/Middesk%20-%20Marketing%20(Asure).pdf"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

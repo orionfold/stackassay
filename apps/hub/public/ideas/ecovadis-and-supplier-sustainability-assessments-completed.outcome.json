@@ -1,0 +1,84 @@
+{
+ "outcome": "A supplier gets the questionnaire answered, the missing policies written and evidence uploaded, checked by the scorecard and medal the rating platform returns.",
+ "unit": "assessment",
+ "check": "the scorecard and medal the rating platform returns",
+ "from": {
+  "id": "ecovadis-and-supplier-sustainability-assessments-completed",
+  "name": "EcoVadis and supplier sustainability assessments completed"
+ },
+ "card": {
+  "rank": 10,
+  "buyer": "Owners and quality managers at small manufacturers and logistics firms selling to large corporates",
+  "why": "The large customer sets a date and a minimum score to stay an approved supplier",
+  "risk": "the score depends on what the client truly does, which a writer cannot change",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   },
+   {
+    "id": "consulting-strategy",
+    "name": "Consulting",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "shell",
+   "who": "A supplier quality manager",
+   "said": "I answer supplier sustainability questionnaires. The customer sets a score and a date, and the evidence is in ten places."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$2,000-6,000 per assessment",
+    "usd": {
+     "low": 2000,
+     "high": 6000
+    },
+    "per": "assessment"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "EcoVadis support (Bioregional)",
+      "where": "https://www.bioregional.com/projects-and-services/sustainability-consultancy/ecovadis"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

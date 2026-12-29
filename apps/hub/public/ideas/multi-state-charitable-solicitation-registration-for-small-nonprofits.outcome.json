@@ -1,0 +1,72 @@
+{
+ "outcome": "Registrations and renewals filed in every state where the nonprofit asks for donations, with each state's confirmation.",
+ "from": {
+  "id": "multi-state-charitable-solicitation-registration-for-small-nonprofits",
+  "name": "Multi-state charitable solicitation registration for small nonprofits"
+ },
+ "card": {
+  "rank": 2,
+  "buyer": "Nonprofits raising money online with budgets under $5M",
+  "why": "State attorneys general fine unregistered fundraising and donation platforms ask for proof",
+  "risk": "established filing firms and thin budgets",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer",
+   "said": "I register nonprofits to fundraise, state by state. Every state asks for something different, and the fine comes when you miss one."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-300 per state per year"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Comparison of Charitable Solicitation Compliance Companies (as of August 2, 2022) (Pro Bono Partnership of Atlanta)",
+      "where": "https://pbpatl.org/wp-content/uploads/2022/08/Comparison-of-Charitable-Solicitation-Compliance-Companies-Aug-2022.pdf"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

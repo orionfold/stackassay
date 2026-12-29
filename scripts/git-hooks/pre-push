@@ -1,0 +1,10 @@
+#!/bin/sh
+# A push to main deploys the site, and the deploy no longer waits for the browser audit (scripts/preflight.mjs).
+# So main takes only a tree that passed the whole chain here. Other branches push freely.
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = "refs/heads/main" ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+  node "$(git rev-parse --show-toplevel)/scripts/preflight.mjs" check "$local_sha" || exit 1
+done
+exit 0

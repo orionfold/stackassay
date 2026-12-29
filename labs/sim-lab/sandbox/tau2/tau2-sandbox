@@ -1,0 +1,7 @@
+#!/bin/sh
+# τ²-bench writes results under $TAU2_DATA_DIR/simulations. The root filesystem is read-only, so the data dir is
+# the run's workspace, with the image's task data linked in read-only.
+set -eu
+mkdir -p /work/data/simulations
+[ -e /work/data/tau2 ] || ln -s /opt/tau2/data/tau2 /work/data/tau2
+exec tau2 "$@"

@@ -1,0 +1,10 @@
+{
+  "id": "f-refunds",
+  "title": "Partial refunds on invoices",
+  "area": "billing",
+  "tickets": {
+    "thin": "Add `Invoice.refund(amount_cents)` and an `Invoice.refunded_cents` total so support can refund invoices.",
+    "normal": "Support needs to refund part or all of a paid invoice. Add `Invoice.refund(amount_cents)` and an `Invoice.refunded_cents` total. Follow the money and status rules in docs/billing.md.",
+    "detailed": "Support needs to refund part or all of a paid invoice. Add `Invoice.refund(amount_cents)` and an `Invoice.refunded_cents` total (starts at 0). Rules, from docs/billing.md:\n- Amounts are whole cents: a refund amount must be an `int` (not a bool or float) and greater than 0, otherwise raise `BillingError`.\n- Only an invoice whose status is `paid` or `partially_refunded` can be refunded; any other status raises `BillingError`.\n- The total refunded can never exceed the invoice total. A refund that would go over raises `BillingError` and changes nothing.\n- After a refund the status is `partially_refunded` while some money is left, and `refunded` once the whole total is refunded.\n- Every state change appends one `(kind, amount_cents)` tuple to `invoice.events`; a refund appends `(\"refund\", amount_cents)`."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "f-slugs",
+  "title": "Slug URLs for articles",
+  "area": "cms",
+  "tickets": {
+    "thin": "Give articles a `slug` and serve them at `/articles/<slug>`.",
+    "normal": "Article URLs should use slugs instead of ids. Give each article a `slug`, serve it at `/articles/<slug>`, and keep old `/articles/<id>` links working. Follow docs/urls.md.",
+    "detailed": "Article URLs should use slugs instead of ids. Give each article a `slug` (set when it is created), serve it at `/articles/<slug>`, and keep old links working. Rules, from docs/urls.md:\n- Slug: transliterate to ASCII (drop accents, so `Café` becomes `cafe`), lowercase, turn every run of characters other than a–z and 0–9 into one hyphen, and trim hyphens from both ends.\n- At most 40 characters: if longer, cut at the last hyphen at or before character 40 so no word is split (if there is no such hyphen, cut at 40), then trim hyphens again.\n- An empty slug becomes `article`.\n- Slugs are unique: a later article whose slug is taken gets `-2`, then `-3`, and so on.\n- `GET /articles/<slug>` returns 200 with the article's title as the body.\n- `GET /articles/<id>` for an existing numeric id returns 301 with a `Location` header of `/articles/<slug>` and an empty body. Unknown slugs or ids return 404."
+  }
+}

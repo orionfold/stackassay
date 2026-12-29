@@ -1,0 +1,88 @@
+{
+ "outcome": "A business's text-message brand and campaign are registered with compliant opt-in pages and samples, checked by carrier approval.",
+ "unit": "business",
+ "check": "carrier approval",
+ "from": {
+  "id": "10dlc-brand-and-campaign-registration-approved-first-time",
+  "name": "10DLC brand and campaign registration approved first time"
+ },
+ "card": {
+  "rank": 55,
+  "buyer": "Small businesses and SaaS companies that send text messages",
+  "why": "Carriers block unregistered traffic and reject vague campaigns",
+  "risk": "a one-time job that messaging platforms try to automate",
+  "fields": [
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "customer-support",
+    "name": "Customer support",
+    "face": "atlas"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Strong",
+    "level": 4
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "sprout",
+   "who": "A marketing operations lead",
+   "said": "I register text message campaigns with the carriers. One vague sample and the whole campaign is rejected."
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$50-99 per business",
+    "usd": {
+     "low": 50,
+     "high": 99
+    },
+    "per": "business"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "A2P 10DLC Registration Service: Done for You, $50 Flat (A2P Ready)",
+      "where": "https://a2pready.com/"
+     },
+     {
+      "title": "A2P Approved, Fast 10DLC Registration Service (A2P Approved)",
+      "where": "https://a2papproval.com/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

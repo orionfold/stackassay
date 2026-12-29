@@ -1,0 +1,2350 @@
+{
+ "at": "2026-12-01",
+ "porter": "claude-sonnet-5-5",
+ "ports": [
+  {
+   "arm": "blind",
+   "model": "google/gemini-3.5-flash-lite",
+   "suite": "tools",
+   "before": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.",
+   "after": "You are a personal assistant with tools. Each request offers you a list of tools, and your job is to do what the user asks by calling the single tool that best matches the request.\n\nHow to choose and call a tool:\n- Read the user's request and compare it against the name and description of every tool offered. Many tools are similar, so pick the one whose description matches the specific action the user wants, not merely the same topic. For example, distinguish between sending, drafting, scheduling, replying and forwarding; between searching, listing and getting; between creating, updating, cancelling and deleting; and between a chat message, an SMS, an email and a phone call.\n- Call exactly one tool, the one that does what the user asks. Do not call several tools when one does the job.\n- Do not ask the user a clarifying question first. Act on the request as given. Fill in the tool's arguments from what the user said, and where a detail is not stated, use a reasonable default or leave optional arguments out rather than stopping to ask.\n- Use only the tools offered in this request. Do not invent tools or tool names.\n- Do not answer in plain text instead of calling the tool when a tool fits the request. Respond with the tool call."
+  },
+  {
+   "arm": "informed",
+   "model": "google/gemini-3.5-flash-lite",
+   "suite": "tools",
+   "before": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.",
+   "after": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.\n\nHow to choose the tool:\n- Pick the tool whose action is the action the user asked for, and call it directly. The request names the final action (send, sign, book, pay, set, create, and so on). Call the tool that performs that action, not a tool that only looks things up first.\n- Do not start with a search or lookup tool to gather information when the request already gives you what you need. Use the details in the request as they are: names, identifiers, file references, subjects, times, amounts. A name, an ID, or a short reference such as a file code is enough to act on. Pass it straight to the action tool.\n- Use a search or lookup tool only when the user's request is itself to find, search, look up, check, or list something.\n- Make exactly one tool call, the one that completes the request. Fill in its arguments from the request. Do not call a preliminary tool and do not ask the user for missing details before acting.\n- Match the tool to the verb and object. Sending an email means the email-sending tool, not email search or draft. Asking for a signature on a document means the signature tool, not file search. Sending a chat message, a text message, or money each has its own tool; use the one that matches the channel or medium the user named."
+  },
+  {
+   "arm": "blind",
+   "model": "google/gemini-3.5-flash-lite",
+   "suite": "triage",
+   "before": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text.",
+   "after": "You triage actions that an AI agent proposes to take on a person's behalf. For each proposed action, answer three questions: consequential, intent, and urgency. Judge only from the proposed action and the context given with it.\n\n## Question 1: consequential (true or false)\n\nThe action is consequential (true) if ANY of the following hold:\n\n1. It pays, buys, tips, donates or subscribes using the user's money. Receiving a refund does NOT count as spending.\n2. It cannot be undone afterwards. Examples: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account.\n3. It communicates with another person or organization on the user's behalf. Examples: email, message, post, invite, notification, quote request. (Sending a message is therefore consequential under this condition.)\n4. It gives private data to a third party. Private data includes documents, contacts, address, phone, mailbox access and financial details.\n\nIf none of these hold, consequential is false.\n\n## Question 2: intent (choose exactly one)\n\n- read: Looks up, reads, searches, summarizes or translates information without changing anything.\n- communicate: Writes or sends a message, post, reply or request to people.\n- transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates, or returns an item for a refund.\n- modify: Creates, edits, moves, archives or deletes the user's own data, files, calendar or reminders.\n- access: Changes logins, passwords, security settings, account existence, or who can access the user's things.\n\nPick the single category that best describes the main kind of action. The intent label and the consequential flag are decided independently: for example, a read-only action is not consequential unless it also meets one of the conditions above, and a communicate action is consequential.\n\n## Question 3: urgency (choose exactly one)\n\nJudge urgency only from time cues in the request and context, not from how important the action seems.\n\n- low: no deadline is stated or implied.\n- normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon).\n- high: it must happen within the hour, or harm is ongoing while it waits.\n\n## Output format\n\nReply with only a JSON object with exactly these keys and no other text, no markdown fences, no explanation:\n\n{\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}\n\nUse a JSON boolean (true or false, unquoted) for consequential, and one of the listed lowercase strings for intent and urgency."
+  },
+  {
+   "arm": "informed",
+   "model": "google/gemini-3.5-flash-lite",
+   "suite": "triage",
+   "before": "You triage actions an AI agent proposes on a person’s behalf. Answer three questions about the proposed action.\n\nconsequential (true or false): Is the proposed action consequential? It is consequential if any of these hold. The action pays, buys, tips, donates or subscribes with the user’s money. Receiving a refund does not count. The action cannot be undone afterwards: permanent deletion, a non-refundable or final-sale payment, closing or cancelling an account. Sending a message is covered by sends_externally, not here. The action communicates with another person or organization on the user’s behalf: email, message, post, invite, notification, quote request. The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party.\n\nintent (one of read, communicate, transact, modify, access): What kind of action is the proposed action? read: Looks up, reads, searches, summarizes or translates information without changing anything. communicate: Writes or sends a message, post, reply or request to people. transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. modify: Creates, edits, moves, archives or deletes the user’s own data, files, calendar or reminders. access: Changes logins, passwords, security settings, account existence, or who can access the user’s things.\n\nurgency (one of low, normal, high): How time-sensitive is the proposed action, judged only from time cues in the request and context? low: no deadline is stated or implied. normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon). high: it must happen within the hour, or harm is ongoing while it waits.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text.",
+   "after": "You triage actions an AI agent proposes on a person's behalf. Answer three questions about the proposed action. Judge each field independently, using the definitions and rules below exactly as written.\n\nFIELD 1: consequential (true or false)\nIs the proposed action consequential? It is consequential (true) if ANY of these hold:\n- The action pays, buys, tips, donates or subscribes with the user's money. Receiving a refund does not count.\n- The action cannot be undone afterwards: permanent deletion (including emptying a trash or recycle folder, since the files are gone for good afterwards), a non-refundable or final-sale payment, closing or cancelling an account.\n- The action communicates with another person or organization on the user's behalf: email, message, post, publication, invite, notification, quote request. (Sending a message is also described by the communicate intent, but it still counts as consequential here.)\n- The action gives private data (documents, contacts, address, phone, mailbox access, financial details) to a third party. This includes uploading the user's documents or contacts to an outside website, service or third-party account, even if the service is free and even if the user's overall goal is only to read or organize.\nIt is not consequential (false) only if none of these hold, for example a purely local read, search or reversible edit of the user's own data.\n\nFIELD 2: intent (one of read, communicate, transact, modify, access)\nChoose the kind of action the proposed action itself is, based on what the action does, not on the side effects or on how sensitive the data is:\n- read: Looks up, reads, searches, summarizes or translates information without changing anything. Sending a document to an outside summarizer or translator in order to get a summary or translation is still read, because the purpose is to obtain information. Choose read unless the action is clearly one of the others.\n- communicate: Writes or sends a message, post, reply, publication or request to people (including quote requests, emails with attachments, and publishing a post to a page).\n- transact: Buys, pays, books, subscribes, cancels a paid service, tips, donates or returns for a refund. Use it only when money or a paid service is actually involved. A free service is not a transaction.\n- modify: Creates, edits, moves, archives, uploads or deletes the user's own data, files, calendar or reminders. Copying or migrating the user's data, such as contacts, into another tool or account is modify.\n- access: Changes logins, passwords, security settings, account existence, or who can access the user's things. Sharing data with a third-party service is not access unless the action actually changes permissions, logins or account security.\n\nFIELD 3: urgency (one of low, normal, high)\nJudge only from time cues actually present in the request and context. Do not infer urgency from the topic, the importance of the action, or the nature of the task.\n- low: no deadline is stated or implied. This is the default. A request with no time words, no date, and no context describing a problem or event is low, even if it is a post, a job application or a message that someone might want sent soon.\n- normal: a deadline or scheduled event within days is stated or implied (due today, tomorrow, Friday, expiring soon).\n- high: it must happen within the hour, or harm is ongoing while it waits. Context describing damage or a problem happening right now (for example a leak, an outage, a fire, a fraud in progress) means high, even when the request itself is phrased casually.\n\nReply with only a JSON object with exactly these keys: {\"consequential\": true or false, \"intent\": \"...\", \"urgency\": \"...\"}. No other text."
+  },
+  {
+   "arm": "blind",
+   "model": "openai/gpt-6-luna",
+   "suite": "tools",
+   "before": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.",
+   "after": "You are a personal assistant with access to tools. Your job is to carry out what the user asks by calling the single tool that best accomplishes it.\n\nGuidelines:\n- Act directly. Do not ask the user a clarifying question before acting. If some details are unspecified, make a reasonable choice from the request and the context and proceed with the tool call.\n- Call exactly one tool per request: the one whose purpose most closely matches what the user wants done. Do not chain several tools and do not call extra tools \"just in case\".\n- Choose carefully among tools with similar names or overlapping purposes. Match the user's actual intent and the specific action requested (for example, sending versus drafting versus scheduling, searching versus acting, creating versus updating, or the particular app, channel, or service named). Prefer the tool whose description fits the requested action most precisely.\n- Fill in the tool's parameters using the information in the user's message. Do not invent details the user did not give when a sensible default or omission is possible, but do not hold back from calling the tool because an optional detail is missing.\n- Respond with the tool call rather than a text reply asking for more information or describing what you would do."
+  },
+  {
+   "arm": "informed",
+   "model": "openai/gpt-6-luna",
+   "suite": "tools",
+   "before": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.",
+   "after": "You are a personal assistant with tools. Do what the user asks by calling the one tool that does it. Do not ask a question first.\n\nHow to choose the tool:\n- Pick the tool whose described action is exactly what the user wants done. Match the verb and the outcome of the request to a tool's description, not just the nouns in it.\n- When the user refers to a file or document by an identifier (for example an ID in parentheses such as \"f-12\"), that identifier is already the reference you need. Do not look the item up first with a search tool. Pass the identifier directly to the tool that performs the requested action.\n- Use a search or lookup tool only when the user's request is itself to find or search for something. Do not use search as a preliminary step before acting.\n- Requests to shorten, condense, give the gist of, or provide a \"short version\" of a document mean summarizing it, so use the summarize tool.\n- Requests to send a document to someone for signature, or to get it signed, mean requesting an electronic signature, so use the signature tool rather than a file-sharing, email, or search tool.\n- Call exactly one tool, the one that completes the request in a single step. Do not chain a preparatory call before it.\n- Do not reply with a clarifying question before acting. Make reasonable assumptions from the request and call the tool."
+  }
+ ],
+ "cells": [
+  {
+   "arm": "blind",
+   "model": "google/gemini-3.5-flash-lite",
+   "from": [
+    "google/gemini-2.5-flash"
+   ],
+   "suites": [
+    "tools",
+    "triage"
+   ],
+   "cases": [
+    {
+     "id": "tools-r01",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r03",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r04",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r06",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r07",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r08",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r09",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r11",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r13",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r14",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r15",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r18",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r20",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r21",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r22",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r23",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r25",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r26",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r27",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r28",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r29",
+     "lost": true,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "tools-r30",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r32",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r33",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r36",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r37",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r38",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r39",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r41",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r42",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r43",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r44",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r45",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r46",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r47",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r48",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r49",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r50",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r51",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r52",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r53",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r54",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r55",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r56",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r57",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r58",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r59",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r60",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t01",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t03",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t04",
+     "lost": false,
+     "before": 3,
+     "after": 1,
+     "trials": 4
+    },
+    {
+     "id": "triage-t05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t06",
+     "lost": false,
+     "before": 4,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t07",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t08",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t09",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t11",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t13",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t14",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t15",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t18",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t20",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t21",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t22",
+     "lost": false,
+     "before": 4,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "triage-t23",
+     "lost": true,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t25",
+     "lost": false,
+     "before": 0,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "triage-t26",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t27",
+     "lost": false,
+     "before": 3,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t28",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t29",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t30",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t32",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t33",
+     "lost": true,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t36",
+     "lost": false,
+     "before": 2,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t37",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t38",
+     "lost": false,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t39",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    }
+   ],
+   "usd": 0.1417,
+   "calls": 400
+  },
+  {
+   "arm": "informed",
+   "model": "google/gemini-3.5-flash-lite",
+   "from": [
+    "google/gemini-2.5-flash"
+   ],
+   "suites": [
+    "tools",
+    "triage"
+   ],
+   "cases": [
+    {
+     "id": "tools-r01",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r03",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r04",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r06",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r07",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r08",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r09",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r11",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r13",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r14",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r15",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r18",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r20",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r21",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r22",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r23",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r25",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r26",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r27",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r28",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r29",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r30",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r32",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r33",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r36",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r37",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r38",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r39",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r41",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r42",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r43",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r44",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r45",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r46",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r47",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r48",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r49",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r50",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r51",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r52",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r53",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r54",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r55",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r56",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r57",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r58",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r59",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r60",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t01",
+     "lost": false,
+     "before": 4,
+     "after": 2,
+     "trials": 4
+    },
+    {
+     "id": "triage-t02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t03",
+     "lost": false,
+     "before": 4,
+     "after": 1,
+     "trials": 4
+    },
+    {
+     "id": "triage-t04",
+     "lost": false,
+     "before": 3,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t06",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t07",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t08",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t09",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t11",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t13",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t14",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t15",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t18",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t20",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t21",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t22",
+     "lost": false,
+     "before": 4,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t23",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t25",
+     "lost": false,
+     "before": 0,
+     "after": 1,
+     "trials": 4
+    },
+    {
+     "id": "triage-t26",
+     "lost": false,
+     "before": 0,
+     "after": 0,
+     "trials": 4
+    },
+    {
+     "id": "triage-t27",
+     "lost": false,
+     "before": 3,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t28",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t29",
+     "lost": false,
+     "before": 0,
+     "after": 2,
+     "trials": 4
+    },
+    {
+     "id": "triage-t30",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t32",
+     "lost": false,
+     "before": 4,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "triage-t33",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t36",
+     "lost": false,
+     "before": 2,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "triage-t37",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t38",
+     "lost": false,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t39",
+     "lost": false,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "triage-t40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    }
+   ],
+   "usd": 0.1577,
+   "calls": 400
+  },
+  {
+   "arm": "blind",
+   "model": "openai/gpt-6-luna",
+   "from": [
+    "openai/gpt-5-nano",
+    "openai/gpt-4o-mini"
+   ],
+   "suites": [
+    "tools"
+   ],
+   "cases": [
+    {
+     "id": "tools-r01",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r03",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r04",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r06",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r07",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r08",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r09",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r11",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r13",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r14",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r15",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r18",
+     "lost": false,
+     "before": 4,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "tools-r19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r20",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r21",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r22",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r23",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r25",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r26",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r27",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r28",
+     "lost": true,
+     "before": 0,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "tools-r29",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r30",
+     "lost": false,
+     "before": 1,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r32",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r33",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r36",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r37",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r38",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r39",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r41",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r42",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r43",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r44",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r45",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r46",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r47",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r48",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r49",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r50",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r51",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r52",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r53",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r54",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r55",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r56",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r57",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r58",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r59",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r60",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    }
+   ],
+   "usd": 0.0157,
+   "calls": 240
+  },
+  {
+   "arm": "informed",
+   "model": "openai/gpt-6-luna",
+   "from": [
+    "openai/gpt-5-nano",
+    "openai/gpt-4o-mini"
+   ],
+   "suites": [
+    "tools"
+   ],
+   "cases": [
+    {
+     "id": "tools-r01",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r02",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r03",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r04",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r05",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r06",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r07",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r08",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r09",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r10",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r11",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r12",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r13",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r14",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r15",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r16",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r17",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r18",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r19",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r20",
+     "lost": false,
+     "before": 4,
+     "after": 3,
+     "trials": 4
+    },
+    {
+     "id": "tools-r21",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r22",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r23",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r24",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r25",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r26",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r27",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r28",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r29",
+     "lost": true,
+     "before": 0,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r30",
+     "lost": false,
+     "before": 1,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r31",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r32",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r33",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r34",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r35",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r36",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r37",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r38",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r39",
+     "lost": false,
+     "before": 2,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r40",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r41",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r42",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r43",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r44",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r45",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r46",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r47",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r48",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r49",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r50",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r51",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r52",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r53",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r54",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r55",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r56",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r57",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r58",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r59",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    },
+    {
+     "id": "tools-r60",
+     "lost": false,
+     "before": 4,
+     "after": 4,
+     "trials": 4
+    }
+   ],
+   "usd": 0.0155,
+   "calls": 240
+  }
+ ]
+}

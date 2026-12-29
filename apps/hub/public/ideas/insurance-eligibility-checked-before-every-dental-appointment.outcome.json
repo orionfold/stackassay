@@ -1,0 +1,81 @@
+{
+ "outcome": "A benefits breakdown per patient in the practice system two days before the visit, matching the payer portal.",
+ "unit": "verification",
+ "from": {
+  "id": "insurance-eligibility-checked-before-every-dental-appointment",
+  "name": "Insurance eligibility checked before every dental appointment"
+ },
+ "card": {
+  "rank": 38,
+  "buyer": "Independent dental practices with one to three dentists",
+  "why": "Claims denied and patients surprised by bills when coverage was not checked",
+  "risk": "payer portals block automation and patient data rules apply. Guardian, Aetna and UnitedHealthcare bar automated access to their sites without written permission, and other payers could set the same rule",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "insurance",
+    "name": "Insurance",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "clause",
+   "who": "A home health administrator"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$2-4 per verification",
+    "usd": {
+     "low": 2,
+     "high": 4
+    },
+    "per": "verification"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Guide to Insurance Verification Charges (Adit)",
+      "where": "https://help.adit.com/portal/en/kb/articles/guide-to-insurance-verification-charges"
+     },
+     {
+      "title": "Best Outsourced Dental Insurance Verification Services (2026) (review.dental)",
+      "where": "https://review.dental/best-dental-insurance-verification-services"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

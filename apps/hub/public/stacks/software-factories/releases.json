@@ -1,0 +1,26 @@
+{
+ "id": "software-factories",
+ "name": "Software factories Stack",
+ "package": "@stackassay/stack-software-factories",
+ "upgrade": "npm i @stackassay/stack-software-factories@latest",
+ "url": "https://stackassay.com/stacks/software-factories/",
+ "why": "Put AI agents on your tickets without merging wrong code",
+ "what": "Turns a labelled GitHub issue into a pull request written by one sandboxed coding agent, checked by a merge gate that never merges on green alone.",
+ "releases": [
+  {
+   "version": "0.7.0",
+   "date": "2026-12-28",
+   "notes": [
+    "No defaults changed. An assay runs the same pipeline, tasks and checks as 0.6.1.",
+    "The software factories Stack is open source under the Apache License 2.0. Install it with `npm i -D @stackassay/stack-software-factories` from the public npm registry: no key, no licence file and no `.npmrc` lines. If your `.npmrc` still has the two `@stackassay` registry lines, remove them, or npm will look in the old place.",
+    "The licence check is gone. `factory licence` is removed, no command prints a licence line, `factory doctor` has no licence row, and run records no longer carry `licensed`. Records written before this release still read. `STACKASSAY_KEY`, `STACKASSAY_LICENCE` and `.stackassay/licence.json` are no longer read, so you can delete them.",
+    "`factory doctor` asks the public npm registry for the newest version, and no other host. It sends the package name and nothing else.",
+    "The workflow `factory init` writes installs the Stack from npm and needs only your model key. In a workflow written by an earlier `init`, remove the `STACKASSAY_KEY` and `STACKASSAY_LICENCE` lines.",
+    "The GitHub Action no longer takes a `licence` input, and a pull request body no longer ends with a licence line.",
+    "Quality, time and cost, under every report and beside the verdict, never part of it. `factory assay` and `factory report` print tickets done right on every run, the time of a ticket at the median and for the slowest tenth, and the cost of a ticket done right. `--json` carries the same as `triangle`.",
+    "Your bar, from `.stackassay/outcome.json`. When the repo has the outcome file every Stack reads, the result is read against what a person achieves today, and each corner says meets, misses or not settled. With no file the report says so. The verdict is the same either way, and nothing is run again.",
+    "`factory assay --dry-run` states the runs the plan holds and the most they could spend, and starts nothing. It needs no Docker and no key. The estimate is what a run cost in this repo's records on file. With none on file there is nothing to estimate from, so the most is the spend stop itself."
+   ]
+  }
+ ]
+}

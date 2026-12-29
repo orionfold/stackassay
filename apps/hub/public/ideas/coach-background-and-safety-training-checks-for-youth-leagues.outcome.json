@@ -1,0 +1,83 @@
+{
+ "outcome": "Every coach and volunteer cleared for background check, abuse-prevention training and concussion course before the season, with a roster showing who is not.",
+ "from": {
+  "id": "coach-background-and-safety-training-checks-for-youth-leagues",
+  "name": "Coach background and safety training checks for youth leagues"
+ },
+ "card": {
+  "rank": 53,
+  "buyer": "Volunteer-run youth sports leagues and clubs",
+  "why": "The national governing body and the league's insurer require it before play",
+  "risk": "registration platforms add compliance tracking",
+  "fields": [
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "hr-recruiting",
+    "name": "HR and recruiting",
+    "face": "sprout"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$1-3 per registered player per season"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Youth Sports Safety Programs: pricing (SportsEngine)",
+      "where": "https://www.sportsengine.com/capabilities/background-checks/pricing"
+     },
+     {
+      "title": "Background checks (USA Football)",
+      "where": "https://www.usafootball.com/resources-tools/commissioner/background-checks"
+     },
+     {
+      "title": "Safe Soccer Clearance Program (U.S. Soccer)",
+      "where": "https://www.ussoccer.com/soccer-forward/resource-hub/safe-soccer-clearance-program"
+     },
+     {
+      "title": "Youth Sports Background Checks Software (Jersey Watch)",
+      "where": "https://www.jerseywatch.com/features/youth-sports-background-checks"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

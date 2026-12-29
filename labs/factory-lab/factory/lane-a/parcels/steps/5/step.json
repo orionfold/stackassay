@@ -1,0 +1,4 @@
+{
+ "step": 5,
+ "ticket": "Add `label_rows(parcels)` to `parcels` for the carrier export: one row per parcel, `[id, destination, created_at, billable_weight]`."
+}

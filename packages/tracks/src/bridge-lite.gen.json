@@ -1,0 +1,3302 @@
+{
+ "asOf": "2026-12-06",
+ "claims": [
+  {
+   "id": "needed",
+   "name": "Needed",
+   "says": "Real work needs this capability."
+  },
+  {
+   "id": "level",
+   "name": "Level",
+   "says": "A model by itself does it this well."
+  },
+  {
+   "id": "limit",
+   "name": "Limit",
+   "says": "This is where it stops."
+  },
+  {
+   "id": "answer",
+   "name": "Answer",
+   "says": "A system technology answers the limit or extends the capability."
+  },
+  {
+   "id": "lift",
+   "name": "Lift",
+   "says": "The technology changes the result by a measured amount."
+  }
+ ],
+ "standings": [
+  {
+   "id": "empty",
+   "word": "No source yet",
+   "step": 0
+  },
+  {
+   "id": "placed",
+   "word": "Placed by us",
+   "step": 1
+  },
+  {
+   "id": "one",
+   "word": "One publisher",
+   "step": 2
+  },
+  {
+   "id": "two",
+   "word": "Two or more publishers",
+   "step": 3
+  }
+ ],
+ "totals": {
+  "rows": 12,
+  "completion": 75,
+  "quality": 38,
+  "cites": 128,
+  "sources": 8,
+  "briefs": 66,
+  "matched": 63
+ },
+ "rows": [
+  {
+   "id": "language",
+   "name": "Text and language",
+   "means": "Understanding and writing text across languages.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "placed",
+     "step": 1,
+     "cites": 3
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "speech",
+   "name": "Speech",
+   "means": "Hearing and speaking.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    }
+   ]
+  },
+  {
+   "id": "vision",
+   "name": "Vision",
+   "means": "Reading images and scenes.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 5
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 4
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 3
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    }
+   ]
+  },
+  {
+   "id": "reasoning",
+   "name": "Reasoning and problem solving",
+   "means": "Working a problem through to an answer.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 11
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 3
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    }
+   ]
+  },
+  {
+   "id": "knowledge-memory",
+   "name": "Knowledge, learning and memory",
+   "means": "What the model holds from training and can generalise from, and whether it learns from what it meets.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 3
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 4
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 4
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    }
+   ]
+  },
+  {
+   "id": "instruction-following",
+   "name": "Instruction following",
+   "means": "Doing what the instructions say, and only that.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    }
+   ]
+  },
+  {
+   "id": "metacognition",
+   "name": "Knowing what it does not know",
+   "means": "Monitoring its own understanding and judging its own answers.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 4
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 5
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": "Social interaction",
+   "means": "Reading people and responding to them.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "placed",
+     "step": 1,
+     "cites": 2
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "creativity",
+   "name": "Creativity",
+   "means": "Making something valuable that is not in the training data.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "placed",
+     "step": 1,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "manipulation",
+   "name": "Manipulation",
+   "means": "Handling physical objects.",
+   "physical": true,
+   "cells": [
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "robotic",
+   "name": "Robotic intelligence",
+   "means": "Acting in the physical world.",
+   "physical": true,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  },
+  {
+   "id": "reliability",
+   "name": "Reliability",
+   "means": "Consistent correct behaviour over time.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 5
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 3
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 10
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 2
+    }
+   ]
+  },
+  {
+   "id": "autonomy",
+   "name": "Working unattended",
+   "means": "How far it gets through a multi-step task before a person has to step in.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 9
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 4
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 3
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 6
+    },
+    {
+     "standing": "two",
+     "step": 3,
+     "cites": 2
+    }
+   ]
+  },
+  {
+   "id": "context",
+   "name": "Holding context",
+   "means": "Keeping what matters in view inside one run and ranking it well as the run grows.",
+   "physical": false,
+   "cells": [
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    },
+    {
+     "standing": "one",
+     "step": 2,
+     "cites": 1
+    },
+    {
+     "standing": "placed",
+     "step": 1,
+     "cites": 1
+    },
+    {
+     "standing": "empty",
+     "step": 0,
+     "cites": 0
+    }
+   ]
+  }
+ ],
+ "parts": {
+  "context-memory": {
+   "publish": [
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    }
+   ],
+   "ship": []
+  },
+  "context-engineering": {
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    }
+   ],
+   "ship": []
+  },
+  "routing": {
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    }
+   ],
+   "ship": []
+  },
+  "fast-small-models": {
+   "publish": [
+    {
+     "name": "System One models",
+     "type": "track",
+     "path": "/tracks/system-one-models/"
+    },
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    },
+    {
+     "name": "AI agents that prepare tax returns (Signal read)",
+     "type": "signal",
+     "path": "/signal/agentic-tax-preparation/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": []
+  },
+  "worker-agent": {
+   "publish": [
+    {
+     "name": "Agent harnesses",
+     "type": "track",
+     "path": "/tracks/agent-harnesses/"
+    },
+    {
+     "name": "Agent harnesses, Track to Stack",
+     "type": "story",
+     "path": "/stories/harness-bench-to-stack/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    }
+   ]
+  },
+  "long-running-agent": {
+   "publish": [
+    {
+     "name": "Agents and bots",
+     "type": "track",
+     "path": "/tracks/agents-and-bots/"
+    },
+    {
+     "name": "AI agents that prepare tax returns (Signal read)",
+     "type": "signal",
+     "path": "/signal/agentic-tax-preparation/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    }
+   ],
+   "ship": []
+  },
+  "evals": {
+   "publish": [
+    {
+     "name": "Assay Platform, Lab to Platform",
+     "type": "story",
+     "path": "/stories/lab-to-platform/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Software factories Stack",
+     "type": "stack",
+     "path": "/stacks/software-factories/"
+    },
+    {
+     "name": "Agent harnesses Stack",
+     "type": "stack",
+     "path": "/stacks/agent-harnesses/"
+    },
+    {
+     "name": "Agent simulation Stack",
+     "type": "stack",
+     "path": "/stacks/agent-simulation/"
+    },
+    {
+     "name": "Model migration Stack",
+     "type": "stack",
+     "path": "/stacks/model-migration/"
+    },
+    {
+     "name": "Agent simulation station",
+     "type": "station",
+     "path": "/stacks/agent-simulation/station/"
+    },
+    {
+     "name": "Model migration station",
+     "type": "station",
+     "path": "/stacks/model-migration/station/"
+    },
+    {
+     "name": "Platform suites",
+     "type": "platform",
+     "path": "/platform/"
+    }
+   ]
+  },
+  "human-review": {
+   "publish": [
+    {
+     "name": "Assay Platform, Lab to Platform",
+     "type": "story",
+     "path": "/stories/lab-to-platform/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Platform, Decisions",
+     "type": "platform",
+     "path": "/platform/"
+    }
+   ]
+  },
+  "model-choice": {
+   "publish": [
+    {
+     "name": "Model migration",
+     "type": "track",
+     "path": "/tracks/model-migration/"
+    },
+    {
+     "name": "Model migration, Track to Stack",
+     "type": "story",
+     "path": "/stories/model-migration-to-stack/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Model migration Stack",
+     "type": "stack",
+     "path": "/stacks/model-migration/"
+    },
+    {
+     "name": "Model migration station",
+     "type": "station",
+     "path": "/stacks/model-migration/station/"
+    }
+   ]
+  },
+  "software-factory": {
+   "publish": [
+    {
+     "name": "Software factories",
+     "type": "track",
+     "path": "/tracks/software-factories/"
+    },
+    {
+     "name": "Software factories, Track to Stack",
+     "type": "story",
+     "path": "/stories/factory-lab-to-stack/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Software factories Stack",
+     "type": "stack",
+     "path": "/stacks/software-factories/"
+    }
+   ]
+  },
+  "conversation-sim": {
+   "publish": [
+    {
+     "name": "Agent simulation",
+     "type": "track",
+     "path": "/tracks/agent-simulation/"
+    },
+    {
+     "name": "Agent simulation, Track to Stack",
+     "type": "story",
+     "path": "/stories/simulated-customers-to-stack/"
+    },
+    {
+     "name": "The Gemini 4 Neon leaderboard lead (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-leaderboard/"
+    }
+   ],
+   "ship": [
+    {
+     "name": "Agent simulation Stack",
+     "type": "stack",
+     "path": "/stacks/agent-simulation/"
+    },
+    {
+     "name": "Agent simulation station",
+     "type": "station",
+     "path": "/stacks/agent-simulation/station/"
+    }
+   ]
+  },
+  "trend-watch": {
+   "publish": [
+    {
+     "name": "Signal reads",
+     "type": "signal",
+     "path": "/signal/"
+    }
+   ],
+   "ship": []
+  },
+  "browser-use": {
+   "publish": [
+    {
+     "name": "Browser use",
+     "type": "track",
+     "path": "/tracks/browser-use/"
+    },
+    {
+     "name": "Coding agents as an attack surface (Signal read)",
+     "type": "signal",
+     "path": "/signal/coding-agent-attack-surface/"
+    }
+   ],
+   "ship": []
+  },
+  "voice": {
+   "publish": [
+    {
+     "name": "Full-duplex voice",
+     "type": "track",
+     "path": "/tracks/full-duplex-voice/"
+    }
+   ],
+   "ship": []
+  },
+  "generative-ui": {
+   "publish": [
+    {
+     "name": "Generative UI",
+     "type": "track",
+     "path": "/tracks/generative-ui/"
+    },
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    }
+   ],
+   "ship": []
+  },
+  "design-system": {
+   "publish": [
+    {
+     "name": "Design systems",
+     "type": "track",
+     "path": "/tracks/design-systems/"
+    },
+    {
+     "name": "AI agents that prepare tax returns (Signal read)",
+     "type": "signal",
+     "path": "/signal/agentic-tax-preparation/"
+    },
+    {
+     "name": "Build an AI company from first principles (Signal read)",
+     "type": "signal",
+     "path": "/signal/ai-company-first-principles/"
+    },
+    {
+     "name": "The Situational Awareness letter (Signal read)",
+     "type": "signal",
+     "path": "/signal/situational-awareness-letter/"
+    }
+   ],
+   "ship": []
+  },
+  "explorables": {
+   "publish": [
+    {
+     "name": "Explorables",
+     "type": "track",
+     "path": "/tracks/explorables/"
+    }
+   ],
+   "ship": []
+  }
+ },
+ "briefs": {
+  "surprise-billing-dispute-packets-for-out-of-network-providers": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "the arbitration offer with supporting rate evidence"
+    },
+    {
+     "row": "reliability",
+     "words": "Strict 30 and 4 business day windows"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "multi-state-charitable-solicitation-registration-for-small-nonprofits": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state"
+    },
+    {
+     "row": "reliability",
+     "words": "State attorneys general fine unregistered fundraising"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "pirated-course-takedowns-for-course-creators": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "found across file hosts, marketplaces and chat groups and removed"
+    },
+    {
+     "row": "reliability",
+     "words": "pirates repost"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "multi-state-contractor-licence-applications-and-renewals": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board has its own rule"
+    },
+    {
+     "row": "autonomy",
+     "words": "Exams and qualifier rules still need the client"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "long-running-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "state-payroll-tax-account-registration-for-remote-hires": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "state portals demand officer identity checks and mailed PINs"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory",
+     "integrations"
+    ]
+   }
+  },
+  "multi-state-medical-licence-applications-for-telehealth-clinicians": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "with verifications chased to issue"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "epub-accessibility-remediation-for-publisher-backlists": {
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "alt text"
+    },
+    {
+     "row": "instruction-following",
+     "words": "remediated to EPUB Accessibility 1.1"
+    },
+    {
+     "row": "reliability",
+     "words": "checked by an automated checker report with zero errors"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "fast-small-models",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "epub-accessibility-remediation-for-the-european-accessibility-act": {
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "alt text"
+    },
+    {
+     "row": "instruction-following",
+     "words": "fixed for structure, alt text, navigation and accessibility metadata"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "lodging-tax-filings-for-short-term-rental-hosts": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "checked by filing confirmations and zero notices"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    },
+    {
+     "row": "reasoning",
+     "words": "occupancy tax returns filed each period"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "integrations",
+     "evals",
+     "worker-agent",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "autonomy": [
+     "schedule",
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "ecovadis-and-supplier-sustainability-assessments-completed": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "the questionnaire answered, the missing policies written"
+    },
+    {
+     "row": "metacognition",
+     "words": "the score depends on what the client truly does, which a writer cannot change"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "retailer-item-setup-for-small-suppliers": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "every attribute, image spec and GTIN valid"
+    },
+    {
+     "row": "reliability",
+     "words": "valid on first submission"
+    },
+    {
+     "row": "vision",
+     "words": "image spec"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "retailer portals change fields without notice"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "worker-agent"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "home-care-licence-application-and-policy-manuals": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A state-specific policy and procedure manual"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "state-specific"
+    }
+   ],
+   "viaParts": {
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "chargeback-dispute-packets-for-subscription-and-travel-merchants": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "reason code calls for"
+    },
+    {
+     "row": "reliability",
+     "words": "A fixed response deadline per dispute"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "fast-small-models"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "continuing-education-course-approval-applications-by-board": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each board has its own form and portal"
+    },
+    {
+     "row": "instruction-following",
+     "words": "Each board has its own form and portal"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "safety-data-sheets-for-small-chemical-formulators": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "classified from the ingredients"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "the HazCom 2024 update and target-country rules"
+    },
+    {
+     "row": "reliability",
+     "words": "a wrong hazard classification carries liability"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "deduction-recovery-for-food-brands-selling-through-distributors": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Invalid UNFI, KeHE and grocery-chain deductions disputed with the proof attached"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "lobbying-disclosure-filings-for-small-lobbying-firms": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "Statutory filing dates with fines and public late lists"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "State rules vary"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "gets the permit applied for, paid and issued"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Thousands of jurisdictions with different portals"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "amazon-vendor-shortage-and-chargeback-disputes": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "disputed with the BOL, POD and ASN proof"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "course-material-accessibility-remediation-for-public-colleges": {
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "PDFs, slides and documents"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "fast-small-models",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "multi-state-charitable-solicitation-registration": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "google-business-profile-suspension-appeals-and-reinstatement": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "the evidence pack and appeal filed"
+    },
+    {
+     "row": "instruction-following",
+     "words": "tells the customer of every edit"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "student-data-privacy-agreement-desk-for-edtech-vendors": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "data privacy agreement and security questionnaire completed"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "human-review",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "human-review",
+     "evals"
+    ]
+   }
+  },
+  "app-store-deadline-updates-for-apps-whose-developer-left": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "old codebases that no longer build"
+    },
+    {
+     "row": "autonomy",
+     "words": "and resubmitted, checked by store approval"
+    }
+   ],
+   "viaParts": {
+    "metacognition": [
+     "software-factory",
+     "evals"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ]
+   }
+  },
+  "provider-credentialing-and-payer-enrolment-for-small-groups": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "checked by an effective date letter from every payer"
+    },
+    {
+     "row": "autonomy",
+     "words": "Payer portals and phone follow-ups eat the margin"
+    },
+    {
+     "row": "speech",
+     "words": "phone follow-ups"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "material-compliance-declarations-for-component-makers": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "the current substance lists"
+    },
+    {
+     "row": "instruction-following",
+     "words": "checked against the customer"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "county-specific-eviction-filing-packets-for-property-managers": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A notice, complaint, summons and service instructions"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "on the right county forms"
+    },
+    {
+     "row": "reliability",
+     "words": "a defective notice restarts the clock"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "sign-permit-packets-for-sign-companies": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "area calculations"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "for the city in question"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "google-business-profile-suspension-reinstatement": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "evidence packet and appeal filed"
+    },
+    {
+     "row": "instruction-following",
+     "words": "tells the customer of every edit"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "human-review",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "human-review",
+     "evals"
+    ]
+   }
+  },
+  "nonresident-pharmacy-licences-across-states": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board has its own form"
+    },
+    {
+     "row": "reliability",
+     "words": "with renewals kept"
+    },
+    {
+     "row": "autonomy",
+     "words": "Boards are slow and some want fingerprints and inspections"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent",
+     "human-review"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "dissertation-formatting-to-the-university-template": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "rules for margins, headings, lists and front matter"
+    },
+    {
+     "row": "reliability",
+     "words": "a rejected format delays the degree"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "creativity": [
+     "design-system"
+    ]
+   }
+  },
+  "distributor-deduction-recovery-for-emerging-food-brands": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Invalid UNFI and KeHE deductions are disputed with backup documents"
+    },
+    {
+     "row": "reliability",
+     "words": "dispute windows close in 90 days"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "long-running-agent"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "state-nursing-licence-packets-for-foreign-trained-nurses": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "Foreign schools answer slowly and each state differs"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each state board sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "long-running-agent",
+     "schedule"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "delivery-platform-error-charge-disputes-for-restaurants": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "Every disputable order adjustment on the delivery platforms prepared with its evidence"
+    },
+    {
+     "row": "instruction-following",
+     "words": "for the restaurant to file itself"
+    }
+   ],
+   "viaParts": {
+    "autonomy": [
+     "fast-small-models",
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "integrations",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "short-term-rental-permit-applications-and-renewals": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "A complete permit or registration application"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each city sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "lien-sale-and-abandoned-vehicle-notices-for-towing-companies": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "voids storage fees and the sale if a notice is late or wrong"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each state sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "security-questionnaire-completion-for-software-vendors": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "each customer security questionnaire answered"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "answered from its evidence library"
+    },
+    {
+     "row": "metacognition",
+     "words": "checked by every question answered with a cited source"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "insurance-eligibility-checked-before-every-dental-appointment": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "matching the payer portal"
+    },
+    {
+     "row": "autonomy",
+     "words": "A benefits breakdown per patient in the practice system two days before the visit"
+    }
+   ],
+   "viaParts": {
+    "speech": [
+     "voice"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule"
+    ]
+   }
+  },
+  "form-5472-and-pro-forma-1120-for-foreign-owned-llcs": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "prepared from bank activity and formation documents"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "counterfeit-and-infringement-takedowns-on-marketplaces": {
+   "byTask": [
+    {
+     "row": "autonomy",
+     "words": "Marketplaces throttle or reject bulk notices"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "autonomy": [
+     "fast-small-models",
+     "schedule",
+     "long-running-agent"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "brief-cite-checking-and-court-rule-formatting-for-small-firms": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "every citation verified against the source, quotes checked"
+    },
+    {
+     "row": "metacognition",
+     "words": "sanctions for fabricated citations"
+    },
+    {
+     "row": "reliability",
+     "words": "zero bad cites"
+    },
+    {
+     "row": "instruction-following",
+     "words": "local-rule formatting"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "creativity": [
+     "design-system"
+    ]
+   }
+  },
+  "iep-review-and-meeting-preparation-report-for-parents": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "IEP and evaluations read against state rules"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "state rules"
+    },
+    {
+     "row": "reasoning",
+     "words": "missing services, unmeasurable goals"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "marketplace-seller-reinstatement-appeals": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A plan of action"
+    },
+    {
+     "row": "social",
+     "words": "opaque reviewers"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "foreign-registration-and-annual-reports-for-remote-tiny-companies": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "Rules vary by state and by city"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "children-s-product-certificates-and-test-plans-for-importers": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "in the format CPSC eFiling accepts"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "human-review"
+    ]
+   }
+  },
+  "water-and-wastewater-operator-exam-preparation-by-state": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "explained maths drills"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "State-specific practice exams"
+    }
+   ],
+   "viaParts": {
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "explorables",
+     "generative-ui"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "visa-sponsoring-employer-job-feed-for-international-graduates": {
+   "byTask": [],
+   "viaParts": {
+    "autonomy": [
+     "fast-small-models",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "speed-to-lead-phone-and-text-responder-for-home-services": {
+   "byTask": [
+    {
+     "row": "speech",
+     "words": "missed call is answered within 60 seconds"
+    },
+    {
+     "row": "language",
+     "words": "phone and text responder"
+    },
+    {
+     "row": "social",
+     "words": "Every web form and missed call is answered within 60 seconds and booked into the schedule"
+    },
+    {
+     "row": "autonomy",
+     "words": "answered within 60 seconds"
+    },
+    {
+     "row": "reliability",
+     "words": "Every web form and missed call is answered"
+    }
+   ],
+   "viaParts": {
+    "speech": [
+     "voice"
+    ],
+    "social": [
+     "conversation-sim"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "autonomy": [
+     "schedule",
+     "fast-small-models"
+    ]
+   }
+  },
+  "harassment-prevention-training-with-completion-records": {
+   "byTask": [
+    {
+     "row": "knowledge-memory",
+     "words": "state-specific"
+    },
+    {
+     "row": "reliability",
+     "words": "delivered to every employee and a dated completion record per person"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "explorables",
+     "evals"
+    ],
+    "social": [
+     "conversation-sim"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "catch-up-bookkeeping-for-businesses-behind-on-their-books": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "every bank and card account reconciled to statement to the cent"
+    },
+    {
+     "row": "reliability",
+     "words": "Twelve or more months of books brought current"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "short-term-rental-permits-obtained-and-renewed-for-hosts": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "the application, floor plan, safety affidavits and neighbour notices accepted by the city"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "Each city sets its own rule"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "visa-application-checks-and-packets-for-travellers": {
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "with photos and supporting documents checked"
+    },
+    {
+     "row": "instruction-following",
+     "words": "checked against the consulate"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals",
+     "generative-ui"
+    ]
+   }
+  },
+  "coach-background-and-safety-training-checks-for-youth-leagues": {
+   "byTask": [
+    {
+     "row": "reliability",
+     "words": "Every coach and volunteer cleared"
+    },
+    {
+     "row": "instruction-following",
+     "words": "A league service can track completion and cannot deliver a substitute course"
+    }
+   ],
+   "viaParts": {
+    "autonomy": [
+     "schedule",
+     "fast-small-models"
+    ],
+    "reliability": [
+     "integrations",
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "vision": [
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "medicaid-billing-and-visit-verification-clean-up-for-home-care": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "visits matched to authorizations"
+    },
+    {
+     "row": "reliability",
+     "words": "checked by the paid rate on first submission"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use"
+    ],
+    "reliability": [
+     "worker-agent",
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "10dlc-brand-and-campaign-registration-approved-first-time": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "compliant opt-in pages and samples"
+    },
+    {
+     "row": "instruction-following",
+     "words": "approved first time"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ]
+   }
+  },
+  "dmarc-enforcement-without-breaking-mail": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "every legitimate sender aligned"
+    },
+    {
+     "row": "reliability",
+     "words": "no legitimate failures"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "integrations"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "google-business-profile-reinstatement-and-upkeep-for-local-trades": {
+   "byTask": [
+    {
+     "row": "instruction-following",
+     "words": "the evidence pack the review asks for"
+    },
+    {
+     "row": "reliability",
+     "words": "kept accurate each month across hours, services and photos"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "vision": [
+     "browser-use",
+     "document-intake"
+    ]
+   }
+  },
+  "pci-dss-self-assessment-completion-for-small-merchants": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "the right self-assessment questionnaire"
+    },
+    {
+     "row": "knowledge-memory",
+     "words": "the 4.0.1 requirements"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ]
+   }
+  },
+  "written-information-security-plans-for-tax-preparers": {
+   "byTask": [
+    {
+     "row": "language",
+     "words": "A WISP that meets the IRS and FTC Safeguards requirements"
+    },
+    {
+     "row": "instruction-following",
+     "words": "required sections"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "generative-ui",
+     "evals"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "creativity": [
+     "design-system"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "knowledge-memory": [
+     "context-memory"
+    ]
+   }
+  },
+  "benefit-manager-audit-response-packets-for-independent-pharmacies": {
+   "byTask": [
+    {
+     "row": "vision",
+     "words": "on paper"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "reliability": [
+     "integrations",
+     "evals",
+     "human-review"
+    ],
+    "knowledge-memory": [
+     "integrations",
+     "context-memory"
+    ],
+    "autonomy": [
+     "schedule",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ]
+   }
+  },
+  "new-entrant-safety-audit-preparation-for-new-carriers": {
+   "byTask": [],
+   "viaParts": {
+    "vision": [
+     "document-intake",
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ],
+    "reliability": [
+     "evals"
+    ],
+    "autonomy": [
+     "schedule"
+    ],
+    "speech": [
+     "voice"
+    ]
+   }
+  },
+  "catch-up-bookkeeping-for-sole-proprietors-years-behind": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "reconciled to bank statements"
+    },
+    {
+     "row": "metacognition",
+     "words": "missing records make some jobs impossible to close"
+    }
+   ],
+   "viaParts": {
+    "vision": [
+     "document-intake"
+    ],
+    "autonomy": [
+     "fast-small-models",
+     "human-review"
+    ],
+    "metacognition": [
+     "evals",
+     "human-review"
+    ],
+    "reliability": [
+     "evals",
+     "human-review",
+     "integrations"
+    ],
+    "knowledge-memory": [
+     "integrations"
+    ]
+   }
+  },
+  "10dlc-and-toll-free-messaging-registration-approvals": {
+   "byTask": [],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "vision": [
+     "browser-use"
+    ],
+    "metacognition": [
+     "evals"
+    ]
+   }
+  },
+  "hacked-wordpress-site-cleanup-and-hardening": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "A compromised site is cleaned"
+    },
+    {
+     "row": "autonomy",
+     "words": "cleaned, patched and removed from blocklists"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "schedule"
+    ],
+    "metacognition": [
+     "evals",
+     "software-factory"
+    ]
+   }
+  },
+  "supabase-and-firebase-access-rule-audit-with-fixes-shipped": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "corrected row-level security and storage rules"
+    },
+    {
+     "row": "reliability",
+     "words": "fails to read or write any other user"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals"
+    ],
+    "autonomy": [
+     "worker-agent"
+    ],
+    "metacognition": [
+     "software-factory",
+     "evals"
+    ]
+   }
+  },
+  "production-readiness-audit-for-ai-built-apps": {
+   "byTask": [
+    {
+     "row": "reasoning",
+     "words": "a ranked findings report on security, data loss and scaling faults"
+    },
+    {
+     "row": "reliability",
+     "words": "every critical finding closed"
+    }
+   ],
+   "viaParts": {
+    "reliability": [
+     "worker-agent",
+     "evals",
+     "human-review"
+    ],
+    "autonomy": [
+     "worker-agent",
+     "human-review"
+    ],
+    "metacognition": [
+     "software-factory",
+     "evals",
+     "human-review"
+    ]
+   }
+  }
+ },
+ "demand": {
+  "fields": [
+   "accounting-finance",
+   "clinical",
+   "compliance-risk",
+   "construction-trades-admin",
+   "consulting-strategy",
+   "customer-support",
+   "data-analytics",
+   "design-ux",
+   "education-training",
+   "engineering-hardware",
+   "government-public-sector",
+   "healthcare-admin",
+   "hr-recruiting",
+   "insurance",
+   "it-security",
+   "legal-paralegal",
+   "marketing-content",
+   "operations-supply-chain",
+   "real-estate",
+   "research-science",
+   "sales-revops",
+   "software-engineering",
+   "tax",
+   "writing-editorial-media"
+  ],
+  "counts": {
+   "accounting-finance": {
+    "language": 0,
+    "speech": 0,
+    "vision": 10,
+    "reasoning": 0,
+    "knowledge-memory": 11,
+    "instruction-following": 0,
+    "metacognition": 7,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 12,
+    "autonomy": 12,
+    "context": 0
+   },
+   "clinical": {
+    "language": 0,
+    "speech": 0,
+    "vision": 2,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 2,
+    "autonomy": 2,
+    "context": 0
+   },
+   "compliance-risk": {
+    "language": 0,
+    "speech": 1,
+    "vision": 21,
+    "reasoning": 0,
+    "knowledge-memory": 8,
+    "instruction-following": 0,
+    "metacognition": 15,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 18,
+    "autonomy": 21,
+    "context": 0
+   },
+   "construction-trades-admin": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 2,
+    "autonomy": 3,
+    "context": 0
+   },
+   "consulting-strategy": {
+    "language": 0,
+    "speech": 0,
+    "vision": 1,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 1,
+    "autonomy": 1,
+    "context": 0
+   },
+   "customer-support": {
+    "language": 0,
+    "speech": 1,
+    "vision": 5,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 4,
+    "context": 0
+   },
+   "data-analytics": {
+    "language": 0,
+    "speech": 0,
+    "vision": 0,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 0,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 0,
+    "autonomy": 1,
+    "context": 0
+   },
+   "design-ux": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   },
+   "education-training": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 4,
+    "context": 0
+   },
+   "engineering-hardware": {
+    "language": 0,
+    "speech": 0,
+    "vision": 1,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 2,
+    "autonomy": 1,
+    "context": 0
+   },
+   "government-public-sector": {
+    "language": 0,
+    "speech": 1,
+    "vision": 6,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 5,
+    "autonomy": 5,
+    "context": 0
+   },
+   "healthcare-admin": {
+    "language": 0,
+    "speech": 1,
+    "vision": 7,
+    "reasoning": 0,
+    "knowledge-memory": 4,
+    "instruction-following": 0,
+    "metacognition": 6,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 8,
+    "autonomy": 8,
+    "context": 0
+   },
+   "hr-recruiting": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 4,
+    "autonomy": 5,
+    "context": 0
+   },
+   "insurance": {
+    "language": 0,
+    "speech": 1,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 3,
+    "autonomy": 3,
+    "context": 0
+   },
+   "it-security": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 5,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 8,
+    "autonomy": 8,
+    "context": 0
+   },
+   "legal-paralegal": {
+    "language": 0,
+    "speech": 0,
+    "vision": 16,
+    "reasoning": 0,
+    "knowledge-memory": 3,
+    "instruction-following": 0,
+    "metacognition": 13,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 14,
+    "autonomy": 16,
+    "context": 0
+   },
+   "marketing-content": {
+    "language": 0,
+    "speech": 0,
+    "vision": 8,
+    "reasoning": 0,
+    "knowledge-memory": 2,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 7,
+    "autonomy": 8,
+    "context": 0
+   },
+   "operations-supply-chain": {
+    "language": 0,
+    "speech": 1,
+    "vision": 9,
+    "reasoning": 0,
+    "knowledge-memory": 7,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 8,
+    "autonomy": 10,
+    "context": 0
+   },
+   "real-estate": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 1,
+    "instruction-following": 0,
+    "metacognition": 4,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   },
+   "research-science": {
+    "language": 0,
+    "speech": 0,
+    "vision": 2,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 1,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 2,
+    "autonomy": 2,
+    "context": 0
+   },
+   "sales-revops": {
+    "language": 0,
+    "speech": 1,
+    "vision": 5,
+    "reasoning": 0,
+    "knowledge-memory": 6,
+    "instruction-following": 0,
+    "metacognition": 2,
+    "social": 1,
+    "creativity": 0,
+    "reliability": 6,
+    "autonomy": 6,
+    "context": 0
+   },
+   "software-engineering": {
+    "language": 0,
+    "speech": 0,
+    "vision": 3,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 6,
+    "social": 0,
+    "creativity": 0,
+    "reliability": 6,
+    "autonomy": 6,
+    "context": 0
+   },
+   "tax": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 4,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 1,
+    "reliability": 5,
+    "autonomy": 5,
+    "context": 0
+   },
+   "writing-editorial-media": {
+    "language": 0,
+    "speech": 0,
+    "vision": 4,
+    "reasoning": 0,
+    "knowledge-memory": 0,
+    "instruction-following": 0,
+    "metacognition": 3,
+    "social": 0,
+    "creativity": 2,
+    "reliability": 4,
+    "autonomy": 4,
+    "context": 0
+   }
+  },
+  "briefsIn": {
+   "accounting-finance": 12,
+   "clinical": 2,
+   "compliance-risk": 22,
+   "construction-trades-admin": 3,
+   "consulting-strategy": 1,
+   "customer-support": 6,
+   "data-analytics": 1,
+   "design-ux": 4,
+   "education-training": 5,
+   "engineering-hardware": 2,
+   "government-public-sector": 6,
+   "healthcare-admin": 8,
+   "hr-recruiting": 5,
+   "insurance": 3,
+   "it-security": 8,
+   "legal-paralegal": 16,
+   "marketing-content": 9,
+   "operations-supply-chain": 10,
+   "real-estate": 4,
+   "research-science": 2,
+   "sales-revops": 6,
+   "software-engineering": 6,
+   "tax": 5,
+   "writing-editorial-media": 4
+  }
+ }
+}

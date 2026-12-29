@@ -1,0 +1,90 @@
+{
+ "outcome": "A compromised site is cleaned, patched and removed from blocklists, checked by clean scans and the search engine's warning lifted.",
+ "unit": "site",
+ "check": "clean scans and the search engine's warning lifted",
+ "from": {
+  "id": "hacked-wordpress-site-cleanup-and-hardening",
+  "name": "Hacked WordPress site cleanup and hardening"
+ },
+ "card": {
+  "rank": 64,
+  "buyer": "Small-business owners whose site shows a malware warning",
+  "why": "The browser warning that stops all traffic today",
+  "risk": "price driven down by established cleanup firms",
+  "fields": [
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   },
+   {
+    "id": "software-engineering",
+    "name": "Software",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "Someone from it and security"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-500 per site",
+    "usd": {
+     "low": 150,
+     "high": 500
+    },
+    "per": "site"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Website Security Platform plans (Sucuri)",
+      "where": "https://sucuri.net/website-security-platform/signup/"
+     },
+     {
+      "title": "Pricing (MalCare)",
+      "where": "https://www.malcare.com/pricing/"
+     },
+     {
+      "title": "Malware removal (security pledge) (Kinsta)",
+      "where": "https://kinsta.com/docs/service-information/malware-removal/"
+     },
+     {
+      "title": "WordPress malware cleanup service (WP Fix It)",
+      "where": "https://wpfixit.com/wordpress-malware-cleanup-service"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

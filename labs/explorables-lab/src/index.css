@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@stackassay/lab-kit/theme.css";
+@import "@stackassay/hub/site-menus.css";
+/* The 3D explainer view (@stackassay/scenes/3d) styles its DOM labels with Tailwind classes. */
+@source "../../../packages/scenes/src";

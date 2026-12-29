@@ -1,0 +1,52 @@
+{
+  "name": "@stackassay/hub",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Master hub: links every track and shows the combined recommended stack, briefing and capability map.",
+  "exports": {
+    "./site-menus": "./src/site-menus-register.ts",
+    "./site-menus.css": "./site-menus.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && vite build --ssr scripts/prerender.tsx && node dist-ssr/prerender.js",
+    "typecheck": "tsc -b",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "gen:pages": "tsx scripts/gen-pages.ts",
+    "stories:figures": "tsx scripts/stories/figures.ts",
+    "stories:social": "tsx scripts/stories/social.ts",
+    "og:cards": "tsx scripts/og-cards.ts",
+    "build:books": "tsx scripts/books/build.ts",
+    "upload:books": "tsx scripts/books/upload.ts"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "^14.0.0",
+    "@stackassay/inform": "workspace:*",
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/pages": "workspace:*",
+    "@stackassay/scenes": "workspace:*",
+    "@stackassay/station": "workspace:*",
+    "@stackassay/tracks": "workspace:*",
+    "lucide-react": "1.78.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "fflate": "0.8.3",
+    "markdown-it": "14.3.3",
+    "parse5": "8.1.1",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.21.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  }
+}

@@ -1,0 +1,4 @@
+{
+ "step": 2,
+ "ticket": "Add `discount(invoice, percent)` to `ledger`: the invoice total after a percent discount."
+}

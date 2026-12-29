@@ -1,0 +1,90 @@
+{
+ "outcome": "A notice, complaint, summons and service instructions on the right county forms from the lease and ledger; checked by the clerk accepting the filing first time.",
+ "unit": "packet",
+ "check": "the clerk accepting the filing first time",
+ "from": {
+  "id": "county-specific-eviction-filing-packets-for-property-managers",
+  "name": "County-specific eviction filing packets for property managers"
+ },
+ "card": {
+  "rank": 27,
+  "buyer": "Property managers and the landlord-side attorneys who file for them",
+  "why": "Each unpaid month costs rent, and a defective notice restarts the clock",
+  "risk": "Unauthorized practice of law rules unless sold through attorneys",
+  "fields": [
+   {
+    "id": "real-estate",
+    "name": "Real estate",
+    "face": "clause"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$75-200 per packet",
+    "usd": {
+     "low": 75,
+     "high": 200
+    },
+    "per": "packet"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "JusticeDirect's Eviction Services Packages (JusticeDirect)",
+      "where": "https://help.justicedirect.com/article/370-justicedirect-eviction-services"
+     },
+     {
+      "title": "7 Services That Handle Eviction Notices and Legal Steps for Landlords (Belong)",
+      "where": "https://belonghome.com/blog/7-services-that-handle-eviction-notices-and-legal-steps-for-landlords"
+     },
+     {
+      "title": "The Eviction Package: How to Build a Profitable Flat Fee for Uncontested Residential Evictions (LeanLaw)",
+      "where": "https://www.leanlaw.co/blog/the-eviction-package-how-to-build-a-profitable-flat-fee-for-uncontested-residential-evictions/"
+     },
+     {
+      "title": "EasyEviction home page (EasyEviction)",
+      "where": "https://www.easyeviction.com"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

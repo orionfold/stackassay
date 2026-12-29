@@ -1,0 +1,553 @@
+{
+ "source": {
+  "kind": "repo",
+  "name": "stackassay"
+ },
+ "scannedAt": "2026-11-19",
+ "files": 624,
+ "packages": [
+  {
+   "name": "stackassay",
+   "path": ".",
+   "kind": "root",
+   "dependencies": 3
+  },
+  {
+   "name": "@stackassay/hub",
+   "path": "apps/hub",
+   "kind": "app",
+   "dependencies": 18
+  },
+  {
+   "name": "agents-lab",
+   "path": "labs/agents-lab",
+   "kind": "lab",
+   "dependencies": 17
+  },
+  {
+   "name": "browser-use-lab",
+   "path": "labs/browser-use-lab",
+   "kind": "lab",
+   "dependencies": 17
+  },
+  {
+   "name": "design-systems-lab",
+   "path": "labs/design-systems-lab",
+   "kind": "lab",
+   "dependencies": 34
+  },
+  {
+   "name": "explorables-lab",
+   "path": "labs/explorables-lab",
+   "kind": "lab",
+   "dependencies": 19
+  },
+  {
+   "name": "factory-lab",
+   "path": "labs/factory-lab",
+   "kind": "lab",
+   "dependencies": 16
+  },
+  {
+   "name": "genui-lab",
+   "path": "labs/genui-lab",
+   "kind": "lab",
+   "dependencies": 28
+  },
+  {
+   "name": "harness-lab",
+   "path": "labs/harness-lab",
+   "kind": "lab",
+   "dependencies": 16
+  },
+  {
+   "name": "system-one-lab",
+   "path": "labs/system-one-lab",
+   "kind": "lab",
+   "dependencies": 17
+  },
+  {
+   "name": "voice-lab",
+   "path": "labs/voice-lab",
+   "kind": "lab",
+   "dependencies": 21
+  },
+  {
+   "name": "@stackassay/inform",
+   "path": "packages/inform",
+   "kind": "package",
+   "dependencies": 6
+  },
+  {
+   "name": "@stackassay/lab-kit",
+   "path": "packages/lab-kit",
+   "kind": "package",
+   "dependencies": 11
+  },
+  {
+   "name": "@stackassay/scenes",
+   "path": "packages/scenes",
+   "kind": "package",
+   "dependencies": 7
+  },
+  {
+   "name": "@stackassay/tracks",
+   "path": "packages/tracks",
+   "kind": "package",
+   "dependencies": 6
+  }
+ ],
+ "facts": {
+  "tsFiles": 352,
+  "tsLines": 33756,
+  "testFiles": 46,
+  "dockerfiles": [
+   "labs/harness-lab/sandbox/images/claude-code/Dockerfile",
+   "labs/harness-lab/sandbox/images/fold-kit/Dockerfile",
+   "labs/harness-lab/sandbox/images/mini-swe-agent/Dockerfile",
+   "labs/harness-lab/sandbox/images/ori/Dockerfile"
+  ],
+  "ciConfigs": [
+   ".github/workflows/ci.yml"
+  ],
+  "deployConfigs": [
+   "wrangler.toml"
+  ],
+  "hasRemote": true,
+  "adrs": 26
+ },
+ "signals": [
+  {
+   "id": "react",
+   "area": "runtime",
+   "label": "React",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json"
+   ],
+   "count": 12
+  },
+  {
+   "id": "vite",
+   "area": "runtime",
+   "label": "Vite",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json"
+   ],
+   "count": 10
+  },
+  {
+   "id": "typescript",
+   "area": "runtime",
+   "label": "TypeScript",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json"
+   ],
+   "count": 14
+  },
+  {
+   "id": "hono",
+   "area": "runtime",
+   "label": "Hono (Node HTTP service)",
+   "evidence": [
+    "packages/lab-kit/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "node-scripts",
+   "area": "runtime",
+   "label": "Node scripts (tsx)",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json",
+    "labs/genui-lab/package.json"
+   ],
+   "count": 12
+  },
+  {
+   "id": "pnpm-workspace",
+   "area": "runtime",
+   "label": "pnpm workspace (monorepo)",
+   "evidence": [
+    "pnpm-workspace.yaml"
+   ],
+   "count": 1
+  },
+  {
+   "id": "zod",
+   "area": "contract",
+   "label": "zod schemas",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/genui-lab/package.json",
+    "labs/system-one-lab/package.json",
+    "labs/voice-lab/package.json",
+    "packages/scenes/package.json"
+   ],
+   "count": 6
+  },
+  {
+   "id": "typed-track-data",
+   "area": "contract",
+   "label": "Typed research data (Track contract)",
+   "evidence": [
+    "packages/tracks/src/agent-harnesses.ts",
+    "packages/tracks/src/agents-and-bots.ts",
+    "packages/tracks/src/browser-use.ts",
+    "packages/tracks/src/design-systems.ts",
+    "packages/tracks/src/explorables.ts",
+    "packages/tracks/src/full-duplex-voice.ts"
+   ],
+   "count": 9
+  },
+  {
+   "id": "docker",
+   "area": "execution",
+   "label": "Docker containers",
+   "evidence": [
+    "labs/harness-lab/sandbox/images/claude-code/Dockerfile",
+    "labs/harness-lab/sandbox/images/fold-kit/Dockerfile",
+    "labs/harness-lab/sandbox/images/mini-swe-agent/Dockerfile",
+    "labs/harness-lab/sandbox/images/ori/Dockerfile"
+   ],
+   "count": 4
+  },
+  {
+   "id": "onnx",
+   "area": "execution",
+   "label": "On-device ML (ONNX / transformers.js)",
+   "evidence": [
+    "labs/voice-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "playwright",
+   "area": "execution",
+   "label": "Playwright browsers",
+   "evidence": [
+    "labs/explorables-lab/package.json",
+    "package.json"
+   ],
+   "count": 2
+  },
+  {
+   "id": "web-bot-auth",
+   "area": "protocol",
+   "label": "Web Bot Auth",
+   "evidence": [
+    "labs/browser-use-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "local-http-bridge",
+   "area": "protocol",
+   "label": "Local HTTP model bridge",
+   "evidence": [
+    "packages/lab-kit/bridge/server.ts"
+   ],
+   "count": 1
+  },
+  {
+   "id": "egress-gateway",
+   "area": "safety",
+   "label": "Internal network with an egress gateway",
+   "evidence": [
+    "labs/harness-lab/sandbox/sandbox.ts"
+   ],
+   "count": 1
+  },
+  {
+   "id": "gitignored-env",
+   "area": "safety",
+   "label": "Secrets in a gitignored .env",
+   "evidence": [
+    ".gitignore"
+   ],
+   "count": 1
+  },
+  {
+   "id": "sandboxed-iframe",
+   "area": "safety",
+   "label": "Sandboxed iframes",
+   "evidence": [
+    "labs/design-systems-lab/src/lib/rawframe.tsx",
+    "packages/lab-kit/src/lab.tsx"
+   ],
+   "count": 2
+  },
+  {
+   "id": "claude-cli",
+   "area": "model",
+   "label": "Claude Code CLI (subscription)",
+   "evidence": [
+    "packages/lab-kit/bridge/server.ts"
+   ],
+   "count": 1
+  },
+  {
+   "id": "openrouter",
+   "area": "model",
+   "label": "OpenRouter API",
+   "evidence": [
+    "labs/factory-lab/scripts/record-review.ts",
+    "labs/harness-lab/sandbox/experiment.ts",
+    "packages/inform/src/inform.test.ts",
+    "packages/lab-kit/bridge/openrouter.ts"
+   ],
+   "count": 4
+  },
+  {
+   "id": "json-traces",
+   "area": "data",
+   "label": "Recorded traces as JSON in git",
+   "evidence": [
+    "labs/agents-lab/src/traces/approval.json",
+    "labs/agents-lab/src/traces/fold.json",
+    "labs/agents-lab/src/traces/loyalty.json",
+    "labs/agents-lab/src/traces/proactive.json",
+    "labs/agents-lab/src/traces/tools.json",
+    "labs/design-systems-lab/src/traces/a11y.json"
+   ],
+   "count": 27
+  },
+  {
+   "id": "tailwind",
+   "area": "design",
+   "label": "Tailwind CSS",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json"
+   ],
+   "count": 10
+  },
+  {
+   "id": "primer",
+   "area": "design",
+   "label": "Primer (GitHub)",
+   "evidence": [
+    "labs/design-systems-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "fluent",
+   "area": "design",
+   "label": "Fluent 2 (Microsoft)",
+   "evidence": [
+    "labs/design-systems-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "carbon",
+   "area": "design",
+   "label": "Carbon (IBM)",
+   "evidence": [
+    "labs/design-systems-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "dtcg-tokens",
+   "area": "design",
+   "label": "Design tokens (DTCG format)",
+   "evidence": [
+    "labs/design-systems-lab/src/tokens/dtcg-2025-10.json",
+    "packages/lab-kit/tokens/lab-kit.tokens.json"
+   ],
+   "count": 2
+  },
+  {
+   "id": "token-build",
+   "area": "design",
+   "label": "Token build (Terrazzo / Style Dictionary)",
+   "evidence": [
+    "labs/design-systems-lab/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "three-d",
+   "area": "design",
+   "label": "3D scenes (three.js)",
+   "evidence": [
+    "packages/scenes/package.json"
+   ],
+   "count": 1
+  },
+  {
+   "id": "a11y-gate",
+   "area": "design",
+   "label": "Accessibility gate on built pages (axe-core in a browser)",
+   "evidence": [
+    "scripts/audit-site.mjs"
+   ],
+   "count": 1
+  },
+  {
+   "id": "tell-gate",
+   "area": "design",
+   "label": "AI design tell check (Impeccable, Hallmark sloplint, pixelslop or a computed-style rule set)",
+   "evidence": [
+    "scripts/audit-site.mjs"
+   ],
+   "count": 1
+  },
+  {
+   "id": "axe-core",
+   "area": "design",
+   "label": "Accessibility audits (axe-core)",
+   "evidence": [
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "package.json"
+   ],
+   "count": 3
+  },
+  {
+   "id": "deploy-config",
+   "area": "hosting",
+   "label": "Deploy configuration",
+   "evidence": [
+    "wrangler.toml"
+   ],
+   "count": 1
+  },
+  {
+   "id": "static-site-build",
+   "area": "hosting",
+   "label": "One static site build (hub and labs)",
+   "evidence": [
+    "scripts/build-site.mjs"
+   ],
+   "count": 1
+  },
+  {
+   "id": "multi-page",
+   "area": "hosting",
+   "label": "Pages with their own URLs (multi-page build or a router)",
+   "evidence": [
+    "apps/hub/vite.config.ts",
+    "labs/design-systems-lab/vite.config.ts"
+   ],
+   "count": 2
+  },
+  {
+   "id": "local-dev-only",
+   "area": "hosting",
+   "label": "Local dev servers only (Vite on localhost ports)",
+   "evidence": [
+    "apps/hub/vite.config.ts",
+    "labs/agents-lab/vite.config.ts",
+    "labs/browser-use-lab/vite.config.ts",
+    "labs/design-systems-lab/vite.config.ts",
+    "labs/explorables-lab/vite.config.ts",
+    "labs/factory-lab/vite.config.ts"
+   ],
+   "count": 10
+  },
+  {
+   "id": "analytics",
+   "area": "growth",
+   "label": "Analytics",
+   "evidence": [
+    "packages/lab-kit/src/growth.tsx"
+   ],
+   "count": 1
+  },
+  {
+   "id": "email-provider",
+   "area": "growth",
+   "label": "Email list or sending",
+   "evidence": [
+    "packages/lab-kit/src/growth.tsx"
+   ],
+   "count": 1
+  },
+  {
+   "id": "vitest",
+   "area": "quality",
+   "label": "Vitest",
+   "evidence": [
+    "apps/hub/package.json",
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json"
+   ],
+   "count": 14
+  },
+  {
+   "id": "oxlint",
+   "area": "quality",
+   "label": "oxlint",
+   "evidence": [
+    "labs/agents-lab/package.json",
+    "labs/browser-use-lab/package.json",
+    "labs/design-systems-lab/package.json",
+    "labs/explorables-lab/package.json",
+    "labs/factory-lab/package.json",
+    "labs/genui-lab/package.json"
+   ],
+   "count": 9
+  },
+  {
+   "id": "adrs",
+   "area": "quality",
+   "label": "Architecture decision records",
+   "evidence": [
+    "docs/decisions/0000-template.md",
+    "docs/decisions/0001-record-architecture-decisions.md",
+    "docs/decisions/0002-generative-ui-recommended-stack.md",
+    "docs/decisions/0003-browser-use-recommended-stack.md",
+    "docs/decisions/0004-project-vocabulary.md",
+    "docs/decisions/0005-system-one-recommended-stack.md"
+   ],
+   "count": 26
+  },
+  {
+   "id": "ci",
+   "area": "quality",
+   "label": "Continuous integration",
+   "evidence": [
+    ".github/workflows/ci.yml"
+   ],
+   "count": 1
+  },
+  {
+   "id": "git-remote",
+   "area": "quality",
+   "label": "Git remote",
+   "evidence": [
+    ".git/config"
+   ],
+   "count": 1
+  }
+ ]
+}

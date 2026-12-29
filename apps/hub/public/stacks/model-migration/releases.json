@@ -1,0 +1,23 @@
+{
+ "id": "model-migration",
+ "name": "Model migration Stack",
+ "package": "@stackassay/stack-model-migration",
+ "upgrade": "npm i @stackassay/stack-model-migration@latest",
+ "url": "https://stackassay.com/stacks/model-migration/",
+ "why": "Your model has a retirement date. Know what will break.",
+ "what": "Record how your own calls behave on the model you run, replay them on the one you must move to, get a go or no-go, and prove each fix before your product takes it.",
+ "releases": [
+  {
+   "version": "0.5.0",
+   "date": "2026-12-28",
+   "notes": [
+    "No defaults changed.",
+    "The model migration Stack is open source under the Apache License 2.0. Install it with `npm i -D @stackassay/stack-model-migration` from the public npm registry: no key, no licence file and no `.npmrc` lines. If your `.npmrc` still has the two `@stackassay` registry lines, remove them, or npm will look in the old place.",
+    "The licence check is gone. `swap licence` is removed, no command prints a licence line, `swap doctor` has no licence row, and run records no longer carry `licensed`. Records written before this release still read. `STACKASSAY_KEY`, `STACKASSAY_LICENCE` and `.stackassay/licence.json` are no longer read, so you can delete them.",
+    "`swap doctor` asks the public npm registry for the newest version, and no other host. It sends the package name and nothing else.",
+    "The workflow `swap init` writes installs the Stack from npm and needs only your model key. In a workflow written by an earlier `init`, remove the `STACKASSAY_KEY` and `STACKASSAY_LICENCE` lines.",
+    "The station's Guide no longer has an \"Add your licence\" step, and the station says nothing about a licence."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "outcome": "The filing prepared from bank activity and formation documents and sent with proof of delivery before the deadline.",
+ "unit": "filing",
+ "from": {
+  "id": "form-5472-and-pro-forma-1120-for-foreign-owned-llcs",
+  "name": "Form 5472 and pro forma 1120 for foreign-owned LLCs"
+ },
+ "card": {
+  "rank": 39,
+  "buyer": "Non-US founders with a Delaware or Wyoming LLC",
+  "why": "$25,000 penalty per missed form",
+  "risk": "Formation agents bundle it",
+  "fields": [
+   {
+    "id": "tax",
+    "name": "Tax",
+    "face": "clause"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Strong",
+    "level": 4
+   }
+  ],
+  "person": {
+   "face": "shell",
+   "who": "Someone from tax"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$300-600 per filing",
+    "usd": {
+     "low": 300,
+     "high": 600
+    },
+    "per": "filing"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Form 5472 filing packages (Form5472.online)",
+      "where": "https://form5472.online/"
+     },
+     {
+      "title": "Pricing (Firstbase)",
+      "where": "https://www.firstbase.io/pricing"
+     },
+     {
+      "title": "Pricing (doola)",
+      "where": "https://www.doola.com/pricing/"
+     },
+     {
+      "title": "US Business Packages and Pricing (James Baker & Associates)",
+      "where": "https://jamesbakercpa.com/packages"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@stackassay/inform",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "sideEffects": false,
+  "description": "Inform: read a project's business model and tech, find the gaps by business stage, and recommend a TO-BE stack backed by the tracks' evidence.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./scan": "./src/scan.ts"
+  },
+  "scripts": {
+    "scan": "tsx scripts/scan.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/tracks": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "tsx": "^4.21.0",
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0"
+  }
+}

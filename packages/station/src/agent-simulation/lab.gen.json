@@ -1,0 +1,59 @@
+{
+ "recordedOn": "2026-11-20",
+ "tau2": "2.0.0",
+ "labels": {
+  "haiku": "Claude Haiku 5.5",
+  "plan": "Claude Haiku 5.5 (Claude Code plan)",
+  "luna": "GPT-6 Luna",
+  "deepseek": "DeepSeek V4.1 Flash",
+  "qwen": "Qwen3.8 Flash",
+  "glm": "GLM-5.3 Flash"
+ },
+ "trials": [
+  {
+   "agent": "deepseek",
+   "simulator": "plan",
+   "recordedOn": "2026-11-28",
+   "tasks": 40,
+   "passed": [
+    31,
+    31,
+    29,
+    32
+   ],
+   "swingPts": 7.5
+  },
+  {
+   "agent": "glm",
+   "simulator": "plan",
+   "recordedOn": "2026-11-28",
+   "tasks": 40,
+   "passed": [
+    36,
+    34,
+    39,
+    34
+   ],
+   "swingPts": 12.5
+  },
+  {
+   "agent": "haiku",
+   "simulator": "plan",
+   "recordedOn": "2026-11-28",
+   "tasks": 40,
+   "passed": [
+    30,
+    32,
+    34,
+    34
+   ],
+   "swingPts": 10
+  }
+ ],
+ "published": {
+  "source": "τ²-bench 2.0.0 release, data/tau2/results/final (Sierra, MIT)",
+  "agents": 4,
+  "trials": 4,
+  "maxSwingPts": 12.5
+ }
+}

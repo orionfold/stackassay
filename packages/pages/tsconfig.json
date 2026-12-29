@@ -1,0 +1,5 @@
+{
+  "extends": "../lab-kit/tsconfig.json",
+  "compilerOptions": { "types": ["node"], "allowArbitraryExtensions": true, "resolveJsonModule": true },
+  "include": ["src"]
+}

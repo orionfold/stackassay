@@ -1,0 +1,89 @@
+{
+ "outcome": "Infringing listings found and removed across Amazon, Temu, Etsy and social shops with the right notice per marketplace; checked by listings confirmed down.",
+ "check": "listings confirmed down",
+ "from": {
+  "id": "counterfeit-and-infringement-takedowns-on-marketplaces",
+  "name": "Counterfeit and infringement takedowns on marketplaces"
+ },
+ "card": {
+  "rank": 40,
+  "buyer": "Consumer brands with $2M to $50M in sales and no in-house counsel",
+  "why": "Lost sales and bad reviews from fakes",
+  "risk": "Marketplaces throttle or reject bulk notices",
+  "fields": [
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   },
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "operations-supply-chain",
+    "name": "Operations",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "tally",
+   "who": "A paralegal"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$500-2,500 per month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Marq AI for growing brands (MarqVision)",
+      "where": "https://www.marqvision.com/blog/marq-ai-for-growing-brands"
+     },
+     {
+      "title": "Self-serve brand protection (Red Points)",
+      "where": "https://www.redpoints.com/self-serve"
+     },
+     {
+      "title": "Brand Protector (Brand Protector (Shopify App Store))",
+      "where": "https://apps.shopify.com/brand-protector"
+     },
+     {
+      "title": "BrandProtection.ai (BrandProtection.ai (Clutch profile))",
+      "where": "https://clutch.co/profile/brandprotectionai"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

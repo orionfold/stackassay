@@ -1,0 +1,10 @@
+{
+  "id": "f-ratelimit",
+  "title": "Rate limit the search endpoint",
+  "area": "api",
+  "tickets": {
+    "thin": "Rate limit `/search` to 5 requests per 10 seconds per client.",
+    "normal": "Scrapers are hammering search. Limit `/search` to 5 requests per 10 seconds per client, behaving exactly like our existing login limit (docs/limits.md).",
+    "detailed": "Scrapers are hammering search. Limit `/search` to 5 requests per 10 seconds per client, behaving exactly like the login limit. Rules, from docs/limits.md:\n- A client is its `X-Api-Key` header; requests without one share the client `anonymous`.\n- Sliding window: a request is allowed if fewer than 5 of that client's allowed requests fall in the last 10 seconds (a request exactly 10 seconds old no longer counts). Rejected requests do not count.\n- Every response from a limited route carries `X-RateLimit-Limit` (the limit) and `X-RateLimit-Remaining` (requests left in the window after this one, never below 0). Unlimited routes such as `/health` carry neither.\n- A rejected request gets status 429, body `rate limited`, and `Retry-After`: whole seconds until the oldest counted request leaves the window, rounded up.\n- Time comes from the app's injected `clock`, never from the system clock."
+  }
+}

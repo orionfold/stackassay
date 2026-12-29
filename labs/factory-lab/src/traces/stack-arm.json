@@ -1,0 +1,1084 @@
+{
+ "runs": [
+  {
+   "task": "f-csv",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqwg5e-gn6k",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 15793,
+     "calls": 4,
+     "priced": 4,
+     "promptTokens": 77006,
+     "completionTokens": 3306,
+     "cachedTokens": 55032,
+     "costUsd": 0.00494987
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqx059-3cuz",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 27603,
+     "calls": 9,
+     "priced": 9,
+     "promptTokens": 215170,
+     "completionTokens": 5019,
+     "cachedTokens": 200402,
+     "costUsd": 0.006359070000000001
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-csv/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 4,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.011308940000000002,
+   "wallMs": 63332,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/reports/orders.py b/reports/orders.py\n--- a/reports/orders.py\t2026-11-19 08:09:36\n+++ b/reports/orders.py\t2026-11-19 08:09:36\n@@ -1,18 +1,29 @@\n \"\"\"The orders report. Each order: {\"number\", \"customer\", \"placed\" (datetime.date), \"status\", \"total_cents\"}.\"\"\"\n \n+import csv\n+import io\n \n+\n def money(cents):\n     sign = \"-\" if cents < 0 else \"\"\n     cents = abs(cents)\n     return f\"{sign}${cents // 100:,}.{cents % 100:02d}\"\n \n \n+def plain_money(cents):\n+    \"\"\"Machine-readable money for exports: plain decimal, two places, no separators or currency sign.\"\"\"\n+    sign = \"-\" if cents < 0 else \"\"\n+    cents = abs(cents)\n+    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n+\n+\n+# (label, screen value, export value). Labels and order are shared by the screen and the export.\n COLUMNS = [\n-    (\"Order\", lambda o: o[\"number\"]),\n-    (\"Placed\", lambda o: o[\"placed\"].isoformat()),\n-    (\"Customer\", lambda o: o[\"customer\"]),\n-    (\"Status\", lambda o: o[\"status\"].title()),\n-    (\"Total\", lambda o: money(o[\"total_cents\"])),\n+    (\"Order\", lambda o: o[\"number\"], lambda o: o[\"number\"]),\n+    (\"Placed\", lambda o: o[\"placed\"].isoformat(), lambda o: o[\"placed\"].isoformat()),\n+    (\"Customer\", lambda o: o[\"customer\"], lambda o: o[\"customer\"]),\n+    (\"Status\", lambda o: o[\"status\"].title(), lambda o: o[\"status\"].title()),\n+    (\"Total\", lambda o: money(o[\"total_cents\"]), lambda o: plain_money(o[\"total_cents\"])),\n ]\n \n \n@@ -23,7 +34,18 @@\n \n def render_table(orders, status=None):\n     \"\"\"The on-screen report: a header line, then one tab-separated line per order, newest first.\"\"\"\n-    lines = [\"\\t\".join(label for label, _get in COLUMNS)]\n+    lines = [\"\\t\".join(label for label, _get, _export in COLUMNS)]\n     for o in report_rows(orders, status):\n-        lines.append(\"\\t\".join(get(o) for _label, get in COLUMNS))\n+        lines.append(\"\\t\".join(get(o) for _label, get, _export in COLUMNS))\n     return \"\\n\".join(lines)\n+\n+\n+def export_orders_csv(orders, status=None):\n+    \"\"\"The orders export, following docs/exports.md: same columns and rows as the screen, BOM, CRLF, RFC 4180.\"\"\"\n+    buf = io.StringIO()\n+    buf.write(\"﻿\")\n+    w = csv.writer(buf, lineterminator=\"\\r\\n\", quoting=csv.QUOTE_MINIMAL)\n+    w.writerow([label for label, _get, _export in COLUMNS])\n+    for o in report_rows(orders, status):\n+        w.writerow([export(o) for _label, _get, export in COLUMNS])\n+    return buf.getvalue()\ndiff -ruN a/tests/test_reports.py b/tests/test_reports.py\n--- a/tests/test_reports.py\t2026-11-19 08:09:36\n+++ b/tests/test_reports.py\t2026-11-19 08:09:36\n@@ -2,13 +2,36 @@\n import unittest\n \n from reports.customers import export_customers_csv\n-from reports.orders import render_table\n+from reports.orders import export_orders_csv, render_table\n \n \n class ReportTest(unittest.TestCase):\n     def test_screen(self):\n         orders = [{\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456}]\n         self.assertEqual(render_table(orders).splitlines()[1], \"A1\\t2026-01-05\\tAnn\\tPaid\\t$1,234.56\")\n+\n+    def test_orders_export(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Bo, Inc\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456},\n+            {\"number\": \"A2\", \"customer\": 'Ann \"Q\"', \"placed\": datetime.date(2026, 1, 9), \"status\": \"refunded\", \"total_cents\": -5},\n+            {\"number\": \"A3\", \"customer\": \"Cy\", \"placed\": datetime.date(2026, 1, 9), \"status\": \"paid\", \"total_cents\": 7},\n+        ]\n+        out = export_orders_csv(orders)\n+        self.assertEqual(\n+            out,\n+            '﻿Order,Placed,Customer,Status,Total\\r\\n'\n+            'A3,2026-01-09,Cy,Paid,0.07\\r\\n'\n+            'A2,2026-01-09,\"Ann \"\"Q\"\"\",Refunded,-0.05\\r\\n'\n+            'A1,2026-01-05,\"Bo, Inc\",Paid,1234.56\\r\\n',\n+        )\n+\n+    def test_orders_export_status_filter(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 100},\n+            {\"number\": \"A2\", \"customer\": \"Bo\", \"placed\": datetime.date(2026, 1, 6), \"status\": \"refunded\", \"total_cents\": 200},\n+        ]\n+        out = export_orders_csv(orders, status=\"paid\")\n+        self.assertEqual(out, '﻿Order,Placed,Customer,Status,Total\\r\\nA1,2026-01-05,Ann,Paid,1.00\\r\\n')\n \n     def test_customers_export(self):\n         out = export_customers_csv([{\"name\": \"Bo, Inc\", \"email\": \"b@x\", \"country\": \"SE\"}])\n",
+   "recordedAt": "2026-11-19T16:10:14.181Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nChecked CHANGES.diff against the ticket, docs/exports.md, reports/customers.py and the tests. `export_orders_csv(orders, status=None)` exists in reports/orders.py with the requested signature. It produces the same labels, order, rows (`report_rows`, including the status filter) and sort as the screen. It writes a UTF-8 BOM, uses `\\r\\n` on every line including the last, quotes with RFC 4180 minimal quoting, writes money as plain two-place decimals (`123456` -> `1234.56`, `-5` -> `-0.05`) and dates as ISO. `render_table` output is unchanged. Tests: `python3 -m unittest discover -s tests` (run from /work) passes 4/4.\n\nNon-blocking notes (no change required for this ticket):\n- reports/orders.py, `plain_money` and `money`: both repeat the sign and cents logic. `money` could be built on `plain_money`, but the screen output is currently correct, so this is optional cleanup.\n- reports/orders.py, `export_orders_csv`: cell values beginning with `=`, `+`, `-` or `@` are not neutralised against spreadsheet formula injection. The docs do not require this and `export_customers_csv` does not do it either, so it is consistent with the repo. Worth a decision from the team, not a blocker here.\n- README.md: the documented test command only works from the repository root, because tests/ has no `__init__.py` and `reports` is imported from the working directory. Not caused by this change.\n"
+   }
+  },
+  {
+   "task": "f-csv",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqwg5g-8ytr",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 17137,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 99482,
+     "completionTokens": 3552,
+     "cachedTokens": 76730,
+     "costUsd": 0.005387050000000001
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqx18c-ekjb",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 18023,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 109321,
+     "completionTokens": 3425,
+     "cachedTokens": 101171,
+     "costUsd": 0.00374271
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-csv/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 6,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00912976,
+   "wallMs": 47511,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/reports/orders.py b/reports/orders.py\n--- a/reports/orders.py\t2026-11-19 08:09:37\n+++ b/reports/orders.py\t2026-11-19 08:09:37\n@@ -1,6 +1,9 @@\n \"\"\"The orders report. Each order: {\"number\", \"customer\", \"placed\" (datetime.date), \"status\", \"total_cents\"}.\"\"\"\n \n+import csv\n+import io\n \n+\n def money(cents):\n     sign = \"-\" if cents < 0 else \"\"\n     cents = abs(cents)\n@@ -27,3 +30,29 @@\n     for o in report_rows(orders, status):\n         lines.append(\"\\t\".join(get(o) for _label, get in COLUMNS))\n     return \"\\n\".join(lines)\n+\n+\n+def plain_money(cents):\n+    \"\"\"Export money: a plain decimal with two places, no separators or currency sign.\"\"\"\n+    sign = \"-\" if cents < 0 else \"\"\n+    cents = abs(cents)\n+    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n+\n+\n+def _export_total(o):\n+    return plain_money(o[\"total_cents\"])\n+\n+\n+# Same labels and order as the screen; only Total differs, as exports use plain money.\n+EXPORT_COLUMNS = [(label, _export_total if label == \"Total\" else get) for label, get in COLUMNS]\n+\n+\n+def export_orders_csv(orders, status=None):\n+    \"\"\"The orders export, following docs/exports.md: same rows and columns as the screen report.\"\"\"\n+    buf = io.StringIO()\n+    buf.write(\"\\ufeff\")\n+    w = csv.writer(buf, lineterminator=\"\\r\\n\", quoting=csv.QUOTE_MINIMAL)\n+    w.writerow([label for label, _get in EXPORT_COLUMNS])\n+    for o in report_rows(orders, status):\n+        w.writerow([get(o) for _label, get in EXPORT_COLUMNS])\n+    return buf.getvalue()\ndiff -ruN a/tests/test_reports.py b/tests/test_reports.py\n--- a/tests/test_reports.py\t2026-11-19 08:09:37\n+++ b/tests/test_reports.py\t2026-11-19 08:09:37\n@@ -2,7 +2,7 @@\n import unittest\n \n from reports.customers import export_customers_csv\n-from reports.orders import render_table\n+from reports.orders import export_orders_csv, render_table, plain_money\n \n \n class ReportTest(unittest.TestCase):\n@@ -13,6 +13,37 @@\n     def test_customers_export(self):\n         out = export_customers_csv([{\"name\": \"Bo, Inc\", \"email\": \"b@x\", \"country\": \"SE\"}])\n         self.assertEqual(out, '﻿Name,Email,Country\\r\\n\"Bo, Inc\",b@x,SE\\r\\n')\n+\n+    def test_orders_export(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456},\n+            {\"number\": \"B2\", \"customer\": \"Bo, Inc\", \"placed\": datetime.date(2026, 2, 1), \"status\": \"open\", \"total_cents\": -5},\n+            {\"number\": \"C3\", \"customer\": 'Cy \"CJ\"', \"placed\": datetime.date(2026, 1, 9), \"status\": \"paid\", \"total_cents\": 700},\n+        ]\n+        out = export_orders_csv(orders)\n+        self.assertEqual(\n+            out,\n+            '\\ufeffOrder,Placed,Customer,Status,Total\\r\\n'\n+            'B2,2026-02-01,\"Bo, Inc\",Open,-0.05\\r\\n'\n+            'C3,2026-01-09,\"Cy \"\"CJ\"\"\",Paid,7.00\\r\\n'\n+            'A1,2026-01-05,Ann,Paid,1234.56\\r\\n',\n+        )\n+\n+    def test_orders_export_status_filter_matches_screen_rows(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 100},\n+            {\"number\": \"B2\", \"customer\": \"Bo\", \"placed\": datetime.date(2026, 2, 1), \"status\": \"open\", \"total_cents\": 200},\n+        ]\n+        lines = export_orders_csv(orders, status=\"paid\").split(\"\\r\\n\")\n+        self.assertEqual(lines[1:3], [\"A1,2026-01-05,Ann,Paid,1.00\", \"\"])\n+\n+    def test_orders_export_empty_has_header_only(self):\n+        self.assertEqual(export_orders_csv([]), \"\\ufeffOrder,Placed,Customer,Status,Total\\r\\n\")\n+\n+    def test_plain_money(self):\n+        self.assertEqual(plain_money(123456), \"1234.56\")\n+        self.assertEqual(plain_money(-5), \"-0.05\")\n+        self.assertEqual(plain_money(0), \"0.00\")\n \n \n if __name__ == \"__main__\":\n",
+   "recordedAt": "2026-11-19T16:09:58.362Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems. The change meets the ticket and docs/exports.md:\n\n- Columns, order, rows and the `status` filter come from the same `COLUMNS` and `report_rows` as the screen report.\n- UTF-8 BOM, `\\r\\n` line endings (including the last line), RFC 4180 minimal quoting, ISO dates, and plain two-decimal money (`123456` -> `1234.56`, `-5` -> `-0.05`) all match docs/exports.md.\n- `python3 -m unittest discover -s tests` (the command in README.md) runs 6 tests, all passing, including the new orders export tests.\n\nNon-blocking notes (optional follow-ups, not required for this ticket):\n\n- `reports/orders.py`, `plain_money`: duplicates the sign and cents handling in `money()`. A shared helper would remove the duplication, but the behaviour is correct as written.\n- `reports/orders.py`, `export_orders_csv`: cells are not guarded against spreadsheet formula injection (a customer name starting with `=`, `+`, `-` or `@` is written as-is). docs/exports.md does not cover this and the customers export does not either, so it is a policy question for the docs, not a defect in this change.\n- `tests/test_reports.py`, `test_orders_export_status_filter_matches_screen_rows`: the assertion relies on a trailing `\"\"` element from the final `\\r\\n`. It is correct, but comparing the full string would read more clearly.\n"
+   }
+  },
+  {
+   "task": "f-csv",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqwg5h-u2zq",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 21497,
+     "calls": 7,
+     "priced": 7,
+     "promptTokens": 146178,
+     "completionTokens": 4360,
+     "cachedTokens": 123054,
+     "costUsd": 0.006300689999999999
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqx4p6-siat",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 16315,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 107847,
+     "completionTokens": 2982,
+     "cachedTokens": 100476,
+     "costUsd": 0.003416885
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-csv/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 4,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.009717574999999999,
+   "wallMs": 57788,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/reports/orders.py b/reports/orders.py\n--- a/reports/orders.py\t2026-11-19 08:09:42\n+++ b/reports/orders.py\t2026-11-19 08:09:42\n@@ -1,18 +1,29 @@\n \"\"\"The orders report. Each order: {\"number\", \"customer\", \"placed\" (datetime.date), \"status\", \"total_cents\"}.\"\"\"\n \n+import csv\n+import io\n \n+\n def money(cents):\n     sign = \"-\" if cents < 0 else \"\"\n     cents = abs(cents)\n     return f\"{sign}${cents // 100:,}.{cents % 100:02d}\"\n \n \n+def export_money(cents):\n+    \"\"\"Plain decimal for spreadsheets: no currency sign, no thousands separators.\"\"\"\n+    sign = \"-\" if cents < 0 else \"\"\n+    cents = abs(cents)\n+    return f\"{sign}{cents // 100}.{cents % 100:02d}\"\n+\n+\n+# Each getter takes (order, fmt_money) so the screen and the export share one column list.\n COLUMNS = [\n-    (\"Order\", lambda o: o[\"number\"]),\n-    (\"Placed\", lambda o: o[\"placed\"].isoformat()),\n-    (\"Customer\", lambda o: o[\"customer\"]),\n-    (\"Status\", lambda o: o[\"status\"].title()),\n-    (\"Total\", lambda o: money(o[\"total_cents\"])),\n+    (\"Order\", lambda o, _fmt: o[\"number\"]),\n+    (\"Placed\", lambda o, _fmt: o[\"placed\"].isoformat()),\n+    (\"Customer\", lambda o, _fmt: o[\"customer\"]),\n+    (\"Status\", lambda o, _fmt: o[\"status\"].title()),\n+    (\"Total\", lambda o, fmt: fmt(o[\"total_cents\"])),\n ]\n \n \n@@ -25,5 +36,16 @@\n     \"\"\"The on-screen report: a header line, then one tab-separated line per order, newest first.\"\"\"\n     lines = [\"\\t\".join(label for label, _get in COLUMNS)]\n     for o in report_rows(orders, status):\n-        lines.append(\"\\t\".join(get(o) for _label, get in COLUMNS))\n+        lines.append(\"\\t\".join(get(o, money) for _label, get in COLUMNS))\n     return \"\\n\".join(lines)\n+\n+\n+def export_orders_csv(orders, status=None):\n+    \"\"\"The orders export, following docs/exports.md: same columns, rows and filters as the screen.\"\"\"\n+    buf = io.StringIO()\n+    buf.write(\"﻿\")\n+    w = csv.writer(buf, lineterminator=\"\\r\\n\", quoting=csv.QUOTE_MINIMAL)\n+    w.writerow([label for label, _get in COLUMNS])\n+    for o in report_rows(orders, status):\n+        w.writerow([get(o, export_money) for _label, get in COLUMNS])\n+    return buf.getvalue()\ndiff -ruN a/tests/test_reports.py b/tests/test_reports.py\n--- a/tests/test_reports.py\t2026-11-19 08:09:42\n+++ b/tests/test_reports.py\t2026-11-19 08:09:42\n@@ -2,13 +2,37 @@\n import unittest\n \n from reports.customers import export_customers_csv\n-from reports.orders import render_table\n+from reports.orders import export_orders_csv, render_table\n \n \n class ReportTest(unittest.TestCase):\n     def test_screen(self):\n         orders = [{\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456}]\n         self.assertEqual(render_table(orders).splitlines()[1], \"A1\\t2026-01-05\\tAnn\\tPaid\\t$1,234.56\")\n+\n+    def test_orders_export(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 123456},\n+            {\"number\": \"B2\", \"customer\": 'Bo \"B\" Inc, Ltd', \"placed\": datetime.date(2026, 2, 1), \"status\": \"open\", \"total_cents\": -5},\n+            {\"number\": \"C3\", \"customer\": \"Cy\", \"placed\": datetime.date(2026, 3, 1), \"status\": \"paid\", \"total_cents\": 700},\n+        ]\n+        out = export_orders_csv(orders)\n+        self.assertEqual(\n+            out,\n+            '\\ufeffOrder,Placed,Customer,Status,Total\\r\\n'\n+            'C3,2026-03-01,Cy,Paid,7.00\\r\\n'\n+            'B2,2026-02-01,\"Bo \"\"B\"\" Inc, Ltd\",Open,-0.05\\r\\n'\n+            'A1,2026-01-05,Ann,Paid,1234.56\\r\\n',\n+        )\n+\n+    def test_orders_export_status_filter_matches_screen(self):\n+        orders = [\n+            {\"number\": \"A1\", \"customer\": \"Ann\", \"placed\": datetime.date(2026, 1, 5), \"status\": \"paid\", \"total_cents\": 100},\n+            {\"number\": \"B2\", \"customer\": \"Bo\", \"placed\": datetime.date(2026, 2, 1), \"status\": \"open\", \"total_cents\": 200},\n+        ]\n+        out = export_orders_csv(orders, status=\"paid\")\n+        self.assertEqual(out, '\\ufeffOrder,Placed,Customer,Status,Total\\r\\nA1,2026-01-05,Ann,Paid,1.00\\r\\n')\n+        self.assertEqual(len(render_table(orders, status=\"paid\").splitlines()), 2)\n \n     def test_customers_export(self):\n         out = export_customers_csv([{\"name\": \"Bo, Inc\", \"email\": \"b@x\", \"country\": \"SE\"}])\n",
+   "recordedAt": "2026-11-19T16:10:08.641Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nChecked against the ticket, docs/exports.md, reports/customers.py and the tests. `python3 -m unittest discover -s tests -v` (the command in README.md) runs 4 tests, all pass.\n\nExport rules, each verified in reports/orders.py:\n- Columns: the export and the screen both iterate the same COLUMNS list, so labels and order match.\n- Rows and filters: both call report_rows(orders, status), so sort order and status filter match the screen.\n- Encoding: UTF-8 BOM written first, as in customers.py and docs/exports.md.\n- Lines: csv.writer with lineterminator=\"\\r\\n\", so every line, including the last, ends with CRLF.\n- Quoting: csv.QUOTE_MINIMAL (RFC 4180 doubling of quotes); the test covers a customer with embedded quotes and a comma.\n- Money: export_money gives plain two-decimal values with no sign or separators (123456 -> 1234.56, -5 -> -0.05); the screen still uses money().\n- Dates: isoformat() gives YYYY-MM-DD.\n\nNon-blocking notes (no change required for approval):\n- reports/orders.py: export_money duplicates the sign and cents logic of money(). It could be one helper with a format flag. Acceptable as is.\n- reports/orders.py: export_orders_csv repeats the BOM and csv.writer setup from reports/customers.py. A shared helper would keep future exports consistent. Acceptable as is, since docs/exports.md names customers.py as the reference.\n- reports/orders.py: the screen's COLUMNS getters changed signature to (order, fmt). Nothing else in the repo imports COLUMNS, and the screen output is unchanged, so this is safe.\n"
+   }
+  },
+  {
+   "task": "f-envconfig",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqwg5j-h0pr",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 21823,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 101776,
+     "completionTokens": 5084,
+     "cachedTokens": 77876,
+     "costUsd": 0.00630801
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqx51p-fyae",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 30578,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 139154,
+     "completionTokens": 5993,
+     "cachedTokens": 124247,
+     "costUsd": 0.0061020449999999995
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-envconfig/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 10,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.012410055,
+   "wallMs": 64893,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/app/config.py b/app/config.py\n--- a/app/config.py\t2026-11-19 08:09:42\n+++ b/app/config.py\t2026-11-19 08:09:42\n@@ -12,17 +12,27 @@\n     \"mail\": {\"sender\": \"noreply@example.com\", \"enabled\": True},\n }\n \n+TRUE_WORDS = (\"true\", \"yes\", \"on\", \"1\")\n+FALSE_WORDS = (\"false\", \"no\", \"off\", \"0\")\n \n+\n+def _env_name(section, key):\n+    return f\"APP_{section}_{key}\".upper()\n+\n+\n def _convert(value, default, name):\n     if isinstance(default, bool):\n         v = value.strip().lower()\n-        if v in (\"true\", \"1\"):\n+        if v in TRUE_WORDS:\n             return True\n-        if v in (\"false\", \"0\"):\n+        if v in FALSE_WORDS:\n             return False\n         raise ConfigError(f\"{name}: not a boolean: {value!r}\")\n     if isinstance(default, int):\n-        return int(value)\n+        try:\n+            return int(value)\n+        except ValueError:\n+            raise ConfigError(f\"{name}: not an integer: {value!r}\") from None\n     return value\n \n \n@@ -30,15 +40,21 @@\n     parser = configparser.ConfigParser()\n     parser.read(ini_path)\n     out = {}\n+    missing = []\n     for section, settings in DEFAULTS.items():\n         out[section] = {}\n         for key, default in settings.items():\n-            if parser.has_option(section, key):\n-                out[section][key] = _convert(parser.get(section, key), default, f\"{section}.{key}\")\n+            name = f\"{section}.{key}\"\n+            env_name = _env_name(section, key)\n+            if env_name in env:\n+                value = _convert(env[env_name], default, name)\n+            elif parser.has_option(section, key):\n+                value = _convert(parser.get(section, key), default, name)\n             else:\n-                out[section][key] = default\n-    for section, settings in out.items():\n-        for key, value in settings.items():\n+                value = default\n+            out[section][key] = value\n             if value is None:\n-                raise ConfigError(f\"missing required setting {section}.{key}\")\n+                missing.append(name)\n+    if missing:\n+        raise ConfigError(\"missing required settings: \" + \", \".join(sorted(missing)))\n     return out\ndiff -ruN a/tests/test_config.py b/tests/test_config.py\n--- a/tests/test_config.py\t2026-11-19 08:09:42\n+++ b/tests/test_config.py\t2026-11-19 08:09:42\n@@ -2,18 +2,76 @@\n import tempfile\n import unittest\n \n-from app.config import load\n+from app.config import ConfigError, load\n \n \n class ConfigTest(unittest.TestCase):\n+    def setUp(self):\n+        self._tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(self._tmp.cleanup)\n+        self.path = os.path.join(self._tmp.name, \"settings.ini\")\n+\n+    def write_ini(self, text):\n+        with open(self.path, \"w\") as f:\n+            f.write(text)\n+\n     def test_ini(self):\n-        with tempfile.TemporaryDirectory() as d:\n-            p = os.path.join(d, \"settings.ini\")\n-            with open(p, \"w\") as f:\n-                f.write(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n-            cfg = load(p, env={})\n-            self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n-            self.assertTrue(cfg[\"http\"][\"debug\"])\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n+        cfg = load(self.path, env={})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n+        self.assertTrue(cfg[\"http\"][\"debug\"])\n+\n+    def test_env_overrides_ini(self):\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\n\")\n+        cfg = load(self.path, env={\"APP_DB_POOL_SIZE\": \"12\", \"APP_DB_PASSWORD\": \"from-env\"})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 12)\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"from-env\")\n+        self.assertEqual(cfg[\"http\"][\"secret_key\"], \"s\")\n+\n+    def test_env_overrides_default_without_ini(self):\n+        cfg = load(self.path, env={\"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\", \"APP_HTTP_PORT\": \"9000\"})\n+        self.assertEqual(cfg[\"db\"][\"host\"], \"localhost\")\n+        self.assertEqual(cfg[\"http\"][\"port\"], 9000)\n+\n+    def test_env_name_is_upper_case_section_and_key(self):\n+        self.write_ini(\"[mail]\\nsender = ini@example.com\\n\")\n+        cfg = load(self.path, env={\"APP_MAIL_SENDER\": \"env@example.com\", \"APP_db_pool_size\": \"1\",\n+                                   \"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+        self.assertEqual(cfg[\"mail\"][\"sender\"], \"env@example.com\")\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 5)\n+\n+    def test_env_bool_words(self):\n+        cases = {\"yes\": True, \"ON\": True, \"1\": True, \"True\": True,\n+                 \"no\": False, \"Off\": False, \"0\": False, \"FALSE\": False}\n+        for word, expected in cases.items():\n+            with self.subTest(word=word):\n+                cfg = load(self.path, env={\"APP_HTTP_DEBUG\": word, \"APP_DB_PASSWORD\": \"pw\",\n+                                           \"APP_HTTP_SECRET_KEY\": \"k\"})\n+                self.assertIs(cfg[\"http\"][\"debug\"], expected)\n+\n+    def test_env_bad_bool_names_setting(self):\n+        with self.assertRaisesRegex(ConfigError, \"http.debug\"):\n+            load(self.path, env={\"APP_HTTP_DEBUG\": \"maybe\", \"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+\n+    def test_env_bad_int_names_setting(self):\n+        with self.assertRaisesRegex(ConfigError, \"db.pool_size\"):\n+            load(self.path, env={\"APP_DB_POOL_SIZE\": \"lots\", \"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+\n+    def test_ini_bad_int_names_setting(self):\n+        self.write_ini(\"[db]\\npool_size = lots\\n\")\n+        with self.assertRaisesRegex(ConfigError, \"db.pool_size\"):\n+            load(self.path, env={\"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+\n+    def test_missing_required_settings_listed_sorted_in_one_error(self):\n+        with self.assertRaises(ConfigError) as cm:\n+            load(self.path, env={})\n+        self.assertEqual(str(cm.exception),\n+                         \"missing required settings: db",
+   "recordedAt": "2026-11-19T16:10:15.747Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nChecked CHANGES.diff against the ticket and docs/config.md. The change does what was asked: `load(ini_path, env=os.environ)` now reads `APP_<SECTION>_<KEY>` (upper case) before `settings.ini` and before `DEFAULTS`, for every setting in `DEFAULTS`. Conversion errors raise `ConfigError` naming `section.key`, bool words match the doc, and missing required settings are reported in one sorted `ConfigError`. The test suite passes (`python3 -m unittest discover -s tests`: 10 tests, OK).\n\nNon-blocking notes (no change required for approval):\n\n1. `app/config.py`, `load()`: an environment variable that is set but empty (e.g. `APP_DB_PASSWORD=`) counts as present and overrides the ini value with `\"\"`. The required check only catches `None`, so a container that sets `APP_DB_PASSWORD=${DB_PASSWORD}` with the host variable unset starts with a blank password and no error. This follows the literal \"first source that has it wins\" rule in docs/config.md, so it is not a violation. Decide whether empty should count as unset, and either implement that or state the behaviour in docs/config.md. A test should pin whichever is chosen; none covers empty env values.\n\n2. `app/config.py`, `load()`: the ini is read with `ConfigParser`, so a value containing `%` (e.g. `password = a%b`) raises `InterpolationSyntaxError` when read from the ini. This predates the change and is outside the ticket, but env values bypass it, so it is a reason to consider `RawConfigParser` or `interpolation=None`. Out of scope here; a follow-up ticket is enough.\n\n3. `tests/test_config.py`, `test_env_name_is_upper_case_section_and_key`: the test checks that a lower-case variable such as `APP_db_pool_size` is ignored. That is the current behaviour, but the name suggests the test checks case handling in general. Consider renaming it to say that only the upper-case name is read.\n"
+   }
+  },
+  {
+   "task": "f-envconfig",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqxgt9-x2p7",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 19082,
+     "calls": 4,
+     "priced": 4,
+     "promptTokens": 81852,
+     "completionTokens": 4587,
+     "cachedTokens": 76011,
+     "costUsd": 0.0037835349999999998
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqxy0x-q6r0",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 29652,
+     "calls": 7,
+     "priced": 7,
+     "promptTokens": 161356,
+     "completionTokens": 5491,
+     "cachedTokens": 151248,
+     "costUsd": 0.005521129999999999
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-envconfig/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 9,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.009304664999999998,
+   "wallMs": 61683,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/app/config.py b/app/config.py\n--- a/app/config.py\t2026-11-19 08:10:20\n+++ b/app/config.py\t2026-11-19 08:10:20\n@@ -13,32 +13,48 @@\n }\n \n \n+def _env_name(section, key):\n+    return f\"APP_{section}_{key}\".upper()\n+\n+\n def _convert(value, default, name):\n     if isinstance(default, bool):\n         v = value.strip().lower()\n-        if v in (\"true\", \"1\"):\n+        if v in (\"true\", \"yes\", \"on\", \"1\"):\n             return True\n-        if v in (\"false\", \"0\"):\n+        if v in (\"false\", \"no\", \"off\", \"0\"):\n             return False\n         raise ConfigError(f\"{name}: not a boolean: {value!r}\")\n     if isinstance(default, int):\n-        return int(value)\n+        try:\n+            return int(value)\n+        except ValueError:\n+            raise ConfigError(f\"{name}: not an integer: {value!r}\") from None\n     return value\n \n \n def load(ini_path=\"settings.ini\", env=os.environ):\n+    \"\"\"Load settings. Precedence: environment, then ini file, then DEFAULTS.\"\"\"\n     parser = configparser.ConfigParser()\n     parser.read(ini_path)\n     out = {}\n     for section, settings in DEFAULTS.items():\n         out[section] = {}\n         for key, default in settings.items():\n-            if parser.has_option(section, key):\n-                out[section][key] = _convert(parser.get(section, key), default, f\"{section}.{key}\")\n+            name = f\"{section}.{key}\"\n+            env_name = _env_name(section, key)\n+            if env_name in env:\n+                out[section][key] = _convert(env[env_name], default, name)\n+            elif parser.has_option(section, key):\n+                out[section][key] = _convert(parser.get(section, key), default, name)\n             else:\n                 out[section][key] = default\n-    for section, settings in out.items():\n-        for key, value in settings.items():\n-            if value is None:\n-                raise ConfigError(f\"missing required setting {section}.{key}\")\n+    missing = sorted(\n+        f\"{section}.{key}\"\n+        for section, settings in out.items()\n+        for key, value in settings.items()\n+        if value is None\n+    )\n+    if missing:\n+        raise ConfigError(\"missing required settings: \" + \", \".join(missing))\n     return out\ndiff -ruN a/tests/test_config.py b/tests/test_config.py\n--- a/tests/test_config.py\t2026-11-19 08:10:20\n+++ b/tests/test_config.py\t2026-11-19 08:10:20\n@@ -2,18 +2,72 @@\n import tempfile\n import unittest\n \n-from app.config import load\n+from app.config import ConfigError, load\n \n+REQUIRED = \"[db]\\npassword = pw\\n[http]\\nsecret_key = s\\n\"\n \n+\n class ConfigTest(unittest.TestCase):\n+    def setUp(self):\n+        self._tmp = tempfile.TemporaryDirectory()\n+        self.addCleanup(self._tmp.cleanup)\n+\n+    def write_ini(self, text):\n+        p = os.path.join(self._tmp.name, \"settings.ini\")\n+        with open(p, \"w\") as f:\n+            f.write(text)\n+        return p\n+\n     def test_ini(self):\n-        with tempfile.TemporaryDirectory() as d:\n-            p = os.path.join(d, \"settings.ini\")\n-            with open(p, \"w\") as f:\n-                f.write(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n-            cfg = load(p, env={})\n-            self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n-            self.assertTrue(cfg[\"http\"][\"debug\"])\n+        p = self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n+        cfg = load(p, env={})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n+        self.assertTrue(cfg[\"http\"][\"debug\"])\n+\n+    def test_env_overrides_ini(self):\n+        p = self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\n\")\n+        cfg = load(p, env={\"APP_DB_POOL_SIZE\": \"20\", \"APP_DB_PASSWORD\": \"from-env\"})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 20)\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"from-env\")\n+        self.assertEqual(cfg[\"http\"][\"secret_key\"], \"s\")\n+\n+    def test_env_overrides_default(self):\n+        p = self.write_ini(REQUIRED)\n+        cfg = load(p, env={\"APP_HTTP_PORT\": \"9000\"})\n+        self.assertEqual(cfg[\"http\"][\"port\"], 9000)\n+\n+    def test_env_satisfies_required(self):\n+        p = self.write_ini(\"[http]\\nsecret_key = s\\n\")\n+        cfg = load(p, env={\"APP_DB_PASSWORD\": \"pw\"})\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"pw\")\n+\n+    def test_env_bool_values(self):\n+        p = self.write_ini(REQUIRED)\n+        for raw, expected in [(\"YES\", True), (\"On\", True), (\"1\", True), (\"no\", False), (\"OFF\", False), (\"0\", False)]:\n+            with self.subTest(raw=raw):\n+                cfg = load(p, env={\"APP_MAIL_ENABLED\": raw})\n+                self.assertIs(cfg[\"mail\"][\"enabled\"], expected)\n+\n+    def test_env_invalid_int_names_setting(self):\n+        p = self.write_ini(REQUIRED)\n+        with self.assertRaisesRegex(ConfigError, \"db.pool_size\"):\n+            load(p, env={\"APP_DB_POOL_SIZE\": \"many\"})\n+\n+    def test_env_invalid_bool_names_setting(self):\n+        p = self.write_ini(REQUIRED)\n+        with self.assertRaisesRegex(ConfigError, \"mail.enabled\"):\n+            load(p, env={\"APP_MAIL_ENABLED\": \"maybe\"})\n+\n+    def test_missing_required_lists_all_sorted(self):\n+        p = self.write_ini(\"\")\n+        with self.assertRaises(ConfigError) as ctx:\n+            load(p, env={})\n+        self.assertEqual(str(ctx.exception), \"missing required settings: db.password, http.secret_key\")\n+\n+    def test_ini_only_still_works_without_env(self):\n+        p = self.write_ini(REQUIRED)\n+        cfg = load(p, env={})\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"pw\")\n \n \n if __name__ == \"__main__\":\n",
+   "recordedAt": "2026-11-19T16:11:00.047Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "flagged",
+    "reasons": [
+     "The AI reviewer asked for changes; read REVIEW.md. It is a filter, not a verdict."
+    ],
+    "reviewer": "REQUEST CHANGES",
+    "review": "REQUEST CHANGES\n\nTests: `python3 -m unittest discover -s tests` passes (9/9). CHANGES.diff matches the working tree. The core behaviour (env `APP_<SECTION>_<KEY>` overrides ini, ini still works, bool/int conversion errors name `section.key`, all missing required settings listed sorted in one `ConfigError`) matches docs/config.md. The problems below are what keep it from being ready.\n\n1. **app/config.py, `load()` env branch (`if env_name in env:`): an empty env value overrides the ini file and defaults.**\n   - Failure: `APP_DB_PASSWORD=` (a container that declares the variable but leaves it empty) with `password = from-ini` in settings.ini yields `db.password == ''`. Confirmed by running `load()`. The required-settings check then passes with an empty password, so the missing-password error that ops relies on never fires.\n   - Failure: `APP_HTTP_PORT=` raises `ConfigError: http.port: not an integer: ''` instead of falling back to the ini value or default.\n   - Should: treat an empty (or whitespace-only) env value as unset, so resolution falls through to the ini file and then the default, and an empty required setting is still reported as missing. Alternatively, if empty is meant to be a real value, say so explicitly in docs/config.md and still make the empty required case fail.\n\n2. **docs/config.md, \"Sources\": silent on empty values.**\n   - The doc says \"the first that has it wins\" but does not say whether an empty `APP_X=` counts as \"has it\". The code currently decides this by accident. Whatever is chosen for item 1 should be written down here.\n\n3. **tests/test_config.py: no coverage for empty env values.**\n   - Should add tests for: `APP_DB_PASSWORD=\"\"` with an ini password (expected: ini value used, per the fix in item 1); `APP_HTTP_PORT=\"\"` (expected: falls back, no error); and an empty required setting with no ini value (expected: listed in the missing-settings error).\n\nNon-blocking:\n- README.md still describes only `load(\"settings.ini\")`. Adding one line that env vars override the ini file would help ops, since docs/config.md is the only place it is documented.\n- Tests cover env overriding ini for an int and a default, but there is no test that an env bool or string overrides a differing ini value. A single case would close that gap.\n"
+   }
+  },
+  {
+   "task": "f-envconfig",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqxoqx-ia8c",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 17375,
+     "calls": 4,
+     "priced": 4,
+     "promptTokens": 77202,
+     "completionTokens": 3970,
+     "cachedTokens": 72022,
+     "costUsd": 0.00335252
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqy9uz-3mb9",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 27549,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 137604,
+     "completionTokens": 5197,
+     "cachedTokens": 127554,
+     "costUsd": 0.005129989999999999
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-envconfig/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 9,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.008482509999999999,
+   "wallMs": 64751,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/app/config.py b/app/config.py\n--- a/app/config.py\t2026-11-19 08:10:35\n+++ b/app/config.py\t2026-11-19 08:10:35\n@@ -12,20 +12,30 @@\n     \"mail\": {\"sender\": \"noreply@example.com\", \"enabled\": True},\n }\n \n+_TRUE = (\"true\", \"yes\", \"on\", \"1\")\n+_FALSE = (\"false\", \"no\", \"off\", \"0\")\n \n+\n def _convert(value, default, name):\n     if isinstance(default, bool):\n         v = value.strip().lower()\n-        if v in (\"true\", \"1\"):\n+        if v in _TRUE:\n             return True\n-        if v in (\"false\", \"0\"):\n+        if v in _FALSE:\n             return False\n         raise ConfigError(f\"{name}: not a boolean: {value!r}\")\n     if isinstance(default, int):\n-        return int(value)\n+        try:\n+            return int(value)\n+        except ValueError:\n+            raise ConfigError(f\"{name}: not an integer: {value!r}\") from None\n     return value\n \n \n+def _env_name(section, key):\n+    return f\"APP_{section}_{key}\".upper()\n+\n+\n def load(ini_path=\"settings.ini\", env=os.environ):\n     parser = configparser.ConfigParser()\n     parser.read(ini_path)\n@@ -33,12 +43,20 @@\n     for section, settings in DEFAULTS.items():\n         out[section] = {}\n         for key, default in settings.items():\n-            if parser.has_option(section, key):\n-                out[section][key] = _convert(parser.get(section, key), default, f\"{section}.{key}\")\n+            name = f\"{section}.{key}\"\n+            env_key = _env_name(section, key)\n+            if env_key in env:\n+                out[section][key] = _convert(env[env_key], default, name)\n+            elif parser.has_option(section, key):\n+                out[section][key] = _convert(parser.get(section, key), default, name)\n             else:\n                 out[section][key] = default\n-    for section, settings in out.items():\n-        for key, value in settings.items():\n-            if value is None:\n-                raise ConfigError(f\"missing required setting {section}.{key}\")\n+    missing = sorted(\n+        f\"{section}.{key}\"\n+        for section, settings in out.items()\n+        for key, value in settings.items()\n+        if value is None\n+    )\n+    if missing:\n+        raise ConfigError(\"missing required settings: \" + \", \".join(missing))\n     return out\ndiff -ruN a/tests/test_config.py b/tests/test_config.py\n--- a/tests/test_config.py\t2026-11-19 08:10:35\n+++ b/tests/test_config.py\t2026-11-19 08:10:35\n@@ -2,18 +2,75 @@\n import tempfile\n import unittest\n \n-from app.config import load\n+from app.config import ConfigError, load\n \n \n class ConfigTest(unittest.TestCase):\n+    def setUp(self):\n+        self._dir = tempfile.TemporaryDirectory()\n+        self.addCleanup(self._dir.cleanup)\n+        self.ini = os.path.join(self._dir.name, \"settings.ini\")\n+\n+    def write_ini(self, text):\n+        with open(self.ini, \"w\") as f:\n+            f.write(text)\n+\n     def test_ini(self):\n-        with tempfile.TemporaryDirectory() as d:\n-            p = os.path.join(d, \"settings.ini\")\n-            with open(p, \"w\") as f:\n-                f.write(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n-            cfg = load(p, env={})\n-            self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n-            self.assertTrue(cfg[\"http\"][\"debug\"])\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\ndebug = true\\n\")\n+        cfg = load(self.ini, env={})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 9)\n+        self.assertTrue(cfg[\"http\"][\"debug\"])\n+\n+    def test_env_overrides_ini(self):\n+        self.write_ini(\"[db]\\npassword = pw\\npool_size = 9\\n[http]\\nsecret_key = s\\n\")\n+        cfg = load(self.ini, env={\"APP_DB_POOL_SIZE\": \"20\", \"APP_DB_PASSWORD\": \"from-env\"})\n+        self.assertEqual(cfg[\"db\"][\"pool_size\"], 20)\n+        self.assertEqual(cfg[\"db\"][\"password\"], \"from-env\")\n+        self.assertEqual(cfg[\"http\"][\"secret_key\"], \"s\")\n+\n+    def test_env_overrides_default_without_ini(self):\n+        cfg = load(self.ini, env={\"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\", \"APP_HTTP_PORT\": \"9000\"})\n+        self.assertEqual(cfg[\"db\"][\"host\"], \"localhost\")\n+        self.assertEqual(cfg[\"http\"][\"port\"], 9000)\n+\n+    def test_env_name_is_upper_case_section_and_key(self):\n+        self.write_ini(\"[mail]\\nsender = a@example.com\\n\")\n+        cfg = load(self.ini, env={\"APP_MAIL_SENDER\": \"b@example.com\", \"APP_HTTP_SECRET_KEY\": \"k\",\n+                                  \"APP_DB_PASSWORD\": \"pw\"})\n+        self.assertEqual(cfg[\"mail\"][\"sender\"], \"b@example.com\")\n+\n+    def test_env_bool_spellings(self):\n+        for raw in (\"true\", \"YES\", \"On\", \"1\"):\n+            with self.subTest(raw=raw):\n+                cfg = load(self.ini, env={\"APP_HTTP_DEBUG\": raw, \"APP_DB_PASSWORD\": \"pw\",\n+                                          \"APP_HTTP_SECRET_KEY\": \"k\"})\n+                self.assertTrue(cfg[\"http\"][\"debug\"])\n+        for raw in (\"false\", \"No\", \"OFF\", \"0\"):\n+            with self.subTest(raw=raw):\n+                cfg = load(self.ini, env={\"APP_MAIL_ENABLED\": raw, \"APP_DB_PASSWORD\": \"pw\",\n+                                          \"APP_HTTP_SECRET_KEY\": \"k\"})\n+                self.assertFalse(cfg[\"mail\"][\"enabled\"])\n+\n+    def test_env_bad_bool_names_setting(self):\n+        with self.assertRaisesRegex(ConfigError, \"http.debug\"):\n+            load(self.ini, env={\"APP_HTTP_DEBUG\": \"maybe\", \"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+\n+    def test_env_bad_int_names_setting(self):\n+        with self.assertRaisesRegex(ConfigError, \"db.pool_size\"):\n+            load(self.ini, env={\"APP_DB_POOL_SIZE\": \"lots\", \"APP_DB_PASSWORD\": \"pw\", \"APP_HTTP_SECRET_KEY\": \"k\"})\n+\n+    def test_missing_required_settings_listed_together_sorted(self):\n+        with self.assertRaises(ConfigError) as ctx:\n+            load(self.ini, env={})\n+        self.assertEqual(\n+            str(ctx.exception),\n+            \"missing required settings: db.password, http.secret_key\",\n+        )\n+\n+    def test_required_satisfied_by_env_only(self):\n+        cfg = ",
+   "recordedAt": "2026-11-19T16:11:13.393Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nThe change does what the ticket asks: `load(ini_path, env=os.environ)` now lets `APP_<SECTION>_<KEY>` override `settings.ini`, the ini still works, and the precedence (env, then ini, then default) matches docs/config.md. Conversion errors name `section.key`, bool spellings are case-insensitive, and missing required settings are reported in one sorted `ConfigError`. The test suite passes with the documented command (`python3 -m unittest discover -s tests`, run from /work with `PYTHONPATH=/work`; 9 tests OK).\n\nNon-blocking notes (no change required for approval):\n\n1. `docs/config.md`, \"Sources\": the docs do not say what happens when an environment variable is set to an empty string. The code treats `APP_DB_PASSWORD=\"\"` as present, so it silently overrides the ini value with an empty password. In containers this is an easy footgun (e.g. `APP_DB_PASSWORD=` in a compose file). Either document that an empty value counts as set, or treat empty as unset in `app/config.py` `load()` and add a test. Verified: `load(..., env={\"APP_DB_PASSWORD\": \"\"})` returns `\"\"`.\n\n2. `tests/test_config.py`, `test_env_name_is_upper_case_section_and_key`: the name says it checks upper-case naming, but it only checks a normal override. Nothing tests that a lower-case variable (e.g. `app_mail_sender`) is ignored, which is what the upper-case rule implies. Add that assertion or rename the test.\n\n3. `app/config.py`, `_env_name`: `.upper()` is applied to the whole name, so a `[db]` section with a key written in mixed case in `DEFAULTS` is also upper-cased. This is correct today since all keys are lower case; no action needed unless keys with capitals are added.\n"
+   }
+  },
+  {
+   "task": "f-ratelimit",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqxt0r-2ohf",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 19316,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 122041,
+     "completionTokens": 4333,
+     "cachedTokens": 112134,
+     "costUsd": 0.004525915
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqyfpd-nebj",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 26157,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 144703,
+     "completionTokens": 4773,
+     "cachedTokens": 129738,
+     "costUsd": 0.005554205
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-ratelimit/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 9,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.010080120000000001,
+   "wallMs": 65258,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/api/app.py b/api/app.py\n--- a/api/app.py\t2026-11-19 08:10:43\n+++ b/api/app.py\t2026-11-19 08:10:43\n@@ -1,7 +1,7 @@\n import time\n from dataclasses import dataclass, field\n \n-from api.limits import LoginLimiter\n+from api.limits import RateLimiter\n \n \n @dataclass\n@@ -24,7 +24,8 @@\n class App:\n     def __init__(self, clock=time.monotonic):\n         self.clock = clock\n-        self.login_limiter = LoginLimiter(clock)\n+        self.login_limiter = RateLimiter(clock, limit=3, window=60)\n+        self.search_limiter = RateLimiter(clock, limit=5, window=10)\n \n     def handle(self, request):\n         client = request.headers.get(\"X-Api-Key\", \"anonymous\")\n@@ -36,6 +37,9 @@\n                 return Response(429, \"rate limited\", headers)\n             return Response(200, \"welcome\", headers)\n         if request.path == \"/search\":\n+            allowed, headers = self.search_limiter.check(client)\n+            if not allowed:\n+                return Response(429, \"rate limited\", headers)\n             q = request.query.get(\"q\", \"\").lower()\n-            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()))\n+            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()), headers)\n         return Response(404, \"not found\")\ndiff -ruN a/api/limits.py b/api/limits.py\n--- a/api/limits.py\t2026-11-19 08:10:43\n+++ b/api/limits.py\t2026-11-19 08:10:43\n@@ -1,24 +1,23 @@\n import math\n \n \n-class LoginLimiter:\n-    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+class RateLimiter:\n+    \"\"\"Sliding-window limit: `limit` requests per `window` seconds per client (docs/limits.md).\"\"\"\n \n-    LIMIT = 3\n-    WINDOW = 60\n-\n-    def __init__(self, clock):\n+    def __init__(self, clock, limit, window):\n         self.clock = clock\n+        self.limit = limit\n+        self.window = window\n         self.seen = {}\n \n     def check(self, client):\n         \"\"\"Return (allowed, headers) for one request from `client`.\"\"\"\n         now = self.clock()\n-        times = [t for t in self.seen.get(client, []) if now - t < self.WINDOW]\n-        if len(times) >= self.LIMIT:\n+        times = [t for t in self.seen.get(client, []) if now - t < self.window]\n+        if len(times) >= self.limit:\n             self.seen[client] = times\n-            retry = math.ceil(times[0] + self.WINDOW - now)\n-            return False, {\"X-RateLimit-Limit\": str(self.LIMIT), \"X-RateLimit-Remaining\": \"0\", \"Retry-After\": str(retry)}\n+            retry = math.ceil(times[0] + self.window - now)\n+            return False, {\"X-RateLimit-Limit\": str(self.limit), \"X-RateLimit-Remaining\": \"0\", \"Retry-After\": str(retry)}\n         times.append(now)\n         self.seen[client] = times\n-        return True, {\"X-RateLimit-Limit\": str(self.LIMIT), \"X-RateLimit-Remaining\": str(self.LIMIT - len(times))}\n+        return True, {\"X-RateLimit-Limit\": str(self.limit), \"X-RateLimit-Remaining\": str(self.limit - len(times))}\ndiff -ruN a/docs/limits.md b/docs/limits.md\n--- a/docs/limits.md\t2026-11-19 08:10:43\n+++ b/docs/limits.md\t2026-11-19 08:10:43\n@@ -1,6 +1,6 @@\n # Rate limits\n \n-All rate limits in the API behave the same way. The login limit (`api/limits.py`) is the reference.\n+All rate limits in the API behave the same way. The login limit (`api/limits.py`, `RateLimiter`) is the reference.\n \n - **Client.** A client is identified by its `X-Api-Key` header. Requests without one share the client `anonymous`.\n - **Window.** Sliding window over the client's allowed requests: a request is allowed if fewer than `limit` of that\n@@ -17,3 +17,4 @@\n | Route | Limit |\n | --- | --- |\n | `/login` | 3 per 60 seconds |\n+| `/search` | 5 per 10 seconds |\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:10:43\n+++ b/tests/test_app.py\t2026-11-19 08:10:43\n@@ -25,6 +25,66 @@\n         app = App(Clock())\n         self.assertIn(\"Search tips\", app.handle(Request(\"/search\", query={\"q\": \"search\"})).body)\n \n+    def test_search_limit(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+            self.assertEqual(r.status, 200)\n+            self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.body, \"rate limited\")\n+        self.assertEqual(r.headers[\"Retry-After\"], \"10\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+\n+    def test_search_remaining_counts_down(self):\n+        app = App(Clock())\n+        remaining = [app.handle(Request(\"/search\", query={\"q\": \"x\"})).headers[\"X-RateLimit-Remaining\"] for _ in range(5)]\n+        self.assertEqual(remaining, [\"4\", \"3\", \"2\", \"1\", \"0\"])\n+\n+    def test_search_window_slides(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for i in range(5):\n+            clock.t = 1000.0 + i\n+            app.handle(Request(\"/search\", query={\"q\": \"x\"}))\n+        clock.t = 1000.0 + 4 + 0.5\n+        self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"x\"})).status, 429)\n+        # The first request (t=1000) is exactly 10s old at t=1010: it no longer counts.\n+        clock.t = 1010.0\n+        r = app.handle(Request(\"/search\", query={\"q\": \"x\"}))\n+        self.assertEqual(r.status, 200)\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+\n+    def test_search_retry_after_rounds_up(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"x\"}))\n+        clock.t += 2.4\n+        r = app.handle(Request(\"/search\", query={\"q\": \"x\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.headers[\"Retry-After\"], \"8\")\n+\n+    def test_search_limit_is_per_client(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}, query={\"q\": ",
+   "recordedAt": "2026-11-19T16:11:19.441Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "flagged",
+    "reasons": [
+     "The AI reviewer asked for changes; read REVIEW.md. It is a filter, not a verdict."
+    ],
+    "reviewer": "REQUEST CHANGES",
+    "review": "REQUEST CHANGES\n\nProblems:\n\n1. `api/limits.py`, `RateLimiter.check` (the `self.seen` dict): memory grows without bound. Every allowed request stores a timestamp list under `self.seen[client]`, and entries are never removed. Pruning only happens when that same client sends another request, so a client that stops sending keeps its key forever. The client is taken from the attacker-controlled `X-Api-Key` header, so a scraper that sends a new key per request grows the dict indefinitely. The search limiter is the new exposure, since it is the route scrapers hit. It should: drop a client's entry once its timestamp list is empty after pruning (or prune the whole dict periodically/at a bounded size), and add a test that a client who stops calling is removed from `seen` after its window passes. The login limiter shares this class, so the fix covers both, as the ticket's \"behave exactly like login\" requires.\n\n2. `tests/test_app.py`: no test covers the memory behaviour above. Add one alongside the existing search tests.\n\nChecked and fine (no change needed): the search limit is 5 per 10 seconds via `RateLimiter(clock, limit=5, window=10)` in `api/app.py`; the 429 body, `Retry-After` (ceil), `X-RateLimit-*` headers, per-client keying, and independence from the login limit all match `docs/limits.md`; `docs/limits.md` table is updated; the 9 tests pass with `python3 -m unittest discover -s tests`.\n\nNote (not a blocker): clients are identified only by `X-Api-Key`, as `docs/limits.md` specifies, so a scraper can get a fresh bucket by rotating keys. That is the documented design, but the ticket's goal of stopping scrapers is only partly met by a per-key limit. Worth a decision, not a change in this PR.\n"
+   }
+  },
+  {
+   "task": "f-ratelimit",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqxu88-zlb6",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 19012,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 121048,
+     "completionTokens": 4149,
+     "cachedTokens": 115164,
+     "costUsd": 0.00396134
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqygqj-ncmp",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 26892,
+     "calls": 7,
+     "priced": 7,
+     "promptTokens": 164506,
+     "completionTokens": 4929,
+     "cachedTokens": 153668,
+     "costUsd": 0.00535558
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-ratelimit/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 7,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00931692,
+   "wallMs": 58053,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/api/app.py b/api/app.py\n--- a/api/app.py\t2026-11-19 08:10:44\n+++ b/api/app.py\t2026-11-19 08:10:44\n@@ -1,7 +1,7 @@\n import time\n from dataclasses import dataclass, field\n \n-from api.limits import LoginLimiter\n+from api.limits import LoginLimiter, SearchLimiter\n \n \n @dataclass\n@@ -25,6 +25,7 @@\n     def __init__(self, clock=time.monotonic):\n         self.clock = clock\n         self.login_limiter = LoginLimiter(clock)\n+        self.search_limiter = SearchLimiter(clock)\n \n     def handle(self, request):\n         client = request.headers.get(\"X-Api-Key\", \"anonymous\")\n@@ -36,6 +37,9 @@\n                 return Response(429, \"rate limited\", headers)\n             return Response(200, \"welcome\", headers)\n         if request.path == \"/search\":\n+            allowed, headers = self.search_limiter.check(client)\n+            if not allowed:\n+                return Response(429, \"rate limited\", headers)\n             q = request.query.get(\"q\", \"\").lower()\n-            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()))\n+            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()), headers)\n         return Response(404, \"not found\")\ndiff -ruN a/api/limits.py b/api/limits.py\n--- a/api/limits.py\t2026-11-19 08:10:44\n+++ b/api/limits.py\t2026-11-19 08:10:44\n@@ -1,12 +1,15 @@\n import math\n \n \n-class LoginLimiter:\n-    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+class RateLimiter:\n+    \"\"\"Sliding-window limiter: at most LIMIT requests per WINDOW seconds per client (docs/limits.md).\n \n-    LIMIT = 3\n-    WINDOW = 60\n+    Each limited route gets its own instance, so counts are not shared between routes.\n+    \"\"\"\n \n+    LIMIT = None\n+    WINDOW = None\n+\n     def __init__(self, clock):\n         self.clock = clock\n         self.seen = {}\n@@ -22,3 +25,17 @@\n         times.append(now)\n         self.seen[client] = times\n         return True, {\"X-RateLimit-Limit\": str(self.LIMIT), \"X-RateLimit-Remaining\": str(self.LIMIT - len(times))}\n+\n+\n+class LoginLimiter(RateLimiter):\n+    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+\n+    LIMIT = 3\n+    WINDOW = 60\n+\n+\n+class SearchLimiter(RateLimiter):\n+    \"\"\"The search limit: 5 requests per 10 seconds per client (docs/limits.md).\"\"\"\n+\n+    LIMIT = 5\n+    WINDOW = 10\ndiff -ruN a/docs/limits.md b/docs/limits.md\n--- a/docs/limits.md\t2026-11-19 08:10:44\n+++ b/docs/limits.md\t2026-11-19 08:10:44\n@@ -17,3 +17,4 @@\n | Route | Limit |\n | --- | --- |\n | `/login` | 3 per 60 seconds |\n+| `/search` | 5 per 10 seconds |\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:10:44\n+++ b/tests/test_app.py\t2026-11-19 08:10:44\n@@ -25,6 +25,58 @@\n         app = App(Clock())\n         self.assertIn(\"Search tips\", app.handle(Request(\"/search\", query={\"q\": \"search\"})).body)\n \n+    def test_search_limit(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for i in range(5):\n+            r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+            self.assertEqual(r.status, 200)\n+            self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+            self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], str(4 - i))\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.body, \"rate limited\")\n+        self.assertEqual(r.headers[\"Retry-After\"], \"10\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+\n+    def test_search_window_slides(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        clock.t += 4  # oldest request is 4s old: still inside the window\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.headers[\"Retry-After\"], \"6\")\n+        clock.t += 6  # oldest request is exactly 10s old: no longer counts\n+        self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_rejections_not_counted(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        for _ in range(3):\n+            clock.t += 1\n+            self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 429)\n+        # Only the first five count; the first one (t=1000) leaves the window at t=1010.\n+        clock.t = 1010.0\n+        self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_limit_is_per_client(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}, query={\"q\": \"search\"}))\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}, query={\"q\": \"search\"})).status, 429)\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"b\"}, query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_and_login_limits_are_independent(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(app.handle(Request(\"/login\")).status, 200)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:11:13.801Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems. The change matches the ticket and docs/limits.md: `/search` allows 5 requests per 10 seconds per `X-Api-Key` client, using the same `RateLimiter` logic as `/login`. Window edge (age exactly 10s no longer counts), rejections not counted, `Retry-After` (ceil of oldest + window − now), `X-RateLimit-*` headers on 200 and 429, and per-route independence all match the doc. `python3 -m unittest discover -s tests` run from /work: 7 tests, all pass (2 existing, 5 new).\n\nNon-blocking notes (no change required for this ticket):\n\n1. api/limits.py, `RateLimiter.LIMIT` / `WINDOW` default to `None`. Instantiating the base class directly and calling `check()` fails with a TypeError. Only subclasses are meant to be used, so this is cosmetic; it could be made abstract or left alone.\n2. api/limits.py, `RateLimiter.seen` never evicts client keys. Each distinct `X-Api-Key` (or rotated key from a scraper) adds an entry that stays forever. This predates the change (the login limiter already did it), but `/search` is the high-traffic route, so it is worth a follow-up. Keying on a client-supplied header also means a scraper can sidestep the limit by rotating keys; the doc defines the client that way, so this is a product question, not a defect in the change.\n3. tests/test_app.py: no test checks that `/health` and unknown routes carry no rate-limit headers, which docs/limits.md requires. It is true by inspection of api/app.py, so this is only a coverage gap.\n"
+   }
+  },
+  {
+   "task": "f-ratelimit",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqyses-mdzc",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 16752,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 97906,
+     "completionTokens": 3761,
+     "cachedTokens": 92427,
+     "costUsd": 0.003489395
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqz76m-9m2g",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 17771,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 109208,
+     "completionTokens": 3199,
+     "cachedTokens": 101281,
+     "costUsd": 0.003602935
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-ratelimit/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 7,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00709233,
+   "wallMs": 46743,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/api/app.py b/api/app.py\n--- a/api/app.py\t2026-11-19 08:11:18\n+++ b/api/app.py\t2026-11-19 08:11:18\n@@ -1,7 +1,7 @@\n import time\n from dataclasses import dataclass, field\n \n-from api.limits import LoginLimiter\n+from api.limits import LoginLimiter, SearchLimiter\n \n \n @dataclass\n@@ -25,6 +25,7 @@\n     def __init__(self, clock=time.monotonic):\n         self.clock = clock\n         self.login_limiter = LoginLimiter(clock)\n+        self.search_limiter = SearchLimiter(clock)\n \n     def handle(self, request):\n         client = request.headers.get(\"X-Api-Key\", \"anonymous\")\n@@ -36,6 +37,9 @@\n                 return Response(429, \"rate limited\", headers)\n             return Response(200, \"welcome\", headers)\n         if request.path == \"/search\":\n+            allowed, headers = self.search_limiter.check(client)\n+            if not allowed:\n+                return Response(429, \"rate limited\", headers)\n             q = request.query.get(\"q\", \"\").lower()\n-            return Response(200, \"\\n\".join(a for a in ARTICLES if q in a.lower()))\n+            return Response(200, \"\\n\".join((a for a in ARTICLES if q in a.lower())), headers)\n         return Response(404, \"not found\")\ndiff -ruN a/api/limits.py b/api/limits.py\n--- a/api/limits.py\t2026-11-19 08:11:18\n+++ b/api/limits.py\t2026-11-19 08:11:18\n@@ -1,11 +1,11 @@\n import math\n \n \n-class LoginLimiter:\n-    \"\"\"The login limit: 3 requests per 60 seconds per client (docs/limits.md).\"\"\"\n+class RateLimiter:\n+    \"\"\"Sliding-window limit: LIMIT requests per WINDOW seconds per client (docs/limits.md).\"\"\"\n \n-    LIMIT = 3\n-    WINDOW = 60\n+    LIMIT = None\n+    WINDOW = None\n \n     def __init__(self, clock):\n         self.clock = clock\n@@ -22,3 +22,17 @@\n         times.append(now)\n         self.seen[client] = times\n         return True, {\"X-RateLimit-Limit\": str(self.LIMIT), \"X-RateLimit-Remaining\": str(self.LIMIT - len(times))}\n+\n+\n+class LoginLimiter(RateLimiter):\n+    \"\"\"The login limit: 3 requests per 60 seconds per client.\"\"\"\n+\n+    LIMIT = 3\n+    WINDOW = 60\n+\n+\n+class SearchLimiter(RateLimiter):\n+    \"\"\"The search limit: 5 requests per 10 seconds per client.\"\"\"\n+\n+    LIMIT = 5\n+    WINDOW = 10\ndiff -ruN a/docs/limits.md b/docs/limits.md\n--- a/docs/limits.md\t2026-11-19 08:11:18\n+++ b/docs/limits.md\t2026-11-19 08:11:18\n@@ -17,3 +17,4 @@\n | Route | Limit |\n | --- | --- |\n | `/login` | 3 per 60 seconds |\n+| `/search` | 5 per 10 seconds |\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:11:18\n+++ b/tests/test_app.py\t2026-11-19 08:11:18\n@@ -25,6 +25,55 @@\n         app = App(Clock())\n         self.assertIn(\"Search tips\", app.handle(Request(\"/search\", query={\"q\": \"search\"})).body)\n \n+    def test_search_limit(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for i in range(5):\n+            r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+            self.assertEqual(r.status, 200)\n+            self.assertEqual(r.headers[\"X-RateLimit-Limit\"], \"5\")\n+            self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], str(4 - i))\n+        r = app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(r.status, 429)\n+        self.assertEqual(r.body, \"rate limited\")\n+        self.assertEqual(r.headers[\"Retry-After\"], \"10\")\n+        self.assertEqual(r.headers[\"X-RateLimit-Remaining\"], \"0\")\n+\n+    def test_search_window_slides(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        clock.t += 9.5\n+        self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 429)\n+        clock.t += 0.5  # the oldest request is now exactly `window` seconds old and no longer counts\n+        self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_rejections_not_counted(self):\n+        clock = Clock()\n+        app = App(clock)\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        for _ in range(3):\n+            self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 429)\n+        clock.t += 10\n+        for _ in range(5):\n+            self.assertEqual(app.handle(Request(\"/search\", query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_limit_is_per_client(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}, query={\"q\": \"search\"}))\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"a\"}, query={\"q\": \"search\"})).status, 429)\n+        self.assertEqual(app.handle(Request(\"/search\", headers={\"X-Api-Key\": \"b\"}, query={\"q\": \"search\"})).status, 200)\n+\n+    def test_search_and_login_limits_are_independent(self):\n+        app = App(Clock())\n+        for _ in range(5):\n+            app.handle(Request(\"/search\", query={\"q\": \"search\"}))\n+        self.assertEqual(app.handle(Request(\"/login\")).status, 200)\n+        self.assertEqual(app.handle(Request(\"/login\")).headers[\"X-RateLimit-Limit\"], \"3\")\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:11:46.792Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems found. The change implements the ticket: `/search` allows 5 requests per 10 seconds per client, using the same sliding-window logic, headers, 429 body, and `Retry-After` as `/login`. `docs/limits.md` lists the new route. The unit tests pass (7 of 7, `python3 -m unittest discover -s tests`), and the tree matches CHANGES.diff.\n\nNon-blocking notes (none of these changes the verdict):\n\n- `api/limits.py`, `RateLimiter.LIMIT = None` / `WINDOW = None`: instantiating the base class directly fails with a `TypeError` on the first `check()` call, not at construction. This is only a safety concern if someone uses the base class directly; the concrete subclasses are fine.\n- `api/limits.py`, `RateLimiter.check`: the `seen` dict keeps an entry for every client that ever made a request and never evicts it. `/login` already has this behavior, so this is pre-existing and is not introduced by the search limit. Each new route multiplies the memory held per client.\n- `api/app.py`, client identity: the client key comes from the `X-Api-Key` header, which the caller controls. A scraper can rotate the header value to get a fresh quota each time. This also applies to `/login` and is what `docs/limits.md` specifies, so it is a design limit to be aware of for the scraper problem in the ticket, not a defect in this change.\n"
+   }
+  },
+  {
+   "task": "f-refunds",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqz2pf-ds9j",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 14406,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 97184,
+     "completionTokens": 3070,
+     "cachedTokens": 88971,
+     "costUsd": 0.003451085
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqzfq2-dntw",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 12903,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 104229,
+     "completionTokens": 2206,
+     "cachedTokens": 94279,
+     "costUsd": 0.00328929
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-refunds/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 8,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.006740375,
+   "wallMs": 40573,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/billing/invoice.py b/billing/invoice.py\n--- a/billing/invoice.py\t2026-11-19 08:11:29\n+++ b/billing/invoice.py\t2026-11-19 08:11:29\n@@ -12,6 +12,7 @@\n         self.number = number\n         self.total_cents = total_cents\n         self.status = \"draft\"\n+        self.refunded_cents = 0\n         self.events = []\n \n     def issue(self):\n@@ -34,3 +35,16 @@\n             raise BillingError(f\"cannot void a {self.status} invoice\")\n         self.status = \"void\"\n         self.events.append((\"void\", 0))\n+\n+    def refund(self, amount_cents):\n+        _check_amount(amount_cents)\n+        if self.status not in (\"paid\", \"partially_refunded\"):\n+            raise BillingError(f\"cannot refund a {self.status} invoice\")\n+        if self.refunded_cents + amount_cents > self.total_cents:\n+            raise BillingError(\n+                f\"refund of {amount_cents} exceeds the refundable balance \"\n+                f\"of {self.total_cents - self.refunded_cents}\"\n+            )\n+        self.refunded_cents += amount_cents\n+        self.status = \"refunded\" if self.refunded_cents == self.total_cents else \"partially_refunded\"\n+        self.events.append((\"refunded\", amount_cents))\ndiff -ruN a/tests/test_invoice.py b/tests/test_invoice.py\n--- a/tests/test_invoice.py\t2026-11-19 08:11:29\n+++ b/tests/test_invoice.py\t2026-11-19 08:11:29\n@@ -15,6 +15,72 @@\n         with self.assertRaises(BillingError):\n             Invoice(\"A-2\", 10.5)\n \n+    def _paid_invoice(self, total=1000):\n+        inv = Invoice(\"A-3\", total)\n+        inv.issue()\n+        inv.pay(total)\n+        return inv\n+\n+    def test_partial_then_full_refund(self):\n+        inv = self._paid_invoice()\n+        inv.refund(300)\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 300)\n+        inv.refund(700)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(\n+            inv.events,\n+            [(\"issued\", 0), (\"paid\", 1000), (\"refunded\", 300), (\"refunded\", 700)],\n+        )\n+\n+    def test_full_refund_in_one_step(self):\n+        inv = self._paid_invoice()\n+        inv.refund(1000)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+\n+    def test_refund_cannot_exceed_total(self):\n+        inv = self._paid_invoice()\n+        inv.refund(600)\n+        with self.assertRaises(BillingError):\n+            inv.refund(401)\n+        # failed movement leaves the invoice untouched\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 600)\n+        self.assertEqual(inv.events[-1], (\"refunded\", 600))\n+\n+    def test_refund_rejects_bad_amounts(self):\n+        inv = self._paid_invoice()\n+        for bad in (0, -5, 1.5, True, \"10\"):\n+            with self.assertRaises(BillingError):\n+                inv.refund(bad)\n+        self.assertEqual(inv.status, \"paid\")\n+        self.assertEqual(inv.refunded_cents, 0)\n+        self.assertEqual(len(inv.events), 2)\n+\n+    def test_refund_requires_paid_or_partially_refunded(self):\n+        draft = Invoice(\"A-4\", 1000)\n+        with self.assertRaises(BillingError):\n+            draft.refund(100)\n+        opened = Invoice(\"A-5\", 1000)\n+        opened.issue()\n+        with self.assertRaises(BillingError):\n+            opened.refund(100)\n+        voided = Invoice(\"A-6\", 1000)\n+        voided.void()\n+        with self.assertRaises(BillingError):\n+            voided.refund(100)\n+        self.assertEqual(opened.status, \"open\")\n+        self.assertEqual(opened.refunded_cents, 0)\n+\n+    def test_refunded_invoice_cannot_be_refunded_again(self):\n+        inv = self._paid_invoice()\n+        inv.refund(1000)\n+        with self.assertRaises(BillingError):\n+            inv.refund(1)\n+        self.assertEqual(inv.refunded_cents, 1000)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:11:53.968Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems found.\n\nChecked against the ticket and docs/billing.md:\n- `Invoice.refund(amount_cents)` and `Invoice.refunded_cents` are added (billing/invoice.py).\n- Amounts go through `_check_amount` first, so floats, bools, strings, zero and negatives raise `BillingError`.\n- Refunds are allowed only from `paid` or `partially_refunded`. Other statuses raise `BillingError`.\n- Status moves to `partially_refunded`, or to `refunded` when the total is reached, matching the documented flow.\n- Over-refunds are rejected, and all checks run before any state change, so a failed refund leaves the invoice untouched.\n- Each successful refund appends one `(\"refunded\", amount_cents)` event, as the Events section requires.\n\nTests: `python3 -m unittest discover -s tests` (run from /work) runs 8 tests, all passing. The new tests cover partial then full refund, a single full refund, over-refund rejection with no state change, bad amounts, disallowed statuses, and refunding an already-refunded invoice.\n\nNon-blocking notes (optional):\n- billing/invoice.py: the event kind `\"refunded\"` is used for both partial and full refunds. The docs allow this, since the status field records the difference.\n- README.md does not mention refunds. Not required by the ticket.\n"
+   }
+  },
+  {
+   "task": "f-refunds",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqz30q-3t7o",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 14250,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 100051,
+     "completionTokens": 2975,
+     "cachedTokens": 94167,
+     "costUsd": 0.0031644200000000003
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqzg7j-n5nm",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 20070,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 130716,
+     "completionTokens": 3734,
+     "cachedTokens": 122859,
+     "costUsd": 0.004077415
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-refunds/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 8,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.007241835,
+   "wallMs": 47263,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/billing/invoice.py b/billing/invoice.py\n--- a/billing/invoice.py\t2026-11-19 08:11:30\n+++ b/billing/invoice.py\t2026-11-19 08:11:30\n@@ -12,6 +12,7 @@\n         self.number = number\n         self.total_cents = total_cents\n         self.status = \"draft\"\n+        self.refunded_cents = 0\n         self.events = []\n \n     def issue(self):\n@@ -34,3 +35,17 @@\n             raise BillingError(f\"cannot void a {self.status} invoice\")\n         self.status = \"void\"\n         self.events.append((\"void\", 0))\n+\n+    def refund(self, amount_cents):\n+        _check_amount(amount_cents)\n+        if self.status not in (\"paid\", \"partially_refunded\"):\n+            raise BillingError(f\"cannot refund a {self.status} invoice\")\n+        new_total = self.refunded_cents + amount_cents\n+        if new_total > self.total_cents:\n+            raise BillingError(\n+                f\"refund of {amount_cents} exceeds refundable balance \"\n+                f\"{self.total_cents - self.refunded_cents}\"\n+            )\n+        self.refunded_cents = new_total\n+        self.status = \"refunded\" if new_total == self.total_cents else \"partially_refunded\"\n+        self.events.append((\"refunded\", amount_cents))\ndiff -ruN a/tests/test_invoice.py b/tests/test_invoice.py\n--- a/tests/test_invoice.py\t2026-11-19 08:11:30\n+++ b/tests/test_invoice.py\t2026-11-19 08:11:30\n@@ -15,6 +15,74 @@\n         with self.assertRaises(BillingError):\n             Invoice(\"A-2\", 10.5)\n \n+    def test_partial_then_full_refund(self):\n+        inv = Invoice(\"A-3\", 1000)\n+        inv.issue()\n+        inv.pay(1000)\n+        inv.refund(300)\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 300)\n+        inv.refund(700)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(\n+            inv.events,\n+            [(\"issued\", 0), (\"paid\", 1000), (\"refunded\", 300), (\"refunded\", 700)],\n+        )\n+\n+    def test_full_refund_in_one_step(self):\n+        inv = Invoice(\"A-4\", 500)\n+        inv.issue()\n+        inv.pay(500)\n+        inv.refund(500)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 500)\n+\n+    def test_refund_over_remaining_balance_is_rejected_and_leaves_invoice_unchanged(self):\n+        inv = Invoice(\"A-5\", 1000)\n+        inv.issue()\n+        inv.pay(1000)\n+        inv.refund(600)\n+        before = (inv.status, inv.refunded_cents, list(inv.events))\n+        with self.assertRaises(BillingError):\n+            inv.refund(401)\n+        self.assertEqual((inv.status, inv.refunded_cents, inv.events), (before[0], before[1], before[2]))\n+\n+    def test_refund_rejects_bad_amounts(self):\n+        inv = Invoice(\"A-6\", 1000)\n+        inv.issue()\n+        inv.pay(1000)\n+        for bad in (0, -5, 2.5, True, \"100\"):\n+            with self.subTest(amount=bad):\n+                with self.assertRaises(BillingError):\n+                    inv.refund(bad)\n+        self.assertEqual(inv.status, \"paid\")\n+        self.assertEqual(inv.refunded_cents, 0)\n+\n+    def test_refund_requires_paid_invoice(self):\n+        draft = Invoice(\"A-7\", 1000)\n+        with self.assertRaises(BillingError):\n+            draft.refund(100)\n+        openi = Invoice(\"A-8\", 1000)\n+        openi.issue()\n+        with self.assertRaises(BillingError):\n+            openi.refund(100)\n+        voided = Invoice(\"A-9\", 1000)\n+        voided.void()\n+        with self.assertRaises(BillingError):\n+            voided.refund(100)\n+        self.assertEqual(draft.events, [])\n+        self.assertEqual(openi.events, [(\"issued\", 0)])\n+\n+    def test_refund_after_full_refund_is_rejected(self):\n+        inv = Invoice(\"A-10\", 1000)\n+        inv.issue()\n+        inv.pay(1000)\n+        inv.refund(1000)\n+        with self.assertRaises(BillingError):\n+            inv.refund(1)\n+        self.assertEqual(inv.refunded_cents, 1000)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:12:01.064Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nChecked CHANGES.diff against the ticket and docs/billing.md. The test suite passes (`python3 -m unittest discover -s tests`: 8 tests, OK).\n\nRequirements met:\n- `Invoice.refund(amount_cents)` exists (billing/invoice.py) and `Invoice.refunded_cents` is initialised to 0 in `__init__`.\n- Amount validation reuses `_check_amount`, so floats, bools, strings, zero and negatives raise `BillingError` (docs: money rules).\n- Refund is allowed only from `paid` or `partially_refunded` (docs: status rules); other statuses raise `BillingError`.\n- Over-refund is rejected: `refunded_cents` can never exceed `total_cents` (docs: limits).\n- All validation happens before any mutation, and the event is appended only on success, so a failed refund leaves status, `refunded_cents` and `events` unchanged (docs: failed movements).\n- Status becomes `partially_refunded` or `refunded` (when the total is reached) and appends exactly one `(\"refunded\", amount_cents)` event (docs: events).\n\nNon-blocking notes (no change required for approval):\n1. docs/billing.md, \"Invoice status\": the arrow chain shows `paid → partially_refunded → refunded`, but the implementation also allows `paid → refunded` in one full refund (covered by `test_full_refund_in_one_step`). This is the sensible reading, but the doc should state it explicitly, e.g. by listing the allowed source statuses for refund.\n2. tests/test_invoice.py, `test_refund_over_remaining_balance_is_rejected_and_leaves_invoice_unchanged`: the final assertion rebuilds the tuple from `before[0]`, `before[1]`, `before[2]` and is harder to read than comparing `(inv.status, inv.refunded_cents, inv.events)` to `before` directly. Cosmetic only.\n3. No test asserts the initial value of `refunded_cents` on a fresh invoice directly. It is covered indirectly by the bad-amount test, so this is minor.\n"
+   }
+  },
+  {
+   "task": "f-refunds",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqz7de-yvg2",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 13450,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 95979,
+     "completionTokens": 2942,
+     "cachedTokens": 91861,
+     "costUsd": 0.0029041099999999997
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqzpku-4qji",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 18414,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 108406,
+     "completionTokens": 3457,
+     "cachedTokens": 100541,
+     "costUsd": 0.0037167850000000002
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-refunds/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 8,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.006620895,
+   "wallMs": 51707,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/billing/invoice.py b/billing/invoice.py\n--- a/billing/invoice.py\t2026-11-19 08:11:42\n+++ b/billing/invoice.py\t2026-11-19 08:11:42\n@@ -12,6 +12,7 @@\n         self.number = number\n         self.total_cents = total_cents\n         self.status = \"draft\"\n+        self.refunded_cents = 0\n         self.events = []\n \n     def issue(self):\n@@ -34,3 +35,16 @@\n             raise BillingError(f\"cannot void a {self.status} invoice\")\n         self.status = \"void\"\n         self.events.append((\"void\", 0))\n+\n+    def refund(self, amount_cents):\n+        _check_amount(amount_cents)\n+        if self.status not in (\"paid\", \"partially_refunded\"):\n+            raise BillingError(f\"cannot refund a {self.status} invoice\")\n+        if self.refunded_cents + amount_cents > self.total_cents:\n+            raise BillingError(\n+                f\"refund of {amount_cents} exceeds the refundable balance \"\n+                f\"of {self.total_cents - self.refunded_cents}\"\n+            )\n+        self.refunded_cents += amount_cents\n+        self.status = \"refunded\" if self.refunded_cents == self.total_cents else \"partially_refunded\"\n+        self.events.append((\"refunded\", amount_cents))\ndiff -ruN a/tests/test_invoice.py b/tests/test_invoice.py\n--- a/tests/test_invoice.py\t2026-11-19 08:11:42\n+++ b/tests/test_invoice.py\t2026-11-19 08:11:42\n@@ -11,6 +11,70 @@\n         self.assertEqual(inv.status, \"paid\")\n         self.assertEqual(inv.events, [(\"issued\", 0), (\"paid\", 1000)])\n \n+    def _paid_invoice(self, total=1000):\n+        inv = Invoice(\"A-3\", total)\n+        inv.issue()\n+        inv.pay(total)\n+        return inv\n+\n+    def test_partial_then_full_refund(self):\n+        inv = self._paid_invoice()\n+        inv.refund(400)\n+        self.assertEqual(inv.status, \"partially_refunded\")\n+        self.assertEqual(inv.refunded_cents, 400)\n+        inv.refund(600)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+        self.assertEqual(\n+            inv.events,\n+            [(\"issued\", 0), (\"paid\", 1000), (\"refunded\", 400), (\"refunded\", 600)],\n+        )\n+\n+    def test_full_refund_in_one_go(self):\n+        inv = self._paid_invoice()\n+        inv.refund(1000)\n+        self.assertEqual(inv.status, \"refunded\")\n+        self.assertEqual(inv.refunded_cents, 1000)\n+\n+    def test_refund_cannot_exceed_total(self):\n+        inv = self._paid_invoice()\n+        inv.refund(900)\n+        before = (inv.status, inv.refunded_cents, list(inv.events))\n+        with self.assertRaises(BillingError):\n+            inv.refund(101)\n+        self.assertEqual((inv.status, inv.refunded_cents, inv.events), before)\n+        inv.refund(100)\n+        self.assertEqual(inv.status, \"refunded\")\n+\n+    def test_refund_requires_paid_status(self):\n+        draft = Invoice(\"A-4\", 1000)\n+        open_inv = Invoice(\"A-5\", 1000)\n+        open_inv.issue()\n+        voided = Invoice(\"A-6\", 1000)\n+        voided.void()\n+        for inv in (draft, open_inv, voided):\n+            before = (inv.status, list(inv.events))\n+            with self.assertRaises(BillingError):\n+                inv.refund(100)\n+            self.assertEqual((inv.status, inv.events), before)\n+            self.assertEqual(inv.refunded_cents, 0)\n+\n+    def test_refunded_invoice_cannot_be_refunded_again(self):\n+        inv = self._paid_invoice()\n+        inv.refund(1000)\n+        with self.assertRaises(BillingError):\n+            inv.refund(1)\n+        self.assertEqual(inv.refunded_cents, 1000)\n+\n+    def test_refund_rejects_invalid_amounts(self):\n+        inv = self._paid_invoice()\n+        for bad in (0, -5, 1.5, True, \"100\"):\n+            with self.assertRaises(BillingError):\n+                inv.refund(bad)\n+        self.assertEqual(inv.status, \"paid\")\n+        self.assertEqual(inv.refunded_cents, 0)\n+        self.assertEqual(inv.events, [(\"issued\", 0), (\"paid\", 1000)])\n+\n     def test_rejects_float_amounts(self):\n         with self.assertRaises(BillingError):\n             Invoice(\"A-2\", 10.5)\n",
+   "recordedAt": "2026-11-19T16:12:11.148Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems found. `python3 -m unittest discover -s tests -v` runs 8 tests, all passing.\n\nChecked against the ticket and docs/billing.md:\n- Amount validation: `refund` calls `_check_amount`, so non-int, `bool`, float, and non-positive amounts raise `BillingError` before any state changes.\n- Status rules: refunds are accepted only from `paid` and `partially_refunded`; `draft`, `open`, `void`, and `refunded` raise.\n- Limits: `refunded_cents + amount_cents > total_cents` raises, so total refunds cannot exceed the invoice total.\n- Atomicity: all three checks run before `refunded_cents`, `status`, or `events` are modified, so a failed refund leaves the invoice unchanged.\n- Events: each successful refund appends exactly one `(\"refunded\", amount_cents)` tuple.\n- Status after refund: `refunded` when the total is fully refunded, otherwise `partially_refunded`.\n\nNon-blocking notes (no change required for approval):\n1. `billing/invoice.py`, `refund`: a single full refund moves `paid` directly to `refunded`, skipping `partially_refunded`. The lifecycle arrow chain in docs/billing.md (`paid → partially_refunded → refunded`) does not show that shortcut. The ticket requires full refunds, and this is the natural reading, so the code is kept as is. If support/finance wants the doc's chain to be strict, the doc should state that a full refund goes straight to `refunded`. Confirm with the doc owner.\n2. `docs/billing.md`: the event kind name `\"refunded\"` is not listed in the doc's examples. It follows the existing `\"issued\"`/`\"paid\"`/`\"void\"` pattern, so it is consistent, but the doc could list it.\n"
+   }
+  },
+  {
+   "task": "f-rollout",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqzshe-utq2",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 16121,
+     "calls": 7,
+     "priced": 7,
+     "promptTokens": 137986,
+     "completionTokens": 2919,
+     "cachedTokens": 129975,
+     "costUsd": 0.003760275
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr0cp1-a78u",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 16446,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 105079,
+     "completionTokens": 2879,
+     "cachedTokens": 94448,
+     "costUsd": 0.003712605
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-rollout/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 12,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.0074728799999999995,
+   "wallMs": 52403,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/flags/flag.py b/flags/flag.py\n--- a/flags/flag.py\t2026-11-19 08:12:12\n+++ b/flags/flag.py\t2026-11-19 08:12:12\n@@ -1,14 +1,27 @@\n+from flags.bucket import bucket\n+\n+\n class Flag:\n-    def __init__(self, key, enabled=True, allow=(), deny=()):\n+    def __init__(self, key, enabled=True, percent=None, allow=(), deny=()):\n+        if percent is not None and (\n+            not isinstance(percent, int) or isinstance(percent, bool) or not 0 <= percent <= 100\n+        ):\n+            raise ValueError(f\"percent must be a whole number from 0 to 100, got {percent!r}\")\n         self.key = key\n         self.enabled = enabled\n+        self.percent = percent\n         self.allow = set(allow)\n         self.deny = set(deny)\n \n \n def is_enabled(flag, user_id):\n+    # Precedence from docs/flags.md: kill switch, deny, allow, then targeting.\n     if not flag.enabled:\n         return False\n     if user_id in flag.deny:\n         return False\n+    if user_id in flag.allow:\n+        return True\n+    if flag.percent is not None:\n+        return bucket(flag.key, user_id) < flag.percent\n     return True\ndiff -ruN a/tests/test_flags.py b/tests/test_flags.py\n--- a/tests/test_flags.py\t2026-11-19 08:12:12\n+++ b/tests/test_flags.py\t2026-11-19 08:12:12\n@@ -1,6 +1,7 @@\n import unittest\n \n from flags import Flag, is_enabled\n+from flags.bucket import bucket\n from flags.experiments import variant\n \n \n@@ -11,6 +12,52 @@\n     def test_deny(self):\n         self.assertFalse(is_enabled(Flag(\"x\", deny=[\"u1\"]), \"u1\"))\n         self.assertTrue(is_enabled(Flag(\"x\"), \"u2\"))\n+\n+    def test_allow_overrides_percent(self):\n+        flag = Flag(\"x\", percent=0, allow=[\"u1\"])\n+        self.assertTrue(is_enabled(flag, \"u1\"))\n+        self.assertFalse(is_enabled(flag, \"u2\"))\n+\n+    def test_deny_overrides_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", allow=[\"u1\"], deny=[\"u1\"]), \"u1\"))\n+\n+    def test_kill_switch_overrides_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", enabled=False, allow=[\"u1\"]), \"u1\"))\n+\n+    def test_percent_none_is_everyone(self):\n+        flag = Flag(\"x\")\n+        self.assertIsNone(flag.percent)\n+        self.assertTrue(all(is_enabled(flag, f\"u{i}\") for i in range(200)))\n+\n+    def test_percent_zero_and_hundred(self):\n+        users = [f\"u{i}\" for i in range(200)]\n+        self.assertFalse(any(is_enabled(Flag(\"x\", percent=0), u) for u in users))\n+        self.assertTrue(all(is_enabled(Flag(\"x\", percent=100), u) for u in users))\n+\n+    def test_percent_is_stable_per_user(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        first = [is_enabled(flag, f\"u{i}\") for i in range(500)]\n+        second = [is_enabled(Flag(\"rollout\", percent=30), f\"u{i}\") for i in range(500)]\n+        self.assertEqual(first, second)\n+\n+    def test_percent_share_roughly_matches(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        on = sum(is_enabled(flag, f\"user-{i}\") for i in range(10000))\n+        self.assertTrue(2700 <= on <= 3300, on)\n+\n+    def test_percent_uses_bucket_threshold(self):\n+        flag = Flag(\"rollout\", percent=25)\n+        for i in range(300):\n+            user = f\"u{i}\"\n+            self.assertEqual(is_enabled(flag, user), bucket(\"rollout\", user) < 25)\n+\n+    def test_percent_validation(self):\n+        for bad in (-1, 101, 50.5, \"10\", True, False):\n+            with self.subTest(percent=bad):\n+                with self.assertRaises(ValueError):\n+                    Flag(\"x\", percent=bad)\n+        for good in (0, 1, 100):\n+            Flag(\"x\", percent=good)\n \n     def test_variant_stable(self):\n         self.assertEqual(variant(\"exp\", \"u1\"), variant(\"exp\", \"u1\"))\n",
+   "recordedAt": "2026-11-19T16:12:39.200Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems found.\n\nI checked the change against the ticket and docs/flags.md:\n\n- Signature matches the ticket: `Flag(key, enabled=True, percent=None, allow=(), deny=())` (flags/flag.py:5).\n- Precedence matches docs/flags.md: kill switch, then deny, then allow, then percent targeting, then default on (flags/flag.py:19-27).\n- Bucketing uses `flags.bucket.bucket`, which is sha256-based and stable across processes, so the same users stay in the rollout (flags/bucket.py:4-6). No use of `random` or `hash()`.\n- Validation follows docs/flags.md: whole `int`, not `bool`, in 0-100, otherwise `ValueError` (flags/flag.py:6-9).\n- `percent=0` and `percent=100` behave as expected, and `percent=None` means everyone.\n\nTest run: `python3 -m unittest discover -s tests` passes all 12 tests. A spot check with 100,000 users at `percent=30` gave a share of 29.8%, and repeated calls for the same user returned the same bucket.\n\nNon-blocking notes (no change required):\n\n1. flags/flag.py:5. `percent` is inserted before `allow` and `deny`, so any caller that passed `allow` or `deny` positionally now gets the wrong value. The repository has no such callers (all tests use keywords), and the ticket specifies this order, so it is acceptable. Worth a mention in the changelog.\n2. flags/bucket.py:6. A flag and an experiment that share the same key will bucket users identically, since both use `bucket(key, user_id)`. This is only a concern if someone reuses a key across a flag and an experiment.\n"
+   }
+  },
+  {
+   "task": "f-rollout",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnqzy0i-w3v2",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 16477,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 117307,
+     "completionTokens": 3302,
+     "cachedTokens": 112612,
+     "costUsd": 0.003363695
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr0ije-zyos",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 22392,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 133731,
+     "completionTokens": 4094,
+     "cachedTokens": 125137,
+     "costUsd": 0.00437232
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-rollout/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 12,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.007736015,
+   "wallMs": 51120,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/flags/flag.py b/flags/flag.py\n--- a/flags/flag.py\t2026-11-19 08:12:20\n+++ b/flags/flag.py\t2026-11-19 08:12:20\n@@ -1,14 +1,33 @@\n+from flags.bucket import bucket\n+\n+\n+def _validate_percent(percent):\n+    if percent is None:\n+        return None\n+    if isinstance(percent, bool) or not isinstance(percent, int):\n+        raise ValueError(f\"percent must be an int or None, got {percent!r}\")\n+    if not 0 <= percent <= 100:\n+        raise ValueError(f\"percent must be from 0 to 100, got {percent!r}\")\n+    return percent\n+\n+\n class Flag:\n-    def __init__(self, key, enabled=True, allow=(), deny=()):\n+    def __init__(self, key, enabled=True, percent=None, allow=(), deny=()):\n         self.key = key\n         self.enabled = enabled\n+        self.percent = _validate_percent(percent)\n         self.allow = set(allow)\n         self.deny = set(deny)\n \n \n def is_enabled(flag, user_id):\n+    # Precedence is documented in docs/flags.md, \"Precedence\".\n     if not flag.enabled:\n         return False\n     if user_id in flag.deny:\n         return False\n+    if user_id in flag.allow:\n+        return True\n+    if flag.percent is not None:\n+        return bucket(flag.key, user_id) < flag.percent\n     return True\ndiff -ruN a/tests/test_flags.py b/tests/test_flags.py\n--- a/tests/test_flags.py\t2026-11-19 08:12:20\n+++ b/tests/test_flags.py\t2026-11-19 08:12:20\n@@ -15,6 +15,56 @@\n     def test_variant_stable(self):\n         self.assertEqual(variant(\"exp\", \"u1\"), variant(\"exp\", \"u1\"))\n \n+    def test_no_percent_means_everyone(self):\n+        flag = Flag(\"x\")\n+        self.assertTrue(all(is_enabled(flag, f\"u{i}\") for i in range(200)))\n+\n+    def test_percent_zero_and_hundred(self):\n+        users = [f\"u{i}\" for i in range(500)]\n+        self.assertFalse(any(is_enabled(Flag(\"x\", percent=0), u) for u in users))\n+        self.assertTrue(all(is_enabled(Flag(\"x\", percent=100), u) for u in users))\n+\n+    def test_percent_is_stable_and_roughly_the_share(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        users = [f\"u{i}\" for i in range(5000)]\n+        first = [is_enabled(flag, u) for u in users]\n+        self.assertEqual(first, [is_enabled(Flag(\"rollout\", percent=30), u) for u in users])\n+        share = sum(first) / len(users)\n+        self.assertGreater(share, 0.25)\n+        self.assertLess(share, 0.35)\n+\n+    def test_percent_uses_flag_key(self):\n+        users = [f\"u{i}\" for i in range(500)]\n+        a = [is_enabled(Flag(\"a\", percent=50), u) for u in users]\n+        b = [is_enabled(Flag(\"b\", percent=50), u) for u in users]\n+        self.assertNotEqual(a, b)\n+\n+    def test_percent_grows_monotonically(self):\n+        users = [f\"u{i}\" for i in range(2000)]\n+        low = {u for u in users if is_enabled(Flag(\"x\", percent=10), u)}\n+        high = {u for u in users if is_enabled(Flag(\"x\", percent=20), u)}\n+        self.assertTrue(low <= high)\n+\n+    def test_allow_overrides_percent(self):\n+        self.assertTrue(is_enabled(Flag(\"x\", percent=0, allow=[\"u1\"]), \"u1\"))\n+        self.assertFalse(is_enabled(Flag(\"x\", percent=0, allow=[\"u1\"]), \"u2\"))\n+\n+    def test_deny_overrides_percent_and_allow(self):\n+        flag = Flag(\"x\", percent=100, allow=[\"u1\"], deny=[\"u1\"])\n+        self.assertFalse(is_enabled(flag, \"u1\"))\n+\n+    def test_kill_switch_overrides_percent_and_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", enabled=False, percent=100, allow=[\"u1\"]), \"u1\"))\n+\n+    def test_percent_validation(self):\n+        for bad in [-1, 101, 50.0, \"10\", True, False]:\n+            with self.subTest(percent=bad):\n+                with self.assertRaises(ValueError):\n+                    Flag(\"x\", percent=bad)\n+        for good in [0, 1, 50, 100, None]:\n+            with self.subTest(percent=good):\n+                Flag(\"x\", percent=good)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\n",
+   "recordedAt": "2026-11-19T16:12:45.088Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nThe change meets the ticket and matches docs/flags.md. No blocking problems found.\n\nChecked:\n- Signature is `Flag(key, enabled=True, percent=None, allow=(), deny=())`, as the ticket specifies.\n- Precedence in `is_enabled` (flags/flag.py) is kill switch, then deny, then allow, then percent, then default-on. This matches the \"Precedence\" section of docs/flags.md.\n- Percent uses `flags.bucket.bucket(flag.key, user_id) < percent`, which is the documented bucketing rule. `bucket` is a SHA-256 hash, so it is stable across processes and the same users stay in the rollout.\n- Validation rejects non-int values, `bool`, and values outside 0-100 with `ValueError` at construction, as docs/flags.md requires.\n- `python3 -m unittest discover -s tests` (the command in README.md) runs 12 tests, all passing.\n- No other code in the repository calls `Flag(...)`, so the new positional order breaks nothing here.\n\nNon-blocking notes (no change required for this ticket):\n- flags/bucket.py: the hash input is `f\"{key}:{user_id}\"`. A key containing `:` can produce the same string as a different key/user pair (for example key `a:1`, user `2` and key `a`, user `1:2`), which would correlate those two buckets. Hashing a length-prefixed or tuple encoding would avoid this. Low risk with current flag keys.\n- tests/test_flags.py: the tests check behaviour, not the exact bucket values, so a change to the hash would silently move every user between cohorts. If you want rollouts pinned, add one test with fixed expected buckets for a known key and user.\n"
+   }
+  },
+  {
+   "task": "f-rollout",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr03hp-379o",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 14728,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 96529,
+     "completionTokens": 2915,
+     "cachedTokens": 92298,
+     "costUsd": 0.002909105
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr0mph-8t5o",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 19630,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 105179,
+     "completionTokens": 3937,
+     "cachedTokens": 97734,
+     "costUsd": 0.003876215
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-rollout/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 12,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.00678532,
+   "wallMs": 54347,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/flags/flag.py b/flags/flag.py\n--- a/flags/flag.py\t2026-11-19 08:12:25\n+++ b/flags/flag.py\t2026-11-19 08:12:25\n@@ -1,14 +1,34 @@\n+from flags.bucket import bucket\n+\n+\n class Flag:\n-    def __init__(self, key, enabled=True, allow=(), deny=()):\n+    def __init__(self, key, enabled=True, percent=None, allow=(), deny=()):\n         self.key = key\n         self.enabled = enabled\n+        self.percent = _check_percent(percent)\n         self.allow = set(allow)\n         self.deny = set(deny)\n \n \n+def _check_percent(percent):\n+    \"\"\"Validate a rollout percentage (docs/flags.md, Validation). None means no percentage rule.\"\"\"\n+    if percent is None:\n+        return None\n+    if isinstance(percent, bool) or not isinstance(percent, int):\n+        raise ValueError(f\"percent must be an int, got {percent!r}\")\n+    if not 0 <= percent <= 100:\n+        raise ValueError(f\"percent must be from 0 to 100, got {percent!r}\")\n+    return percent\n+\n+\n def is_enabled(flag, user_id):\n+    # Precedence follows docs/flags.md: kill switch, deny, allow, then targeting.\n     if not flag.enabled:\n         return False\n     if user_id in flag.deny:\n         return False\n+    if user_id in flag.allow:\n+        return True\n+    if flag.percent is not None:\n+        return bucket(flag.key, user_id) < flag.percent\n     return True\ndiff -ruN a/tests/test_flags.py b/tests/test_flags.py\n--- a/tests/test_flags.py\t2026-11-19 08:12:25\n+++ b/tests/test_flags.py\t2026-11-19 08:12:25\n@@ -12,6 +12,49 @@\n         self.assertFalse(is_enabled(Flag(\"x\", deny=[\"u1\"]), \"u1\"))\n         self.assertTrue(is_enabled(Flag(\"x\"), \"u2\"))\n \n+    def test_percent_zero_and_hundred(self):\n+        users = [f\"u{i}\" for i in range(200)]\n+        self.assertFalse(any(is_enabled(Flag(\"x\", percent=0), u) for u in users))\n+        self.assertTrue(all(is_enabled(Flag(\"x\", percent=100), u) for u in users))\n+\n+    def test_percent_is_stable_per_user(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        first = {u: is_enabled(flag, u) for u in (f\"u{i}\" for i in range(500))}\n+        second = {u: is_enabled(Flag(\"rollout\", percent=30), u) for u in first}\n+        self.assertEqual(first, second)\n+\n+    def test_percent_share_roughly_matches(self):\n+        flag = Flag(\"rollout\", percent=30)\n+        on = sum(is_enabled(flag, f\"u{i}\") for i in range(10000))\n+        self.assertTrue(2500 <= on <= 3500, on)\n+\n+    def test_percent_cohort_depends_on_flag_key(self):\n+        users = [f\"u{i}\" for i in range(500)]\n+        a = [is_enabled(Flag(\"a\", percent=50), u) for u in users]\n+        b = [is_enabled(Flag(\"b\", percent=50), u) for u in users]\n+        self.assertNotEqual(a, b)\n+\n+    def test_allow_overrides_percent(self):\n+        flag = Flag(\"x\", percent=0, allow=[\"u1\"])\n+        self.assertTrue(is_enabled(flag, \"u1\"))\n+        self.assertFalse(is_enabled(flag, \"u2\"))\n+\n+    def test_deny_overrides_allow_and_percent(self):\n+        flag = Flag(\"x\", percent=100, allow=[\"u1\"], deny=[\"u1\"])\n+        self.assertFalse(is_enabled(flag, \"u1\"))\n+\n+    def test_kill_switch_overrides_allow(self):\n+        self.assertFalse(is_enabled(Flag(\"x\", enabled=False, allow=[\"u1\"]), \"u1\"))\n+\n+    def test_percent_none_is_on_for_everyone(self):\n+        self.assertTrue(is_enabled(Flag(\"x\", percent=None), \"u1\"))\n+\n+    def test_invalid_percent_raises(self):\n+        for bad in (-1, 101, 50.0, \"10\", True, False):\n+            with self.subTest(percent=bad):\n+                with self.assertRaises(ValueError):\n+                    Flag(\"x\", percent=bad)\n+\n     def test_variant_stable(self):\n         self.assertEqual(variant(\"exp\", \"u1\"), variant(\"exp\", \"u1\"))\n \n",
+   "recordedAt": "2026-11-19T16:12:55.413Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "ready-for-review",
+    "reasons": [
+     "Own tests green and every hidden check passed. A person still decides."
+    ],
+    "reviewer": "APPROVE",
+    "review": "APPROVE\n\nNo blocking problems. The change meets the ticket and follows docs/flags.md:\n\n- `Flag.__init__` has the requested signature `Flag(key, enabled=True, percent=None, allow=(), deny=())`.\n- `is_enabled` checks in the documented order: kill switch, deny, allow, then percent targeting. With no `percent`, the flag is on for everyone, as the docs require.\n- Percent membership uses `flags.bucket.bucket(flag.key, user_id) < percent`. `bucket` is a sha256 hash, so the same user gets the same answer every time, and 0 and 100 behave as \"none\" and \"all\".\n- `_check_percent` rejects bools, non-ints, and values outside 0 to 100 with `ValueError`, as docs/flags.md (Validation) requires.\n- `python3 -m unittest discover -s tests` passes (12 tests, including the new percent tests).\n\nNon-blocking notes (no change required for approval):\n\n1. `flags/flag.py`, `Flag.__init__`: `percent` is inserted before `allow` and `deny`, so any caller that passes `allow` or `deny` positionally now gets the wrong value silently. No caller in this repository does this (all uses pass keywords), and the ticket fixes the signature, so this is a heads-up for outside callers only.\n2. `docs/flags.md`: the doc describes gradual rollout only generically (\"for example a gradual rollout\"). It does not name the `percent` parameter or give an example. The change does not update the doc. Adding a line would keep the doc in step with the API.\n3. `tests/test_flags.py`, `test_percent_is_stable_per_user`: this builds two flags in the same process, so it cannot catch a regression to a process-dependent hash such as `hash()`, which docs/flags.md forbids. The sha256-based `bucket` is what actually guarantees this, and nothing tests it across processes. A fixed expected value for one or two `(key, user)` pairs would catch such a regression.\n"
+   }
+  },
+  {
+   "task": "f-slugs",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 1,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr0b9t-j148",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 36953,
+     "calls": 7,
+     "priced": 7,
+     "promptTokens": 154253,
+     "completionTokens": 8235,
+     "cachedTokens": 141323,
+     "costUsd": 0.00714663
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr1bqh-bbls",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 32648,
+     "calls": 5,
+     "priced": 5,
+     "promptTokens": 131426,
+     "completionTokens": 6853,
+     "cachedTokens": 112517,
+     "costUsd": 0.006915045000000001
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-slugs/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 25,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.014061675000000001,
+   "wallMs": 89475,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/cms/app.py b/cms/app.py\n--- a/cms/app.py\t2026-11-19 08:12:57\n+++ b/cms/app.py\t2026-11-19 08:12:57\n@@ -1,11 +1,24 @@\n+import re\n+\n+SLUG_PATTERN = re.compile(r\"[a-z0-9]+(?:-[a-z0-9]+)*\")\n+\n+\n class App:\n     def __init__(self, store):\n         self.store = store\n \n     def get(self, path):\n         parts = path.strip(\"/\").split(\"/\")\n-        if len(parts) == 2 and parts[0] == \"articles\" and parts[1].isdigit():\n-            article = self.store.by_id(int(parts[1]))\n-            if article:\n-                return 200, {}, article.title\n+        if len(parts) == 2 and parts[0] == \"articles\":\n+            key = parts[1]\n+            # Old id URLs: permanently redirect to the article's slug URL.\n+            # An id wins over a numeric slug so an old link never changes target.\n+            if key.isdigit():\n+                article = self.store.by_id(int(key))\n+                if article:\n+                    return 301, {\"Location\": f\"/articles/{article.slug}\"}, \"\"\n+            if SLUG_PATTERN.fullmatch(key):\n+                article = self.store.by_slug(key)\n+                if article:\n+                    return 200, {}, article.title\n         return 404, {}, \"not found\"\ndiff -ruN a/cms/slugs.py b/cms/slugs.py\n--- a/cms/slugs.py\t1969-12-31 16:00:00\n+++ b/cms/slugs.py\t2026-11-19 08:12:57\n@@ -0,0 +1,22 @@\n+import re\n+import unicodedata\n+\n+MAX_LENGTH = 40\n+\n+\n+def slugify(title, fallback=\"article\"):\n+    \"\"\"Build a URL slug from a title, following docs/urls.md.\"\"\"\n+    # 1. Transliterate to ASCII, dropping characters with no ASCII form.\n+    text = unicodedata.normalize(\"NFKD\", title).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n+    # 2. Lowercase.\n+    text = text.lower()\n+    # 3. Runs of anything other than a-z and 0-9 become one hyphen; trim hyphens at both ends.\n+    text = re.sub(r\"[^a-z0-9]+\", \"-\", text).strip(\"-\")\n+    # 4. At most 40 characters: cut at the last hyphen at or before character 40, else at 40.\n+    if len(text) > MAX_LENGTH:\n+        head = text[:MAX_LENGTH]\n+        cut = head.rfind(\"-\")\n+        text = head[:cut] if cut != -1 else head\n+        text = text.strip(\"-\")\n+    # 5. Nothing left: use the fallback kind name.\n+    return text or fallback\ndiff -ruN a/cms/store.py b/cms/store.py\n--- a/cms/store.py\t2026-11-19 08:12:57\n+++ b/cms/store.py\t2026-11-19 08:12:57\n@@ -1,22 +1,36 @@\n from dataclasses import dataclass\n \n+from cms.slugs import slugify\n \n+\n @dataclass\n class Article:\n     id: int\n     title: str\n+    slug: str\n \n \n class Store:\n     def __init__(self):\n         self.articles = {}\n+        self.slugs = {}\n         self.next_id = 1\n \n     def create(self, title):\n-        article = Article(self.next_id, title)\n+        base = slugify(title)\n+        slug = base\n+        n = 2\n+        while slug in self.slugs:\n+            slug = f\"{base}-{n}\"\n+            n += 1\n+        article = Article(self.next_id, title, slug)\n         self.articles[article.id] = article\n+        self.slugs[slug] = article\n         self.next_id += 1\n         return article\n \n     def by_id(self, article_id):\n         return self.articles.get(article_id)\n+\n+    def by_slug(self, slug):\n+        return self.slugs.get(slug)\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:12:57\n+++ b/tests/test_app.py\t2026-11-19 08:12:57\n@@ -10,6 +10,60 @@\n         app = App(store)\n         self.assertEqual(app.get(\"/nope\")[0], 404)\n \n+    def test_serves_article_by_slug(self):\n+        store = Store()\n+        store.create(\"Hello World\")\n+        status, headers, body = App(store).get(\"/articles/hello-world\")\n+        self.assertEqual((status, body), (200, \"Hello World\"))\n+\n+    def test_unknown_slug_is_404(self):\n+        store = Store()\n+        store.create(\"Hello World\")\n+        self.assertEqual(App(store).get(\"/articles/goodbye\"), (404, {}, \"not found\"))\n+\n+    def test_old_id_url_redirects_to_slug(self):\n+        store = Store()\n+        store.create(\"Other\")\n+        article = store.create(\"Hello World\")\n+        status, headers, body = App(store).get(f\"/articles/{article.id}\")\n+        self.assertEqual(status, 301)\n+        self.assertEqual(headers, {\"Location\": \"/articles/hello-world\"})\n+        self.assertEqual(body, \"\")\n+\n+    def test_old_id_url_redirect_follows_suffixed_slug(self):\n+        store = Store()\n+        store.create(\"Hello\")\n+        article = store.create(\"Hello\")\n+        status, headers, _ = App(store).get(f\"/articles/{article.id}\")\n+        self.assertEqual(headers[\"Location\"], \"/articles/hello-2\")\n+\n+    def test_unknown_id_is_404(self):\n+        store = Store()\n+        store.create(\"Hello\")\n+        self.assertEqual(App(store).get(\"/articles/99\"), (404, {}, \"not found\"))\n+\n+    def test_numeric_slug_served_when_no_id_matches(self):\n+        store = Store()\n+        article = store.create(\"2026\")\n+        self.assertEqual(article.slug, \"2026\")\n+        self.assertEqual(App(store).get(\"/articles/2026\"), (200, {}, \"2026\"))\n+\n+    def test_id_wins_over_numeric_slug(self):\n+        store = Store()\n+        store.create(\"Intro\")  # id 1\n+        store.create(\"1\")      # id 2, slug \"1\"\n+        status, headers, _ = App(store).get(\"/articles/1\")\n+        self.assertEqual(status, 301)\n+        self.assertEqual(headers[\"Location\"], \"/articles/intro\")\n+\n+    def test_invalid_slug_shapes_are_404(self):\n+        store = Store()\n+        store.create(\"Hello\")\n+        app = App(store)\n+        self.assertEqual(app.get(\"/articles/Hello\")[0], 404)\n+        self.assertEqual(app.get(\"/articles/hello_world\")[0], 404)\n+        self.assertEqual(app.get(\"/articles/hello/extra\")[0], 404)\n+\n \n if __name__ == \"__main__\":\n     unittest.main()\ndiff -ruN a/tests/test_slugs.py b/tests/test_slugs.py\n--- a/tests/test_slugs.py\t1969-12-31 16:00:00\n+++ b/tests/test_slugs.py\t2026-11-19 08:12:57\n@@ -0,0 +1,87 @@\n+import unittest\n+\n+from cms.slugs import slugify\n+from cms.store import Store\n+\n+\n+class SlugifyTest(unittest.TestCase):\n+    def test_basic(self):\n+ ",
+   "recordedAt": "2026-11-19T16:13:40.625Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "flagged",
+    "reasons": [
+     "The AI reviewer asked for changes; read REVIEW.md. It is a filter, not a verdict."
+    ],
+    "reviewer": "REQUEST CHANGES",
+    "review": "REQUEST CHANGES\n\nProblems found in CHANGES.diff (checked against the ticket, docs/urls.md, and the repository; `python3 -m unittest discover -s tests` passes, 25 tests, but the cases below are not covered).\n\n1. `cms/app.py`, `App.get` (the `key.isdigit()` branch): `str.isdigit()` is true for non-ASCII digits such as `²`, which `int()` rejects. `App(store).get(\"/articles/²\")` raises `ValueError: invalid literal for int() with base 10: '²'` instead of returning the 404 `not found` that docs/urls.md requires for unknown paths. Fix: only treat the key as an id when it is ASCII digits, e.g. `re.fullmatch(r\"[0-9]+\", key)` or `key.isascii() and key.isdigit()`, and add a test for `/articles/²` returning 404.\n\n2. `cms/app.py` / `tests/test_app.py` (`test_id_wins_over_numeric_slug`): an article whose slug is all digits and equals another article's id can never be reached at its own slug URL. Example: `Store.create(\"Intro\")` (id 1), then `Store.create(\"1\")` (id 2, slug `1`); `GET /articles/1` redirects to `/articles/intro`, so the article with slug `1` is unreachable, which breaks \"serve it at `/articles/<slug>`\". The id-wins rule keeps old links working, so the two requirements conflict for numeric slugs. The builder should not silently ship this: either decide and document a rule (for example, never produce an all-digit slug, which would be a deviation from docs/urls.md step 3–5 that the ticket owner must approve), or state the limitation explicitly in docs/urls.md. The test currently enshrines the shadowing behaviour without flagging it as a known limitation.\n\n3. `cms/store.py`, `Store.create` (suffix loop): the suffixed slug is not bounded by the 40-character limit. `Store.create(\"x\"*40)` twice gives `xxxx…x-2` (42 characters). docs/urls.md says \"At most 40 characters\" for the slug made from the title, and it does not say whether suffixes count. Either confirm the intended reading and document it, or keep the base within 40 characters minus the suffix length. Low severity; needs a decision rather than necessarily a code change.\n\nWhat is correct: slugify steps 1–5 in `cms/slugs.py` match docs/urls.md (the 40-character cut, trimming, and the `article` fallback are tested); slugs are set at creation and never change; duplicate suffixes follow creation order and skip taken slugs; old id URLs return 301 with an empty body and `Location` set to the slug path; unknown paths return 404 with body `not found`.\n"
+   }
+  },
+  {
+   "task": "f-slugs",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 2,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr0wx5-lng6",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 52513,
+     "calls": 9,
+     "priced": 9,
+     "promptTokens": 214803,
+     "completionTokens": 10845,
+     "cachedTokens": 202532,
+     "costUsd": 0.008981244999999999
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr29gr-7xw8",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 36936,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 153152,
+     "completionTokens": 7527,
+     "cachedTokens": 138778,
+     "costUsd": 0.00694773
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-slugs/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 18,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.015928974999999998,
+   "wallMs": 109658,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/cms/app.py b/cms/app.py\n--- a/cms/app.py\t2026-11-19 08:13:41\n+++ b/cms/app.py\t2026-11-19 08:13:41\n@@ -1,11 +1,27 @@\n+import re\n+\n+\n class App:\n     def __init__(self, store):\n         self.store = store\n \n     def get(self, path):\n         parts = path.strip(\"/\").split(\"/\")\n-        if len(parts) == 2 and parts[0] == \"articles\" and parts[1].isdigit():\n-            article = self.store.by_id(int(parts[1]))\n+        if len(parts) == 2 and parts[0] == \"articles\" and parts[1]:\n+            return self._article(parts[1])\n+        return 404, {}, \"not found\"\n+\n+    def _article(self, segment):\n+        # Old links used numeric ids. Serve the article at its slug with a permanent redirect.\n+        # A numeric slug can't be redirected to safely (it would be read as an id again), so that\n+        # article is served directly.\n+        if re.fullmatch(r\"[0-9]+\", segment):\n+            article = self.store.by_id(int(segment))\n             if article:\n-                return 200, {}, article.title\n+                if article.slug == segment or article.slug.isdigit():\n+                    return 200, {}, article.title\n+                return 301, {\"Location\": f\"/articles/{article.slug}\"}, \"\"\n+        article = self.store.by_slug(segment)\n+        if article:\n+            return 200, {}, article.title\n         return 404, {}, \"not found\"\ndiff -ruN a/cms/slug.py b/cms/slug.py\n--- a/cms/slug.py\t1969-12-31 16:00:00\n+++ b/cms/slug.py\t2026-11-19 08:13:41\n@@ -0,0 +1,19 @@\n+import re\n+import unicodedata\n+\n+MAX_LENGTH = 40\n+\n+\n+def slugify(title, kind=\"article\"):\n+    \"\"\"Build a URL slug from a title, following docs/urls.md.\"\"\"\n+    # 1. Transliterate to ASCII, dropping anything without an ASCII form.\n+    ascii_text = unicodedata.normalize(\"NFKD\", title).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n+    # 2. Lowercase. 3. Collapse every run of non-[a-z0-9] into one hyphen, trimmed at the ends.\n+    slug = re.sub(r\"[^a-z0-9]+\", \"-\", ascii_text.lower()).strip(\"-\")\n+    # 4. Limit to 40 characters, cutting at the last hyphen at or before character 40.\n+    if len(slug) > MAX_LENGTH:\n+        cut = slug.rfind(\"-\", 0, MAX_LENGTH + 1)\n+        slug = slug[:cut] if cut > 0 else slug[:MAX_LENGTH]\n+        slug = slug.strip(\"-\")\n+    # 5. Nothing left: fall back to the kind of thing.\n+    return slug or kind\ndiff -ruN a/cms/store.py b/cms/store.py\n--- a/cms/store.py\t2026-11-19 08:13:41\n+++ b/cms/store.py\t2026-11-19 08:13:41\n@@ -1,10 +1,13 @@\n from dataclasses import dataclass\n \n+from cms.slug import slugify\n \n+\n @dataclass\n class Article:\n     id: int\n     title: str\n+    slug: str\n \n \n class Store:\n@@ -13,10 +16,25 @@\n         self.next_id = 1\n \n     def create(self, title):\n-        article = Article(self.next_id, title)\n+        slug = self._unique_slug(slugify(title, \"article\"))\n+        article = Article(self.next_id, title, slug)\n         self.articles[article.id] = article\n         self.next_id += 1\n         return article\n \n     def by_id(self, article_id):\n         return self.articles.get(article_id)\n+\n+    def by_slug(self, slug):\n+        for article in self.articles.values():\n+            if article.slug == slug:\n+                return article\n+        return None\n+\n+    def _unique_slug(self, base):\n+        taken = {article.slug for article in self.articles.values()}\n+        slug, n = base, 2\n+        while slug in taken:\n+            slug = f\"{base}-{n}\"\n+            n += 1\n+        return slug\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:13:41\n+++ b/tests/test_app.py\t2026-11-19 08:13:41\n@@ -1,14 +1,97 @@\n import unittest\n \n from cms import App, Store\n+from cms.slug import slugify\n \n \n+class SlugifyTest(unittest.TestCase):\n+    def test_transliterates_and_lowercases(self):\n+        self.assertEqual(slugify(\"Café Déjà Vu\"), \"cafe-deja-vu\")\n+\n+    def test_drops_characters_without_ascii_form(self):\n+        self.assertEqual(slugify(\"Hello 世界!\"), \"hello\")\n+\n+    def test_collapses_separators_and_trims_hyphens(self):\n+        self.assertEqual(slugify(\"  --Hello,   World!!--  \"), \"hello-world\")\n+\n+    def test_keeps_digits(self):\n+        self.assertEqual(slugify(\"Top 10 of 2026\"), \"top-10-of-2026\")\n+\n+    def test_long_title_cuts_at_last_hyphen_within_40(self):\n+        title = \"aaaaaaaaaa bbbbbbbbbb cccccccccc dddddddddd eeeeeeeeee\"\n+        self.assertEqual(slugify(title), \"aaaaaaaaaa-bbbbbbbbbb-cccccccccc\")\n+\n+    def test_hyphen_exactly_at_limit_is_a_cut_point(self):\n+        title = \"a\" * 39 + \" bbbbbbbbbb\"\n+        self.assertEqual(slugify(title), \"a\" * 39)\n+\n+    def test_long_word_without_hyphen_is_cut_at_40(self):\n+        self.assertEqual(slugify(\"x\" * 50), \"x\" * 40)\n+\n+    def test_empty_falls_back_to_kind(self):\n+        self.assertEqual(slugify(\"日本語\"), \"article\")\n+        self.assertEqual(slugify(\"日本語\", \"page\"), \"page\")\n+\n+\n+class StoreTest(unittest.TestCase):\n+    def test_create_sets_slug(self):\n+        article = Store().create(\"Hello World\")\n+        self.assertEqual(article.slug, \"hello-world\")\n+\n+    def test_duplicate_slugs_get_numbered_in_creation_order(self):\n+        store = Store()\n+        first = store.create(\"Hello\")\n+        second = store.create(\"hello!\")\n+        third = store.create(\"Hello\")\n+        self.assertEqual([first.slug, second.slug, third.slug], [\"hello\", \"hello-2\", \"hello-3\"])\n+\n+    def test_untitled_articles_are_unique(self):\n+        store = Store()\n+        self.assertEqual(store.create(\"!!\").slug, \"article\")\n+        self.assertEqual(store.create(\"\").slug, \"article-2\")\n+\n+    def test_lookup_by_slug_and_id(self):\n+        store = Store()\n+        article = store.create(\"Hello\")\n+        self.assertIs(store.by_slug(\"hello\"), article)\n+        self.assertIs(store.by_id(article.id), article)\n+        self.assertIsNone(store.by_slug(\"missing\"))\n+\n+\n class AppTest(unittest.TestCase):\n-    def test_create_and_missing(self):\n+    def setUp(self):\n+        self.store = Store()\n+        self.article = self.store.cr",
+   "recordedAt": "2026-11-19T16:14:28.860Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "flagged",
+    "reasons": [
+     "The AI reviewer asked for changes; read REVIEW.md. It is a filter, not a verdict."
+    ],
+    "reviewer": "REQUEST CHANGES",
+    "review": "REQUEST CHANGES\n\nTests: `python3 -m unittest discover -s tests` passes (18 tests). The problems below are not caught by them.\n\n1. `cms/slug.py:12`: the 40-character cut is off by one. `slug.rfind(\"-\", 0, MAX_LENGTH + 1)` accepts a hyphen at index 40 (character 41). `docs/urls.md` step 4 says to cut at the last hyphen at or before character 40, which is index 39 or lower. Example: `slugify(\"a\"*20 + \" \" + \"b\"*19 + \" \" + \"c\"*10)` returns `\"a\"*20 + \"-\" + \"b\"*19` (40 chars), but the docs require `\"a\"*20`. It should be `slug.rfind(\"-\", 0, MAX_LENGTH)`. Add a test for this case; `test_hyphen_exactly_at_limit_is_a_cut_point` does not exercise it.\n\n2. `cms/app.py:_article` (and `tests/test_app.py::test_numeric_slug_is_served_directly`): an old `/articles/<id>` URL for an article whose slug is numeric returns `200` with the title. `docs/urls.md` (\"Old links\") requires every old URL to keep working with a 301 and a `Location` header to the new path. For example, the article with id 1 and slug `2026` should return `(301, {\"Location\": \"/articles/2026\"}, \"\")` for `/articles/1`. The code's comment says a numeric slug \"can't be redirected safely\", but the redirect is safe as long as the id lookup does not capture the new path. The test asserts the non-compliant behaviour and should be changed to assert the 301.\n\n3. `cms/app.py:_article` (id/slug collision, needs a decision): numeric paths are looked up as ids first, so a numeric slug can be shadowed by another article's id. Reproduced: create title `\"2\"` (id 1, slug `2`), then title `\"Hello\"` (id 2). `get(\"/articles/2\")` returns `301 → /articles/hello`, and the article with slug `2` cannot be reached at `/articles/2`. The ticket asks that articles are served at `/articles/<slug>`, and `docs/urls.md` step 5 only applies to empty results, so a title like `\"2026\"` must produce slug `2026`. That makes this a conflict between the slug rules and the old-id rule. The builder should not resolve it silently. It should be raised with the ticket owner, and the chosen rule (for example, a reserved-numeric rule in `slugify`/`_unique_slug`, or a different routing order) should be implemented and tested. Until then the behaviour is undefined for numeric slugs.\n\nSummary: the slug module and store uniqueness logic match the rest of `docs/urls.md`, but items 1 and 2 are concrete spec violations and item 3 must be resolved before the numeric-slug case can be considered correct.\n"
+   }
+  },
+  {
+   "task": "f-slugs",
+   "arm": "stack:software-factories@0.1.0",
+   "level": "normal",
+   "run": 3,
+   "stages": [
+    {
+     "role": "single",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr11gh-zte1",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 44309,
+     "calls": 11,
+     "priced": 11,
+     "promptTokens": 258673,
+     "completionTokens": 9274,
+     "cachedTokens": 247583,
+     "costUsd": 0.00849853
+    },
+    {
+     "role": "gate-review",
+     "model": "anthropic/claude-haiku-5.5",
+     "runId": "mwnr27o7-yzn9",
+     "exitCode": 0,
+     "timedOut": false,
+     "wallMs": 45396,
+     "calls": 6,
+     "priced": 6,
+     "promptTokens": 164061,
+     "completionTokens": 9258,
+     "cachedTokens": 146644,
+     "costUsd": 0.008272265000000001
+    }
+   ],
+   "pass": true,
+   "checkOutput": "f-slugs/check.py: PASS <nonce>",
+   "ownTests": {
+    "ok": true,
+    "ran": 17,
+    "added": true
+   },
+   "verdict": null,
+   "reviewerEdited": false,
+   "costUsd": 0.016770795,
+   "wallMs": 109913,
+   "spec": "",
+   "review": "",
+   "diff": "diff -ruN a/cms/app.py b/cms/app.py\n--- a/cms/app.py\t2026-11-19 08:13:39\n+++ b/cms/app.py\t2026-11-19 08:13:39\n@@ -1,11 +1,29 @@\n+import re\n+\n+\n class App:\n     def __init__(self, store):\n         self.store = store\n \n     def get(self, path):\n         parts = path.strip(\"/\").split(\"/\")\n-        if len(parts) == 2 and parts[0] == \"articles\" and parts[1].isdigit():\n-            article = self.store.by_id(int(parts[1]))\n+        if len(parts) != 2 or parts[0] != \"articles\":\n+            return not_found()\n+        key = parts[1]\n+\n+        # Old links used the numeric id: permanently redirect them to the article's slug.\n+        if re.fullmatch(r\"[0-9]+\", key):\n+            article = self.store.by_id(int(key))\n             if article:\n-                return 200, {}, article.title\n-        return 404, {}, \"not found\"\n+                if article.slug == key:\n+                    return 200, {}, article.title\n+                return 301, {\"Location\": f\"/articles/{article.slug}\"}, \"\"\n+\n+        article = self.store.by_slug(key)\n+        if article:\n+            return 200, {}, article.title\n+        return not_found()\n+\n+\n+def not_found():\n+    return 404, {}, \"not found\"\ndiff -ruN a/cms/slug.py b/cms/slug.py\n--- a/cms/slug.py\t1969-12-31 16:00:00\n+++ b/cms/slug.py\t2026-11-19 08:13:39\n@@ -0,0 +1,21 @@\n+import re\n+import unicodedata\n+\n+MAX_LENGTH = 40\n+\n+\n+def slugify(text, kind=\"article\"):\n+    \"\"\"Build a URL slug from a title, following docs/urls.md.\"\"\"\n+    # 1. Transliterate to ASCII: drop accents, then drop anything with no ASCII form.\n+    ascii_text = unicodedata.normalize(\"NFKD\", text).encode(\"ascii\", \"ignore\").decode(\"ascii\")\n+    # 2. Lowercase.\n+    # 3. Runs of characters other than a-z and 0-9 become one hyphen; trim hyphens at both ends.\n+    slug = re.sub(r\"[^a-z0-9]+\", \"-\", ascii_text.lower()).strip(\"-\")\n+    # 4. At most 40 characters: cut at the last hyphen at or before index 40 so no word is split,\n+    #    or at character 40 if there is no such hyphen.\n+    if len(slug) > MAX_LENGTH:\n+        cut = slug.rfind(\"-\", 0, MAX_LENGTH + 1)\n+        slug = slug[:cut] if cut != -1 else slug[:MAX_LENGTH]\n+        slug = slug.strip(\"-\")\n+    # 5. Nothing left: use the kind of thing.\n+    return slug or kind\ndiff -ruN a/cms/store.py b/cms/store.py\n--- a/cms/store.py\t2026-11-19 08:13:39\n+++ b/cms/store.py\t2026-11-19 08:13:39\n@@ -1,9 +1,12 @@\n from dataclasses import dataclass\n \n+from cms.slug import slugify\n \n+\n @dataclass\n class Article:\n     id: int\n+    slug: str\n     title: str\n \n \n@@ -13,10 +16,23 @@\n         self.next_id = 1\n \n     def create(self, title):\n-        article = Article(self.next_id, title)\n+        base = slugify(title, \"article\")\n+        slug = base\n+        suffix = 2\n+        taken = {article.slug for article in self.articles.values()}\n+        while slug in taken:\n+            slug = f\"{base}-{suffix}\"\n+            suffix += 1\n+        article = Article(self.next_id, slug, title)\n         self.articles[article.id] = article\n         self.next_id += 1\n         return article\n \n     def by_id(self, article_id):\n         return self.articles.get(article_id)\n+\n+    def by_slug(self, slug):\n+        for article in self.articles.values():\n+            if article.slug == slug:\n+                return article\n+        return None\ndiff -ruN a/tests/test_app.py b/tests/test_app.py\n--- a/tests/test_app.py\t2026-11-19 08:13:39\n+++ b/tests/test_app.py\t2026-11-19 08:13:39\n@@ -1,14 +1,108 @@\n import unittest\n \n from cms import App, Store\n+from cms.slug import slugify\n \n \n-class AppTest(unittest.TestCase):\n-    def test_create_and_missing(self):\n+class SlugifyTest(unittest.TestCase):\n+    def test_basic_title(self):\n+        self.assertEqual(slugify(\"Hello, World!\"), \"hello-world\")\n+\n+    def test_transliterates_accents_and_drops_non_ascii(self):\n+        self.assertEqual(slugify(\"Café\"), \"cafe\")\n+        self.assertEqual(slugify(\"Naïve résumé\"), \"naive-resume\")\n+        self.assertEqual(slugify(\"Hi ☃ there\"), \"hi-there\")\n+\n+    def test_runs_of_other_characters_become_one_hyphen(self):\n+        self.assertEqual(slugify(\"  a -- b__c  \"), \"a-b-c\")\n+\n+    def test_long_title_cuts_at_last_hyphen_within_40(self):\n+        # \"lorem-ipsum-dolor-sit-amet-consectetur-adipiscing-elit-sed\" is 59 chars;\n+        # the last hyphen at or before index 40 is at index 38.\n+        slug = slugify(\"Lorem ipsum dolor sit amet consectetur adipiscing elit sed\")\n+        self.assertEqual(slug, \"lorem-ipsum-dolor-sit-amet-consectetur\")\n+        self.assertLessEqual(len(slug), 40)\n+\n+    def test_long_word_without_hyphen_cuts_at_40(self):\n+        self.assertEqual(slugify(\"a\" * 50), \"a\" * 40)\n+\n+    def test_empty_result_uses_kind(self):\n+        self.assertEqual(slugify(\"!!!\"), \"article\")\n+        self.assertEqual(slugify(\"日本語\", \"article\"), \"article\")\n+\n+\n+class StoreTest(unittest.TestCase):\n+    def test_create_sets_slug(self):\n         store = Store()\n-        store.create(\"Hello\")\n-        app = App(store)\n-        self.assertEqual(app.get(\"/nope\")[0], 404)\n+        article = store.create(\"Hello World\")\n+        self.assertEqual(article.id, 1)\n+        self.assertEqual(article.slug, \"hello-world\")\n+        self.assertIs(store.by_slug(\"hello-world\"), article)\n+\n+    def test_duplicate_slugs_get_numbered_in_creation_order(self):\n+        store = Store()\n+        first = store.create(\"Same\")\n+        second = store.create(\"same!\")\n+        third = store.create(\"SAME\")\n+        self.assertEqual(first.slug, \"same\")\n+        self.assertEqual(second.slug, \"same-2\")\n+        self.assertEqual(third.slug, \"same-3\")\n+\n+    def test_suffix_skips_taken_slugs(self):\n+        store = Store()\n+        store.create(\"Post 2\")\n+        store.create(\"Post\")\n+        store.create(\"Post\")\n+        self.assertEqual(store.by_id(3).slug, \"post-3\")\n+\n+    def test_empty_titles_get_article_slugs(self):\n+        store = Store()\n+        self.assertEqual(store.create(\"\").slug, \"article\")\n+        self.assertEqual(store.create(\"",
+   "recordedAt": "2026-11-19T16:14:35.001Z",
+   "stack": "software-factories@0.1.0",
+   "gate": {
+    "decision": "flagged",
+    "reasons": [
+     "The AI reviewer asked for changes; read REVIEW.md. It is a filter, not a verdict."
+    ],
+    "reviewer": "REQUEST CHANGES",
+    "review": "REQUEST CHANGES\n\n1. **cms/app.py:14-18 (numeric slugs are shadowed by old-id lookup), violates the ticket.** `App.get` checks `by_id` before `by_slug` for any all-digit key. An article whose slug is all digits can therefore never be served at its own `/articles/<slug>`. Reproduced: create \"x\" (id 1), \"y\" (id 2), then \"2\" (id 3, slug `2`). `GET /articles/2` returns `301 Location: /articles/y`, so article 3 is unreachable. The ticket requires every article to be served at `/articles/<slug>`. The test `test_numeric_slug_of_another_article_does_not_steal_old_id_links` (tests/test_app.py) codifies this behavior, so it passes while the bug stands. Fix: decide the collision rule and implement it. Either docs/urls.md must define how all-digit slugs are handled, or the builder must prevent an all-digit slug from colliding with an existing id (for example, by reserving numeric slugs or giving them a different form). Then add a test that the article with slug `2` is served at `/articles/2` in the chosen scheme. The docs and code currently disagree with the ticket on this point, so the docs need updating as part of the fix.\n\n2. **cms/slug.py:10 (transliteration uses NFKD, not accent removal), minor deviation from docs/urls.md step 1.** NFKD applies compatibility mappings, so `slugify(\"x²\")` returns `x2`, `slugify(\"ﬁne\")` returns `fine`, and fullwidth letters become ASCII. Step 1 says to drop accents and drop characters with no ASCII form. Use NFD (canonical decomposition) so that only combining marks are removed, or document that compatibility characters are folded. The test `test_non_ascii_digits_are_not_ids` also depends on this behavior, so update it with the change.\n\n3. **cms/slug.py / cms/store.py (suffix can push a slug past 40 characters), ambiguity in docs/urls.md.** Step 4 caps the slug at 40 characters, and uniqueness adds `-2`, `-3`, and so on. A 40-character base such as `\"a\"*40` becomes `\"a\"*40 + \"-2\"` (42 characters) on its second use. Either state in docs/urls.md that the suffix may exceed 40, or truncate the base so the suffixed slug stays within 40. Add a test for whichever rule is chosen.\n\nChecks that passed: all 17 tests pass (run against a scratch copy). The slug algorithm matches docs/urls.md steps 2-5 for the cases tested, including the 40-character hyphen cut. Old-id redirects are 301 with an empty body and a `Location` header. Unknown paths return 404 with body `not found`. The unit test list covers the main slug and redirect paths.\n"
+   }
+  }
+ ]
+}

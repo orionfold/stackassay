@@ -1,0 +1,81 @@
+{
+ "outcome": "For each audit notice, the listed prescriptions, signature logs and invoices pulled, checked and submitted before the deadline; checked by the recoupment avoided.",
+ "check": "the recoupment avoided",
+ "from": {
+  "id": "benefit-manager-audit-response-packets-for-independent-pharmacies",
+  "name": "Benefit manager audit response packets for independent pharmacies"
+ },
+ "card": {
+  "rank": 60,
+  "buyer": "Independent pharmacy owners",
+  "why": "An audit notice with a 2 to 4 week deadline and thousands of dollars at risk",
+  "risk": "Records sit in the pharmacy system and on paper",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "clinical",
+    "name": "Clinical",
+    "face": "orri"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Mixed",
+    "level": 2
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Mixed",
+    "level": 2
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$559 a year for one pharmacy"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "A la Carte Memberships (PAAS National)",
+      "where": "https://paasnational.com/buy-now/"
+     },
+     {
+      "title": "A la Carte Memberships (PAAS National)",
+      "where": "https://paasnational.com/buy-now/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

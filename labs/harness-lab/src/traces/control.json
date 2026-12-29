@@ -1,0 +1,117 @@
+{
+ "model": "anthropic/claude-haiku-5.5",
+ "runs": [
+  {
+   "harness": "ori",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": {
+    "exitCode": 0,
+    "wallMs": 3945,
+    "firstOutputMs": 1992,
+    "jsonLines": 1
+   },
+   "badModel": {
+    "exitCode": 1,
+    "wallMs": 3168,
+    "jsonLines": 1,
+    "tail": "cheReadTokens\":0,\"contextTokens\":0,\"costUsd\":0.000056574,\"generationIds\":[\"gen-dec-1794903302-4dPWhCOfi2WQ7r4d02iz\"],\"inputTokens\":1347,\"outputTokens\":106}},\"type\":\"turn.failed\"},\"type\":\"runtime.event\"},\"kind\":\"event\"}\n{\"error\":{\"message\":\"The requested model ID does not exist.\\ncode=ORI_MODEL_UNKNOWN · kind=invalid-input · stage=provider · status=400 · attempts=1 · retryable=false\",\"hint\":\"Resume this session with `ori code --resume 8263a89f-595b-4a8c-987a-82c06d636aaa -p \\\"<answer>\\\"`.\",\"code\":\"ORI_MODEL_UNKNOWN\"},\"kind\":\"result\",\"ok\":false,\"sessionId\":\"8263a89f-595b-4a8c-987a-82c06d636aaa\"}"
+   },
+   "stop": {
+    "stopAfterMs": 8000,
+    "stopToExitMs": 184,
+    "exitCode": 130
+   },
+   "resume": {
+    "supported": true,
+    "sessionId": "18ebf823-8d43-43a1-936e-43619af57cd9",
+    "recalled": true,
+    "tail": "3a1-936e-43619af57cd9\",\"turnId\":\"93023c64-11ea-48fa-a839-ff0a9226694b\",\"payload\":{\"durationMs\":1731,\"usage\":{\"cacheCreationTokens\":9212,\"cacheReadTokens\":0,\"contextTokens\":9216,\"costUsd\":0.00121231,\"generationIds\":[\"gen-1794903318-1cz1A9j93jGXRZUA4N0k\",\"gen-dec-1794903318-MwBP3ptAh0N3sYpkXsYK\"],\"inputTokens\":1359,\"model\":\"anthropic/claude-haiku-5.5\",\"modelCosts\":[{\"calls\":1,\"costUsd\":0.0011554,\"model\":\"anthropic/claude-haiku-5.5\"}],\"outputTokens\":113}},\"type\":\"turn.succeeded\"},\"type\":\"runtime.event\"},\"kind\":\"event\"}\n{\"kind\":\"result\",\"ok\":true,\"sessionId\":\"18ebf823-8d43-43a1-936e-43619af57cd9\"}"
+   },
+   "recordedAt": "2026-11-17T08:15:19.221Z"
+  },
+  {
+   "harness": "claude-code",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": {
+    "exitCode": 0,
+    "wallMs": 1159,
+    "firstOutputMs": 282,
+    "jsonLines": 1
+   },
+   "badModel": {
+    "exitCode": 1,
+    "wallMs": 1259,
+    "jsonLines": 1,
+    "tail": "und\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":400,\"api_error_type\":\"invalid_request_error\",\"result\":\"API Error: 400 openrouter/not-a-real-model-harness-lab is not a valid model ID\",\"type\":\"result\",\"duration_ms\":901,\"uuid\":\"d1c1ea8b-5df9-452a-8665-0062aa94db2e\",\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{}}"
+   },
+   "stop": {
+    "stopAfterMs": 8000,
+    "stopToExitMs": 152,
+    "exitCode": 143
+   },
+   "resume": {
+    "supported": true,
+    "sessionId": "5b09974a-f76b-4eea-98ac-0e3459673fce",
+    "recalled": true,
+    "tail": "ms\":947,\"uuid\":\"1c2b0101-995c-46f4-8eb6-7a810d521b78\",\"ttft_stream_ms\":941,\"time_to_request_ms\":34,\"first_content_frame_ms\":941,\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"anthropic/claude-haiku-5.5\":{\"inputTokens\":2,\"outputTokens\":7,\"cacheReadInputTokens\":13880,\"cacheCreationInputTokens\":3299,\"webSearchRequests\":0,\"costUSD\":0.000554875,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":0,\"cacheCreationEphemeral5mInputTokens\":3299,\"cacheCreationEphemeral1hInputTokens\":0,\"canonicalModel\":\"claude-haiku-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}}}"
+   },
+   "recordedAt": "2026-11-17T08:15:32.888Z"
+  },
+  {
+   "harness": "mini-swe-agent",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": {
+    "exitCode": 0,
+    "wallMs": 4184,
+    "firstOutputMs": 145,
+    "jsonLines": 0
+   },
+   "badModel": {
+    "exitCode": 137,
+    "wallMs": 180161,
+    "jsonLines": 0,
+    "tail": "with sed:```bash\n# Replace all occurrences\nsed -i 's/old_string/new_string/g' filename.py\n\n# Replace only first occurrence\nsed -i 's/old_string/new_string/' filename.py\n\n# Replace first occurrence on line 1\nsed -i '1s/old_string/new_string/' filename.py\n\n# Replace all occurrences in lines 1-10\nsed -i '1,10s/old_string/new_string/g' filename.py\n```\n\n### View file content:\n\n```bash\n# View specific lines with numbers\nnl -ba filename.py | sed -n '10,20p'\n```\n\n### Any other command you want to run\n\n```bash\nanything\n```\n────────────────────────────────────────────────────────────────────────────────"
+   },
+   "stop": {
+    "stopAfterMs": 8000,
+    "stopToExitMs": 167,
+    "exitCode": 143
+   },
+   "resume": {
+    "supported": false,
+    "sessionId": null,
+    "recalled": null,
+    "tail": ""
+   },
+   "recordedAt": "2026-11-17T08:18:45.596Z"
+  },
+  {
+   "harness": "hermes",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": {
+    "exitCode": 0,
+    "wallMs": 8535,
+    "firstOutputMs": 1471,
+    "jsonLines": 1
+   },
+   "badModel": {
+    "exitCode": 1,
+    "wallMs": 9156,
+    "jsonLines": 0,
+    "tail": "\n\r\n────────────────────────────────────────\r\n☤ Hermes\r\nModel 'openrouter/not-a-real-model-harness-lab' isn't available on OpenRouter. Pick a different model with /model (or hermes model in a terminal).\r\n\r\nProvider said: HTTP 400: openrouter/not-a-real-model-harness-lab is not a valid model ID\r\n────────────────────────────────────────\r\n\nResume this session with:\n  hermes --resume local-a6da30637e522899225de1abd2d40ed4a5e38e5e74470090430deffb288845a8\n\nSession:        local-a6da30637e522899225de1abd2d40ed4a5e38e5e74470090430deffb288845a8\nDuration:       6s\nMessages:       2 (1 user, 0 tool calls)"
+   },
+   "stop": {
+    "stopAfterMs": 8000,
+    "stopToExitMs": 1882,
+    "exitCode": 130
+   },
+   "resume": {
+    "supported": true,
+    "sessionId": "local-338e913b11c5cea525cf04cee1bae1e21ec7872c7db9ec6c5a088b6cb5423604",
+    "recalled": true,
+    "tail": "Query: What was the code word I gave you? Reply with just the word.\n↻ Resumed session \r\nlocal-338e913b11c5cea525cf04cee1bae1e21ec7872c7db9ec6c5a088b6cb5423604 (1 user \r\nmessage, 2 total messages)\r\n\r\n────────────────────────────────────────\r\n☤ Hermes\r\nPELICAN\r\n────────────────────────────────────────\r\n\nResume this session with:\n  hermes --resume local-338e913b11c5cea525cf04cee1bae1e21ec7872c7db9ec6c5a088b6cb5423604\n\nSession:        local-338e913b11c5cea525cf04cee1bae1e21ec7872c7db9ec6c5a088b6cb5423604\nDuration:       7s\nMessages:       4 (2 user, 0 tool calls)"
+   },
+   "recordedAt": "2026-11-17T09:04:30.235Z"
+  }
+ ]
+}

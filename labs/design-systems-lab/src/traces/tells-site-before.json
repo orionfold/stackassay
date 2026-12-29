@@ -1,0 +1,778 @@
+{
+ "auditedAt": "2026-11-18T11:21:17.608Z",
+ "pages": [
+  {
+   "path": "/",
+   "tells": [
+    {
+     "id": "T1",
+     "count": 61,
+     "examples": [
+      "section#tracks > div.grid.gap-4 > div.rounded-2xl.border > div.p-5 (top)",
+      "section#tracks > div.grid.gap-4 > div.rounded-2xl.border > div.p-5 (top)",
+      "section#tracks > div.grid.gap-4 > div.rounded-2xl.border > div.p-5 (top)",
+      "section#tracks > div.grid.gap-4 > div.rounded-2xl.border > div.p-5 (top)"
+     ]
+    },
+    {
+     "id": "T2",
+     "count": 36,
+     "examples": [
+      "section#briefings > div.mt-10.mb-3 > a.ml-auto.text-sm",
+      "div.grid.gap-3 > div.rounded-2xl.border > ul.space-y-2 > li.rounded-lg.border",
+      "div.grid.gap-3 > div.rounded-2xl.border > ul.space-y-2 > li.rounded-lg.border",
+      "div.grid.gap-3 > div.rounded-2xl.border > ul.space-y-2 > li.rounded-lg.border"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h1: instrument serif"
+     ]
+    },
+    {
+     "id": "T5",
+     "count": 1,
+     "examples": [
+      "h1#hero-title > em.text-ink-2: \"before\" (italic)"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 13,
+     "examples": [
+      "main.mx-auto.max-w-7xl > section.grid.items-center > div > div.flex.items-center: \"An independent AI stack lab\"",
+      "section#tracks > header.mb-8.max-w-3xl > div.flex.items-center: \"The tracks\"",
+      "section#explainers > header.mb-8.max-w-3xl > div.flex.items-center: \"Explainers\"",
+      "section#advisor > header.mb-8.max-w-3xl > div.flex.items-center: \"Generative UI, on our own data\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 108,
+     "examples": [
+      "div.grid.gap-4 > div.rounded-2xl.border > details.mt-3.text-xs > pre.mt-2.max-h-72 in section#advisor > div.grid.gap-4 > div.rounded-2xl.border",
+      "div > article.space-y-4 > div.grid.gap-3 > div.rounded-xl.border in section#advisor > div.grid.gap-4 > div.rounded-2xl.border",
+      "div > article.space-y-4 > div.grid.gap-3 > div.rounded-xl.border in section#advisor > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.grid.gap-3 > div.rounded-2xl.border > ul.space-y-2 > li.rounded-lg.border in section#capabilities > div.grid.gap-3 > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T13",
+     "count": 1,
+     "examples": [
+      "4 big numbers in main.mx-auto.max-w-7xl > section.grid.items-center > div > dl.mt-10.grid"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T19",
+     "count": 10,
+     "examples": [
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > a.rounded-lg.bg-ink: \"Open lab →\"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > a.rounded-lg.bg-ink: \"Open lab →\"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > a.rounded-lg.bg-ink: \"Open lab →\"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > a.rounded-lg.bg-ink: \"Open lab →\""
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 93,
+     "examples": [
+      "main.mx-auto.max-w-7xl > section.grid.items-center > figure.m-0 > figcaption.mt-1.text-center: \"Block height = experiments in the lab · \"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > span.text-ink-3: \"8 sources · 9 players · 6 capabilities\"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > span.text-ink-3: \"10 sources · 13 players · 8 capabilities\"",
+      "div.rounded-2xl.border > div.mt-auto.border-t > div.mt-4.flex > span.text-ink-3: \"8 sources · 8 players · 6 capabilities\""
+     ]
+    }
+   ],
+   "distinct": 11,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T2",
+    "T4",
+    "T5",
+    "T6",
+    "T11",
+    "T13",
+    "T16",
+    "T19"
+   ]
+  },
+  {
+   "path": "/labs/agents/",
+   "tells": [
+    {
+     "id": "T2",
+     "count": 26,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#fold-or-split > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Architecture\"",
+      "section#tool-cliff > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Tools\"",
+      "section#approval-policy > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Approvals\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "63 of 73 cards at 16px"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 3,
+     "examples": [
+      "section#loyalty > div.rounded-2xl.border > ul.mt-2.max-h-80 > li.rounded-lg.bg-surface-2 in section#loyalty > div.rounded-2xl.border",
+      "section#loyalty > div.rounded-2xl.border > ul.mt-2.max-h-80 > li.rounded-lg.bg-surface-2 in section#loyalty > div.rounded-2xl.border",
+      "section#loyalty > div.rounded-2xl.border > ul.mt-2.max-h-80 > li.rounded-lg.bg-surface-2 in section#loyalty > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 26,
+     "examples": [
+      "section#fold-or-split > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Architecture\"",
+      "section#tool-cliff > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Tools\"",
+      "section#tool-cliff > div.rounded-2xl.border > ul.mt-2.max-h-72 > li: \"r13 · 10 tools · search: wanted , chose \"",
+      "section#tool-cliff > div.rounded-2xl.border > ul.mt-2.max-h-72 > li: \"r13 · 30 tools · search: wanted , chose \""
+     ]
+    }
+   ],
+   "distinct": 8,
+   "tier": "high",
+   "blocking": [
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/browser-use/",
+   "tells": [
+    {
+     "id": "T1",
+     "count": 3,
+     "examples": [
+      "section#perception > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#perception > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#perception > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)"
+     ]
+    },
+    {
+     "id": "T2",
+     "count": 28,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#perception > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Interaction mod\"",
+      "section#loop > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Harness\"",
+      "section#injection > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Safety\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "76 of 84 cards at 16px"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 8,
+     "examples": [
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.flex-1.p-3 > div.space-y-3 > div > div.relative.w-full in section#perception > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.grid.gap-4 > div.rounded-2xl.border > div > div.relative.w-full in section#loop > div.grid.gap-4 > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 20,
+     "examples": [
+      "section#briefing > div.grid.gap-1.5 > div.grid.grid-cols-1 > div.text-sm.text-ink-2: \"Chrome extension in the user’s browser ·\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Anthropic · stable\"",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline: \"Gemini in Chrome · Spark\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Browser Use · OSS + cloud\""
+     ]
+    }
+   ],
+   "distinct": 9,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/design-systems/",
+   "tells": [
+    {
+     "id": "T2",
+     "count": 53,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#context-arena > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Context deliver\"",
+      "section#swap-system > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Swappable catal\"",
+      "section#a11y-default > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Accessibility\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "76 of 80 cards at 16px"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 38,
+     "examples": [
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"GitHub · MIT\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"IBM · Apache-2.0\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Microsoft · MIT\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Google · Apache-2.0\""
+     ]
+    }
+   ],
+   "distinct": 7,
+   "tier": "high",
+   "blocking": [
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/explorables/",
+   "tells": [
+    {
+     "id": "T2",
+     "count": 23,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 4,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#spec-vs-code > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Output form\"",
+      "section#many-views > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Visual form\"",
+      "section#stack > header.mb-8.max-w-3xl > div.flex.items-center: \"Recommendation\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "49 of 53 cards at 16px"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 29,
+     "examples": [
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"Haiku 5.5 · bespoke code\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"Haiku 5.5 · scene spec\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"Sonnet 5.5 · bespoke code\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"Sonnet 5.5 · scene spec\""
+     ]
+    }
+   ],
+   "distinct": 7,
+   "tier": "high",
+   "blocking": [
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/genui/",
+   "tells": [
+    {
+     "id": "T1",
+     "count": 3,
+     "examples": [
+      "section#arena > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#arena > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#arena > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)"
+     ]
+    },
+    {
+     "id": "T2",
+     "count": 22,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline",
+      "div.grid.gap-2 > div.rounded-2xl.border > div.flex.flex-wrap > a.text-accent.underline"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 6,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#arena > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Declarative for\"",
+      "section#spectrum > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Generation styl\"",
+      "section#intra-turn > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Interaction mod\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "59 of 67 cards at 16px"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 7,
+     "examples": [
+      "div.rounded-2xl.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.rounded-2xl.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.rounded-2xl.border > div.min-h-[380px].flex-1 > div.space-y-2 > div.enter.flex in section#spectrum > div.grid.gap-4 > div.rounded-2xl.border",
+      "div > div > div.openui-scrollable-table-wrapper > div.openui-table-container.openui-scrollable-table-scroll-container in section#spectrum > div.grid.gap-4 > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T12",
+     "count": 11,
+     "examples": [
+      "section#arena > div.rounded-2xl.border > div.flex.flex-wrap > button.inline-flex.items-center: ▶ Replay",
+      "div.mt-6.grid > div.rounded-2xl.border > div.mt-3.flex > button.rounded-full.border: ⌨ Plan a week in Kyoto with my",
+      "div.mt-6.grid > div.rounded-2xl.border > div.mt-3.flex > button.rounded-full.border: ⌨ Weekend in Lisbon with my pa",
+      "div.rounded-2xl.border > div.mt-4 > div.flex.gap-1 > button.text-2xl.text-line: ★"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 34,
+     "examples": [
+      "section#briefing > div.grid.gap-1.5 > div.grid.grid-cols-1 > div.text-sm.text-ink-2: \"AG-UI events in your app · MCP Apps ui:/\"",
+      "section#briefing > div.grid.gap-1.5 > div.grid.grid-cols-1 > div.text-sm.text-ink-2: \"OpenUI Lang · json-render · A2UI · sandb\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Thesys · MIT\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Vercel Labs · Apache-2.0\""
+     ]
+    }
+   ],
+   "distinct": 10,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T12",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/harnesses/",
+   "tells": [
+    {
+     "id": "T2",
+     "count": 44,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#same-model > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Capability\"",
+      "section#cost > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Efficiency\"",
+      "section#injection > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Safety\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "74 of 82 cards at 16px"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 35,
+     "examples": [
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"GPT 5.5 · Terminus 2\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"GPT 5.5 · Codex\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"GPT 5.5 · Factory\"",
+      "div.rounded-2xl.border > div.mb-3.flex > div.flex.flex-wrap > span.inline-flex.items-center: \"Opus 4.8 · Terminus 2\""
+     ]
+    }
+   ],
+   "distinct": 7,
+   "tier": "high",
+   "blocking": [
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/system-one/",
+   "tells": [
+    {
+     "id": "T1",
+     "count": 11,
+     "examples": [
+      "section#fast-slow > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#fast-slow > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#decompose > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)",
+      "section#decompose > div.grid.gap-4 > div.rounded-2xl.border > div.border-b.border-line (top)"
+     ]
+    },
+    {
+     "id": "T2",
+     "count": 26,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#fast-slow > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · System 1 engine\"",
+      "section#handoff > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Escalation\"",
+      "section#decompose > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Question design\""
+     ]
+    },
+    {
+     "id": "T9",
+     "count": 1,
+     "examples": [
+      "75 of 91 cards at 16px"
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 13,
+     "examples": [
+      "div.space-y-3.text-sm > div > ul.mt-1.max-h-48 > li.rounded-lg.bg-surface-2 in section#decision-models > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.space-y-3.text-sm > div > ul.mt-1.max-h-48 > li.rounded-lg.bg-surface-2 in section#decision-models > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.space-y-3.text-sm > div > ul.mt-1.max-h-48 > li.rounded-lg.bg-surface-2 in section#decision-models > div.grid.gap-4 > div.rounded-2xl.border",
+      "div.space-y-3.text-sm > div > ul.mt-1.max-h-48 > li.rounded-lg.bg-surface-2 in section#decision-models > div.grid.gap-4 > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 51,
+     "examples": [
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"TypeSafe AI · $40M seed (DCVC)\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"OpenAI · public beta\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"Perplexity · Apache 2.0\"",
+      "section#briefing > div.grid.gap-2 > div.rounded-2xl.border > div.text-xs.text-ink-3: \"LiteLLM · OSS\""
+     ]
+    }
+   ],
+   "distinct": 9,
+   "tier": "high",
+   "blocking": [
+    "T1",
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  },
+  {
+   "path": "/labs/voice/",
+   "tells": [
+    {
+     "id": "T2",
+     "count": 49,
+     "examples": [
+      "section#briefing > div.mt-10 > p.mb-3.max-w-3xl > a.text-accent.underline",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]",
+      "div.relative.grid > div.flex.items-center > div.h-3.flex-1 > div.h-3.rounded-r-[4px]"
+     ]
+    },
+    {
+     "id": "T4",
+     "count": 1,
+     "examples": [
+      "h2: instrument serif"
+     ]
+    },
+    {
+     "id": "T6",
+     "count": 7,
+     "examples": [
+      "section#briefing > header.mb-8.max-w-3xl > div.flex.items-center: \"Analysis\"",
+      "section#turn-end > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Turn-taking\"",
+      "section#barge-in > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Barge-in\"",
+      "section#talker-thinker > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 3 · Architecture\""
+     ]
+    },
+    {
+     "id": "T10",
+     "count": 36,
+     "examples": [
+      "section#turn-end > div.rounded-2xl.border > ul.mt-3.max-h-80 > li.rounded-lg.bg-surface-2 in section#turn-end > div.rounded-2xl.border",
+      "section#turn-end > div.rounded-2xl.border > ul.mt-3.max-h-80 > li.rounded-lg.bg-surface-2 in section#turn-end > div.rounded-2xl.border",
+      "section#turn-end > div.rounded-2xl.border > ul.mt-3.max-h-80 > li.rounded-lg.bg-surface-2 in section#turn-end > div.rounded-2xl.border",
+      "section#turn-end > div.rounded-2xl.border > ul.mt-3.max-h-80 > li.rounded-lg.bg-surface-2 in section#turn-end > div.rounded-2xl.border"
+     ]
+    },
+    {
+     "id": "T11",
+     "count": 1,
+     "examples": [
+      "div#root > div.min-h-screen > header.sticky.top-0 (backdrop-filter)"
+     ]
+    },
+    {
+     "id": "T16",
+     "count": 1,
+     "examples": [
+      "cream paper with a serif display face"
+     ]
+    },
+    {
+     "id": "T20",
+     "count": 28,
+     "examples": [
+      "section#turn-end > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 1 · Turn-taking\"",
+      "tbody.font-mono.text-xs > tr.border-t.border-line > td.py-1.5.font-sans > div.pl-4.5.text-[11px]: \"asks Jev only in the uncertain band · as\"",
+      "section#barge-in > header.mb-8.max-w-3xl > div.flex.items-center: \"Experiment 2 · Barge-in\"",
+      "ul.mt-3.max-h-96 > li.rounded-lg.bg-surface-2 > div.flex.flex-wrap > span.font-mono.text-[11px]: \"backchannel · Samantha\""
+     ]
+    }
+   ],
+   "distinct": 7,
+   "tier": "high",
+   "blocking": [
+    "T2",
+    "T4",
+    "T6",
+    "T11",
+    "T16"
+   ]
+  }
+ ]
+}

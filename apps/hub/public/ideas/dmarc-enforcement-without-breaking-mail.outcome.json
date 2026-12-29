@@ -1,0 +1,90 @@
+{
+ "outcome": "A domain reaches a reject policy with every legitimate sender aligned, checked by 30 days of aggregate reports showing no legitimate failures.",
+ "unit": "domain",
+ "check": "30 days of aggregate reports showing no legitimate failures",
+ "from": {
+  "id": "dmarc-enforcement-without-breaking-mail",
+  "name": "DMARC enforcement without breaking mail"
+ },
+ "card": {
+  "rank": 56,
+  "buyer": "Small businesses and marketing teams whose mail is landing in spam",
+  "why": "Bulk-sender rules at the big mailbox providers and cyber insurer questions",
+  "risk": "crowded with cheap monitoring tools",
+  "fields": [
+   {
+    "id": "it-security",
+    "name": "IT and security",
+    "face": "clause"
+   },
+   {
+    "id": "marketing-content",
+    "name": "Marketing",
+    "face": "sprout"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Thin",
+    "level": 1
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "sprout",
+   "who": "A marketing operations lead"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$600-2,500 per domain",
+    "usd": {
+     "low": 600,
+     "high": 2500
+    },
+    "per": "domain"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Pricing (DMARC Report)",
+      "where": "https://dmarcreport.com/pricing/"
+     },
+     {
+      "title": "Pricing (dmarcian)",
+      "where": "https://dmarcian.com/pricing/"
+     },
+     {
+      "title": "Pricing (EasyDMARC)",
+      "where": "https://easydmarc.com/pricing"
+     },
+     {
+      "title": "Pricing (Red Sift)",
+      "where": "https://redsift.com/pricing"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@stackassay/lab-kit/theme.css";
+/* The station and the lab-kit primitives it is built from style themselves with Tailwind classes. */
+@source "../src";
+@source "../../lab-kit/src";

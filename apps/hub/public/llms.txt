@@ -1,0 +1,169 @@
+# Stack Assay
+
+> An independent lab for AI stacks. Most leaderboards rank models, but teams ship a stack: the model plus the harness, tools and settings around it. We run whole stacks on real tasks and publish what wins and what it costs per solved task, with the traces, then ship the winner as a Stack: code you own, updated as the lab measures what comes next. Every number on the site comes from a recorded run or a cited source.
+
+Every story, track, idea brief and role profile, the findings and the Stacks page have a Markdown copy written for agents and answer engines, and the research is also JSON under /data/. Text and data are under CC BY 4.0: quote them with a link. Everything in one file: https://stackassay.com/llms-full.txt
+
+## Idea briefs
+
+Businesses a person could start from what they already know, each with who pays, the price, why now and the parts it takes. Prices are estimates.
+
+- [Every brief](https://stackassay.com/ideas.md): 66 of a planned 1,000, one line each
+- [Surprise billing dispute packets for out-of-network providers](https://stackassay.com/ideas/surprise-billing-dispute-packets-for-out-of-network-providers.md): Emergency, anaesthesia, radiology and air ambulance groups and their billing companies would pay $75-150 per dispute.
+- [Multi-state charitable solicitation registration for small nonprofits](https://stackassay.com/ideas/multi-state-charitable-solicitation-registration-for-small-nonprofits.md): Nonprofits raising money online with budgets under $5M would pay $150-300 per state per year.
+- [Pirated course takedowns for course creators](https://stackassay.com/ideas/pirated-course-takedowns-for-course-creators.md): Creators selling courses above $200 would pay $200-500 per month.
+- [Multi-state contractor licence applications and renewals](https://stackassay.com/ideas/multi-state-contractor-licence-applications-and-renewals.md): Specialty contractors expanding across state lines (solar, roofing, HVAC, low voltage) would pay $500-1,500 per licence.
+- [State payroll tax account registration for remote hires](https://stackassay.com/ideas/state-payroll-tax-account-registration-for-remote-hires.md): Founders and finance leads at small companies hiring their first employee in another state would pay $250-500 per state.
+- [Multi-state medical licence applications for telehealth clinicians](https://stackassay.com/ideas/multi-state-medical-licence-applications-for-telehealth-clinicians.md): Telehealth companies, locum physicians, nurse practitioners and therapists would pay $400-700 per state licence.
+- [EPUB accessibility remediation for publisher backlists](https://stackassay.com/ideas/epub-accessibility-remediation-for-publisher-backlists.md): Small and mid-size publishers selling ebooks in the European Union would pay $40-150 per title.
+- [EPUB accessibility remediation for the European Accessibility Act](https://stackassay.com/ideas/epub-accessibility-remediation-for-the-european-accessibility-act.md): Production managers at small and mid-size publishers selling ebooks in the European Union would pay $40-150 per title.
+- [Lodging tax filings for short-term rental hosts](https://stackassay.com/ideas/lodging-tax-filings-for-short-term-rental-hosts.md): Short-term rental hosts and small managers with direct bookings or uncollected local taxes would pay $20-40 per property per month.
+- [EcoVadis and supplier sustainability assessments completed](https://stackassay.com/ideas/ecovadis-and-supplier-sustainability-assessments-completed.md): Owners and quality managers at small manufacturers and logistics firms selling to large corporates would pay $2,000-6,000 per assessment.
+- [Retailer item setup for small suppliers](https://stackassay.com/ideas/retailer-item-setup-for-small-suppliers.md): Sales operations person at a consumer goods maker with a new retail listing would pay $40-120 per item per retailer.
+- [Home care licence application and policy manuals](https://stackassay.com/ideas/home-care-licence-application-and-policy-manuals.md): People starting a non-medical home care or home health agency would pay $1,500-4,500 per state licence.
+- [Chargeback dispute packets for subscription and travel merchants](https://stackassay.com/ideas/chargeback-dispute-packets-for-subscription-and-travel-merchants.md): Finance and support leads at subscription, ticketing and travel merchants would pay 20-25% of recovered amounts.
+- [Continuing-education course approval applications by board](https://stackassay.com/ideas/continuing-education-course-approval-applications-by-board.md): Small continuing-education providers and associations selling courses across states would pay $400-1,200 per course per board.
+- [Safety data sheets for small chemical formulators](https://stackassay.com/ideas/safety-data-sheets-for-small-chemical-formulators.md): Small makers of cleaners, coatings, adhesives, lubricants and cosmetics inputs would pay $120-350 per SDS.
+- [Deduction recovery for food brands selling through distributors](https://stackassay.com/ideas/deduction-recovery-for-food-brands-selling-through-distributors.md): Founder or finance lead at a $2-50M food or beverage brand would pay 15-25% of recovered dollars.
+- [Lobbying disclosure filings for small lobbying firms](https://stackassay.com/ideas/lobbying-disclosure-filings-for-small-lobbying-firms.md): Small lobbying and public affairs firms registered in several states would pay $150-500 per month per registrant.
+- [Simple permit packets for reroofs, water heaters and HVAC changeouts](https://stackassay.com/ideas/simple-permit-packets-for-reroofs-water-heaters-and-hvac-changeouts.md): Residential roofing, plumbing and HVAC replacement contractors would pay $40-120 per permit.
+- [Amazon vendor shortage and chargeback disputes](https://stackassay.com/ideas/amazon-vendor-shortage-and-chargeback-disputes.md): Finance or account manager at a brand selling wholesale to Amazon would pay 15-25% of recovered dollars.
+- [Course material accessibility remediation for public colleges](https://stackassay.com/ideas/course-material-accessibility-remediation-for-public-colleges.md): Accessibility and online learning offices at public colleges and universities would pay $3-8 per page or $150-400 per course.
+- [Multi-state charitable solicitation registration](https://stackassay.com/ideas/multi-state-charitable-solicitation-registration.md): Development and finance directors at nonprofits raising money online nationwide would pay $4,950-6,900 per year for all states.
+- [Google Business Profile suspension appeals and reinstatement](https://stackassay.com/ideas/google-business-profile-suspension-appeals-and-reinstatement.md): Local service businesses whose map listing was suspended would pay $300-600 per reinstatement.
+- [Student data privacy agreement desk for edtech vendors](https://stackassay.com/ideas/student-data-privacy-agreement-desk-for-edtech-vendors.md): Founders and sales leads at small edtech companies would pay $150-400 per agreement or $1,500 per month.
+- [App store deadline updates for apps whose developer left](https://stackassay.com/ideas/app-store-deadline-updates-for-apps-whose-developer-left.md): Small businesses and associations that own an app but have no developer would pay $2,300-4,600 for an agency’s audit of an abandoned app.
+- [Provider credentialing and payer enrolment for small groups](https://stackassay.com/ideas/provider-credentialing-and-payer-enrolment-for-small-groups.md): Owners and managers of medical groups with 2 to 20 clinicians would pay $99-199 per application.
+- [Material compliance declarations for component makers](https://stackassay.com/ideas/material-compliance-declarations-for-component-makers.md): Quality or compliance lead at a 20-300 person component or electronics manufacturer would pay $40-120 per part number.
+- [County-specific eviction filing packets for property managers](https://stackassay.com/ideas/county-specific-eviction-filing-packets-for-property-managers.md): Property managers and the landlord-side attorneys who file for them would pay $75-200 per packet.
+- [Sign permit packets for sign companies](https://stackassay.com/ideas/sign-permit-packets-for-sign-companies.md): Sign shops and national sign programme managers would pay under $100-250 per permit.
+- [Google Business Profile suspension reinstatement](https://stackassay.com/ideas/google-business-profile-suspension-reinstatement.md): Owners of local service businesses (locksmiths, contractors, clinics, law offices) would pay $300-900 per reinstatement.
+- [Nonresident pharmacy licences across states](https://stackassay.com/ideas/nonresident-pharmacy-licences-across-states.md): Mail-order, specialty and telehealth-partner pharmacies would pay $600-1,200 per state.
+- [Dissertation formatting to the university template](https://stackassay.com/ideas/dissertation-formatting-to-the-university-template.md): Doctoral and master's students at deposit time would pay $150-450 per thesis.
+- [Distributor deduction recovery for emerging food brands](https://stackassay.com/ideas/distributor-deduction-recovery-for-emerging-food-brands.md): Founders and finance leads of food and beverage brands with $1-30M revenue selling through natural distributors would pay 20-25% of recovered deductions.
+- [State nursing licence packets for foreign-trained nurses](https://stackassay.com/ideas/state-nursing-licence-packets-for-foreign-trained-nurses.md): Healthcare staffing agencies and foreign-trained nurses would pay $300-700 per application.
+- [Delivery-platform error charge disputes for restaurants](https://stackassay.com/ideas/delivery-platform-error-charge-disputes-for-restaurants.md): Independent restaurants and small groups selling through delivery apps would pay 8% of money recovered.
+- [Short-term rental permit applications and renewals](https://stackassay.com/ideas/short-term-rental-permit-applications-and-renewals.md): Short-term rental hosts and property managers would pay $250-600 per application.
+- [Lien sale and abandoned-vehicle notices for towing companies](https://stackassay.com/ideas/lien-sale-and-abandoned-vehicle-notices-for-towing-companies.md): Small towing and storage operators would pay $30-40 per vehicle in searches and certified letters.
+- [Security questionnaire completion for software vendors](https://stackassay.com/ideas/security-questionnaire-completion-for-software-vendors.md): Founders and sales engineers at software companies selling to enterprises would pay $300-600 per questionnaire.
+- [Insurance eligibility checked before every dental appointment](https://stackassay.com/ideas/insurance-eligibility-checked-before-every-dental-appointment.md): Independent dental practices with one to three dentists would pay $2-4 per verification.
+- [Form 5472 and pro forma 1120 for foreign-owned LLCs](https://stackassay.com/ideas/form-5472-and-pro-forma-1120-for-foreign-owned-llcs.md): Non-US founders with a Delaware or Wyoming LLC would pay $300-600 per filing.
+- [Counterfeit and infringement takedowns on marketplaces](https://stackassay.com/ideas/counterfeit-and-infringement-takedowns-on-marketplaces.md): Consumer brands with $2M to $50M in sales and no in-house counsel would pay $500-2,500 per month.
+- [Brief cite-checking and court-rule formatting for small firms](https://stackassay.com/ideas/brief-cite-checking-and-court-rule-formatting-for-small-firms.md): Solo and small litigation firms filing in state and federal courts would pay $150-400 per brief.
+- [IEP review and meeting preparation report for parents](https://stackassay.com/ideas/iep-review-and-meeting-preparation-report-for-parents.md): Parents of children with an IEP or 504 plan would pay $49 once.
+- [Marketplace seller reinstatement appeals](https://stackassay.com/ideas/marketplace-seller-reinstatement-appeals.md): Suspended marketplace sellers would pay $500-2,500 per appeal.
+- [Foreign registration and annual reports for remote tiny companies](https://stackassay.com/ideas/foreign-registration-and-annual-reports-for-remote-tiny-companies.md): Companies under ten people with remote staff in several states would pay $150-300 per filing.
+- [Children's product certificates and test plans for importers](https://stackassay.com/ideas/children-s-product-certificates-and-test-plans-for-importers.md): Amazon sellers and small importers of toys, apparel, furniture and electronics would pay $90-250 per SKU.
+- [Water and wastewater operator exam preparation by state](https://stackassay.com/ideas/water-and-wastewater-operator-exam-preparation-by-state.md): Small water utilities and operator trainees would pay $25-349.99 per candidate at two published sellers.
+- [Visa-sponsoring employer job feed for international graduates](https://stackassay.com/ideas/visa-sponsoring-employer-job-feed-for-international-graduates.md): International students and graduates on work authorisation would pay $15-30 per month.
+- [Speed-to-lead phone and text responder for home services](https://stackassay.com/ideas/speed-to-lead-phone-and-text-responder-for-home-services.md): Owners of roofing, HVAC, plumbing and remodelling companies would pay $50-800 a month.
+- [Harassment-prevention training with completion records](https://stackassay.com/ideas/harassment-prevention-training-with-completion-records.md): Owners and HR leads at small employers in California, New York, Illinois and Connecticut would pay $10-25 per employee per year.
+- [Catch-up bookkeeping for businesses behind on their books](https://stackassay.com/ideas/catch-up-bookkeeping-for-businesses-behind-on-their-books.md): Owners of small businesses 1 to 3 years behind, often before a tax deadline or loan application would pay $250-450 per month of books cleaned up.
+- [Short-term rental permits obtained and renewed for hosts](https://stackassay.com/ideas/short-term-rental-permits-obtained-and-renewed-for-hosts.md): Short-term rental hosts and small co-hosting companies would pay $250-600 per permit.
+- [Visa application checks and packets for travellers](https://stackassay.com/ideas/visa-application-checks-and-packets-for-travellers.md): Leisure and business travellers and small tour operators would pay $39-129 per application.
+- [Coach background and safety training checks for youth leagues](https://stackassay.com/ideas/coach-background-and-safety-training-checks-for-youth-leagues.md): Volunteer-run youth sports leagues and clubs would pay $1-3 per registered player per season.
+- [Medicaid billing and visit verification clean-up for home care](https://stackassay.com/ideas/medicaid-billing-and-visit-verification-clean-up-for-home-care.md): Small Medicaid home care agencies would pay $8 per client per week.
+- [10DLC brand and campaign registration approved first time](https://stackassay.com/ideas/10dlc-brand-and-campaign-registration-approved-first-time.md): Small businesses and SaaS companies that send text messages would pay $50-99 per business.
+- [DMARC enforcement without breaking mail](https://stackassay.com/ideas/dmarc-enforcement-without-breaking-mail.md): Small businesses and marketing teams whose mail is landing in spam would pay $600-2,500 per domain.
+- [Google Business Profile reinstatement and upkeep for local trades](https://stackassay.com/ideas/google-business-profile-reinstatement-and-upkeep-for-local-trades.md): Plumbers, locksmiths, movers and other local trades whose listing was suspended would pay $300-600 per reinstatement.
+- [PCI DSS self-assessment completion for small merchants](https://stackassay.com/ideas/pci-dss-self-assessment-completion-for-small-merchants.md): Owners of small online stores and restaurants would pay $400-1,200 per year.
+- [Written information security plans for tax preparers](https://stackassay.com/ideas/written-information-security-plans-for-tax-preparers.md): Solo tax preparers and small accounting firms renewing a PTIN would pay $99-399 per year.
+- [Benefit manager audit response packets for independent pharmacies](https://stackassay.com/ideas/benefit-manager-audit-response-packets-for-independent-pharmacies.md): Independent pharmacy owners would pay $559 a year for one pharmacy.
+- [New-entrant safety audit preparation for new carriers](https://stackassay.com/ideas/new-entrant-safety-audit-preparation-for-new-carriers.md): Owner-operators and small fleets in their first 12 months of authority would pay $400-900 per carrier.
+- [Catch-up bookkeeping for sole proprietors years behind](https://stackassay.com/ideas/catch-up-bookkeeping-for-sole-proprietors-years-behind.md): Self-employed people and small shops with unfiled years would pay $600-3,540 per year of books.
+- [10DLC and toll-free messaging registration approvals](https://stackassay.com/ideas/10dlc-and-toll-free-messaging-registration-approvals.md): Small businesses and software vendors that send texts to customers would pay $97 once at one published seller.
+- [Hacked WordPress site cleanup and hardening](https://stackassay.com/ideas/hacked-wordpress-site-cleanup-and-hardening.md): Small-business owners whose site shows a malware warning would pay $150-500 per site.
+- [Supabase and Firebase access-rule audit with fixes shipped](https://stackassay.com/ideas/supabase-and-firebase-access-rule-audit-with-fixes-shipped.md): Solo founders who built on Supabase or Firebase through app builders such as Lovable or Bolt would pay $199 for an audit.
+- [Production-readiness audit for AI-built apps](https://stackassay.com/ideas/production-readiness-audit-for-ai-built-apps.md): Non-technical founders and small agencies who shipped an app built with coding agents would pay $99-1,499 per audit.
+
+## Role profiles
+
+How a job is changing with AI. Most of what is written about AI and jobs is a forecast. This is a record. Each role is a short list of jobs traced from the oldest source found to this year's job postings, every line beside a quote found word for word in the page it cites, with the idea briefs the role's jobs already answer.
+
+- [Every role](https://stackassay.com/roles.md): 22 roles, one line each
+- [Product manager for AI products](https://stackassay.com/roles/product-manager-ai.md): 9 jobs (3 new, 3 changed, 2 unchanged, 1 fading), 12 sources, 1996 to 2026.
+- [Forward deployed engineer](https://stackassay.com/roles/forward-deployed-engineer.md): 9 jobs (2 new, 3 changed, 4 unchanged), 12 sources, 2012 to 2026.
+- [Account executive](https://stackassay.com/roles/account-executive.md): 9 jobs (1 new, 6 changed, 2 unchanged), 12 sources, 2000 to 2026.
+- [Accountant](https://stackassay.com/roles/accountant.md): 9 jobs (1 new, 4 changed, 3 unchanged, 1 fading), 12 sources, 1998 to 2026.
+- [AI engineer](https://stackassay.com/roles/ai-engineer.md): 9 jobs (3 new, 4 changed, 1 unchanged, 1 fading), 12 sources, 2015 to 2026.
+- [Compliance officer](https://stackassay.com/roles/compliance-officer.md): 9 jobs (2 new, 2 changed, 5 unchanged), 12 sources, 1991 to 2026.
+- [Content marketer](https://stackassay.com/roles/content-marketer.md): 9 jobs (2 new, 4 changed, 2 unchanged, 1 fading), 12 sources, 2007 to 2026.
+- [Customer success manager](https://stackassay.com/roles/customer-success-manager.md): 9 jobs (1 new, 5 changed, 2 unchanged, 1 fading), 12 sources, 2005 to 2026.
+- [Customer support lead](https://stackassay.com/roles/customer-support-lead.md): 9 jobs (2 new, 3 changed, 3 unchanged, 1 fading), 12 sources, 2007 to 2026.
+- [Data analyst](https://stackassay.com/roles/data-analyst.md): 9 jobs (2 new, 4 changed, 2 unchanged, 1 fading), 12 sources, 2008 to 2026.
+- [Engineering manager](https://stackassay.com/roles/engineering-manager.md): 9 jobs (2 new, 2 changed, 4 unchanged, 1 fading), 12 sources, 2010 to 2026.
+- [Financial analyst](https://stackassay.com/roles/financial-analyst.md): 9 jobs (1 new, 5 changed, 2 unchanged, 1 fading), 12 sources, 2000 to 2026.
+- [Healthcare administrator](https://stackassay.com/roles/healthcare-administrator.md): 9 jobs (1 new, 7 changed, 1 unchanged), 12 sources, 2008 to 2026.
+- [Management consultant](https://stackassay.com/roles/management-consultant.md): 9 jobs (2 new, 4 changed, 2 unchanged, 1 fading), 12 sources, 1982 to 2026.
+- [Marketing operations lead](https://stackassay.com/roles/marketing-operations-lead.md): 9 jobs (1 new, 4 changed, 4 unchanged), 12 sources, 2005 to 2026.
+- [Paralegal](https://stackassay.com/roles/paralegal.md): 9 jobs (1 new, 5 changed, 3 unchanged), 12 sources, 2000 to 2026.
+- [Product designer](https://stackassay.com/roles/product-designer.md): 9 jobs (2 new, 3 changed, 3 unchanged, 1 fading), 12 sources, 2000 to 2026.
+- [Recruiter](https://stackassay.com/roles/recruiter.md): 9 jobs (2 new, 4 changed, 2 unchanged, 1 fading), 12 sources, 1997 to 2026.
+- [Software engineer](https://stackassay.com/roles/software-engineer.md): 9 jobs (1 new, 6 changed, 2 unchanged), 12 sources, 2000 to 2026.
+- [Solo founder](https://stackassay.com/roles/solo-founder.md): 9 jobs (2 new, 5 changed, 2 unchanged), 12 sources, 2006 to 2026.
+- [Solutions engineer](https://stackassay.com/roles/solutions-engineer.md): 9 jobs (1 new, 3 changed, 5 unchanged), 12 sources, 2011 to 2026.
+- [Supply chain manager](https://stackassay.com/roles/supply-chain-manager.md): 9 jobs (2 new, 1 changed, 5 unchanged, 1 fading), 12 sources, 1997 to 2026.
+
+## Lab stories
+
+- [Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time.](https://stackassay.com/stories/model-migration-to-stack.md): Model vendors now retire models on dates, and each names a successor and tells teams to test before switching.
+- [A benchmark is a photograph of someone else's stack. We built the lab you run on your own.](https://stackassay.com/stories/lab-to-platform.md): Teams now build on many AI layers at once, and each ships new versions faster than anyone re-checks the last result.
+- [Simulated customers disagree on the best agent. We measured five, then built a screen that says so.](https://stackassay.com/stories/simulated-customers-to-stack.md): Before a customer-facing agent goes live, teams now test it on simulated customers.
+- [Software factories sell pipelines of agents. We measured what they add, then built one.](https://stackassay.com/stories/factory-lab-to-stack.md): By late 2026 large teams merge thousands of agent-written pull requests a week, and software factories sell the machinery around them.
+- [The harness is the new product layer. We measured four of them, then built one.](https://stackassay.com/stories/harness-bench-to-stack.md): "In 2026 most professional developers use a coding agent every week, and what they choose is a harness, the loop, tools, memory and sandbox around the model."
+
+## Tracks
+
+- [Generative UI](https://stackassay.com/tracks/generative-ui.md): Interface the model composes at runtime. Two decisions, not one.
+- [Browser use](https://stackassay.com/tracks/browser-use.md): Agents that operate the web for you. Capability stopped being the bottleneck.
+- [System One models](https://stackassay.com/tracks/system-one-models.md): Fast typed decisions in front of slow models. The decision contract is converging.
+- [Agent harnesses](https://stackassay.com/tracks/agent-harnesses.md): The loop, tools and sandbox that turn a model into an agent. In this lab, the harness changed cost and speed, not capability.
+- [Full-duplex voice](https://stackassay.com/tracks/full-duplex-voice.md): Agents that listen while they talk. In this lab, hearing beat reading for end of turn.
+- [Agents and bots](https://stackassay.com/tracks/agents-and-bots.md): Persistent agents that act for you, in your threads. In this lab, folding the subagents cost less and answered faster, at the same quality.
+- [Design systems](https://stackassay.com/tracks/design-systems.md): The components and tokens AI builds with. The model’s default design system is out of date.
+- [Explorables](https://stackassay.com/tracks/explorables.md): Interactive visual explanations made with models. A grammar makes explainers work and pass WCAG by default.
+- [Software factories](https://stackassay.com/tracks/software-factories.md): Pipelines of coding agents that take a ticket to a merged change. In this lab, a pipeline cost about 4× as much as one agent and passed no more tasks.
+- [Agent simulation](https://stackassay.com/tracks/agent-simulation.md): Simulated users and mocked tools that screen an agent before customers meet it. Our Stack reproduced the lab and declined to call a close race.
+- [Model migration](https://stackassay.com/tracks/model-migration.md): What breaks when the model under your product is replaced. The same pass rate hid eight lost cases.
+
+## Findings
+
+- [Findings across tracks](https://stackassay.com/findings.md): every track's recommended stack side by side, and the claims ledger
+
+## Stacks
+
+Stacks are built by Stack Assay and are free and open source (Apache 2.0); each runs as an arm in its own track's lab, published whether it wins or loses.
+
+- [All Stacks](https://stackassay.com/stacks.md): what each is, its defaults and the result behind each, and its measured results
+- [Software factories](https://stackassay.com/stacks/software-factories/): Turns a labelled GitHub issue into a pull request written by one sandboxed coding agent, checked by a merge gate that never merges on green alone.
+- [Agent harnesses](https://stackassay.com/stacks/agent-harnesses/): Runs four coding harnesses on your own tasks in a locked-down container, behind a gateway that holds your model key, and reports what each solved task cost.
+- [Agent simulation](https://stackassay.com/stacks/agent-simulation/): Screens a customer-facing agent before launch and before every change, with simulated customers on your own policy and mocks of your tools, several simulated users, a score that says how far to trust it, and a gate that fails a release that got worse.
+- [Model migration](https://stackassay.com/stacks/model-migration/): Record how your own calls behave on the model you run, replay them on the one you must move to, get a go or no-go, and prove each fix before your product takes it.
+
+## Lab books
+
+Each Track to Stack story is also a book, an EPUB and a PDF, free by email from its page. The same address gets one email per new lab story.
+
+- [The Agent Harnesses Lab Book](https://stackassay.com/books/agent-harnesses/): The harness is the new product layer. We measured four of them, then built one.
+- [The Software Factories Lab Book](https://stackassay.com/books/software-factories/): Software factories sell pipelines of agents. We measured what they add, then built one.
+- [The Agent Simulation Lab Book](https://stackassay.com/books/agent-simulation/): Simulated customers disagree on the best agent. We measured five, then built a screen that says so.
+- [The Assay Platform Lab Book](https://stackassay.com/books/assay-platform/): A benchmark is a photograph of someone else's stack. We built the lab you run on your own.
+- [The Model Migration Lab Book](https://stackassay.com/books/model-migration/): Your model has a retirement date. In our lab a named successor scored half a point higher and broke eight calls every time.
+- [All books as JSON](https://stackassay.com/data/books.json): each book's title, subtitle, cover and page
+
+## Data
+
+- [Tracks](https://stackassay.com/data/tracks.json): Every track: findings, recommended stack, layers, choices, players and the top-five comparison, benchmarks, experiments, capabilities, timeline, risks and sources.
+- [Claims ledger](https://stackassay.com/data/claims.json): Outside advice broken into testable claims, each with its source and what our own runs say about it.
+- [Stacks](https://stackassay.com/data/stacks.json): Each Stack: what it is, its defaults and the result behind each, its measured results as an arm in its own lab, and its releases. Stacks are built by Stack Assay and are free and open source (Apache 2.0).
+- [Explainers](https://stackassay.com/data/explainers.json): Each track’s stepped explainer as a scene in the explorables scene grammar, with the source of every number in it.
+- [Signal reads](https://stackassay.com/data/signals.json): Trends the feed is arguing about, each broken into claims with the public posts that state them, a verdict from our recorded runs, and where the claim goes next: ignore, watch, test or decide.
+- [Idea briefs](https://stackassay.com/data/ideas.json): Businesses a person could start from what they already know, as on the Ideas page: each with who pays, what they pay, why they buy now, the fields it suits and the parts it takes. Prices are estimates and scores are a model’s reading on a written rubric.
+- [What AI can do, row by row](https://stackassay.com/data/capabilities.json): What a model does by itself, row by row: for each capability, whether real work needs it, how well models do it, where they stop, what is built around a model to answer that, and by how much the result changed, each with its sources and where it stands. Plus the parts built around a model and the idea briefs matched to rows by their own task.
+- [Why now: trends](https://stackassay.com/data/trends.json): The trends the lab follows, newest first, as on the home page: each in a few words, why a team building with AI should care, the source it cites and the track it feeds.
+
+## Optional
+
+- [About](https://stackassay.com/about/): how the lab tests and the independence rules
+- [Stories feed](https://stackassay.com/stories/feed.json): JSON Feed with each story's full Markdown
+- [Stack release notes](https://stackassay.com/stacks/releases.xml): Atom feed of every Stack release

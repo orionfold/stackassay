@@ -1,0 +1,405 @@
+{
+ "title": "How we check that AI can do the work",
+ "summary": "From a source to a brief, from a brief to what a model does by itself, and from there to what we publish and ship.",
+ "entities": [
+  {
+   "id": "briefs",
+   "kind": "page",
+   "label": "Idea briefs",
+   "col": 1,
+   "row": 0
+  },
+  {
+   "id": "sources",
+   "kind": "database",
+   "label": "Sources",
+   "col": 0,
+   "row": 1
+  },
+  {
+   "id": "rows",
+   "kind": "model",
+   "label": "What a model does",
+   "col": 1,
+   "row": 2
+  },
+  {
+   "id": "tech",
+   "kind": "tool",
+   "label": "Built around a model",
+   "col": 2,
+   "row": 1
+  },
+  {
+   "id": "content",
+   "kind": "cdn",
+   "label": "What we publish",
+   "col": 2,
+   "row": 3
+  },
+  {
+   "id": "code",
+   "kind": "sandbox",
+   "label": "What we ship",
+   "col": 3,
+   "row": 1
+  },
+  {
+   "id": "reader",
+   "kind": "user",
+   "label": "You",
+   "col": 4,
+   "row": 2
+  }
+ ],
+ "links": [
+  {
+   "from": "sources",
+   "to": "briefs"
+  },
+  {
+   "from": "sources",
+   "to": "rows"
+  },
+  {
+   "from": "briefs",
+   "to": "rows"
+  },
+  {
+   "from": "briefs",
+   "to": "tech"
+  },
+  {
+   "from": "tech",
+   "to": "rows"
+  },
+  {
+   "from": "content",
+   "to": "tech"
+  },
+  {
+   "from": "code",
+   "to": "tech"
+  },
+  {
+   "from": "content",
+   "to": "rows"
+  },
+  {
+   "from": "rows",
+   "to": "reader"
+  },
+  {
+   "from": "content",
+   "to": "reader"
+  },
+  {
+   "from": "code",
+   "to": "reader"
+  }
+ ],
+ "metrics": [
+  {
+   "key": "cites",
+   "label": "Citations on the rows"
+  },
+  {
+   "key": "two",
+   "label": "Cells with two publishers"
+  },
+  {
+   "key": "matched",
+   "label": "Briefs matched by task"
+  },
+  {
+   "key": "parts",
+   "label": "Parts tied to a row"
+  }
+ ],
+ "steps": [
+  {
+   "title": "A brief is a list of claims you can check",
+   "chapter": "setup",
+   "body": "66 idea briefs are live. Each one says who pays, what they pay, why they buy now, and that today’s AI can do the core task. A claim counts as sourced when it rests on a page we read, and the brief lists those pages.",
+   "state": {
+    "briefs": {
+     "status": "up",
+     "badge": "66 live"
+    },
+    "sources": {
+     "status": "up"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "sources",
+      "briefs"
+     ],
+     "kind": "write",
+     "label": "pages read"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "One claim needs more than a page",
+   "chapter": "problem",
+   "body": "That today’s AI can do the work is the hardest claim to check. No single page settles it for one business. So we split the question in three. What does a model do by itself? Where does it stop? What do teams build around it to close the gap?",
+   "state": {
+    "briefs": {
+     "status": "busy",
+     "badge": "AI can do it?"
+    },
+    "rows": {
+     "status": "half-open"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "briefs",
+      "rows"
+     ],
+     "kind": "fail",
+     "label": "can AI do it?"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "12 things a model does, 5 claims each",
+   "chapter": "technique",
+   "body": "Each row is one thing a model does by itself. It carries 5 claims: the work needs it, how well models do it, where they stop, what answers that, and how much it helped. 128 citations from 8 sources fill the cells so far. 20 of 60 cells have two or more publishers behind them, and 15 have none.",
+   "state": {
+    "rows": {
+     "status": "up",
+     "badge": "20 of 60 on two publishers"
+    },
+    "sources": {
+     "status": "up",
+     "badge": "8 sources"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "sources",
+      "rows"
+     ],
+     "kind": "write",
+     "label": "cited on rows"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "What gets built around a model",
+   "chapter": "technique",
+   "body": "A model alone stops somewhere on every row. Teams build parts around it to go further. 21 parts are on file, and a source ties 19 of them to a row. Where a source measured the work with the part and without it, the row says how much the result changed.",
+   "state": {
+    "tech": {
+     "status": "up",
+     "badge": "19 of 21 tied to a row"
+    },
+    "rows": {
+     "status": "up"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "tech",
+      "rows"
+     ],
+     "kind": "request",
+     "label": "answers a limit"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "A brief meets its rows",
+   "chapter": "technique",
+   "body": "A brief reaches the rows in two ways. 63 of 66 briefs are matched by their own task. Two readers, both AI models, read the brief’s words against the rows, and a row counts only where both picked it. The other briefs show the rows their parts reach. That is a looser link, so it is drawn lighter.",
+   "state": {
+    "briefs": {
+     "status": "up",
+     "badge": "63 matched by task"
+    },
+    "rows": {
+     "status": "up"
+    },
+    "tech": {
+     "status": "up"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "briefs",
+      "rows"
+     ],
+     "kind": "request",
+     "label": "by its own task"
+    },
+    {
+     "path": [
+      "briefs",
+      "tech",
+      "rows"
+     ],
+     "kind": "request",
+     "label": "through its parts"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "What we publish and what we ship",
+   "chapter": "technique",
+   "body": "Our lab works on the same parts. What we publish helps you decide: lab tracks with their findings, stories and Signal reads. What we ship helps you deliver: Stacks, a station and Platform. Published work reaches 11 of 12 rows and shipped code 5. Our lab counts as one publisher and is never the only one behind a cell we call well sourced.",
+   "state": {
+    "content": {
+     "status": "up",
+     "badge": "on 11 of 12 rows"
+    },
+    "code": {
+     "status": "up",
+     "badge": "on 5 of 12 rows"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "content",
+      "tech"
+     ],
+     "kind": "request",
+     "label": "measures"
+    },
+    {
+     "path": [
+      "code",
+      "tech"
+     ],
+     "kind": "request",
+     "label": "packages"
+    },
+    {
+     "path": [
+      "content",
+      "rows"
+     ],
+     "kind": "write",
+     "label": "findings cited"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "Decide, then deliver",
+   "chapter": "solution",
+   "body": "You do two jobs. Deciding is whether a model can do the work, what it needs around it and which idea to pick. The briefs, the rows and what we publish serve that. Delivering is building it and keeping it working, and what we ship serves that. Pick a brief on the map below to see its rows.",
+   "state": {
+    "reader": {
+     "status": "up"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "rows",
+      "reader"
+     ],
+     "kind": "response",
+     "label": "can a model do it"
+    },
+    {
+     "path": [
+      "content",
+      "reader"
+     ],
+     "kind": "response",
+     "label": "decide"
+    },
+    {
+     "path": [
+      "code",
+      "reader"
+     ],
+     "kind": "response",
+     "label": "deliver"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  },
+  {
+   "title": "What is still open",
+   "chapter": "recap",
+   "body": "Standings are shown as they are. 15 of 60 cells have no source yet and stay empty. 5 of 8 sources are read in part so far, so quality stands at 38 of 100. 3 briefs wait to be matched by their own task. A level is measured on the source’s own tasks. A row says what the work leans on and does not promise the work can be done.",
+   "state": {
+    "rows": {
+     "status": "half-open",
+     "badge": "15 of 60 cells empty"
+    },
+    "briefs": {
+     "status": "busy",
+     "badge": "3 not matched yet"
+    }
+   },
+   "flows": [
+    {
+     "path": [
+      "sources",
+      "rows",
+      "reader"
+     ],
+     "kind": "request",
+     "label": "as it stands"
+    }
+   ],
+   "metrics": {
+    "cites": 128,
+    "two": "20 of 60",
+    "matched": "63 of 66",
+    "parts": "19 of 21"
+   }
+  }
+ ]
+}

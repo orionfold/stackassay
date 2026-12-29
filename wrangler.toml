@@ -1,0 +1,4 @@
+# Cloudflare Pages project for the public site (ADR 0017). CI deploys the output of `pnpm build:site`.
+name = "stackassay"
+pages_build_output_dir = "site/dist"
+compatibility_date = "2026-11-01"

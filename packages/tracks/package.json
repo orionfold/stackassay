@@ -1,0 +1,34 @@
+{
+  "name": "@stackassay/tracks",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Research data for every track, in the @stackassay/lab-kit Track contract.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./idea-sources": "./src/idea-sources.ts",
+    "./idea-outcome": "./src/idea-outcome.ts",
+    "./idea-changes": "./src/idea-changes.ts",
+    "./bridge": "./src/bridge.ts",
+    "./roles-full": "./src/roles-full.ts",
+    "./asks": "./src/asks.ts",
+    "./asks-more": "./src/asks-more.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run",
+    "sync:releases": "tsx scripts/sync-releases.ts",
+    "sync:idea-research": "tsx scripts/sync-idea-research.ts",
+    "sync:lab-results": "tsx scripts/sync-lab-results.ts"
+  },
+  "dependencies": {
+    "@stackassay/lab-kit": "workspace:*",
+    "@stackassay/scenes": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vitest": "^5.1.0",
+    "@types/node": "^24.19.2",
+    "tsx": "^4.21.0"
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "outcome": "Each week's visits matched to authorizations, visit verification exceptions fixed and claims submitted; checked by the paid rate on first submission.",
+ "check": "the paid rate on first submission",
+ "from": {
+  "id": "medicaid-billing-and-visit-verification-clean-up-for-home-care",
+  "name": "Medicaid billing and visit verification clean-up for home care"
+ },
+ "card": {
+  "rank": 54,
+  "buyer": "Small Medicaid home care agencies",
+  "why": "Unverified visits are not paid; timely filing limits",
+  "risk": "Every state and managed care plan uses a different portal",
+  "fields": [
+   {
+    "id": "healthcare-admin",
+    "name": "Healthcare admin",
+    "face": "clause"
+   },
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$8 per client per week"
+   },
+   "basis": {
+    "kind": "judged",
+    "reason": "our first estimate, without the share of collections"
+   }
+  }
+ }
+}

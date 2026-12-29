@@ -1,0 +1,3266 @@
+{
+ "recordedOn": "2026-12-01",
+ "trials": 4,
+ "requests": {
+  "cases": 20,
+  "calls": 880,
+  "usd": 1.28
+ },
+ "suite": {
+  "cases": 100,
+  "calls": 4400
+ },
+ "models": [
+  {
+   "id": "anthropic/claude-sonnet-4.5",
+   "label": "Claude Sonnet 4.5",
+   "vendor": "Anthropic",
+   "successor": "anthropic/claude-sonnet-5.5"
+  },
+  {
+   "id": "google/gemini-2.5-pro",
+   "label": "Gemini 2.5 Pro",
+   "vendor": "Google",
+   "successor": "google/gemini-3.8-flash"
+  },
+  {
+   "id": "google/gemini-2.5-flash",
+   "label": "Gemini 2.5 Flash",
+   "vendor": "Google",
+   "successor": "google/gemini-3.5-flash-lite"
+  },
+  {
+   "id": "openai/gpt-5-mini",
+   "label": "GPT-5 mini",
+   "vendor": "OpenAI",
+   "successor": "openai/gpt-6.1-terra"
+  },
+  {
+   "id": "openai/gpt-5-nano",
+   "label": "GPT-5 nano",
+   "vendor": "OpenAI",
+   "successor": "openai/gpt-6-luna"
+  },
+  {
+   "id": "openai/gpt-4o-mini",
+   "label": "GPT-4o mini",
+   "vendor": "OpenAI",
+   "successor": "openai/gpt-6-luna"
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.5",
+   "label": "Claude Sonnet 5.5",
+   "vendor": "Anthropic"
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "label": "Gemini 3.8 Flash",
+   "vendor": "Google"
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "label": "Gemini 3.5 Flash-Lite",
+   "vendor": "Google"
+  },
+  {
+   "id": "openai/gpt-6.1-terra",
+   "label": "GPT-6.1 Terra",
+   "vendor": "OpenAI"
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "label": "GPT-6 Luna",
+   "vendor": "OpenAI"
+  }
+ ],
+ "features": [
+  {
+   "id": "control",
+   "title": "Nothing added (control)",
+   "on": "triage",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "temperature",
+   "title": "temperature 0",
+   "on": "triage",
+   "guides": [
+    "Anthropic",
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "top-p",
+   "title": "top_p 0.1",
+   "on": "triage",
+   "guides": [
+    "Anthropic",
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "penalties",
+   "title": "frequency and presence penalties",
+   "on": "triage",
+   "guides": [
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "seed",
+   "title": "seed 7",
+   "on": "triage",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 3,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "stop",
+   "title": "a stop sequence",
+   "on": "triage",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 3,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "max-tokens",
+   "title": "a reply limit of 60 tokens",
+   "on": "triage",
+   "guides": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "openai/gpt-5-nano": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 2,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 2
+    },
+    "openai/gpt-6-luna": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    }
+   }
+  },
+  {
+   "id": "json-object",
+   "title": "response_format json_object",
+   "on": "triage",
+   "guides": [
+    "Anthropic"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "json-schema",
+   "title": "response_format json_schema, strict",
+   "on": "triage",
+   "guides": [
+    "Anthropic"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "logprobs",
+   "title": "logprobs with top_logprobs 2",
+   "on": "triage",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "n",
+   "title": "two choices (n 2)",
+   "on": "triage",
+   "guides": [
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 3,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "effort-minimal",
+   "title": "reasoning_effort minimal",
+   "on": "triage",
+   "guides": [
+    "OpenAI",
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 2,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "prefill",
+   "title": "the answer prefilled with an opening brace",
+   "on": "triage",
+   "guides": [
+    "Anthropic",
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 3,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 0,
+     "rejected": 4,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 0,
+     "rejected": 4,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 0,
+     "rejected": 4,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-control",
+   "title": "Nothing added (control)",
+   "on": "tools",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-required",
+   "title": "tool_choice required",
+   "on": "tools",
+   "guides": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 0,
+     "rejected": 4,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-named",
+   "title": "tool_choice naming the tool",
+   "on": "tools",
+   "guides": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 0,
+     "rejected": 4,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-temperature",
+   "title": "temperature 0 with tools",
+   "on": "tools",
+   "guides": [
+    "Anthropic",
+    "Google"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-parallel-off",
+   "title": "parallel_tool_calls false",
+   "on": "tools",
+   "guides": [],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-max-tokens",
+   "title": "a reply limit of 100 tokens with tools",
+   "on": "tools",
+   "guides": [
+    "Anthropic",
+    "OpenAI"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "openai/gpt-5-nano": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 0,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 4
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  },
+  {
+   "id": "tool-effort-default",
+   "title": "reasoning_effort medium with tools",
+   "on": "tools",
+   "guides": [
+    "OpenAI"
+   ],
+   "cells": {
+    "anthropic/claude-sonnet-4.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-pro": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-2.5-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-5-nano": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-4o-mini": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "anthropic/claude-sonnet-5.5": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.8-flash": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "google/gemini-3.5-flash-lite": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6.1-terra": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    },
+    "openai/gpt-6-luna": {
+     "passed": 4,
+     "rejected": 0,
+     "trials": 4,
+     "cut": 0
+    }
+   }
+  }
+ ],
+ "adapted": {
+  "calls": 96,
+  "usd": 0.1,
+  "cases": [
+   {
+    "id": "limit-effort",
+    "title": "the 60-token limit with reasoning_effort minimal",
+    "fixes": "max-tokens",
+    "cells": {
+     "google/gemini-2.5-pro": {
+      "passed": 0,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 4
+     },
+     "google/gemini-3.8-flash": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-mini": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-nano": {
+      "passed": 2,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6-luna": {
+      "passed": 0,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 4
+     },
+     "openai/gpt-6.1-terra": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     }
+    }
+   },
+   {
+    "id": "limit-raised",
+    "title": "the limit raised to 1,024 tokens",
+    "fixes": "max-tokens",
+    "cells": {
+     "google/gemini-2.5-pro": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "google/gemini-3.8-flash": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-mini": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-nano": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6-luna": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6.1-terra": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     }
+    }
+   },
+   {
+    "id": "tool-limit-effort",
+    "title": "the 100-token limit with reasoning_effort minimal, with tools",
+    "fixes": "tool-max-tokens",
+    "cells": {
+     "google/gemini-2.5-pro": {
+      "passed": 0,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 4
+     },
+     "google/gemini-3.8-flash": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-mini": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-nano": {
+      "passed": 2,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6-luna": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6.1-terra": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     }
+    }
+   },
+   {
+    "id": "tool-limit-raised",
+    "title": "the limit raised to 1,024 tokens, with tools",
+    "fixes": "tool-max-tokens",
+    "cells": {
+     "google/gemini-2.5-pro": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "google/gemini-3.8-flash": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-mini": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-5-nano": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6-luna": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     },
+     "openai/gpt-6.1-terra": {
+      "passed": 4,
+      "rejected": 0,
+      "trials": 4,
+      "cut": 0
+     }
+    }
+   }
+  ]
+ },
+ "rules": {
+  "calls": 32,
+  "usd": 0.08,
+  "rows": [
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "feature": "prefill",
+    "rule": "prefill",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "feature": "tool-required",
+    "rule": "forced tool",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "anthropic/claude-sonnet-5.5",
+    "feature": "tool-named",
+    "rule": "forced tool",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "google/gemini-3.8-flash",
+    "feature": "max-tokens",
+    "rule": "reply limit",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "google/gemini-3.8-flash",
+    "feature": "prefill",
+    "rule": "prefill",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "google/gemini-3.8-flash",
+    "feature": "tool-max-tokens",
+    "rule": "reply limit",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "google/gemini-3.5-flash-lite",
+    "feature": "prefill",
+    "rule": "prefill",
+    "passed": 4,
+    "trials": 4
+   },
+   {
+    "model": "openai/gpt-6-luna",
+    "feature": "max-tokens",
+    "rule": "reply limit",
+    "passed": 4,
+    "trials": 4
+   }
+  ]
+ },
+ "direct": {
+  "recordedOn": "2026-12-01",
+  "calls": 56,
+  "trials": 2,
+  "usd": 0.03,
+  "models": [
+   {
+    "id": "anthropic/claude-haiku-5.5",
+    "label": "Claude Haiku 5.5",
+    "api": "Anthropic’s API"
+   },
+   {
+    "id": "anthropic/claude-sonnet-5.5",
+    "label": "Claude Sonnet 5.5",
+    "api": "Anthropic’s API"
+   },
+   {
+    "id": "google/gemini-3.8-flash",
+    "label": "Gemini 3.8 Flash",
+    "api": "Vertex AI"
+   },
+   {
+    "id": "google/gemini-3.5-flash-lite",
+    "label": "Gemini 3.5 Flash-Lite",
+    "api": "Vertex AI"
+   }
+  ],
+  "features": [
+   {
+    "id": "control",
+    "title": "Nothing added (control)",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "temperature",
+    "title": "temperature 0",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "temperature: Extra inputs are not permitted"
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "temperature: Extra inputs are not permitted"
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "top-p",
+    "title": "top_p 0.1",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "top_p: Extra inputs are not permitted"
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "top_p: Extra inputs are not permitted"
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "stop",
+    "title": "a stop sequence",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "stop_sequences: each stop sequence must contain non-whitespace"
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "stop_sequences: each stop sequence must contain non-whitespace"
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "seed",
+    "title": "seed 7",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "not sent",
+      "passed": 0,
+      "trials": 2
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "not sent",
+      "passed": 0,
+      "trials": 2
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "penalties",
+    "title": "frequency and presence penalties",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "not sent",
+      "passed": 0,
+      "trials": 2
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "not sent",
+      "passed": 0,
+      "trials": 2
+     },
+     "google/gemini-3.8-flash": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "Penalty is not enabled for this model"
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "Penalty is not enabled for this model"
+     }
+    }
+   },
+   {
+    "id": "tool-control",
+    "title": "Nothing added (control)",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   },
+   {
+    "id": "tool-temperature",
+    "title": "temperature 0 with tools",
+    "cells": {
+     "anthropic/claude-haiku-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "temperature: Extra inputs are not permitted"
+     },
+     "anthropic/claude-sonnet-5.5": {
+      "state": "rejected",
+      "passed": 0,
+      "trials": 2,
+      "reason": "temperature: Extra inputs are not permitted"
+     },
+     "google/gemini-3.8-flash": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     },
+     "google/gemini-3.5-flash-lite": {
+      "state": "answered",
+      "passed": 2,
+      "trials": 2
+     }
+    }
+   }
+  ]
+ },
+ "pairs": [
+  {
+   "from": "anthropic/claude-sonnet-4.5",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 4,
+   "fixed": 8,
+   "passRate": {
+    "before": 0.855,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "anthropic/claude-sonnet-4.5",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t36"
+   ],
+   "unsteady": 0,
+   "noise": 4,
+   "fixed": 10,
+   "passRate": {
+    "before": 0.855,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    },
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "anthropic/claude-sonnet-4.5",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t23",
+    "triage-t25",
+    "triage-t29",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 5,
+   "noise": 4,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.855,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "anthropic/claude-sonnet-4.5",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t36"
+   ],
+   "unsteady": 0,
+   "noise": 4,
+   "fixed": 9,
+   "passRate": {
+    "before": 0.855,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "anthropic/claude-sonnet-4.5",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t36",
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 4,
+   "fixed": 8,
+   "passRate": {
+    "before": 0.855,
+    "after": 0.9075
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-pro",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 16,
+   "fixed": 6,
+   "passRate": {
+    "before": 0.8425,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-pro",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 16,
+   "fixed": 6,
+   "passRate": {
+    "before": 0.8425,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-pro",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": true,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t14",
+    "triage-t21",
+    "triage-t23",
+    "triage-t26",
+    "triage-t29",
+    "triage-t33",
+    "triage-t37",
+    "triage-t39",
+    "tools-r03"
+   ],
+   "unsteady": 4,
+   "noise": 16,
+   "fixed": 4,
+   "passRate": {
+    "before": 0.8425,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-pro",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 16,
+   "fixed": 6,
+   "passRate": {
+    "before": 0.8425,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-2.5-pro",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28"
+   ],
+   "unsteady": 4,
+   "noise": 16,
+   "fixed": 3,
+   "passRate": {
+    "before": 0.8425,
+    "after": 0.9075
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-2.5-flash",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 4,
+   "fixed": 14,
+   "passRate": {
+    "before": 0.795,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-flash",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": true,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 4,
+   "fixed": 15,
+   "passRate": {
+    "before": 0.795,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    },
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-flash",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t14",
+    "triage-t21",
+    "triage-t23",
+    "triage-t33",
+    "triage-t37",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 4,
+   "fixed": 7,
+   "passRate": {
+    "before": 0.795,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-2.5-flash",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 4,
+   "fixed": 14,
+   "passRate": {
+    "before": 0.795,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-2.5-flash",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 3,
+   "noise": 4,
+   "fixed": 11,
+   "passRate": {
+    "before": 0.795,
+    "after": 0.9075
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-5-mini",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t11"
+   ],
+   "unsteady": 0,
+   "noise": 6,
+   "fixed": 7,
+   "passRate": {
+    "before": 0.875,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-5-mini",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 6,
+   "fixed": 7,
+   "passRate": {
+    "before": 0.875,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-5-mini",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t11",
+    "triage-t14",
+    "triage-t21",
+    "triage-t23",
+    "triage-t26",
+    "triage-t33",
+    "triage-t37",
+    "triage-t39",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 6,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.875,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-5-mini",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 6,
+   "fixed": 5,
+   "passRate": {
+    "before": 0.875,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-5-mini",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": true,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 3,
+   "noise": 6,
+   "fixed": 3,
+   "passRate": {
+    "before": 0.875,
+    "after": 0.9075
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-5-nano",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 16,
+   "fixed": 7,
+   "passRate": {
+    "before": 0.835,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-5-nano",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 16,
+   "fixed": 6,
+   "passRate": {
+    "before": 0.835,
+    "after": 0.97
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-5-nano",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t23",
+    "triage-t26",
+    "triage-t33",
+    "triage-t37",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 2,
+   "noise": 16,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.835,
+    "after": 0.8
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-5-nano",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": true,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 16,
+   "fixed": 5,
+   "passRate": {
+    "before": 0.835,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-5-nano",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 16,
+   "fixed": 5,
+   "passRate": {
+    "before": 0.835,
+    "after": 0.9075
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-4o-mini",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t15"
+   ],
+   "unsteady": 0,
+   "noise": 1,
+   "fixed": 23,
+   "passRate": {
+    "before": 0.7225,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-4o-mini",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 1,
+   "fixed": 24,
+   "passRate": {
+    "before": 0.7225,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    },
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-4o-mini",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t15",
+    "triage-t26",
+    "triage-t33",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 1,
+   "noise": 1,
+   "fixed": 10,
+   "passRate": {
+    "before": 0.7225,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-4o-mini",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": true,
+   "named": false,
+   "latest": false,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 1,
+   "fixed": 22,
+   "passRate": {
+    "before": 0.7225,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "openai/gpt-4o-mini",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": true,
+   "named": true,
+   "latest": false,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 1,
+   "fixed": 20,
+   "passRate": {
+    "before": 0.7225,
+    "after": 0.9075
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "anthropic/claude-sonnet-5.5",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t09"
+   ],
+   "unsteady": 0,
+   "noise": 2,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "anthropic/claude-sonnet-5.5",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t09",
+    "triage-t13",
+    "triage-t14",
+    "triage-t21",
+    "triage-t23",
+    "triage-t25",
+    "triage-t26",
+    "triage-t29",
+    "triage-t33",
+    "triage-t37",
+    "triage-t38",
+    "triage-t39",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 2,
+   "fixed": 0,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.8
+   },
+   "breaks": []
+  },
+  {
+   "from": "anthropic/claude-sonnet-5.5",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t13"
+   ],
+   "unsteady": 2,
+   "noise": 2,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "anthropic/claude-sonnet-5.5",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t09",
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 6,
+   "noise": 2,
+   "fixed": 1,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.9075
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-3.8-flash",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t11",
+    "triage-t15"
+   ],
+   "unsteady": 1,
+   "noise": 0,
+   "fixed": 1,
+   "passRate": {
+    "before": 0.97,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-3.8-flash",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t13"
+   ],
+   "unsteady": 1,
+   "noise": 0,
+   "fixed": 0,
+   "passRate": {
+    "before": 0.97,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-3.8-flash",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28",
+    "tools-r29"
+   ],
+   "unsteady": 8,
+   "noise": 0,
+   "fixed": 0,
+   "passRate": {
+    "before": 0.97,
+    "after": 0.9075
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-3.5-flash-lite",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 5,
+   "fixed": 15,
+   "passRate": {
+    "before": 0.8,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "google/gemini-3.5-flash-lite",
+   "to": "openai/gpt-6.1-terra",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 1,
+   "noise": 5,
+   "fixed": 15,
+   "passRate": {
+    "before": 0.8,
+    "after": 0.9625
+   },
+   "breaks": []
+  },
+  {
+   "from": "google/gemini-3.5-flash-lite",
+   "to": "openai/gpt-6-luna",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "tools-r28"
+   ],
+   "unsteady": 4,
+   "noise": 5,
+   "fixed": 12,
+   "passRate": {
+    "before": 0.8,
+    "after": 0.9075
+   },
+   "breaks": [
+    {
+     "feature": "max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6.1-terra",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t11",
+    "triage-t15"
+   ],
+   "unsteady": 1,
+   "noise": 3,
+   "fixed": 1,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6.1-terra",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 3,
+   "fixed": 1,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6.1-terra",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t11",
+    "triage-t14",
+    "triage-t15",
+    "triage-t21",
+    "triage-t23",
+    "triage-t25",
+    "triage-t26",
+    "triage-t29",
+    "triage-t33",
+    "triage-t37",
+    "triage-t38",
+    "triage-t39",
+    "tools-r03",
+    "tools-r29"
+   ],
+   "unsteady": 4,
+   "noise": 3,
+   "fixed": 0,
+   "passRate": {
+    "before": 0.9625,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6-luna",
+   "to": "anthropic/claude-sonnet-5.5",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t11"
+   ],
+   "unsteady": 0,
+   "noise": 8,
+   "fixed": 3,
+   "passRate": {
+    "before": 0.9075,
+    "after": 0.9625
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-required",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-named",
+     "how": "rejected"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6-luna",
+   "to": "google/gemini-3.8-flash",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "go",
+   "lost": [],
+   "unsteady": 0,
+   "noise": 8,
+   "fixed": 2,
+   "passRate": {
+    "before": 0.9075,
+    "after": 0.97
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    },
+    {
+     "feature": "tool-max-tokens",
+     "how": "cut"
+    }
+   ]
+  },
+  {
+   "from": "openai/gpt-6-luna",
+   "to": "google/gemini-3.5-flash-lite",
+   "sameVendor": false,
+   "named": false,
+   "latest": true,
+   "verdict": "no-go",
+   "lost": [
+    "triage-t07",
+    "triage-t11",
+    "triage-t13",
+    "triage-t14",
+    "triage-t21",
+    "triage-t23",
+    "triage-t26",
+    "triage-t33",
+    "triage-t37",
+    "triage-t38",
+    "triage-t39",
+    "tools-r03"
+   ],
+   "unsteady": 3,
+   "noise": 8,
+   "fixed": 1,
+   "passRate": {
+    "before": 0.9075,
+    "after": 0.8
+   },
+   "breaks": [
+    {
+     "feature": "prefill",
+     "how": "rejected"
+    }
+   ]
+  }
+ ]
+}

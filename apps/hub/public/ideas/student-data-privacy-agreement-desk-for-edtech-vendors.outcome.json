@@ -1,0 +1,77 @@
+{
+ "outcome": "Each district's data privacy agreement and security questionnaire completed and returned for signature, checked by the district's acceptance.",
+ "check": "the district's acceptance",
+ "from": {
+  "id": "student-data-privacy-agreement-desk-for-edtech-vendors",
+  "name": "Student data privacy agreement desk for edtech vendors"
+ },
+ "card": {
+  "rank": 23,
+  "buyer": "Founders and sales leads at small edtech companies",
+  "why": "A district will not approve the product until its agreement is signed",
+  "risk": "Redlines are legal work and the buyer's lawyer may insist on owning them",
+  "fields": [
+   {
+    "id": "legal-paralegal",
+    "name": "Legal",
+    "face": "tally"
+   },
+   {
+    "id": "compliance-risk",
+    "name": "Compliance",
+    "face": "orri"
+   },
+   {
+    "id": "sales-revops",
+    "name": "Sales",
+    "face": "shell"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "orri",
+   "who": "A compliance officer"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$150-400 per agreement or $1,500 per month"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "Privacy Community (Access 4 Learning Community (Student Data Privacy Consortium))",
+      "where": "https://privacy.a4l.org/privacy-community/"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "outcome": "Twelve or more months of books brought current in QuickBooks or Xero, every bank and card account reconciled to statement to the cent.",
+ "from": {
+  "id": "catch-up-bookkeeping-for-businesses-behind-on-their-books",
+  "name": "Catch-up bookkeeping for businesses behind on their books"
+ },
+ "card": {
+  "rank": 50,
+  "buyer": "Owners of small businesses 1 to 3 years behind, often before a tax deadline or loan application",
+  "why": "Unfiled returns, an IRS notice, or a lender asking for financials",
+  "risk": "Messy source documents and missing statements stall jobs",
+  "fields": [
+   {
+    "id": "accounting-finance",
+    "name": "Accounting",
+    "face": "ember"
+   }
+  ],
+  "reads": [
+   {
+    "asks": "Will they pay?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "A real business?",
+    "word": "Good",
+    "level": 3
+   },
+   {
+    "asks": "Start it yourself?",
+    "word": "Good",
+    "level": 3
+   }
+  ],
+  "person": {
+   "face": "ember",
+   "who": "A payroll accountant"
+  }
+ },
+ "bar": {
+  "quality": {
+   "value": null,
+   "empty": "No page read for this brief states how often a person gets one right."
+  },
+  "latency": {
+   "value": null,
+   "empty": "No page read for this brief states how long a person takes on one."
+  },
+  "cost": {
+   "value": {
+    "words": "$250-450 per month of books cleaned up"
+   },
+   "basis": {
+    "kind": "sourced",
+    "sources": [
+     {
+      "title": "QuickBooks Live Expert Cleanup (Intuit QuickBooks)",
+      "where": "https://quickbooks.intuit.com/live/expert-cleanup/"
+     },
+     {
+      "title": "Catch-Up Bookkeeping (Xendoo)",
+      "where": "https://www.xendoo.com/catch-up-bookkeeping/"
+     },
+     {
+      "title": "Behind on Your Books? Affordable Catch-Up Bookkeeping Options (Remote Books Online)",
+      "where": "https://www.remotebooksonline.com/blog/catch-up-bookkeeping-options"
+     }
+    ],
+    "shows": "What sellers of this outcome publish as their price today, on the pages read for the brief."
+   }
+  }
+ }
+}
