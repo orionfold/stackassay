@@ -322,7 +322,7 @@ function StageParts({ idea }: { idea: Idea }) {
  * and where each stands. The first person is set whole, so the page reads before the script runs; the next ones are
  * typed while their brief waits dimmed, then it comes into focus. Plays on its own unless the visitor asks for less motion; any control stops it.
  */
-function Stage() {
+export function Stage() {
   const [at, setAt] = useState(0)
   /** How much of the line is typed so far; null when it is set whole and the brief is showing. */
   const [typed, setTyped] = useState<number | null>(null)

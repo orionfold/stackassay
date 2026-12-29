@@ -26,7 +26,7 @@ export { CONTENT_BUNDLE, contentKey, type ContentItem, type ContentKind, type Co
 export { bookStories, siteMenuArt } from './site-menu-art'
 export { useIdeaChanges, useSeenBrief } from './idea-changes'
 export { BRIEF_BRIDGE_COPY, BRIEF_BRIDGE_ID, BriefBridgeTile, PartOfferings, type OwnBridgeRead } from './BriefBridge'
-export { HomeIdeas, THOUSAND_COPY, onFile, IdeaBriefBody, IDEAS_HOME_TITLE, IDEAS_TITLE, IdeasHero, IdeasNeeding, IdeasForRead, ideasForRead, partsOfRead, IdeasIndexBody, HELP_COPY, weekAs, partPrice, stacksFor, WAYS_IN, WaysIn, type PartPrices } from './Ideas'
+export { HomeIdeas, THOUSAND_COPY, onFile, IdeaBriefBody, IDEAS_HOME_TITLE, IDEAS_TITLE, IdeasHero, Stage, IdeasNeeding, IdeasForRead, ideasForRead, partsOfRead, IdeasIndexBody, HELP_COPY, weekAs, partPrice, stacksFor, WAYS_IN, WaysIn, type PartPrices } from './Ideas'
 export { BRIDGE_CRUMB, BRIDGE_NAV, BRIDGE_TITLE, BridgeLede } from './BridgeIntro'
 export { BridgeTeaser, TEASER_COPY } from './BridgeTeaser'
 export { BridgeHeatmap, DemandHeatmap, HeatLegend, STEP_FILL, demandStep, type PickedCell } from './BridgeHeatmap'

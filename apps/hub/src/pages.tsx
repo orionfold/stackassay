@@ -2,7 +2,7 @@ import { PlatformShot } from './PlatformShot'
 import { AppShell, BookForm, loadRead, markStory, registerReaderAccount, track as fire, useReaderRead, type Track } from '@stackassay/lab-kit'
 import { labCounts } from './lab-counts'
 import './site-menu-art'
-import { RoleBody, RoleOpening, RolesIndexBody, roleNav, KeepButton, SelectionBar, StoryNumbers, storyMap, storyPartNote, storyUnits, type StoryPart, type StoryUnit, BRIDGE_CRUMB, BRIDGE_NAV, BRIDGE_TITLE, BridgeLede, CompareAcrossTracks, HeroMap, HomeIdeas, IdeasNeeding, IdeaBriefBody, IdeasIndexBody, FINDINGS_NAV, FindingsBody, SIGNAL_TITLE, SignalBody, SignalIndexBody, signalNav, HomeFlywheel, hubUrl, STACK_PAGE_NAV, StackBody, GetIt, StacksBody, StacksIntroActions, StoryBody, StoryRail, storyOutline, TrackBody, TrackList, trackNav } from '@stackassay/pages'
+import { RoleBody, RoleOpening, RolesIndexBody, roleNav, KeepButton, SelectionBar, StoryNumbers, storyMap, storyPartNote, storyUnits, type StoryPart, type StoryUnit, BRIDGE_CRUMB, BRIDGE_NAV, BRIDGE_TITLE, BridgeLede, CompareAcrossTracks, HeroMap, HomeIdeas, Stage, IdeasNeeding, IdeaBriefBody, IdeasIndexBody, FINDINGS_NAV, FindingsBody, SIGNAL_TITLE, SignalBody, SignalIndexBody, signalNav, HomeFlywheel, hubUrl, STACK_PAGE_NAV, StackBody, GetIt, StacksBody, StacksIntroActions, StoryBody, StoryRail, storyOutline, TrackBody, TrackList, trackNav } from '@stackassay/pages'
 import { EXPLAINERS, fieldName, ideaBySlug, OPEN_SOURCE, roleBySlug, roleDoc, signalById, stackInstall, stackOnSale, STACKS, TRACKS } from '@stackassay/tracks'
 import { stationCopy } from '@stackassay/station/copy'
 import { RECORDED_STATIONS } from '@stackassay/station/recordings'
@@ -295,12 +295,6 @@ function HeroScene() {
           figure
         )}
       </div>
-      <figcaption className="mt-3 text-[15.5px] leading-relaxed text-ink-2">
-        One result from the model migration lab, as a model you can turn and step through.{' '}
-        <a href={hubUrl('stories/model-migration-to-stack/#figure-3')} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink-3" onClick={() => fire('select_content', { content_type: 'cta', item_id: 'home-hero-figure' })}>
-          Read the story
-        </a>
-      </figcaption>
     </figure>
   )
 }
@@ -308,8 +302,8 @@ function HeroScene() {
 function HomePage() {
   return (
     <AppShell brand="Stack Assay" current={null} crumbs={[{ label: 'Home' }]}>
-      <section aria-labelledby="hero-title" className="lk-blueprint-band grid items-start gap-10 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="lg:pt-8">
+      <section aria-labelledby="hero-title" className="lk-blueprint-band grid items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.14fr)_minmax(0,1fr)]">
+        <div>
           <h1 id="hero-title" className="font-display text-[2.3rem] leading-[1.1] font-medium text-ink sm:text-[2.75rem]">
             {HOME_TITLE}
           </h1>
@@ -325,6 +319,20 @@ function HomePage() {
           {/* A sentence, not a row of big numbers (DESIGN.md, T13). */}
           <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-ink-3">
             So far: {LAB.tracks} tracks studied end to end, {LAB.experiments} experiments built and run, {LAB.claims} claims checked against a run and {LAB.sources} sources cited.
+          </p>
+        </div>
+        <Stage />
+      </section>
+      <section aria-labelledby="result-title" className="grid items-start gap-10 py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+        <div>
+          <h2 id="result-title" className="font-display text-[1.9rem] leading-[1.15] font-medium text-ink">One result, step by step</h2>
+          <p className="mt-4 max-w-md text-[18px] leading-relaxed text-ink-2">
+            A newer model kept the same pass rate while 8 calls that had always passed failed on every trial. Turn the model and step through how the lab caught it.
+          </p>
+          <p className="mt-4 text-[16px]">
+            <a href={hubUrl('stories/model-migration-to-stack/#figure-3')} className="text-ink underline decoration-line underline-offset-4 hover:decoration-ink-3" onClick={() => fire('select_content', { content_type: 'cta', item_id: 'home-hero-figure' })}>
+              Read the story
+            </a>
           </p>
         </div>
         <HeroScene />
